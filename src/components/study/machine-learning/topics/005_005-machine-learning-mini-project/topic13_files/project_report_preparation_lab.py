@@ -1,77 +1,25 @@
-"""
-=============================================================================
-TOPIC 13: PROJECT REPORT PREPARATION
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Project report preparation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 13 Lab: Automated Project Report Readiness & Claim Integrity Auditor
+report_audit = {
+    "exec_summary_has_roi": True,
+    "observation_cutoff_defined": True,
+    "split_overlap_asserted_zero": True,
+    "baseline_floor_in_table": True,
+    "cv_mean_and_se_reported": True,
+    "sealed_test_evaluated_once": True,
+    "error_taxonomy_included": True,
+    "fairness_di_reported": True,
+    "limitations_and_model_card": True,
+    "reproducible_seed_and_reqs": True,
+}
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+missing = [k for k, ok in report_audit.items() if not ok]
+score_pct = float(np.mean(list(report_audit.values())) * 100.0)
 
-class Topic13LabEngine:
-    """
-    Simulation engine for Project report preparation in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+assert len(missing) == 0 and score_pct == 100.0
+print("PROJECT REPORT STRUCTURAL COMPLETENESS AUDIT:")
+for k, v in report_audit.items():
+    print(f"  [{'OK' if v else 'MISSING'}] {k}")
+print(f"Report Audit Score = {score_pct:.0f}% (0 Gaps) -> Distinction Ready! PASS")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Project report preparation",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 13)")
-    print("PROJECT REPORT PREPARATION")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic13LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()

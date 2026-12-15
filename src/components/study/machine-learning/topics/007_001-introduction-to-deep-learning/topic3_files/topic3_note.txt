@@ -1,0 +1,5 @@
+TOPIC 3 REVISION NOTE - REPRESENTATION LEARNING
+1. Transforms tangled raw observations into structured, linearly separable dense embeddings h_L(x).
+2. Multi-layer composition builds invariance progressively: Pixels -> Edges -> Parts -> Concepts.
+3. Distributed representations encode 2^K concepts compactly cleanly (unlike orthogonal one-hot vectors).
+4. Linear Probing verifies layer quality directly; normalized embeddings power RAG semantic search & Transfer.

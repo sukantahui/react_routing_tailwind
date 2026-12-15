@@ -1,0 +1,5 @@
+TOPIC 13 REVISION NOTE - WORKED EXAMPLE 2
+1. Never reset (w, b) between epochs; carry updated weights forward cleanly.
+2. Evaluate z = w.x + b and prediction y_hat BEFORE applying delta_w = eta*e*x, delta_b = eta*e.
+3. OR Gate (w=[0,0], b=0, eta=0.5) makes 2 + 2 + 1 + 0 = 5 updates cleanly across 4 epochs.
+4. Final pass with 0 mistakes proves exact linear convergence at w=[0.5, 0.5], b=-0.5!

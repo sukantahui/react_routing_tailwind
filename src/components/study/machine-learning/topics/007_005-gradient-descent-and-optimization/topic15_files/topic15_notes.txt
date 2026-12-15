@@ -1,0 +1,5 @@
+TOPIC 15 REVISION NOTE - NUMERICAL EXERCISES
+1. LogReg (1,1),(-2,0) w0=0 -> p=0.5, gw=-0.75 -> w1=+0.30.
+2. L2 step: (1 - eta*lam)w - eta*g = 0.95*5 - 0.2 = 4.55.
+3. Vectorized grad = (X^T (Xw - y))/N -> [-1, -2] -> [1.20, 1.40].
+4. c*w^2 curvature is 2*c; 50000/64*20 -> 782*20 = 15,640 steps.

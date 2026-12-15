@@ -1,0 +1,5 @@
+TOPIC 15 REVISION NOTE - WORKED EXAMPLE 1 (POLYNOMIAL)
+1. Symmetric grid [-2,-1,0,1,2] makes odd-power dot products (sum x, sum x^3) = 0, decoupling w_1 immediately!
+2. Phi^T Phi = [[5, 0, 10], [0, 10, 0], [10, 0, 34]]; solve cleanly -> w = [1, 0, 1] (y = 1 + x^2).
+3. Straight-line d=1 gets R^2 = 0.000 on symmetric [5,2,1,2,5] while d=2 gets R^2 = 1.000.
+4. Always check Phi^T (y - Phi w) == 0 to audit exact least-squares arithmetic.

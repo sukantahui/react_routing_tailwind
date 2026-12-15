@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "ml_007_003_act_q1",
+    "topic": "Need for activation functions",
+    "question": "What happens mathematically when 20 dense neural layers are stacked without any non-linear activation function?",
+    "options": [
+      "Matrix multiplication is associative, collapsing the entire 20-layer stack into one equivalent linear W_eq x + b_eq hyperplane",
+      "Accuracy rises cleanly to 100% on XOR",
+      "Gradients vanish due to 0.25^20",
+      "Biases turn quadratic automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear compositions remain strictly affine regardless of depth L.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q2",
+    "topic": "Need for activation functions",
+    "question": "What fundamental guarantee does the Universal Approximation Theorem provide for non-linear hidden layers?",
+    "options": [
+      "Linear models solve XOR effortlessly",
+      "A neural network with at least one sufficiently wide non-polynomial hidden layer can approximate any continuous compact function",
+      "Gradient descent never hits local minima",
+      "Step functions train via chain rule"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-linear activations unlock universal function curvature across bounded domains.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q3",
+    "topic": "Need for activation functions",
+    "question": "Why do practitioners build deep networks instead of a single massive hidden layer?",
+    "options": [
+      "Deep hierarchical layers reuse intermediate curves exponentially more parameter-efficiently",
+      "Deep stacks eliminate matrix multiplications",
+      "1 hidden layer cannot fit continuous curves",
+      "Shallow layers ignore bias terms"
+    ],
+    "answerIndex": 0,
+    "explanation": "Depth constructs compositional structures with exponentially fewer weights per curved boundary.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q4",
+    "topic": "Need for activation functions",
+    "question": "In which specific layer is Linear Identity (`f(z) = z`) deliberately kept?",
+    "options": [
+      "All intermediate CNN blocks",
+      "Final output head of an unbounded continuous regression network (or linear projection bottlenecks)",
+      "Binary classification probability head",
+      "Mutually exclusive multi-class output"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unbounded scalar regression needs unrestricted predictions spanning (-inf, +inf).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q5",
+    "topic": "Need for activation functions",
+    "question": "Why must hidden activations be differentiable (at least almost everywhere)?",
+    "options": [
+      "So forward matrices turn diagonal",
+      "So Backpropagation chain rule can compute gradients dL/dW using f'(z)",
+      "To limit range to {-1, +1}",
+      "To enforce zero bias"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero or non-existent slopes halt gradient flow through weights.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q6",
+    "topic": "Need for activation functions",
+    "question": "If an engineer accidentally omits ReLU inside nn.Sequential(Linear(2,32), Linear(32,1)) on spiral classification, accuracy stalls around linear baseline because:",
+    "options": [
+      "XOR / spirals require non-linear boundary folds unavailable to collapsed affine transforms",
+      "Linear layers lack bias parameters",
+      "Adam optimizer refuses linear layers",
+      "Backprop only supports depth > 5"
+    ],
+    "answerIndex": 0,
+    "explanation": "Affine transforms trace strictly one straight cut across 2D space.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q7",
+    "topic": "Need for activation functions",
+    "question": "What breaks if you accidentally apply ReLU right AFTER the final classification logits BEFORE CrossEntropyLoss?",
+    "options": [
+      "Clamping negative logits z < 0 cleanly to 0 erases relative ordering among negative candidates",
+      "Expands range to (-inf, +inf)",
+      "Doubles Softmax speed cleanly",
+      "Fixes Dying ReLU"
+    ],
+    "answerIndex": 0,
+    "explanation": "Logits must stay unclipped so relative log-odds gaps remain intact.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q8",
+    "topic": "Need for activation functions",
+    "question": "What distinguishes pre-activation `z` from post-activation `a`?",
+    "options": [
+      "z is affine W x + b while a = f(z) is the nonlinear transformed neuron signal",
+      "z is strictly positive while a is binary",
+      "a precedes matrix multiplication",
+      "They are always equal"
+    ],
+    "answerIndex": 0,
+    "explanation": "Separating logits z from squashed activations a avoids Double-Activation bugs.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q9",
+    "topic": "Need for activation functions",
+    "question": "Why do linear Autoencoders (`no non-linear activation`) recover the exact PCA subspace?",
+    "options": [
+      "Minimizing reconstruction MSE across pure linear bottlenecks learns orthogonal variance projections identically to PCA",
+      "Linear weights act like RBF kernels",
+      "Hidden units turn sparse automatically",
+      "PCA uses ReLU hinges"
+    ],
+    "answerIndex": 0,
+    "explanation": "Only non-linear activations bend Autoencoders into curved manifolds beyond PCA.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_003_act_q10",
+    "topic": "Need for activation functions",
+    "question": "Can adding bias vectors `b_l` alone inside pure-linear layers allow curved boundaries?",
+    "options": [
+      "No—biases only translate straight hyperplanes without bending",
+      "Yes, two biases turn linear sheets into circles",
+      "Only when b > 1",
+      "Only with L2 weight decay"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sum of affine weights and translations stays strictly affine.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q11",
+    "topic": "Step function",
+    "question": "What are the exact allowed outputs of the Unipolar Heaviside Step function?",
+    "options": [
+      "Any real float between 0 and 1",
+      "Strictly discrete values {0, 1}",
+      "Strictly {-1, +1}",
+      "[0, +infinity)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Heaviside jumps discontinuously between 0 (z < 0) and 1 (z >= 0).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q12",
+    "topic": "Step function",
+    "question": "What prevents standard multi-layer Backpropagation from updating hidden Step neurons?",
+    "options": [
+      "Its derivative f'(z) = 0 everywhere away from zero (Dirac spike at 0), multiplying chain gradients to 0",
+      "Step outputs are complex numbers",
+      "Step only takes positive weights",
+      "Loss diverges upward exponentially"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero local slope halts chain-rule backward updates completely.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q13",
+    "topic": "Step function",
+    "question": "How does Bipolar Signum `sgn(z)` map pre-activations compared to Unipolar Step?",
+    "options": [
+      "Maps negative inputs to -1 and non-negative inputs to +1, spanning {-1, +1}",
+      "Outputs (0, 1) continuously",
+      "Outputs [0, +inf)",
+      "Maps positive to 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "sgn(z) = 2 * H(z) - 1 centers binary steps symmetrically.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q14",
+    "topic": "Step function",
+    "question": "How could the 1957 Perceptron learn with a Step gate despite f'(z) = 0?",
+    "options": [
+      "Perceptron update rule adjusts single-layer weights via error difference lr*(y - y_hat)*x without needing derivatives",
+      "By evaluating second-order Hessians",
+      "Using Kaiming He Init",
+      "By running Softmax internally"
+    ],
+    "answerIndex": 0,
+    "explanation": "Target labels exist directly at a 1-layer output, avoiding multi-layer hidden credit assignment.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q15",
+    "topic": "Step function",
+    "question": "Which trick lets modern 1-bit Binary Neural Networks run discrete Step gates forward while STILL backpropagating?",
+    "options": [
+      "Straight-Through Estimator (STE), using hard Step forward and bounded linear identity proxy backward",
+      "Setting learning rate to 0",
+      "Adding BatchNorm twice",
+      "Dropping biases completely"
+    ],
+    "answerIndex": 0,
+    "explanation": "STE routes smooth surrogate gradients straight through quantization steps.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_003_act_q16",
+    "topic": "Step function",
+    "question": "Where do engineers apply the Step threshold routinely in modern deployed systems?",
+    "options": [
+      "In every hidden transformer FFN block",
+      "At inference time (`p >= threshold`) converting calibrated probabilities cleanly into discrete decisions",
+      "Before Softmax normalization",
+      "Inside Adam momentum states"
+    ],
+    "answerIndex": 1,
+    "explanation": "Smooth training followed by cost-optimal final step thresholding is universal.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q17",
+    "topic": "Step function",
+    "question": "Does H(z) = (z >= 0) satisfy linear additivity H(a + b) = H(a) + H(b)?",
+    "options": [
+      "Yes, making Step linear",
+      "No—H(1) + H(1) = 2 != H(2) = 1, proving Step is non-linear yet non-differentiable",
+      "Only for negative values",
+      "Only at z = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-linear jump discontinuity breaks superposition despite flat pieces.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q18",
+    "topic": "Step function",
+    "question": "What historical 1969 limitation of single-layer Step Perceptrons slowed early AI?",
+    "options": [
+      "Inability of a single linear hyperplane to solve non-linearly separable patterns like XOR",
+      "Lack of floating-point division",
+      "Too many continuous derivatives",
+      "Excessive GPU memory"
+    ],
+    "answerIndex": 0,
+    "explanation": "Minsky & Papert demonstrated single-layer linear boundary limits cleanly on XOR.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q19",
+    "topic": "Step function",
+    "question": "Why does a Step output ruin ROC-AUC ranking or probability calibration?",
+    "options": [
+      "Collapses all positive margins identically to 1.00, erasing relative ordering confidence",
+      "Negative predictions return NaN",
+      "Computes exp() too slowly",
+      "Never reaches 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ranking needs smooth continuous margins or calibrated probabilities.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q20",
+    "topic": "Step function",
+    "question": "As scale k -> infinity inside Sigmoid(k * z), what shape does the curve approach?",
+    "options": [
+      "ReLU ramp",
+      "Binary Heaviside Step discontinuity at z = 0",
+      "Tanh at slope 0",
+      "Gaussian bell curve"
+    ],
+    "answerIndex": 1,
+    "explanation": "Steeply stretched Sigmoid converges pointwise toward Step everywhere away from 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q21",
+    "topic": "Sigmoid function",
+    "question": "Evaluate Logistic Sigmoid sigma(z) = 1 / (1 + e^-z) at z = 0.",
+    "options": [
+      "0.000",
+      "0.500",
+      "1.000",
+      "0.250"
+    ],
+    "answerIndex": 1,
+    "explanation": "1 / (1 + 1) = 0.500 exact.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q22",
+    "topic": "Sigmoid function",
+    "question": "What is the exact maximum slope value ever attained by Sigmoid derivative sigma'(z)?",
+    "options": [
+      "1.00 at z = 0",
+      "0.25 at z = 0 (since 0.5 * (1 - 0.5) = 0.25)",
+      "0.50 everywhere",
+      "2.00 at infinity"
+    ],
+    "answerIndex": 1,
+    "explanation": "Max derivative 0.25 severely decays deep chain products (0.25^10 < 1e-6).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q23",
+    "topic": "Sigmoid function",
+    "question": "Write Sigmoid's exact derivative cleanly in terms of forward output s = sigma(z).",
+    "options": [
+      "1 - s^2",
+      "s * (1 - s)",
+      "s / (1 + s)",
+      "exp(-s)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Forward pass activation cache computes derivative instantly with one multiply.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q24",
+    "topic": "Sigmoid function",
+    "question": "What causes zig-zag weight updates when Sigmoid sits inside hidden layers?",
+    "options": [
+      "Sigmoid outputs are strictly positive (0, 1), forcing upstream neuron weight gradients to share identical sign",
+      "Derivative exceeds 1.0",
+      "Weights must stay strictly positive",
+      "Exp() returns complex roots"
+    ],
+    "answerIndex": 0,
+    "explanation": "All-positive h_i couples weights along identical-sign directions diagonally.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q25",
+    "topic": "Sigmoid function",
+    "question": "Why pair final Sigmoid classification outputs cleanly with Binary Cross-Entropy (BCE) rather than MSE?",
+    "options": [
+      "BCE cancels Sigmoid's tiny p(1 - p) tail saturation factor in gradient, leaving clean linear (p - y)",
+      "BCE clamps probabilities to {0, 1}",
+      "MSE refuses float32 numbers",
+      "BCE uses zero exponentials"
+    ],
+    "answerIndex": 0,
+    "explanation": "Prevents confidently wrong saturated units (z=+6, y=0) from stalling 400x slower.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q26",
+    "topic": "Sigmoid function",
+    "question": "How do you prevent `OverflowError` when evaluating Sigmoid cleanly at z = -1000?",
+    "options": [
+      "Use piecewise branch: exp(z) / (1 + exp(z)) cleanly when z < 0 so exp never sees +1000",
+      "Multiply z by -1",
+      "Replace Sigmoid with Step",
+      "Square z before exp()"
+    ],
+    "answerIndex": 0,
+    "explanation": "exp(-1000) underflows safely to exact 0.0 instead of exp(+1000) = inf!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q27",
+    "topic": "Sigmoid function",
+    "question": "Which symmetry identity evaluates sigma(-z) cleanly from sigma(+z)?",
+    "options": [
+      "sigma(-z) = -sigma(z)",
+      "sigma(-z) = 1 - sigma(z)",
+      "sigma(-z) = 1 / sigma(z)",
+      "sigma(-z) = 2 * sigma(z)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Logistic S-curve sits rotationally symmetric about (0, 0.5).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q28",
+    "topic": "Sigmoid function",
+    "question": "Which modern sequential/attention modules STILL use Sigmoid heavily inside hidden networks?",
+    "options": [
+      "LSTM/GRU Forget & Input Gating plus SE-Net Channel Gates & SiLU self-gates (requiring 0% to 100% fractions)",
+      "Only 1957 Perceptrons",
+      "Final unbounded regression heads",
+      "Transformer linear projection Q/K"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bounded (0, 1) gates control multiplicative memory retention smoothly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q29",
+    "topic": "Sigmoid function",
+    "question": "At z = +6.0 with true label y = 0, how much stronger is BCE logit gradient vs MSE gradient?",
+    "options": [
+      "Identical strength",
+      "Over 400x stronger (+0.9975 BCE vs +0.00246 MSE) because MSE keeps the p(1-p) saturation multiplier",
+      "10x weaker",
+      "Exact zero in BCE"
+    ],
+    "answerIndex": 1,
+    "explanation": "Canceling p(1-p) recovers rapid error correction from saturated bad guesses.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q30",
+    "topic": "Sigmoid function",
+    "question": "What mathematical range does Logistic Sigmoid span strictly?",
+    "options": [
+      "[0, 1] closed including exact 0 and 1",
+      "(0, 1) strictly open interval",
+      "(-1, +1) strictly open",
+      "[0, +infinity)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exact 0 or 1 occurs only asymptotically as z -> +-infinity.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q31",
+    "topic": "Tanh function",
+    "question": "What is the exact output range and value at origin z = 0 for Hyperbolic Tangent tanh(z)?",
+    "options": [
+      "(0, 1), tanh(0) = 0.5",
+      "(-1, +1) open zero-centered, tanh(0) = 0.0",
+      "[-1, +1] discrete, tanh(0) = 1",
+      "[0, +inf), tanh(0) = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Symmetric odd S-curve maps 0 cleanly onto 0.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q32",
+    "topic": "Tanh function",
+    "question": "Write tanh'(z) cleanly in terms of forward output t = tanh(z).",
+    "options": [
+      "t * (1 - t)",
+      "1 - t^2",
+      "1 + t^2",
+      "2 * t"
+    ],
+    "answerIndex": 1,
+    "explanation": "sech^2(z) = 1 - tanh^2(z), peaking cleanly at 1.0 at z = 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q33",
+    "topic": "Tanh function",
+    "question": "How does Tanh's peak derivative compare to Logistic Sigmoid's peak derivative?",
+    "options": [
+      "Exact 4x stronger (1.00 vs 0.25) at z = 0",
+      "4x weaker (0.0625)",
+      "Identical at z = 0",
+      "Zero at z = 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Stays near unit slope around small Xavier-initialized pre-activations.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q34",
+    "topic": "Tanh function",
+    "question": "Which exact algebraic identity expresses tanh(z) directly via Sigmoid sigma()?",
+    "options": [
+      "tanh(z) = 2 * sigma(2z) - 1",
+      "tanh(z) = sigma(z) - 0.5",
+      "tanh(z) = sigma(z) / 2",
+      "tanh(z) = 1 - 2 * sigma(z)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Rescaling vertical span (0, 1) -> (-1, +1) and stretching argument 2x reproduces tanh identically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q35",
+    "topic": "Tanh function",
+    "question": "Why does Tanh converge faster than Sigmoid in shallow 3-layer hidden MLPs?",
+    "options": [
+      "Zero-centered (-1,+1) outputs prevent zig-zag bias AND peak slope 1.0 preserves stronger early gradients",
+      "Tanh runs 10x faster than ReLU",
+      "Tanh never saturates anywhere",
+      "Tanh converts negative inputs to 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Symmetric centering + 4x higher origin derivative resolve Sigmoid's shallow bugs.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q36",
+    "topic": "Tanh function",
+    "question": "Why do RNNs / LSTMs prefer Tanh over unbounded ReLU inside recurrent candidate states?",
+    "options": [
+      "Bounded (-1, +1) prevents repeated matrix powers across 50+ time steps from exploding toward infinity",
+      "ReLU cannot multiply matrices",
+      "Tanh derivative equals 1.0 everywhere",
+      "LSTMs forbid negative activations"
+    ],
+    "answerIndex": 0,
+    "explanation": "Clamping state amplitude stabilizes long recurrent feedback loops cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q37",
+    "topic": "Tanh function",
+    "question": "At z = +4.0, why does Tanh STILL saturate tightly (`tanh'(4) = 0.00134`)?",
+    "options": [
+      "Its inner argument acts like 2*4 = 8 in Sigmoid, flattening rapidly onto asymptotes +-1.0",
+      "Because 1 - t^2 turns negative",
+      "Because Tanh ignores biases",
+      "Due to float32 truncation"
+    ],
+    "answerIndex": 0,
+    "explanation": "Outer saturation limits Tanh cleanly to shallower hidden networks (< ~5 layers without skips).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q38",
+    "topic": "Tanh function",
+    "question": "Why can't Tanh be fed directly into Cross-Entropy probability loss `-y ln(p)`?",
+    "options": [
+      "Negative outputs in (-1, 0) fall outside [0, 1] probability domain and produce NaN inside log()",
+      "Tanh is non-differentiable",
+      "Max derivative exceeds 0.25",
+      "Odd symmetry reverses class labels"
+    ],
+    "answerIndex": 0,
+    "explanation": "Logarithms of negative numbers are undefined in real loss calculations.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q39",
+    "topic": "Tanh function",
+    "question": "Which weight initialization variance pairs properly with Tanh layers?",
+    "options": [
+      "Xavier / Glorot variance scaling (`2 / (n_in + n_out)`)",
+      "Constant 10.0 variance",
+      "Zero variance initialization",
+      "Kaiming He 4 / n_in"
+    ],
+    "answerIndex": 0,
+    "explanation": "Xavier variance keeps initial pre-activations inside Tanh's crisp unsaturated middle.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q40",
+    "topic": "Tanh function",
+    "question": "Given tanh(+2.0) = +0.9640, find tanh(-2.0) and tanh'(-2.0) using odd symmetry immediately.",
+    "options": [
+      "tanh(-2.0) = -0.9640 and tanh'(-2.0) = 1 - (-0.964)^2 = +0.0707",
+      "tanh(-2.0) = +0.0360 and derivative = -0.0707",
+      "Both values flip strictly negative",
+      "Undefined below zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Odd functions hold odd values f(-z)=-f(z) and even positive derivatives f'(-z)=+f'(z).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q41",
+    "topic": "ReLU function",
+    "question": "Define ReLU(z) and state its mathematical derivative for z > 0 and z < 0.",
+    "options": [
+      "max(0, z); derivative is 1.0 for z > 0 and 0.0 for z < 0",
+      "min(0, z); derivative is -1.0 everywhere",
+      "1 / (1 + e^-z); derivative s*(1-s)",
+      "max(z, 0); derivative is 0.25 at z=1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Identity slope 1.0 on active positive rays cures upper saturation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q42",
+    "topic": "ReLU function",
+    "question": "How did ReLU solve the upper-tail vanishing gradient problem in deep CNNs?",
+    "options": [
+      "Constant positive derivative 1.0 never shrinks as positive z grows large (+5, +50, +500)",
+      "ReLU scales every negative weight positive",
+      "ReLU bounds outputs inside (-1, +1)",
+      "ReLU inserts residual connections automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Maintains 1.0 backprop multiplier across arbitrarily active deep paths.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q43",
+    "topic": "ReLU function",
+    "question": "What causes the 'Dying ReLU' failure mode?",
+    "options": [
+      "Large gradient step pushes weights/bias so z <= 0 for all training samples, pinning output and slope at 0.0 permanently",
+      "Positive weights grow too large",
+      "BatchNorm shifts mean to 0",
+      "Sigmoid leaks into Softmax"
+    ],
+    "answerIndex": 0,
+    "explanation": "Once stuck in the flat zero negative region across all inputs, no gradient escapes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q44",
+    "topic": "ReLU function",
+    "question": "Why does Kaiming He Initialization double weight variance (`2 / n_in`) cleanly for ReLU?",
+    "options": [
+      "Clamping 50% negative activations to 0 halves variance, so 2x weight variance restores signal std = 1.0 across deep layers",
+      "To push all units negative intentionally",
+      "To mimic Sigmoid 0.25 scaling",
+      "To compute Softmax shifts"
+    ],
+    "answerIndex": 0,
+    "explanation": "Prevents deep 20-layer ReLU variance from collapsing by (0.5)^20.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q45",
+    "topic": "ReLU function",
+    "question": "How does Leaky ReLU (`max(alpha*z, z)`, e.g. alpha=0.01) cure Dying ReLU?",
+    "options": [
+      "Keeps nonzero slope alpha alive across all negative pre-activations z < 0 so dead weights recover",
+      "Caps upper outputs at +6.0",
+      "Forces outputs strictly into (-1, +1)",
+      "Computes natural logarithms faster"
+    ],
+    "answerIndex": 0,
+    "explanation": "Small leak slope guarantees nonzero backward gradients below zero.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q46",
+    "topic": "ReLU function",
+    "question": "What advantage do GELU (`z * Phi(z)`) and SiLU (`z * sigma(z)`) add over standard ReLU inside modern Transformers?",
+    "options": [
+      "Smooth non-monotonic dip near z = 0 avoids sharp kinks and hard dead zones, easing deep LLM/ViT optimization",
+      "Zero matrix multiplies needed",
+      "Bounded strictly below 1.0",
+      "Runs 10x faster on 8-bit integer CPUs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Smooth probabilistic gating consistently yields slightly higher Transformer benchmark quality.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q47",
+    "topic": "ReLU function",
+    "question": "In a deep network, why is ReLU's ~50% sparsity (`exact zeros`) considered helpful?",
+    "options": [
+      "Disentangles active sub-circuits cleanly per sample and cuts redundant interference",
+      "Causes Dying ReLU intentionally",
+      "Prevents forward matrix multiplications",
+      "Forces Softmax outputs uniform"
+    ],
+    "answerIndex": 0,
+    "explanation": "Compact sparse codes act as selective feature detectors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q48",
+    "topic": "ReLU function",
+    "question": "Why shouldn't you use ReLU directly as the final scalar output layer predicting net profit (`Loss or Gain`)?",
+    "options": [
+      "Clamps all negative profits strictly to 0.0, destroying negative predictions!",
+      "Profit outputs never exceed 1.0",
+      "ReLU explodes gradients backward from MSE",
+      "MSE refuses positive outputs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Unconstrained regression targets spanning negative values need Linear Identity outputs.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q49",
+    "topic": "ReLU function",
+    "question": "How does ReLU6 (`min(max(0, z), 6)`) help mobile CV architectures like MobileNet?",
+    "options": [
+      "Caps unbounded upper spread at 6.0 so 8-bit integer fixed-point quantization maintains sharp fractional precision",
+      "Turns ReLU into Tanh cleanly",
+      "Doubles negative gradient leakage",
+      "Replaces Softmax cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bounding [0, 6] optimizes fixed-point INT8 hardware dynamic range.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q50",
+    "topic": "ReLU function",
+    "question": "What differs between Leaky ReLU and Parametric ReLU (PReLU)?",
+    "options": [
+      "PReLU learns the negative slope alpha via Backpropagation instead of fixing a constant hyperparameter",
+      "PReLU uses exp() below zero",
+      "PReLU bounds upper values at +1",
+      "PReLU works only on outputs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Learnable slope alpha adapts smoothly per channel/neuron.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q51",
+    "topic": "Softmax function",
+    "question": "What strict properties do outputs of Softmax(z)_k satisfy across K classes?",
+    "options": [
+      "All entries > 0 inside (0, 1) AND sum across k = 1..K equals exact 1.0",
+      "Entries span (-1, +1) summing to 0.0",
+      "Entries equal exact {0, 1} discrete integers",
+      "Entries vary independently without coupling"
+    ],
+    "answerIndex": 0,
+    "explanation": "Projects arbitrary R^K logits onto the valid K-dimensional probability simplex.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q52",
+    "topic": "Softmax function",
+    "question": "Why is subtracting max(z) from logits BEFORE calling exp() essential in Softmax code?",
+    "options": [
+      "Shift invariance keeps probabilities 100% identical while bounding largest exponent at exp(0)=1.0, preventing float NaN overflow",
+      "Subtracting max turns negative entries positive",
+      "Required only when K = 2",
+      "Accelerates ReLU backward pass"
+    ],
+    "answerIndex": 0,
+    "explanation": "Prevents exp(+1000) = inf/inf = NaN crashes on extreme logits.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q53",
+    "topic": "Softmax function",
+    "question": "How does 2-class Softmax on logit vector [z_1, z_2] simplify algebraically?",
+    "options": [
+      "Exact Sigmoid sigma(z_1 - z_2)",
+      "Exact Tanh(z_1)",
+      "Exact ReLU(z_1 - z_2)",
+      "Uniform 0.5 always"
+    ],
+    "answerIndex": 0,
+    "explanation": "Factoring out e^z2 gives e^(z1-z2) / (e^(z1-z2) + 1) = sigma(z_1 - z_2).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q54",
+    "topic": "Softmax function",
+    "question": "When Softmax pairs cleanly with One-Hot Categorical Cross-Entropy, what does dL / dz equal?",
+    "options": [
+      "dL / dz = P - y (predicted probability vector minus true one-hot target)",
+      "dL / dz = P * (1 - P)",
+      "dL / dz = -ln(P)",
+      "dL / dz = P + y"
+    ],
+    "answerIndex": 0,
+    "explanation": "Coupled off-diagonal Softmax Jacobian terms collapse cleanly with -y/p into simple (P - y).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q55",
+    "topic": "Softmax function",
+    "question": "What does raising Temperature T > 1 inside softmax(z / T) accomplish?",
+    "options": [
+      "Flattens probability distribution closer to uniform 1/K (soft calibration) without changing which class ranks #1",
+      "Sharpens distribution onto argmax spike",
+      "Flips top winner downward",
+      "Eliminates denominator sum"
+    ],
+    "answerIndex": 0,
+    "explanation": "Temperature calibration softens overconfident cliffs while preserving argmax predictions.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q56",
+    "topic": "Softmax function",
+    "question": "Why do off-diagonal Softmax Jacobian terms equal `-p_i * p_j < 0`?",
+    "options": [
+      "Unit-sum coupling: boosting class j forces every competing class i's probability slice downward proportionally",
+      "Logits are strictly negative",
+      "Cross-Entropy divides by zero",
+      "Outputs span (-1, +1)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero-sum conservation means row sums of the Jacobian vanish identically to 0.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_003_act_q57",
+    "topic": "Softmax function",
+    "question": "What happens silently if you apply Softmax manually inside `forward()` BEFORE passing probabilities into PyTorch `nn.CrossEntropyLoss`?",
+    "options": [
+      "Double Softmax compresses probabilities awkwardly near uniform, stalling accuracy sharply without throwing errors",
+      "Throws instant SyntaxError",
+      "Converts classification into regression",
+      "Increases learning rate 10x"
+    ],
+    "answerIndex": 0,
+    "explanation": "Framework CrossEntropyLoss applies LogSoftmax internally—always feed raw logits!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q58",
+    "topic": "Softmax function",
+    "question": "Why does Scaled Dot-Product Attention divide Q K^T by sqrt(d_k) right BEFORE row-wise Softmax?",
+    "options": [
+      "Prevents large dot-product variance from saturating Softmax into rigid one-hot spikes with near-zero Jacobian gradients",
+      "Converts Attention into Multi-Label tags",
+      "Eliminates exp() calls cleanly",
+      "Turns Softmax linear"
+    ],
+    "answerIndex": 0,
+    "explanation": "Variance scaling keeps Softmax inside healthy responsive gradient regions.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q59",
+    "topic": "Softmax function",
+    "question": "For tied logits z = [3.5, 3.5, 3.5], what does Softmax output and what Cross-Entropy loss arises for one-hot target?",
+    "options": [
+      "[1/3, 1/3, 1/3] and Loss = ln(3) = 1.0986",
+      "[1, 0, 0] and Loss = 0.000",
+      "[0.5, 0.5, 0.5] and Loss = 1.500",
+      "Overflow NaN"
+    ],
+    "answerIndex": 0,
+    "explanation": "Equal shifted zeros yield exp(0)=1 -> uniform 1/K with entropy ln(K).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q60",
+    "topic": "Softmax function",
+    "question": "Why NOT replace Softmax with simple normalization z_k / sum(z_j)?",
+    "options": [
+      "Negative logits flip probabilities negative, zero sum crashes division, and raw ratios lack shift invariance",
+      "Division takes 100x longer than exp",
+      "Ratios always output > 1.0",
+      "Only works for K > 10"
+    ],
+    "answerIndex": 0,
+    "explanation": "Exponentiation ensures strict positivity, shift invariance, and smooth differentiability.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q61",
+    "topic": "Function ranges",
+    "question": "Match these 3 ranges accurately: Sigmoid, Tanh, ReLU.",
+    "options": [
+      "Sigmoid: (0, 1) | Tanh: (-1, +1) | ReLU: [0, +infinity)",
+      "Sigmoid: [0, 1] | Tanh: [0, +inf) | ReLU: (-inf, +inf)",
+      "Sigmoid: (-1, 1) | Tanh: (0, 1) | ReLU: {0, 1}",
+      "All three share range (0, 1)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Exact open/half-closed intervals governing valid target compatibility.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q62",
+    "topic": "Function ranges",
+    "question": "Which activation has global minimum value around -0.170 rather than clamping at 0.0?",
+    "options": [
+      "Step",
+      "GELU (z * Phi(z))",
+      "ReLU",
+      "Sigmoid"
+    ],
+    "answerIndex": 1,
+    "explanation": "GELU dips slightly negative around z = -0.75 before returning toward 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q63",
+    "topic": "Function ranges",
+    "question": "Why is Softplus(z) = ln(1 + e^z) superior to ReLU when predicting Gaussian noise standard deviation sigma > 0?",
+    "options": [
+      "Softplus spans strictly positive open (0, +inf), preventing division-by-zero NaN crashes from ReLU clamping exact 0.0!",
+      "Softplus permits negative variances",
+      "Softplus caps below 1.0",
+      "Softplus has derivative 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Positive variances/scales must stay strictly non-zero everywhere.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q64",
+    "topic": "Function ranges",
+    "question": "How do you map unbounded logits smoothly onto bounded robot torque interval (-20, +20) Nm?",
+    "options": [
+      "20.0 * tanh(z)",
+      "20.0 * ReLU(z)",
+      "Sigmoid(z) - 20",
+      "Softmax(z) * 20"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tanh maps symmetrically into (-1, +1), scaling directly onto (-20, +20).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q65",
+    "topic": "Function ranges",
+    "question": "What happens if DCGAN target pixels sit in [-1, +1] while Generator final activation is Sigmoid?",
+    "options": [
+      "Sigmoid (0, 1) completely fails to generate any dark pixels spanning [-1, 0)!",
+      "Generates images faster cleanly",
+      "Tanh clips positive pixels",
+      "Matches identically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Decoder output codomain must cover full normalized target data bounds.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q66",
+    "topic": "Function ranges",
+    "question": "What is the derivative range f'(z) for Logistic Sigmoid vs Hyperbolic Tangent?",
+    "options": [
+      "Sigmoid: (0, 0.25] | Tanh: (0, 1.0]",
+      "Sigmoid: {0, 1} | Tanh: (-1, +1)",
+      "Both hold (0, 1.0]",
+      "Sigmoid exceeds 1.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sigmoid derivative tops out at 1/4th Tanh's unit peak.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q67",
+    "topic": "Function ranges",
+    "question": "Why does Leaky ReLU have range (-infinity, +infinity) while ReLU has [0, +infinity)?",
+    "options": [
+      "Negative branch alpha*z extends unbounded linearly below zero instead of clamping flat to 0",
+      "Leaky ReLU drops negative bias",
+      "ReLU caps at +6",
+      "Leaky ReLU outputs discrete bits"
+    ],
+    "answerIndex": 0,
+    "explanation": "Full real-line span eliminates dead zero plateaus.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q68",
+    "topic": "Function ranges",
+    "question": "If you scale Sigmoid cleanly via `a + (b - a) * sigma(z)`, what range does it cover?",
+    "options": [
+      "Strictly open interval (a, b)",
+      "[0, b]",
+      "(-inf, +inf)",
+      "{a, b} discrete endpoints"
+    ],
+    "answerIndex": 0,
+    "explanation": "Affine rescaling maps (0, 1) cleanly onto any open target bracket (a, b).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q69",
+    "topic": "Function ranges",
+    "question": "Why shouldn't Step output {0, 1} ever be treated as open interval (0, 1)?",
+    "options": [
+      "Step produces strictly 2 isolated discrete values with zero intermediate continuum",
+      "Step outputs negative numbers",
+      "Step exceeds +1",
+      "Step uses exponentials"
+    ],
+    "answerIndex": 0,
+    "explanation": "No smooth interpolation exists across discrete {0, 1}.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q70",
+    "topic": "Function ranges",
+    "question": "Which activation's derivative is IDENTICALLY Sigmoid(z)?",
+    "options": [
+      "Softplus(z) = ln(1 + e^z)",
+      "Tanh(z)",
+      "ReLU(z)",
+      "Step(z)"
+    ],
+    "answerIndex": 0,
+    "explanation": "d/dz ln(1 + e^z) = e^z / (1 + e^z) = sigma(z) exact!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q71",
+    "topic": "Activation function selection",
+    "question": "Pick the best default pairing for hidden layers of a 12-layer Image Classification CNN:",
+    "options": [
+      "Sigmoid + Xavier Init",
+      "ReLU + Kaiming He Init (2 / n_in)",
+      "Step + L1 Penalty",
+      "Softmax inside every hidden Conv layer"
+    ],
+    "answerIndex": 1,
+    "explanation": "ReLU + He preserves unit variance and strong gradients cleanly across deep vision stacks.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q72",
+    "topic": "Activation function selection",
+    "question": "Pick the correct output activation + loss for Multi-Label Chest X-Ray detection (multiple concurrent findings possible):",
+    "options": [
+      "Softmax + Categorical Cross-Entropy",
+      "Independent Sigmoid per pathology + sum of Binary Cross-Entropy losses",
+      "ReLU + MSE",
+      "Tanh + Hinge Loss"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiple co-occurring positive flags require independent uncoupled Sigmoid probabilities.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q73",
+    "topic": "Activation function selection",
+    "question": "Pick the right output activation + loss for Exclusive 10-Class MNIST digit recognition:",
+    "options": [
+      "Softmax + Categorical Cross-Entropy",
+      "10 Linear ReLU heads + BCE",
+      "Single Tanh unit + MSE",
+      "Step threshold + Perceptron"
+    ],
+    "answerIndex": 0,
+    "explanation": "Mutually exclusive 1-of-K classes demand unit-sum Softmax competition.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q74",
+    "topic": "Activation function selection",
+    "question": "Which activation bug causes predictions in binary classification to stall stubbornly inside [0.500, 0.731]?",
+    "options": [
+      "Double-Sigmoid: calling sigmoid() in forward() AND passing outputs into BCEWithLogitsLoss",
+      "Using Leaky ReLU alpha = 0.01",
+      "Using He Initialization on ReLU",
+      "Standardizing inputs to mean 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "sigma([0, 1]) compresses outputs cleanly to [0.5000, 0.7311]; feed raw logits instead!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q75",
+    "topic": "Activation function selection",
+    "question": "Which hidden activation powers modern Foundation Transformers like GPT and BERT FFNs?",
+    "options": [
+      "Heaviside Step",
+      "GELU (or SiLU / SwiGLU)",
+      "Sigmoid only",
+      "Hard Argmax"
+    ],
+    "answerIndex": 1,
+    "explanation": "Smooth GELU / SwiGLU gates optimize seamlessly inside deep attention residual streams.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q76",
+    "topic": "Activation function selection",
+    "question": "In an LSTM cell, why pair Sigmoid gates WITH Tanh candidate states?",
+    "options": [
+      "Sigmoid gates output (0,1) memory retention percentages while Tanh bounds new cell content symmetrically within (-1, +1)",
+      "Because PyTorch forbids identical activations",
+      "To make LSTM purely linear",
+      "To force zero gradients"
+    ],
+    "answerIndex": 0,
+    "explanation": "Distinct roles demand fractional gates (0..1) and symmetric bounded memory (-1..+1).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q77",
+    "topic": "Activation function selection",
+    "question": "If dead-neuron monitoring shows 40% of hidden CNN filters pinned at 0.0, what change often rescues training?",
+    "options": [
+      "Swap ReLU for Leaky ReLU / GELU (and/or lower overly aggressive learning rate)",
+      "Swap ReLU for Binary Step",
+      "Apply Sigmoid twice before BCE",
+      "Double learning rate 10x"
+    ],
+    "answerIndex": 0,
+    "explanation": "Leaky negative slope prevents permanent dead-neuron lockouts.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q78",
+    "topic": "Activation function selection",
+    "question": "Which output activation belongs on continuous house price or stock residual regression (`(-inf, +inf)`)?",
+    "options": [
+      "Linear / Identity (no activation squashing!)",
+      "Sigmoid",
+      "Softmax",
+      "Tanh"
+    ],
+    "answerIndex": 0,
+    "explanation": "Regression outputs need full unbounded numeric reach matching target scales.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q79",
+    "topic": "Activation function selection",
+    "question": "Why name raw penultimate linear tensor `logits` distinctly from `probs`?",
+    "options": [
+      "Explicit variable naming prevents Double-Sigmoid / Double-Softmax bugs when passing raw logits to built-in CE losses",
+      "Logits train 2x faster on GPU",
+      "Probs cannot be printed",
+      "Required by Python syntax"
+    ],
+    "answerIndex": 0,
+    "explanation": "Clear tensor naming enforces safe loss interface contracts.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q80",
+    "topic": "Activation function selection",
+    "question": "Which initialization variance belongs on Tanh vs ReLU hidden stacks?",
+    "options": [
+      "Tanh -> Xavier (1 / n_in or 2/(n_in+n_out)) | ReLU -> Kaiming He (2 / n_in)",
+      "Both always require 10 / n_in",
+      "Tanh -> He | ReLU -> Step",
+      "Both work best initialized at exact 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Matched scaling compensates ReLU's half-zeroing vs Tanh's symmetric slope.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q81",
+    "topic": "Comparison of activation functions",
+    "question": "Why does a Physics-Informed Neural Net (PINN) computing PDE 2nd-derivative losses d2u/dx2 fail with ReLU?",
+    "options": [
+      "Piecewise linear ReLU has second derivative equal to exact 0 almost everywhere, zeroing PDE curvature gradients!",
+      "ReLU explodes to infinity in 2 layers",
+      "ReLU outputs negative probabilities",
+      "Tanh lacks 1st derivatives"
+    ],
+    "answerIndex": 0,
+    "explanation": "PDE solvers rely on smooth C-infinity activations like Tanh, GELU, or Sinusoids.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_003_act_q82",
+    "topic": "Comparison of activation functions",
+    "question": "Rank gradient attenuation across 10 layers initialized near origin (`z ~ 0`) cleanly:",
+    "options": [
+      "Sigmoid worst (0.25^10 ~ 9.5e-7) << Tanh (varies strongly with |z|) << Active ReLU (1.0^10 = 1.0)",
+      "ReLU vanishes worst << Tanh << Sigmoid strongest",
+      "All three match cleanly at 1.0",
+      "Step strongest at 1.0^10"
+    ],
+    "answerIndex": 0,
+    "explanation": "Active ReLU preserves full backward magnitude cleanly across deep feedforward chains.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q83",
+    "topic": "Comparison of activation functions",
+    "question": "Contrast Dying Gradient vs Vanishing Gradient in one sharp summary:",
+    "options": [
+      "Vanishing decays smooth Sigmoid/Tanh tails asymptotically toward 0; Dying pins piecewise ReLU identically to 0 for z <= 0 forever",
+      "They are identical terms for Step",
+      "Dying happens only inside Softmax",
+      "Vanishing only happens with L2 decay"
+    ],
+    "answerIndex": 0,
+    "explanation": "Smooth asymptotic shrinkage vs piecewise negative lockout.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q84",
+    "topic": "Comparison of activation functions",
+    "question": "Compare wall-clock computational speed per activation element:",
+    "options": [
+      "ReLU / Step (simple compare max/threshold) run significantly faster than Sigmoid / Tanh / ELU / Softmax (exp() math)",
+      "Sigmoid runs fastest cleanly",
+      "Softmax has zero compute cost",
+      "GELU is simpler than ReLU"
+    ],
+    "answerIndex": 0,
+    "explanation": "Simple conditional compare avoids iterative exponential evaluation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q85",
+    "topic": "Comparison of activation functions",
+    "question": "Compare Sigmoid'(+5) vs ReLU'(+5) numerically:",
+    "options": [
+      "Sigmoid'(5) ~ 0.00665 vs ReLU'(5) = 1.0000 (~150x stronger gradient on ReLU!)",
+      "Both equal 0.25",
+      "Sigmoid'(5) > ReLU'(5)",
+      "ReLU'(5) = 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Positive non-saturation keeps learning brisk even on large pre-activations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q86",
+    "topic": "Comparison of activation functions",
+    "question": "How does `ELU` aim to outperform plain `ReLU` when BatchNorm isn't used?",
+    "options": [
+      "Smooth negative tail toward -alpha pulls average hidden activation closer to zero, lessening positive bias drift",
+      "Caps positive growth at +1",
+      "Deletes negative weights completely",
+      "Outputs discrete binary tags"
+    ],
+    "answerIndex": 0,
+    "explanation": "Near-zero mean activations mimic BatchNorm's centering benefit gently.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q87",
+    "topic": "Comparison of activation functions",
+    "question": "If you chain ReLU(ReLU(x)) twice consecutively inside a network, what changes?",
+    "options": [
+      "Nothing—ReLU is idempotent (all values already >= 0 stay untouched cleanly)",
+      "Doubles every gradient",
+      "Turns outputs negative",
+      "Fixes Dying ReLU"
+    ],
+    "answerIndex": 0,
+    "explanation": "Redundant ReLU chaining alters zero numbers.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q88",
+    "topic": "Comparison of activation functions",
+    "question": "How does BatchNorm / Residual connections complement activation choices across 100-layer ResNets?",
+    "options": [
+      "Normalizes activations away from flat tails AND adds +1 identity gradient highways bypassing vanishing/dead bottlenecks",
+      "Eliminates activations completely",
+      "Converts ReLU into Step",
+      "Locks bias parameters to zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Norms + skip connections + ReLU/GELU together power ultra-deep modern training.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q89",
+    "topic": "Comparison of activation functions",
+    "question": "Compare Sigmoid vs Tanh zero-centering and origin slope:",
+    "options": [
+      "Sigmoid: not zero-centered (0.5), slope 0.25 | Tanh: strictly zero-centered (0.0), slope 1.0",
+      "Both are zero-centered with slope 1.0",
+      "Sigmoid has slope 1.0; Tanh 0.25",
+      "Neither is differentiable at 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tanh fixes both symmetry bias and weak peak gradient cleanly in shallow nets.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q90",
+    "topic": "Comparison of activation functions",
+    "question": "Which single statement summarizes Softmax vs all scalar activations (`Step, Sigmoid, Tanh, ReLU`) cleanly?",
+    "options": [
+      "Scalar activations transform each coordinate independently elementwise; Softmax couples ALL K coordinates together into one simplex sum=1",
+      "Softmax outputs negative reals only",
+      "ReLU couples all coordinates together",
+      "Step outputs unit-sum simplexes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Vector-valued competitive coupling separates Softmax cleanly from elementwise scalar activations.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q91",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "In Worked Example 1 (`x=[1.5, -2.0], w=[0.8, -0.6], b=-0.4`), what equals exact linear pre-activation z?",
+    "options": [
+      "+2.0",
+      "-0.4",
+      "+0.4",
+      "+2.8"
+    ],
+    "answerIndex": 0,
+    "explanation": "0.8*1.5 + (-0.6)*(-2.0) - 0.4 = 1.2 + 1.2 - 0.4 = +2.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q92",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "At z = +2.0 (`e^-2 = 0.1353`), evaluate Logistic Sigmoid(2.0) and its derivative sigma'(2.0).",
+    "options": [
+      "0.8808 and slope 0.1050",
+      "0.9640 and slope 0.0707",
+      "0.5000 and slope 0.2500",
+      "2.0000 and slope 1.0000"
+    ],
+    "answerIndex": 0,
+    "explanation": "1 / 1.1353 = 0.8808; 0.8808 * (1 - 0.8808) = 0.1050.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q93",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "Using symmetry from sigma(+2.0) = 0.8808, compute sigma(-2.0) and sigma'(-2.0) cleanly.",
+    "options": [
+      "0.1192 and slope 0.1050",
+      "-0.8808 and slope -0.1050",
+      "0.5000 and slope 0.2500",
+      "0.0000 and slope 0.0000"
+    ],
+    "answerIndex": 0,
+    "explanation": "sigma(-z) = 1 - sigma(z) = 0.1192; derivative remains identically symmetric (+0.1050).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q94",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "In Worked Example 1, evaluate Tanh(+2.0) and derivative tanh'(+2.0).",
+    "options": [
+      "+0.9640 and slope 0.0707",
+      "+0.8808 and slope 0.1050",
+      "+0.7616 and slope 0.4200",
+      "+1.0000 and slope 0.0000"
+    ],
+    "answerIndex": 0,
+    "explanation": "tanh(2) = 0.9640; 1 - 0.9640^2 = 0.0707.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q95",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "Evaluate ReLU(-2.0) vs Leaky ReLU(alpha=0.1) at z = -2.0.",
+    "options": [
+      "ReLU(-2) = 0.0 (slope 0) vs Leaky(-2) = -0.20 (slope 0.10)",
+      "Both output 0.0",
+      "ReLU(-2) = -2.0 vs Leaky(-2) = +0.20",
+      "Leaky(-2) has slope 0.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Leaky preserves both non-zero signal (-0.20) and live gradient (+0.10).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q96",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "In Worked Example 1 Part B (`z = [2.0, 1.0, 0.1]`), what equals shifted denominator sum `exp(0) + exp(-1) + exp(-1.9)`?",
+    "options": [
+      "1.0000 + 0.3679 + 0.1496 = 1.5175",
+      "3.1000",
+      "1.0000",
+      "7.3890 + 2.7180 + 1.1050"
+    ],
+    "answerIndex": 0,
+    "explanation": "Subtracting max(2.0) keeps numbers compact around [0, -1, -1.9] -> sum 1.5175.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q97",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "From sum 1.5175, calculate exact Softmax probability vector for `[2.0, 1.0, 0.1]`.",
+    "options": [
+      "[0.6590, 0.2424, 0.0986]",
+      "[0.5000, 0.3000, 0.2000]",
+      "[0.8000, 0.1500, 0.0500]",
+      "[0.3333, 0.3333, 0.3333]"
+    ],
+    "answerIndex": 0,
+    "explanation": "1/1.5175=0.6590, 0.3679/1.5175=0.2424, 0.1496/1.5175=0.0986 (sums cleanly to 1.0000).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q98",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "When true label is Dog (`y = [0, 1, 0]`) in Part B, what equals Cross-Entropy logit gradient `P - y`?",
+    "options": [
+      "[+0.6590, -0.7576, +0.0986]",
+      "[0.6590, 0.2424, 0.0986]",
+      "[0.0, -1.417, 0.0]",
+      "[-0.3410, +0.2424, +0.0986]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Notice vector components sum neatly to 0.0000 (+0.6590 - 0.7576 + 0.0986 = 0).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q99",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "If logits shift to `[102.0, 101.0, 100.1]`, what changes in Softmax P?",
+    "options": [
+      "Zero change—identical [0.6590, 0.2424, 0.0986] after subtracting max 102.0",
+      "Overflow crashes always even with max subtraction",
+      "Cat drops down to 33.3%",
+      "Dog overtakes Cat"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shift invariance leaves probabilities 100% unchanged.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q100",
+    "topic": "Worked Example 1: Calculating activation output",
+    "question": "Why did Temperature T = 2.0 reduce Cat from 65.9% -> 50.2% while keeping Cat #1?",
+    "options": [
+      "Dividing all logits by positive T = 2 shrinks relative exponent differences symmetrically without altering logit order",
+      "Temp = 2 clamps max logit cleanly",
+      "Temp reverses logit order",
+      "Temp removes Class 3"
+    ],
+    "answerIndex": 0,
+    "explanation": "Positive rescaling softens entropy smoothly cleanly preserving argmax.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q101",
+    "topic": "Practice Problems",
+    "question": "Problem 1: `x=[1,0]`, `z1=[+0.5,-1.5]`, `h1=ReLU(z1)`, `W2=[2.0,-1.5]`, `p=Sigmoid(W2.h1)`. What is `h1` and `p`?",
+    "options": [
+      "h1 = [0.5, 0.0] -> z2 = +1.0 -> p = 0.7311",
+      "h1 = [0.5, -1.5] -> z2 = 3.25 -> p = 0.9627",
+      "h1 = [0.0, 0.0] -> p = 0.5000",
+      "h1 = [1.0, 0.0] -> p = 0.8808"
+    ],
+    "answerIndex": 0,
+    "explanation": "Neuron 2 clips to 0.0, so 2.0*0.5 + 0 = +1.0 -> sigma(1) = 0.7311.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q102",
+    "topic": "Practice Problems",
+    "question": "Problem 2: Using Problem 1 with true `y=0`, what equals backprop weight gradient dL / dW_1[:, 1] (weights entering inactive Neuron 2)?",
+    "options": [
+      "[0.0, 0.0] cleanly because ReLU'(z_1[1] = -1.5) = 0 blocks gradient flow completely!",
+      "[+1.462, 0.0]",
+      "[-1.097, -1.097]",
+      "[0.7311, 0.7311]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dead/inactive ReLU units block all weight updates along their column on that sample.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q103",
+    "topic": "Practice Problems",
+    "question": "Problem 2 Check: With `x=[1, 0]` and `dz1 = [+1.4621, 0.0]`, why does row 2 of dW_1 (`dW_1[1, 0]`) ALSO equal exact 0.0?",
+    "options": [
+      "Because dW_1 = x * dz_1^T multiplies directly by input coordinate x_2 = 0!",
+      "Because Bias b_1 was negative",
+      "Because Sigmoid canceled x_2",
+      "Because W_2 had negative weights"
+    ],
+    "answerIndex": 0,
+    "explanation": "Weights touching zero inputs receive zero gradient updates cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q104",
+    "topic": "Practice Problems",
+    "question": "Problem 3: Compute stable Softmax for `z = [503, 501, 500, 501]` (shifted `[0, -2, -3, -2]`). Why do indices 1 and 3 match cleanly?",
+    "options": [
+      "Equal logits z_1 = z_3 = 501 MUST produce identical probabilities (0.1025 each!)",
+      "Softmax adds bias index",
+      "Exponent rounding creates randomness",
+      "One drops to zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Symmetric equal logits always map to equal probability shares.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q105",
+    "topic": "Practice Problems",
+    "question": "Problem 4A: A housing net predicts deviations in `[-$50k, +$80k]` cleanly yet hits loss plateau near $0 on drops—what is wrong with final ReLU?",
+    "options": [
+      "Final ReLU clips every negative output deviation cleanly to $0.0! Replace with Linear Identity output",
+      "Needs He Init on output",
+      "Needs Softmax on housing price",
+      "BatchNorm should sit after MSE"
+    ],
+    "answerIndex": 0,
+    "explanation": "Never restrict signed regression predictions via non-negative ReLU outputs.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q106",
+    "topic": "Practice Problems",
+    "question": "Problem 5: Compute exact Kaiming He Normal weight standard deviation `sqrt(2 / n_in)` for a hidden ReLU layer with `n_in = 512`.",
+    "options": [
+      "0.0625 (from sqrt(2/512) = sqrt(1/256) = 1/16)",
+      "0.0442 (Xavier sqrt(1/512))",
+      "0.5000",
+      "0.0039"
+    ],
+    "answerIndex": 0,
+    "explanation": "2 / 512 simplifies neatly to 1 / 256 whose square root equals exact 1/16 = 0.0625.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q107",
+    "topic": "Practice Problems",
+    "question": "Problem 6: Across 6 stacked Sigmoid layers averaging slope 0.20 per layer, by what total factor does Layer 1 gradient shrink?",
+    "options": [
+      "0.20^6 = 0.000064 (over 15,625x vanishing loss!)",
+      "0.20 * 6 = 1.20x amplification",
+      "0.50^6 = 0.0156",
+      "Preserved at 1.000"
+    ],
+    "answerIndex": 0,
+    "explanation": "Chain-rule slope multiplication compounds exponentially with depth.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q108",
+    "topic": "Practice Problems",
+    "question": "In Problem 1, if hidden ReLU is replaced by Leaky ReLU (`alpha = 0.1`), what happens to Neuron 2's output `-1.5`?",
+    "options": [
+      "Outputs -0.15 instead of 0.0 AND restores non-zero gradient flow backward through W_1[:, 1]!",
+      "Outputs +1.5",
+      "Still stays completely dead 0.0",
+      "Changes Sigmoid into Softmax"
+    ],
+    "answerIndex": 0,
+    "explanation": "Leaky slope prevents complete inactivity on negative pre-activations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q109",
+    "topic": "Practice Problems",
+    "question": "In Problem 3, what is the Cross-Entropy gradient for `[503, 501, 500, 501]` when true label is Index 0 (logit 503)?",
+    "options": [
+      "P - [1,0,0,0] = [-0.2427, +0.1025, +0.0377, +0.1025] (negative gradient pushes logit 503 up!)",
+      "[+0.7573, +0.1025, +0.0377, +0.1025]",
+      "[0, 0, 0, 0]",
+      "[+1, 0, 0, 0]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Subtracting true 1.0 from 0.7573 yields negative descent step raising logit 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q110",
+    "topic": "Practice Problems",
+    "question": "What quick arithmetic trick estimates `exp(-1), exp(-2), exp(-3)` cleanly without a calculator?",
+    "options": [
+      "Remember roughly 0.37, 0.14, 0.05 (~37%, 13.5%, 5%)",
+      "0.50, 0.25, 0.125",
+      "0.90, 0.80, 0.70",
+      "Always round all to 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Three benchmark anchors check Softmax math accurately within 1%.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q111",
+    "topic": "Mixed Synthesis",
+    "question": "Order the evolution of hidden neural activations solving prior gradient flaws cleanly:",
+    "options": [
+      "Step (grad=0 blocks backprop) -> Sigmoid (0.25 vanish + bias) -> Tanh (zero-centered, tail vanish) -> ReLU (1.0 slope > 0) -> Leaky/GELU (fixes dying kinks)",
+      "ReLU -> Step -> Softmax -> Sigmoid",
+      "GELU -> Tanh -> Step -> Sigmoid",
+      "Softmax -> Step -> ReLU -> Linear"
+    ],
+    "answerIndex": 0,
+    "explanation": "Each generation directly engineered around the predecessor's bottleneck.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q112",
+    "topic": "Mixed Synthesis",
+    "question": "Connect Module 007_001 & 007_002 cleanly: why do ReLU hidden activations yield piecewise-linear classification boundaries instead of flat planes?",
+    "options": [
+      "Each ReLU flips slope 0 vs 1 across a hyperplane crease, letting combinations carve polygonal/folded curved regions across R^D",
+      "ReLU evaluates Gaussian exponents",
+      "ReLU locks all layers strictly orthogonal",
+      "ReLU eliminates biases cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Composing hinges bends flat hyperplanes into expressive polytope boundaries.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q113",
+    "topic": "Mixed Synthesis",
+    "question": "What single bug destroys ALL three benefits simultaneously: wrong output range, dead gradient tail, AND NaN overflow?",
+    "options": [
+      "Using raw naive unshifted Softmax inside MSE after clamping negative logits with Step!",
+      "Using ReLU + He Init + BatchNorm",
+      "Using Tanh inside LSTM cells",
+      "Using Sigmoid inside BCEWithLogits"
+    ],
+    "answerIndex": 0,
+    "explanation": "Mismatching ranges, derivatives, and loss contracts collapses networks immediately.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q114",
+    "topic": "Mixed Synthesis",
+    "question": "Why does `z = [1000, 1000]` break naive Softmax `[exp(1000)/sum]` AND naive Sigmoid `1/(1+exp(-(-1000)))` differently?",
+    "options": [
+      "Softmax overflows exp(+1000) to inf/inf=NaN; negative Sigmoid overflows exp(+1000) cleanly inside 1/(1+inf)",
+      "Both always succeed cleanly",
+      "Only ReLU overflows on integers",
+      "Tanh overflows past z = 5"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always apply max-shift on Softmax and sign-branched Sigmoid in production numerics.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q115",
+    "topic": "Mixed Synthesis",
+    "question": "Which TWO activations guarantee probability outputs valid for direct Bayesian Decision Cost thresholding `p > L_FP/(L_FP + L_FN)`?",
+    "options": [
+      "Sigmoid (binary) and Softmax (multi-class)—once properly calibrated!",
+      "Step and Linear",
+      "ReLU and Leaky ReLU",
+      "Tanh and ELU"
+    ],
+    "answerIndex": 0,
+    "explanation": "Only (0, 1)-bounded probabilistic outputs feed Bayesian risk ratios properly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q116",
+    "topic": "Mixed Synthesis",
+    "question": "Suppose hidden Layer 1 uses Tanh (`slope 1.0 near 0`), Output uses Sigmoid + BCE, and target labels sit in {0, 1}. Is every piece valid?",
+    "options": [
+      "Yes! Zero-centered smooth hidden Tanh + calibrated Binary Sigmoid + BCE cancellation forms a classic sound shallow net",
+      "No—Tanh outputs break hidden layers",
+      "No—BCE requires ReLU output",
+      "Must use Softmax for 1 binary target"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hidden Tanh + Binary Sigmoid + BCE is mathematically valid and clean at shallow depth.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q117",
+    "topic": "Mixed Synthesis",
+    "question": "Spot the mistake: `model = [Linear(10,64), Sigmoid(), Linear(64,64), Sigmoid(), ..., Softmax()]` passed to `CrossEntropyLoss()`.",
+    "options": [
+      "BOTH deep hidden Sigmoids (vanishing gradients) AND redundant Softmax before CrossEntropyLoss (Double Softmax!) wreck training!",
+      "Missing Step layer in between",
+      "First Linear lacks activation",
+      "64 width is invalid"
+    ],
+    "answerIndex": 0,
+    "explanation": "Fixing hidden Sigmoids -> ReLU + removing redundant output Softmax recovers full accuracy.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_003_act_q118",
+    "topic": "Mixed Synthesis",
+    "question": "In Transformer Self-Attention (`Softmax(Q K^T / sqrt(d_k)) V`), why can't you replace Softmax with ReLU safely without care?",
+    "options": [
+      "ReLU outputs don't sum to 1.0, allowing attention weighted sums to scale explosively with sequence length N!",
+      "ReLU runs slower than exp",
+      "Softmax outputs negative weights",
+      "Attention requires discrete Step"
+    ],
+    "answerIndex": 0,
+    "explanation": "Simplex sum=1 keeps weighted Value context blends length-invariant and cleanly normalized.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_003_act_q119",
+    "topic": "Mixed Synthesis",
+    "question": "What happens to a ReLU net's dead neuron problem if you initialize ALL biases negative (`b = -50.0`) with zero input scaling?",
+    "options": [
+      "100% of hidden units clamp cleanly to exact 0.0 on Epoch 0, making training fail permanently from step 1!",
+      "Trains faster due to sparsity",
+      "Converts ReLU into Tanh",
+      "Gradient jumps 50x higher"
+    ],
+    "answerIndex": 0,
+    "explanation": "Extreme negative bias pins all pre-activations below 0 immediately at init.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_003_act_q120",
+    "topic": "Mixed Synthesis",
+    "question": "Summarize Module 007_003's Golden Rule across Hidden vs Output activations:",
+    "options": [
+      "Hidden layers chase healthy gradients (`ReLU/GELU` + `He`, `Tanh` for RNN bounds); Outputs enforce target/loss math (`Linear/Sigmoid/Softmax`)",
+      "Always use Sigmoid everywhere",
+      "Always use Softmax on hidden layers",
+      "Drop all activations for fast OLS"
+    ],
+    "answerIndex": 0,
+    "explanation": "Separation of gradient health (hidden) and output domain contracts (head).",
+    "level": "Beginner"
+  }
+]

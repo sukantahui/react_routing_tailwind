@@ -1,0 +1,5 @@
+TOPIC 10 REVISION NOTE - NONLINEAR CLASSIFICATION
+1. Straight linear hyperplanes fail curved, toroidal, concentric, and XOR manifolds (High Bias).
+2. Cover's Theorem: lifting inputs x -> phi(x) in R^D (D >> P) enables flat separation inside R^D.
+3. Projecting w^T phi(x) + b = 0 back down yields curved non-linear boundaries in original x.
+4. Materializing phi(x) directly blows up memory (O(P^d)) -> motivates implicit Kernel Trick K(x, z).

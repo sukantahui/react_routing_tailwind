@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp0_faq_1_def",
+    "question": "What is a Multilayer Perceptron (MLP)?",
+    "answer": "A fully connected feedforward neural network containing an Input port, one or more nonlinear Hidden Layers, and an Output Layer trained via backpropagation.",
+    "hint": "Core definition."
+  },
+  {
+    "id": "mlp0_faq_2_xor_ceil",
+    "question": "Why couldn't Rosenblatt's 1958 Perceptron solve XOR cleanly?",
+    "answer": "Because a single linear threshold creates strictly one straight hyperplane, impossible for diagonal XOR separation.",
+    "hint": "1969 ceiling."
+  },
+  {
+    "id": "mlp0_faq_3_step_name",
+    "question": "Why are modern MLPs named 'Perceptrons' even though they avoid binary Step activations?",
+    "answer": "Historical tribute to Rosenblatt's Perceptron architecture; differentiable ReLU/GELU/Tanh replace step gates so gradient descent works.",
+    "hint": "Naming history."
+  },
+  {
+    "id": "mlp0_faq_4_collapse",
+    "question": "What happens if you remove ALL nonlinear activations from an MLP?",
+    "answer": "Nested dense matrix multiplies collapse identically into one flat linear matrix with zero curved expressive power.",
+    "hint": "Linear collapse."
+  },
+  {
+    "id": "mlp0_faq_5_llm_mlp",
+    "question": "How does an MLP serve inside modern Large Language Models (`GPT / Claude`)?",
+    "answer": "Every Transformer block places a 2-layer MLP (`Linear -> GELU/SwiGLU -> Linear`) right after Attention to transform per-token representations.",
+    "hint": "LLM FFN role."
+  },
+  {
+    "id": "mlp0_faq_6_dag",
+    "question": "Are feedback cyclic connections allowed inside standard MLPs?",
+    "answer": "No! Standard MLPs are strictly acyclic Feedforward Directed Graphs (`DAG`), unlike Recurrent RNNs.",
+    "hint": "Feedforward DAG."
+  },
+  {
+    "id": "mlp0_faq_7_trees",
+    "question": "When should you choose LightGBM/XGBoost instead of an MLP on tabular data?",
+    "answer": "Small-to-medium clean tabular datasets (`< 10k rows`) with sharp axis-aligned threshold rules often favor Gradient Boosted Trees.",
+    "hint": "Tabular trees."
+  },
+  {
+    "id": "mlp0_faq_8_min_depth",
+    "question": "What minimum depth does an MLP require beyond Input to be called a Multilayer Perceptron?",
+    "answer": "At least 2 parameterized layers (`1 Hidden Layer + 1 Output Layer`).",
+    "hint": "Minimum depth 2."
+  },
+  {
+    "id": "mlp0_faq_9_dense",
+    "question": "What does 'All-to-All' Dense connectivity mean in an MLP?",
+    "answer": "Every single neuron in layer l-1 connects with its own independent weight to every neuron in layer l.",
+    "hint": "Dense edges."
+  },
+  {
+    "id": "mlp0_faq_10_auto_feat",
+    "question": "How does an MLP perform automatic feature engineering?",
+    "answer": "Hidden units extract nonlinear combinations (`corners, bends, composites`) tuned directly by loss gradients without hand formulas.",
+    "hint": "Auto features."
+  },
+  {
+    "id": "mlp0_faq_11_scale",
+    "question": "Why do MLPs require feature scaling (`Z-score`) more strictly than Decision Trees?",
+    "answer": "Trees split monotonically per single coordinate invariant to scale, whereas MLP dot products mix all columns together!",
+    "hint": "Scale sensitive."
+  },
+  {
+    "id": "mlp0_faq_12_multi_task",
+    "question": "Can an MLP predict BOTH continuous prices and discrete multi-class categories?",
+    "answer": "Yes—changing the Output Head (`Identity+MSE` vs `Softmax+CE`) adapts an identical MLP backbone effortlessly!",
+    "hint": "Task flexible."
+  },
+  {
+    "id": "mlp0_faq_13_raw_img",
+    "question": "Does a deep MLP perform well on raw unaligned 1000x1000 photographs directly?",
+    "answer": "Poorly compared to CNNs/ViTs—dense layers explode to billions of weights in Layer 1 and lack spatial shift invariance!",
+    "hint": "No raw high-res."
+  },
+  {
+    "id": "mlp0_faq_14_backprop",
+    "question": "What training algorithm enabled MLPs in the mid-1980s (`Rumelhart, Hinton, Williams`)?",
+    "answer": "Reverse-mode Automatic Differentiation (`Backpropagation`) assigning layer-by-layer weight gradients efficiently.",
+    "hint": "1986 Backprop."
+  },
+  {
+    "id": "mlp0_faq_15_nonconvex",
+    "question": "Is the MLP optimization loss surface strictly convex like Logistic Regression?",
+    "answer": "No! Multiplying weights across hidden layers makes MLP loss non-convex with symmetric saddle plateaus and valleys.",
+    "hint": "Non-convex."
+  },
+  {
+    "id": "mlp0_faq_16_high_d_ok",
+    "question": "Why doesn't non-convexity prevent well-initialized MLPs from solving practical tasks cleanly?",
+    "answer": "In high dimensions, random Xavier/He init + SGD/Momentum/Adam escape saddles effortlessly toward flat generalizing valleys.",
+    "hint": "Escape saddles."
+  },
+  {
+    "id": "mlp0_faq_17_moons",
+    "question": "Compare 1-layer Logistic Perceptron vs `2-16-1` ReLU MLP on Two-Moons.",
+    "answer": "Logistic stays pinned under ~88% straight line; ReLU MLP bends easily cleanly to 98–100%.",
+    "hint": "Moons win."
+  },
+  {
+    "id": "mlp0_faq_18_zero_hid",
+    "question": "What happens if an MLP contains zero hidden layers?",
+    "answer": "It mathematically degenerates straight back into a single-layer Perceptron / Linear or Logistic model.",
+    "hint": "0 hidden = SLP."
+  },
+  {
+    "id": "mlp0_faq_19_baseline",
+    "question": "Why should you still test a simple Linear/Logistic baseline before tuning a 4-layer MLP?",
+    "answer": "If a linear model matches MLP test accuracy, simpler convex baselines train faster, interpret cleanly, and resist overfit.",
+    "hint": "Baseline rule."
+  },
+  {
+    "id": "mlp0_faq_20_sine",
+    "question": "Can MLPs learn regression curves like `y = sin(x)` accurately over intervals?",
+    "answer": "Yes! Piecewise linear ReLU units (or smooth Tanh/GELU) stitch together clean smooth sine approximations.",
+    "hint": "Sine fit."
+  },
+  {
+    "id": "mlp0_faq_21_memo",
+    "question": "Why can MLPs memorize random completely meaningless noise labels if huge capacity goes unregularized?",
+    "answer": "High parameter count (`Zhang et al.`) lets wide MLPs interpolate arbitrary discrete points unless guarded by Validation Early Stopping / L2 / Dropout!",
+    "hint": "Memorization."
+  },
+  {
+    "id": "mlp0_faq_22_gpu",
+    "question": "What hardware makes wide dense MLPs blazingly fast?",
+    "answer": "GPUs and TPUs built specifically to accelerate giant tiled matrix-matrix GEMM multiplications!",
+    "hint": "Tensor cores."
+  },
+  {
+    "id": "mlp0_faq_23_sklearn",
+    "question": "In scikit-learn, what two standard classes implement MLPs cleanly out of the box?",
+    "answer": "`MLPClassifier` (classification) and `MLPRegressor` (continuous prediction).",
+    "hint": "sklearn API."
+  },
+  {
+    "id": "mlp0_faq_24_reg_list",
+    "question": "What regularization turns oversized MLPs stable cleanly without hurting capacity?",
+    "answer": "Dropout, Weight Decay (L2), Batch/Layer Normalization, and Early Stopping.",
+    "hint": "Regularizers."
+  },
+  {
+    "id": "mlp0_faq_25_summary",
+    "question": "Summarize the MLP concept in one diagnostic sentence.",
+    "answer": "Dense feedforward composition of linear transforms and differentiable nonlinearities overcoming single-hyperplane limits.",
+    "hint": "Crisp summary."
+  }
+]

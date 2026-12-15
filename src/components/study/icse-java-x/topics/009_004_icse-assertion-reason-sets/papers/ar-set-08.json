@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-08",
+  "title": "ICSE Class X Assertion & Reason Question Set 8 — Loops (for, while, do-while, break, continue, Nested)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: Loops (for, while, do-while, break, continue, Nested). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** `while` loop checks its condition BEFORE executing the loop body, whereas `do-while` checks AFTER.\n**Reason (R):** `while` is an entry-controlled loop, while `do-while` is an exit-controlled loop.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and entry vs exit terminology defines exactly when the condition evaluates.",
+          "hint": "Recall entry-controlled vs exit-controlled classification."
+        },
+        {
+          "q": "2. **Assertion (A):** In `do { x++; } while (x < 0);` with initial `x = 10`, the loop body executes `1` time (`x` becomes `11`).\n**Reason (R):** `do-while` exits immediately after testing `11 < 0` (`false`) at the end of the first iteration.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and testing at exit explains the guaranteed single execution.",
+          "hint": "Trace `x` through the first `do` pass."
+        },
+        {
+          "q": "3. **Assertion (A):** A semicolon right after a `do { ... } while (cond);` header is a syntax error.\n**Reason (R):** Unlike `for` and `while`, `do-while` strictly requires a terminating semicolon `;` after `(cond)`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`semicolon is mandatory on do-while!`). Reason (R) is true.",
+          "hint": "Compare `while(cond) {}` vs `do {} while(cond);`."
+        },
+        {
+          "q": "4. **Assertion (A):** Executing `break` inside an inner nested loop terminates both the inner AND outer loop simultaneously.\n**Reason (R):** An unlabelled `break` exits strictly the single innermost enclosing loop or `switch` statement.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (unlabelled `break` exits only the inner loop). Reason (R) is true.",
+          "hint": "What does plain `break;` exit inside nested loops?"
+        },
+        {
+          "q": "5. **Assertion (A):** A `for` loop with `for (int i = 1; i <= 5; i++);` prints nothing if followed by `{ System.out.print(i); }` — in fact it throws a compile error on `i`!\n**Reason (R):** The trailing semicolon closes the empty `for` body prematurely so `i` goes out of scope before the stray `{ }` block.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and the dangling semicolon ends `i`'s loop scope cleanly before `{ }`!",
+          "hint": "Watch out for `for(...);` trailing semicolons!"
+        },
+        {
+          "q": "6. **Assertion (A):** `for (int i = 10; i < 5; i++)` executes zero iterations.\n**Reason (R):** Every part of a `for` header `(initialization; test; update)` is mandatory (`never optional`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true (`10 < 5` fails on entry), while Reason (R) is false because all three clauses (`for(;;)`) are optional in Java.",
+          "hint": "Check `for(;;)` vs entry condition `10 < 5`."
+        },
+        {
+          "q": "7. **Assertion (A):** Counting digits of an integer (`while (n > 0) { n /= 10; count++; }`) requires knowing the digit count before the loop starts.\n**Reason (R):** `while` loops suit indeterminate iteration counts where termination depends on dynamic data changes (`like n reaching 0`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`digit counting works without knowing length upfront`). Reason (R) is true.",
+          "hint": "When do we prefer `while` over fixed `for`?"
+        },
+        {
+          "q": "8. **Assertion (A):** In nested pattern loops (`for (i = 1..4) for (j = 1..i)`), total inner executions equal `1 + 2 + 3 + 4 = 10`.\n**Reason (R):** The outer loop controls row progress, while the inner loop completes all its columns per single outer row.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and row-by-row inner completion sums `1 + 2 + 3 + 4 = 10`.",
+          "hint": "Trace outer `i = 1, 2, 3, 4` triangular pattern."
+        },
+        {
+          "q": "9. **Assertion (A):** A `for` loop (`for(int i=1; i<=5; i++)`) containing `if (i == 3) continue;` skips printing `3` and cleanly continues to `i = 4`.\n**Reason (R):** In a `for` loop, `continue` executes the loop's update expression (`i++`) before re-checking the test condition.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`contrasting with while loops, where jumping above an i++ can trap i`), and in `for`, running the update step explains advancing cleanly to `i = 4`.",
+          "hint": "Trace `continue` inside a `for` loop vs `while` loop."
+        },
+        {
+          "q": "10. **Assertion (A):** Extracting individual digits from right to left uses `% 10` followed by `/ 10` inside a loop.\n**Reason (R):** `n % 10` yields the last (units) digit, and integer division `n / 10` removes that last digit.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains the exact arithmetic behind right-to-left digit extraction (`Palindrome, Armstrong, Neon, Spy numbers!`).",
+          "hint": "Test on `153 % 10` and `153 / 10`."
+        },
+        {
+          "q": "11. **Assertion (A):** Every `for` loop can be converted mechanically into an equivalent `while` loop.\n**Reason (R):** `do-while` checks its loop condition before running iteration `1`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because `do-while` tests its condition after the body.",
+          "hint": "Check `do-while` test placement."
+        },
+        {
+          "q": "12. **Assertion (A):** If `int i = 1; while (i <= 5) { if (i == 3) continue; System.out.print(i); i++; }`, the program enters an infinite loop!\n**Reason (R):** Jumping via `continue` inside `while` skips `i++` at the bottom, freezing `i` permanently at `3`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R pinpoints the classic `continue` + `while` infinite loop trap.",
+          "hint": "Trace value of `i` after `continue` fires at `i == 3`."
+        },
+        {
+          "q": "13. **Assertion (A):** The loop `for (int a = 1, b = 10; a < b; a++, b--)` fails to compile due to comma-separated expressions.\n**Reason (R):** Java allows multiple comma-separated variable updates inside `for` initialization and update clauses (of matching declaration type).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`this compiles cleanly and runs 5 times`). Reason (R) is true.",
+          "hint": "Can `for` initialize and update two `int` variables together?"
+        },
+        {
+          "q": "14. **Assertion (A):** Finding HCF/GCD via Euclid's method (`while (a % b != 0)`) avoids checking every divisor up to `min(a, b)`.\n**Reason (R):** Reversing an integer initializes accumulator `rev = 0` and updates `rev = rev * 10 + digit`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are independently true algorithmic loop facts, without R causing Euclid's speed advantage.",
+          "hint": "Compare GCD logic vs integer reversal."
+        },
+        {
+          "q": "15. **Assertion (A):** `System.exit(0);` stops only the current enclosing `for` loop cleanly while continuing `main()`.\n**Reason (R):** `System.exit(0);` terminates the entire running Java Virtual Machine (`JVM`) program immediately.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`it exits the whole program, not just one loop!`). Reason (R) is true.",
+          "hint": "Contrast `break` vs `System.exit(0)`."
+        },
+        {
+          "q": "16. **Assertion (A):** Checking if a number `n` is Prime requires scanning divisors up to `n / 2` (or `Math.sqrt(n)`) rather than `n`.\n**Reason (R):** No proper factor of composite `n` can exceed `n / 2` (`and at least one factor <= sqrt(n)`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why loop bounds safely shrink to `sqrt(n)` or `n / 2`.",
+          "hint": "Think about factor pairs `(a, b)` with `a * b = n`."
+        },
+        {
+          "q": "17. **Assertion (A):** Adding a negative step (`for (int i = 5; i >= 1; i--)`) executes `5` iterations descending.\n**Reason (R):** `do-while` always executes fewer iterations than `while`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true (`5, 4, 3, 2, 1`), while Reason (R) is false (`do-while` runs equal or 1 more iteration on false start, never fewer).",
+          "hint": "Trace descending loop counts."
+        },
+        {
+          "q": "18. **Assertion (A):** A `null loop` (time-delay loop like `for(long t = 0; t < 100000; t++);`) executes iterations without a visible body statement.\n**Reason (R):** Null loops consume CPU cycles intentionally solely for pacing or empty iteration.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains what a null loop does (`ICSE Time Delay / Null Loop concept`).",
+          "hint": "Recall ICSE `Null Loop` terminology."
+        },
+        {
+          "q": "19. **Assertion (A):** In `for (int i = 0; i <= 10; i += 3)`, loop variable `i` takes values `0, 3, 6, 9` (`4` iterations).\n**Reason (R):** After the loop terminates, the final exiting value held in `i` (`before scope ends`) reached `12`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both A (`0,3,6,9` run inside body) and R (`i` becomes `12` failing `12 <= 10`) are true cleanly; `12` exiting doesn't explain why step `+3` hits `0,3,6,9`, it's the exit step afterward (`b`).",
+          "hint": "Trace `9 + 3 = 12` failing `12 <= 10`."
+        },
+        {
+          "q": "20. **Assertion (A):** Summing series like `1/1 + 1/2 + ... + 1/n` requires accumulator `double sum = 0.0;` using `1.0 / i` rather than `1 / i`.\n**Reason (R):** Using `1 / i` performs integer division returning `0` whenever `i > 1`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains the mandatory `1.0 / i` rule (`or (double)1 / i`) in series programs!",
+          "hint": "What does `int 1 / 2` evaluate to?"
+        }
+      ]
+    }
+  ]
+}

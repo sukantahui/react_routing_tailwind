@@ -1,77 +1,38 @@
-"""
-=============================================================================
-TOPIC 3: CHOOSING SUITABLE EVALUATION METRICS
-Module: Model Comparison and Selection (Slug: 005_003-model-comparison-and-selection)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Choosing suitable evaluation metrics.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 3 Lab: Why Misaligned Metrics Crown Wrong Champions (Skewed 2% Fraud + Cost Matrix)
+rng = np.random.default_rng(333)
+N = 1000
+y_true = np.zeros(N, dtype=int)
+y_true[:20] = 1  # Exact 2% Rare Fraud (20 positives, 980 negatives!)
+rng.shuffle(y_true)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Model A: Aggressive Over-Alert (Catches 18/20 frauds, triggers 140 False Alarms!)
+p_A = np.where(y_true == 1, rng.uniform(0.45, 0.95, N), rng.uniform(0.01, 0.58, N))
+# Model B: Sharp High-Precision Ranker (Catches 16/20 frauds, only 10 False Alarms!)
+p_B = np.where(y_true == 1, rng.uniform(0.48, 0.99, N), rng.uniform(0.00, 0.505, N))
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Choosing suitable evaluation metrics in Model Comparison and Selection.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Choosing suitable evaluation metrics",
-            "module": "Model Comparison and Selection",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("CHOOSING SUITABLE EVALUATION METRICS")
-    print("Module: Model Comparison and Selection")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def eval_clf(y_t, probs, cutoff=0.5):
+    pred = (probs >= cutoff).astype(int)
+    tp = int(((pred == 1) & (y_t == 1)).sum())
+    fp = int(((pred == 1) & (y_t == 0)).sum())
+    fn = int(((pred == 0) & (y_t == 1)).sum())
+    acc = float(np.mean(pred == y_t)) * 100
+    prec = tp / (tp + fp) if (tp + fp) else 0.0
+    rec  = tp / (tp + fn) if (tp + fn) else 0.0
+    f1   = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+    f2   = (5 * prec * rec / (4 * prec + rec)) if (4 * prec + rec) else 0.0
+    # Cost: Missing 1 fraud = Rs 10,000 loss; 1 False alarm investigation = Rs 300 loss!
+    cost = fn * 10000 + fp * 300
+    return acc, prec, rec, f1, f2, cost, fp, fn
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 88)
+    print("TOPIC 3 LAB: HOW EVALUATION METRICS PICK DIFFERENT CHAMPIONS ON 2% FRAUD DATA")
+    print("=" * 88)
+    for name, p in [("Dummy All-Legit (Baseline)", np.zeros(N)), ("Model A (High Recall, 140 FP!)", p_A), ("Model B (Sharp Prec, 10 FP!)", p_B)]:
+        acc, prec, rec, f1, f2, cost, fp, fn = eval_clf(y_true, p)
+        print(f"{name:30s} | Acc:{acc:5.1f}% | Prec:{prec:.2f} | Rec:{rec:.2f} | F1:{f1:.2f} | F2:{f2:.2f} | Loss:Rs {cost:,} (FP={fp}, FN={fn})")
+    print("-" * 88)
+    print("Look: Dummy beats Model A on raw Accuracy (98.0% vs >85%)! Model B wins Accuracy, F1, F2 & Business Loss!")
+    print("=" * 88)

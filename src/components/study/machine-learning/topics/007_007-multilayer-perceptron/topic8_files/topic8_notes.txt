@@ -1,0 +1,4 @@
+TOPIC 8 REVISION NOTE - WORKED EXAMPLE 1 (MLP FORWARD PASS)
+1. x=[1,-1] -> z1 = [2.0, 0.0] -> ReLU a1 = [2.0, 0.0].
+2. Output logits z2 = a1 @ W2 + b2 = [2.0, 0.0] -> Softmax = [0.8808, 0.1192] (Predict Class 0!).
+3. Loss (y=0) = -ln(0.8808) = 0.1269; Output gradient p - y_onehot = [-0.1192, +0.1192] (sums to 0.0).

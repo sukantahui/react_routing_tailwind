@@ -1,0 +1,5 @@
+TOPIC 17 REVISION NOTE - PRACTICE PROBLEMS
+1. Check signs carefully: y in {-1, +1}; C = 1/lambda (big C overfits); gamma = 1/(2*sigma^2) (big gamma overfits).
+2. Full street width = 2 / ||w|| (always verify canonical scaling s = min|f| = 1 first!).
+3. RBF uses SQUARED distance ||x - z||^2 directly inside exp(-gamma * ||x - z||^2) without sqrt.
+4. Multiclass counts: OvO (SVC) = K*(K-1)/2 classifiers vs OvR (LinearSVC) = K classifiers.

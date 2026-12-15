@@ -1,0 +1,5 @@
+TOPIC 11 REVISION NOTE - KERNEL CONCEPT
+1. K(x, z) = <phi(x), phi(z)> computes lifted inner products implicitly in O(P) without creating phi(x).
+2. Replaces x_i . x_j cleanly everywhere inside Dual QP & test prediction: sum alpha_i y_i K(x_i, x) + b.
+3. Mercer's Theorem: K is valid iff Gram matrix K_ij is Symmetric & PSD (all eigenvalues >= 0).
+4. Valid PSD closures: K1 + K2, c*K (c>0), K1*K2, exp(K). Never subtract kernels blindly!

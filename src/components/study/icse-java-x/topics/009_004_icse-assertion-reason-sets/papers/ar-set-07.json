@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-07",
+  "title": "ICSE Class X Assertion & Reason Question Set 7 — Decision Making (if-else, Nested if & switch-case)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: Decision Making (if-else, Nested if & switch-case). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** A `switch` selector expression in Java (`ICSE BlueJ standard`) can safely take a `double` variable.\n**Reason (R):** `switch` supports integral types (`byte`, `short`, `int`, `char`) and `String`, NOT floating-point (`float`/`double`) or `boolean`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`switch(doubleVal)` throws incompatible type error). Reason (R) states valid selector types accurately.",
+          "hint": "List valid `switch` expression types."
+        },
+        {
+          "q": "2. **Assertion (A):** Multiple `case` labels can intentionally share a single statement block (`e.g. case 'A': case 'E': ... break;`).\n**Reason (R):** Omitting `break` between empty consecutive `case` labels exploits controlled fall-through cleanly.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and grouping multiple cases (`like vowels`) relies on intentional fall-through!",
+          "hint": "Think about vowel checking in `switch(ch)`."
+        },
+        {
+          "q": "3. **Assertion (A):** An `else` clause automatically binds to the nearest preceding unmatched `if` inside nested conditions.\n**Reason (R):** This rule resolves the classic `dangling else` ambiguity in Java unless braces `{ }` dictate otherwise.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R names and explains Java's dangling-else binding rule.",
+          "hint": "How does `else` pair when braces are omitted?"
+        },
+        {
+          "q": "4. **Assertion (A):** Writing a semicolon immediately after `if (x > 5);` causes a syntax compilation error.\n**Reason (R):** A trailing semicolon after `if (...)` creates a silent empty null-statement body, making the subsequent `{ }` execute unconditionally!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`no syntax error—it compiles and acts as a tricky logical bug!`). Reason (R) accurately explains why.",
+          "hint": "Think about `if (cond);` null-statement bug."
+        },
+        {
+          "q": "5. **Assertion (A):** In an `if-else if-else` ladder, once any branch condition evaluates to `true`, remaining `else if` branches are skipped.\n**Reason (R):** A single `switch-case` block without `break` can execute multiple `case` branches sequentially.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true independently (`if-else if` never falls through; `switch` without `break` does!), without R explaining A.",
+          "hint": "Compare exclusivity of `else if` vs `switch`."
+        },
+        {
+          "q": "6. **Assertion (A):** Every `switch-case` structure can be rewritten using an equivalent `if-else if-else` ladder.\n**Reason (R):** Every range comparison (`such as marks >= 80 && marks <= 100`) can also be written directly as a `case` range label (`case 80..100:`) in standard ICSE Java.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because standard ICSE Java `case` labels accept only single constant expressions, not continuous ranges like `80..100`.",
+          "hint": "Can you test `x > 50` directly in a Java `case` label?"
+        },
+        {
+          "q": "7. **Assertion (A):** Two `case` labels within the same `switch` block cannot hold duplicate constant values (`e.g., two case 5: blocks`).\n**Reason (R):** Duplicate `case` labels create ambiguous dispatch targets and trigger a compile-time error.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and ambiguity causes compile rejection.",
+          "hint": "Check duplicate `case` uniqueness rule."
+        },
+        {
+          "q": "8. **Assertion (A):** Using `if (x = 5)` compiles cleanly in Java as a common assignment truthiness shortcut.\n**Reason (R):** In Java, an `if(...)` condition must strictly evaluate to type `boolean`, rejecting integer assignment results.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`int cannot be converted to boolean` in Java!). Reason (R) accurately explains why.",
+          "hint": "Contrast C `if (x = 5)` vs Java strict `boolean`."
+        },
+        {
+          "q": "9. **Assertion (A):** Inside `if (flag == true)`, simplifying to `if (flag)` behaves identically when `flag` is `boolean`.\n**Reason (R):** `flag` already evaluates directly to `true` or `false` without needing `== true`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `if (flag)` suffices.",
+          "hint": "Simplify redundant boolean comparisons."
+        },
+        {
+          "q": "10. **Assertion (A):** Menu-driven ICSE programs (`choosing 1 for Area, 2 for Perimeter`) commonly use `switch-case` on integer or character choices.\n**Reason (R):** The `default` case inside `switch` prevents unexpected inputs from silently succeeding without displaying an invalid-choice message.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurately true (`discrete menu selection via switch` vs `handling unrecognized options via default`), without `default` explaining why `switch` suits discrete menu dispatch.",
+          "hint": "Check whether R explains choosing `switch` for menus or adding `default`."
+        },
+        {
+          "q": "11. **Assertion (A):** `case` labels inside `switch` may use non-constant runtime variables like `case n:` when `n` is a normal `int` variable.\n**Reason (R):** `case` values must be compile-time constant expressions (`literals or final constants`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`constant expression required` compile error). Reason (R) is true.",
+          "hint": "Can `case` values change at runtime?"
+        },
+        {
+          "q": "12. **Assertion (A):** Placing `break` inside the final `default:` case at the very bottom of a `switch` block is optional.\n**Reason (R):** Control naturally exits the closing `}` of `switch` after executing the last block even without `break`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why no further cases remain below the last clause.",
+          "hint": "Trace execution after the final block in `switch`."
+        },
+        {
+          "q": "13. **Assertion (A):** Ternary operator `? :` can always replace any multi-statement `if-else` block containing `5` lines of loops and printing.\n**Reason (R):** `if-else` handles arbitrary statement blocks (`including loops and void prints`), whereas `? :` requires value-returning expressions.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`loops/void prints don't fit cleanly in ternary value expressions`). Reason (R) is true.",
+          "hint": "Compare expression (`? :`) vs statement block (`if-else`)."
+        },
+        {
+          "q": "14. **Assertion (A):** Checking slab tariffs (`first 100 units @ Rs 2, next 200 @ Rs 3`) requires conditional comparison using `if-else if`.\n**Reason (R):** Electricity slab calculations rely directly on `switch-case` because continuous numeric ranges (`> 100 && <= 300`) match Java `case` labels naturally.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true (`cumulative slab math uses if-else if`), whereas Reason (R) is false because standard Java `case` labels only match discrete constant values, not continuous inequality ranges.",
+          "hint": "Think about ICSE ElectricBill Section B slab conditions."
+        },
+        {
+          "q": "15. **Assertion (A):** An `if` statement without an `else` clause is syntactically valid in Java.\n**Reason (R):** Execution simply proceeds to the next statement after `if` when the condition evaluates to `false`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains how standalone `if` handles `false` cleanly.",
+          "hint": "Is `else` mandatory with `if`?"
+        },
+        {
+          "q": "16. **Assertion (A):** Omitting curly braces `{ }` after `if (x > 0)` attaches only the single immediate statement beneath it to the `if` condition.\n**Reason (R):** Any second indented statement below a braceless `if` still executes unconditionally regardless of `x > 0`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R clarifies Java's whitespace indifference (`braces define blocks, not indentation`).",
+          "hint": "Does indentation alone define a Java block like Python?"
+        },
+        {
+          "q": "17. **Assertion (A):** In `switch (ch)`, using `case 'A':` alongside `case 65:` inside the same `switch` causes a duplicate case compile error.\n**Reason (R):** `'A'` promotes cleanly to integer Unicode value `65`, colliding identically with `case 65:`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and ASCII `'A' == 65` causes duplicate case collision at compile time!",
+          "hint": "Check `'A'` integer code vs `65`."
+        },
+        {
+          "q": "18. **Assertion (A):** `if (a > b) if (b > c) max = a;` is syntactically valid nested selection.\n**Reason (R):** Inside `switch`, the `default` clause must strictly be placed last after all `case` labels, otherwise it fails to compile.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because Java permits placing `default:` anywhere inside `switch` (`even first!`), though placing it last is convention.",
+          "hint": "Check whether `default:` works at the top of `switch`."
+        },
+        {
+          "q": "19. **Assertion (A):** Evaluating `x > 0 && x < 10` checks whether `x` lies strictly between `0` and `10`.\n**Reason (R):** Logical `AND` (`&&`) yields `true` only when both relational conditions hold simultaneously.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `&&` enforces both bounds at once.",
+          "hint": "Contrast `&&` vs `||` for interval ranges."
+        },
+        {
+          "q": "20. **Assertion (A):** A `switch` statement works faster conceptually than deep equality chains because compilers can build jump tables (`tableswitch`).\n**Reason (R):** Integer literals without decimal points automatically parse as `double` in Java.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true (`jump tables make switch efficient`), while Reason (R) is false because integer literals default to `int`, not `double`.",
+          "hint": "Check literal defaults and `switch` dispatch."
+        }
+      ]
+    }
+  ]
+}

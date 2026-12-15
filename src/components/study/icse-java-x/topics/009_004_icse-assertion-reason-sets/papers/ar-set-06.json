@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-06",
+  "title": "ICSE Class X Assertion & Reason Question Set 6 — Operators, Increment/Decrement, Ternary & Type Conversion",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: Operators, Increment/Decrement, Ternary & Type Conversion. Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** In `int a = 10; int b = a / 4;`, variable `b` receives exact value `2` rather than `2.5`.\n**Reason (R):** Dividing two `int` operands performs integer division in Java, truncating any fractional remainder.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and integer division explains why `10 / 4 == 2`.",
+          "hint": "Watch `int / int` vs `10.0 / 4`."
+        },
+        {
+          "q": "2. **Assertion (A):** The modulus operator `%` works exclusively on `int` integers and throws a compile error on `double` values.\n**Reason (R):** In Java, `%` also operates cleanly on floating-point operands (`e.g., 7.5 % 2.0 == 1.5`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false because Java supports floating-point `%`. Reason (R) is true.",
+          "hint": "Does `5.5 % 2` compile in Java?"
+        },
+        {
+          "q": "3. **Assertion (A):** Explicit type casting `(int) 9.99` yields `9` rather than rounding to `10`.\n**Reason (R):** Casting floating-point types to `int` discards (`truncates`) the fractional part completely.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and truncation toward zero explains why `(int)9.99` is `9`.",
+          "hint": "Contrast `(int)9.99` vs `Math.round(9.99)`."
+        },
+        {
+          "q": "4. **Assertion (A):** In `a += b * 2;`, Java evaluates `a = a + b * 2;` rather than `(a + b) * 2`.\n**Reason (R):** Compound assignment operators (`+=`, `-=`, `*=`) possess lower precedence than arithmetic operators (`*`, `+`), evaluating the entire right-hand expression first.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains shorthand precedence accurately (`a += expr` means `a = (type_of_a)(a + (expr))`).",
+          "hint": "Evaluate right-hand side completely before applying `+=`."
+        },
+        {
+          "q": "5. **Assertion (A):** Given `byte b = 5; b += 3;`, Java compiles cleanly without an explicit `(byte)` cast, whereas `b = b + 3;` fails to compile.\n**Reason (R):** Compound assignment `+=` applies an implicit narrowing cast automatically, while plain `b + 3` promotes result to `int`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and implicit narrowing inside `+=` explains this famous ICSE trap!",
+          "hint": "Check `b = b + 3` vs `b += 3`."
+        },
+        {
+          "q": "6. **Assertion (A):** The short-circuit operator `&&` evaluates the right-hand operand even when the left-hand operand is `false`.\n**Reason (R):** If `false && (10 / x > 1)` runs when `x == 0`, short-circuiting prevents evaluation of `10 / 0`, avoiding `ArithmeticException`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`false && anything` stops immediately on left). Reason (R) accurately describes short-circuit protection.",
+          "hint": "Recall short-circuit evaluation of `&&` and `||`."
+        },
+        {
+          "q": "7. **Assertion (A):** In `int n = 4; System.out.print(n++ + ++n);`, Java prints `10`.\n**Reason (R):** `n++` yields `4` (incrementing `n` to `5`), and `++n` increments `5` to `6` before yielding `6` (`4 + 6 = 10`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R cleanly traces left-to-right increment steps.",
+          "hint": "Trace `n` value step by step."
+        },
+        {
+          "q": "8. **Assertion (A):** The operator `==` assigns a value on the right side to a variable on the left side.\n**Reason (R):** `=` is the assignment operator, whereas `==` is a relational equality comparison operator returning `boolean`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (confuses assignment `=` with equality check `==`). Reason (R) is true.",
+          "hint": "Contrast `if (x == 5)` vs `x = 5`."
+        },
+        {
+          "q": "9. **Assertion (A):** Implicit type conversion (Widening / Coercion) automatically converts smaller types (`int`) into larger types (`double`) without data loss.\n**Reason (R):** Conversion from `double` down to `int` also occurs automatically without casting because Java prioritizes numeric compatibility.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because narrowing (`double -> int`) requires an explicit `(int)` cast.",
+          "hint": "Check widening vs narrowing."
+        },
+        {
+          "q": "10. **Assertion (A):** Operator precedence dictates that `*`, `/`, and `%` execute before `+` and `-`.\n**Reason (R):** `!` (Logical NOT) holds higher precedence than `&&` (Logical AND) and `||` (Logical OR).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are independently true precedence rules, though logical `!` precedence doesn't explain why arithmetic `*` binds tighter than `+`.",
+          "hint": "Recall BEDMAS / Java precedence hierarchy."
+        },
+        {
+          "q": "11. **Assertion (A):** A nested ternary expression `score >= 90 ? \"A\" : score >= 75 ? \"B\" : \"C\"` evaluates right-associatively cleanly.\n**Reason (R):** Ternary `? :` operator always returns a value matching compatible result types (`or assigns cleanly`), unlike an `if-else` statement block.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both A and R are true statements about the ternary operator; returning a value doesn't specifically cause right-associativity.",
+          "hint": "Check associativity of `? :`."
+        },
+        {
+          "q": "12. **Assertion (A):** In Java, `(double) 5 / 2` evaluates to `2.5`.\n**Reason (R):** Higher precedence of cast `(double)` converts `5` to `5.0` first, turning `5.0 / 2` into floating-point division.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`(double)5` binds tighter than `/`), so `5.0 / 2` gives `2.5` cleanly! Compare `(double)(5 / 2)` which gives `2.0`.",
+          "hint": "Check cast precedence vs `/`."
+        },
+        {
+          "q": "13. **Assertion (A):** Applying `(double) (5 / 2)` evaluates to `2.5`.\n**Reason (R):** Parentheses force integer division `5 / 2` (`= 2`) before casting to `double` (`= 2.0`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (result is `2.0`). Reason (R) accurately explains why.",
+          "hint": "Evaluate inner parentheses `(5 / 2)` first!"
+        },
+        {
+          "q": "14. **Assertion (A):** The `instanceof` operator checks whether an object belongs to a specific class or interface type and returns a `boolean`.\n**Reason (R):** The dot (`.`) operator accesses accessible member fields and methods of a class or object.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements accurately describe two distinct Java operators (`instanceof` type testing vs `.` member access), without one causing the other.",
+          "hint": "Check role of `.` vs `instanceof`."
+        },
+        {
+          "q": "15. **Assertion (A):** Dividing an `int` by `0` (`e.g., 15 / 0`) produces `Infinity` in Java.\n**Reason (R):** Integer division by zero throws `ArithmeticException: / by zero` at runtime (`while 15.0 / 0.0 yields Infinity`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`int / 0` crashes with `ArithmeticException`). Reason (R) is true.",
+          "hint": "Contrast `15 / 0` vs `15.0 / 0.0`."
+        },
+        {
+          "q": "16. **Assertion (A):** `++(x + y)` is a valid Java prefix increment expression.\n**Reason (R):** Increment and decrement operators (`++`, `--`) can apply strictly to modifiable variables (`l-values`), never composite expressions like `(x + y)`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`unexpected type: required variable, found value`). Reason (R) explains why.",
+          "hint": "Can you increment an expression `(x + y)`?"
+        },
+        {
+          "q": "17. **Assertion (A):** In `!(5 > 3 || 2 > 9)`, the final boolean result is `false`.\n**Reason (R):** `5 > 3` makes the inner OR expression `true`, and `!` negates `true` to `false`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R evaluates the boolean expression cleanly.",
+          "hint": "Evaluate inside `()` before applying `!`."
+        },
+        {
+          "q": "18. **Assertion (A):** When `int k = 7;` and `k = k++;`, `k` ends up with value `8`.\n**Reason (R):** Post-increment `k++` returns the original value `7` before incrementing, and then assignment `=` overwrites `k` back with `7`!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`famous trap: k = k++ leaves k == 7!`). Reason (R) explains the subtle overwrite.",
+          "hint": "Trace RHS return value assigned back to `k`."
+        },
+        {
+          "q": "19. **Assertion (A):** In mixed-type arithmetic (`int + float + double`), Java promotes the entire expression result to `double`.\n**Reason (R):** `double` sits at the top widest level of Java's binary numeric promotion hierarchy.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why the expression evaluates as `double`.",
+          "hint": "Recall widest numeric primitive type."
+        },
+        {
+          "q": "20. **Assertion (A):** `10 > 5 && 4 < 8` combines relational and logical operators cleanly.\n**Reason (R):** Relational operators (`>`, `<`) hold lower precedence than logical `&&`, requiring parentheses every time.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because relational operators (`>`, `<`, `<=`, `>=`) have HIGHER precedence than `&&` and `||` (`so 10 > 5` evaluates first cleanly!).",
+          "hint": "Compare `>` vs `&&` precedence."
+        }
+      ]
+    }
+  ]
+}

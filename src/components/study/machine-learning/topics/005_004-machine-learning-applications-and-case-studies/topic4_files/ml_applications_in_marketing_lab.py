@@ -1,77 +1,30 @@
-"""
-=============================================================================
-TOPIC 4: ML APPLICATIONS IN MARKETING
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for ML applications in marketing.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 4 Lab: Propensity Trap vs Incremental Uplift Net Margin Calculation
+rng = np.random.default_rng(19)
+margin = 500.0
+coupon = 150.0
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# 3 Customer Segments (200 each): Sure Things, Persuadables, Lost Causes
+p_ctrl = np.concatenate([np.full(200, 0.85), np.full(200, 0.12), np.full(200, 0.03)])
+p_trtd = np.concatenate([np.full(200, 0.87), np.full(200, 0.48), np.full(200, 0.04)])
+uplift = p_trtd - p_ctrl
 
-class Topic4LabEngine:
-    """
-    Simulation engine for ML applications in marketing in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Strategy A: Naive Propensity targets Top-200 highest P_treated (picks Sure Things!)
+idx_prop = np.argsort(-p_trtd)[:200]
+# Strategy B: Uplift targets Top-200 highest (P_trtd - P_ctrl) (picks Persuadables!)
+idx_uplift = np.argsort(-uplift)[:200]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "ML applications in marketing",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def net_incremental_profit(indices):
+    # Extra conversions*margin MINUS coupons redeemed by treated buyers
+    extra_margin = uplift[indices] * margin
+    coupon_burn = p_trtd[indices] * coupon
+    return float(np.sum(extra_margin - coupon_burn))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("ML APPLICATIONS IN MARKETING")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+gain_prop = net_incremental_profit(idx_prop)
+gain_uplift = net_incremental_profit(idx_uplift)
 
-if __name__ == "__main__":
-    run_laboratory()
+assert gain_prop < 0.0 and gain_uplift > 15000.0
+print(f"Naive Top-200 Propensity Net Incremental Gain = Rs {gain_prop:,.0f} (Burns Margin on Sure Things!)")
+print(f"Top-200 Uplift Targeting Net Incremental Gain = Rs {gain_uplift:,.0f} (Captures Persuadables!) | PASS")
+

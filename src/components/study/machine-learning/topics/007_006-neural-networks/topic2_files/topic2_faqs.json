@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn2_faq_1_def",
+    "question": "What is the Bias term inside an artificial neuron?",
+    "answer": "A trainable scalar constant b added to weighted inputs (z = w^T x + b) before activation.",
+    "hint": "Affine shift."
+  },
+  {
+    "id": "nn2_faq_2_geo",
+    "question": "Why is Bias crucial geometrically?",
+    "answer": "It translates the separating hyperplane away from coordinate origin [0, 0, ..., 0] anywhere inside input space.",
+    "hint": "Plane shift."
+  },
+  {
+    "id": "nn2_faq_3_stat_diff",
+    "question": "Compare Bias in Neural Networks vs Statistical Bias (Bias-Variance Tradeoff)!",
+    "answer": "Completely different meanings! Neural bias b is a learnable intercept scalar offset, whereas statistical bias means systematic underfitting error.",
+    "hint": "Naming warning!"
+  },
+  {
+    "id": "nn2_faq_4_count_128",
+    "question": "How many biases belong to a hidden layer of 128 neurons receiving 512 inputs?",
+    "answer": "128 biases (`1 per neuron in that layer`), completely independent of the 512 input dimension!",
+    "hint": "N_out count."
+  },
+  {
+    "id": "nn2_faq_5_init_zero",
+    "question": "Should Bias normally be initialized randomly like Weights to break symmetry?",
+    "answer": "No; zero bias b = 0.0 is standard because random weight matrices W already break neuron symmetry.",
+    "hint": "Zero init safe."
+  },
+  {
+    "id": "nn2_faq_6_imbalanced",
+    "question": "When is setting output bias b_0 = ln(p / (1 - p)) sharply useful?",
+    "answer": "Imbalanced binary tasks (`1%` positive class), letting Step-0 predictions start at true baseline prior p instead of 50%!",
+    "hint": "Prior init."
+  },
+  {
+    "id": "nn2_faq_7_skip_l2",
+    "question": "Why should Weight Decay (L2) generally skip Bias parameters?",
+    "answer": "Shrinking biases artificially forces baseline predictions toward origin, degrading fit when target means aren't zero.",
+    "hint": "No L2 on b."
+  },
+  {
+    "id": "nn2_faq_8_grad_b",
+    "question": "What equals exact partial gradient dL/db for a neuron across batch size B?",
+    "answer": "Exact mean (or sum) of output error deltas delta_i across the batch (`without multiplying by inputs x!`).",
+    "hint": "Gradient form."
+  },
+  {
+    "id": "nn2_faq_9_bias_trick",
+    "question": "Explain how appending a constant column `1.0` to inputs eliminates writing `+ b` explicitly (`bias trick`).",
+    "answer": "Concatenating x_aug = [x, 1] and w_aug = [w, b] makes dot product w_aug^T x_aug = w^T x + b cleanly in one matrix multiply!",
+    "hint": "Bias trick."
+  },
+  {
+    "id": "nn2_faq_10_no_incoming",
+    "question": "Does a bias node ever receive incoming weighted connections from previous layers?",
+    "answer": "No! Conceptually it acts as a fixed constant `+1` source feeding weighted offset `+b` forward only.",
+    "hint": "One-way source."
+  },
+  {
+    "id": "nn2_faq_11_bn_cancel",
+    "question": "Why does setting `bias=False` cleanly precede BatchNorm in ConvNets?",
+    "answer": "BatchNorm subtracts batch mean from every neuron output, immediately cancelling any added constant +b!",
+    "hint": "BN cancels b."
+  },
+  {
+    "id": "nn2_faq_12_shift_left",
+    "question": "If neuron weights stay fixed while b increases positively (+b), what happens to Sigmoid output probability?",
+    "answer": "Shifts sigmoid curve cleanly left, making neuron fire (`p >= 0.5`) at LOWER input values!",
+    "hint": "Lower hurdle."
+  },
+  {
+    "id": "nn2_faq_13_nand_b",
+    "question": "Why do Boolean gates like NAND require nonzero bias unless thresholds aren't fixed at zero?",
+    "answer": "At x = [0, 0], w^T(0) = 0 unconditionally—only positive bias lifts origin cleanly above firing threshold!",
+    "hint": "Threshold freedom."
+  },
+  {
+    "id": "nn2_faq_14_neg_trap",
+    "question": "What happens if someone accidentally initializes b = -1000 inside ReLU hidden units?",
+    "answer": "Makes z = w^T x - 1000 <= 0 for every sample -> permanent 0 gradient Dead ReLU paralysis!",
+    "hint": "Dead ReLU hazard."
+  },
+  {
+    "id": "nn2_faq_15_ln_subtle",
+    "question": "Does Layer Normalization (`used in Transformers`) also cancel constant layer bias along normalized channels?",
+    "answer": "No! BatchNorm normalizes ACROSS batch samples per neuron (`cancelling scalar b_k`), whereas LayerNorm normalizes ACROSS features per single sample (`different vector b_k across neurons survives unless uniform!` ).",
+    "hint": "BN vs LN check."
+  },
+  {
+    "id": "nn2_faq_16_softmax_b",
+    "question": "In a 3-class Softmax output head, how many bias parameters exist?",
+    "answer": "3 biases — one per class logit output node.",
+    "hint": "3 biases."
+  },
+  {
+    "id": "nn2_faq_17_price_shift",
+    "question": "If target labels in housing prices shift upward cleanly by `+$50,000`, which single parameter ideally absorbs that shift immediately?",
+    "answer": "Output layer bias `b_out` shifts cleanly by `+$50,000` without distorting learned feature weights!",
+    "hint": "Target shift."
+  },
+  {
+    "id": "nn2_faq_18_api_flag",
+    "question": "Can you turn off bias cleanly inside `torch.nn.Linear(in, out, bias=False)`?",
+    "answer": "Yes; useful before normalization layers or pure homogeneous linear algebra projections.",
+    "hint": "API flag."
+  },
+  {
+    "id": "nn2_faq_19_center_syn",
+    "question": "How does Bias interact with scaling input features to zero mean (`StandardScaler`)?",
+    "answer": "Zero-centered inputs reduce correlation between weights w and bias b inside Hessian curvature (`faster optimization!` ).",
+    "hint": "Centering synergy."
+  },
+  {
+    "id": "nn2_faq_20_ols_ones",
+    "question": "In linear regression OLS, does exact Normal Eq with uncentered data drop bias?",
+    "answer": "Never; include column of ones unless fitting strictly zero-intercept physics constraints (`R = V / I`).",
+    "hint": "Column of 1s."
+  },
+  {
+    "id": "nn2_faq_21_geom_dist",
+    "question": "What does signed perpendicular offset `-b / ||w||` measure?",
+    "answer": "Exact Euclidean distance from `[0, 0]` to the neuron's dividing hyperplane `w^T x + b = 0`.",
+    "hint": "Signed dist."
+  },
+  {
+    "id": "nn2_faq_22_low_var",
+    "question": "Does increasing bias b increase model overfitting risk significantly?",
+    "answer": "Virtually never—biases form `< 0.1%` of parameters and do not amplify feature noise sensitivity.",
+    "hint": "Low variance impact."
+  },
+  {
+    "id": "nn2_faq_23_llama_nobias",
+    "question": "Could a Transformer skip biases completely (`PaLM / LLaMA style`) cleanly?",
+    "answer": "Yes! Modern giant LLMs (`LLaMA`) often set `bias=False` everywhere paired with `RMSNorm`, boosting kernel throughput slightly!",
+    "hint": "Modern LLM trend."
+  },
+  {
+    "id": "nn2_faq_24_fast_b",
+    "question": "How fast do biases usually adapt if initial target scale sits far from 0?",
+    "answer": "Very fast unless gradient is blocked by tiny LR or saturated Sigmoid/Tanh tails.",
+    "hint": "Fast adaptation."
+  },
+  {
+    "id": "nn2_faq_25_recap",
+    "question": "Summarize Bias cleanly in 1 phrase.",
+    "answer": "Learnable neuron firing offset translating boundaries off `[0, 0]`, exempt from L2 decay.",
+    "hint": "Crisp recap."
+  }
+]

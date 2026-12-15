@@ -1,0 +1,5 @@
+TOPIC 18 REVISION NOTE - NUMERICAL EXERCISES
+1. Poly features count = C(n+d, d) - 1 (exclude 1). Quick check: n=5,d=3 -> 55; n=6,d=2 -> 27.
+2. Centered 1D Ridge: w = sum(xc*yc) / (sum(xc^2) + lambda).
+3. Ortho Lasso: w_j = sign(rho_j) * max(0, |rho_j| - alpha); alpha_max = max |rho_j|.
+4. Unscaling: w_raw = w_s / std_x, b_raw = y_bar - w_raw * mean_x -> verify w_raw*mean_x + b_raw == y_bar!

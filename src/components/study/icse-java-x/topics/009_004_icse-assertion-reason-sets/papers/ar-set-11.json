@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-11",
+  "title": "ICSE Class X Assertion & Reason Question Set 11 — User-Defined Methods I (Prototypes, Return Types, Static vs Instance & Pure/Impure)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: User-Defined Methods I (Prototypes, Return Types, Static vs Instance & Pure/Impure). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** A method's return statement sends at most one value (`primitive or object reference`) directly back to its caller.\n**Reason (R):** A `return;` statement without a value can be used inside a `void` method to exit early.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are independently true rules about `return` in Java (`single return value` vs `early return in void`), neither causing the other.",
+          "hint": "Check both `return val;` and `return;` rules."
+        },
+        {
+          "q": "2. **Assertion (A):** Inside `double area(int r)`, omitting `return` after `if (r > 0) return 3.14 * r * r;` without a fallback `else` fails to compile.\n**Reason (R):** Every reachable execution path in a non-`void` Java method must conclude with a valid `return` statement.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and Java's missing-return-statement compiler check enforces that every path (`e.g. r <= 0`) returns a `double`.",
+          "hint": "What happens when `r <= 0` if only `if (r > 0)` returns?"
+        },
+        {
+          "q": "3. **Assertion (A):** Statements written immediately after an unconditional `return` inside the same block trigger an `unreachable statement` compile error.\n**Reason (R):** Control transfers back to the caller as soon as `return` executes, making lines after it unreachable.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and Reason (R) accurately explains why Java rejects dead code right after `return`.",
+          "hint": "Trace flow right after `return result;`."
+        },
+        {
+          "q": "4. **Assertion (A):** A method header `public static int calc(int a, int b)` constitutes the method's `prototype`, while `calc(int, int)` is its `signature`.\n**Reason (R):** In Java, the return type and modifiers (`public static`) are EXCLUDED from a method's signature.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains how ICSE defines Method Prototype (`full first line`) vs Method Signature (`name + parameter type list`).",
+          "hint": "Recall Prototype vs Signature distinction (`CISCE Definition`)."
+        },
+        {
+          "q": "5. **Assertion (A):** A `void` method can safely appear on the right side of an assignment (`int x = show();`).\n**Reason (R):** A `void` method produces no return value for assignment or expressions.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`'void' type not allowed here` compile error). Reason (R) is true.",
+          "hint": "Can you assign `void` to `int`?"
+        },
+        {
+          "q": "6. **Assertion (A):** Actual parameters appear in the method caller's call statement (`add(x, y)`), whereas formal parameters appear in the method header (`void add(int a, int b)`).\n**Reason (R):** Formal parameters must always bear the exact same variable identifiers as actual parameters (`x` and `y`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because formal parameters act as independent local copies cleanly using any valid names (`a, b`).",
+          "hint": "Do caller variable names and callee parameter names need to match?"
+        },
+        {
+          "q": "7. **Assertion (A):** Pure methods (`accessors`) always emit identical outputs for identical inputs without mutating external object fields.\n**Reason (R):** Impure methods modify instance fields or shared arrays (`producing side effects`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both definitions are true independently, without one directly causing the other.",
+          "hint": "Contrast accessor vs mutator."
+        },
+        {
+          "q": "8. **Assertion (A):** Invoking a non-static instance method from `static void main()` directly (`like display();`) without an object reference fails compilation.\n**Reason (R):** Non-static methods require an active object target (`obj.display()`) because they may operate on instance state.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and Reason (R) explains `non-static method cannot be referenced from a static context`.",
+          "hint": "How do you call a non-static method from `main()`?"
+        },
+        {
+          "q": "9. **Assertion (A):** `main` is declared `public static void main(String[] args)` so the JVM can launch it without instantiating the class first.\n**Reason (R):** Declaring `main` as `static` allows class-level execution right before any object exists.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `static` is mandatory on `main()`.",
+          "hint": "Imagine JVM launching a program when zero objects exist yet."
+        },
+        {
+          "q": "10. **Assertion (A):** Calling `Math.sqrt(25)` creates an implicit `Math` object behind the scenes before computing `5.0`.\n**Reason (R):** `Math.sqrt` is a `static` class method invoked directly via the class name without allocating any `Math` instance.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`Math` even has a `private` constructor!). Reason (R) is true.",
+          "hint": "Does calling `Math.method()` create an object?"
+        },
+        {
+          "q": "11. **Assertion (A):** Java allows invoking `int x = (int) getDoubleValue();` cleanly when returning a `double` from a helper method.\n**Reason (R):** A caller may explicitly discard the returned value of a non-void method (`e.g., list.add(val)` or standalone `sum(a, b);`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are independently true Java call behaviours.",
+          "hint": "Check whether Java forces storing a method's return value."
+        },
+        {
+          "q": "12. **Assertion (A):** Inside `int f(int x) { return x * 2; }`, assigning `x = 100;` inside `f` updates caller variable `p` passed via `f(p)`.\n**Reason (R):** Primitive arguments pass copies of their values, keeping caller variables insulated from local reassignments.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`caller p stays unchanged`). Reason (R) is true.",
+          "hint": "Recall Pass-by-Value on primitives."
+        },
+        {
+          "q": "13. **Assertion (A):** Method invocation switches control from the caller to the callee via the call stack frame.\n**Reason (R):** Local parameters inside the called method persist statically forever after the method returns.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because the callee's stack frame (`along with its formal/local variables`) pops cleanly when the method returns.",
+          "hint": "What happens to method local variables after `return`?"
+        },
+        {
+          "q": "14. **Assertion (A):** Descriptive method decomposition makes long monolithic programs easier to test and reuse.\n**Reason (R):** Every class in Java may declare at most `5` user-defined methods.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, while Reason (R) is false (there is no artificial 5-method limit in Java).",
+          "hint": "Check arbitrary limits on user methods."
+        },
+        {
+          "q": "15. **Assertion (A):** A boolean-returning predicate helper (`boolean isPrime(int n)`) makes loops like Armstrong/Emirp/Twin-Prime checks crisp and readable.\n**Reason (R):** Emirp checking requires verifying BOTH `n` and its digit-reverse `rev` are Prime (`making modular helper reuse ideal`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`Emirp` calls `isPrime(n)` AND `isPrime(rev)` twice without duplicating prime logic!), so R illustrates why helper methods shine cleanly.",
+          "hint": "Think about how `isPrime` avoids duplicating prime loops in Twin-Prime or Emirp!"
+        },
+        {
+          "q": "16. **Assertion (A):** Passing `double` argument (`4.5`) into parameter `int k` compiles cleanly via automatic narrowing.\n**Reason (R):** Passing `int` argument (`4`) into parameter `double k` succeeds via automatic widening promotion (`4.0`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`double -> int` requires explicit `(int)` cast!). Reason (R) is true.",
+          "hint": "Remember automatic widening works `int -> double`, never `double -> int`."
+        },
+        {
+          "q": "17. **Assertion (A):** Two static methods in different classes can legally share the same identifier `check()`, called via `ClassA.check()` and `ClassB.check()`.\n**Reason (R):** Qualifying static calls by their enclosing class name avoids ambiguity across classes.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and class qualification separates static namespaces cleanly.",
+          "hint": "Compare `ClassA.check()` vs `ClassB.check()`."
+        },
+        {
+          "q": "18. **Assertion (A):** Methods declared inside a Java class can contain other standalone nested method definitions inside their body.\n**Reason (R):** In standard Java (`unlike Python/JavaScript functions`), methods must be declared at class scope rather than nested directly inside another method.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (nested methods inside method bodies fail compilation in Java). Reason (R) is true.",
+          "hint": "Can you declare `void inner() {}` directly inside `main()` in Java?"
+        },
+        {
+          "q": "19. **Assertion (A):** Recursion occurs when a method invokes itself directly or indirectly until hitting a base condition.\n**Reason (R):** Missing a reachable base case inside a recursive method causes `StackOverflowError` at runtime.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and infinite self-calls exhaust stack frames until `StackOverflowError` triggers.",
+          "hint": "Connect missing base case with stack frame exhaustion."
+        },
+        {
+          "q": "20. **Assertion (A):** A `void` method cannot contain a `return;` statement anywhere in its body.\n**Reason (R):** In a `void` method, `return;` (without any value) exits the method prematurely before reaching the closing `}`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`early exit return; is completely valid inside void`). Reason (R) is true.",
+          "hint": "Check whether `return;` works inside `void`."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp5_faq_1_recur",
+    "question": "Write the exact Forward Propagation layer recurrence over batch `A^(l-1)` cleanly.",
+    "answer": "Z^(l) = A^(l-1) @ W^(l) + b^(l), then A^(l) = f^(l)(Z^(l)).",
+    "hint": "Core recurrence."
+  },
+  {
+    "id": "mlp5_faq_2_bcast_b",
+    "question": "How does 1D bias vector `b (n_l,)` add cleanly onto `(B, n_l)` matrix `Z`?",
+    "answer": "NumPy/PyTorch Broadcast automatically stretches `b` identically across all B rows cleanly (`zero memory duplication!`).",
+    "hint": "Broadcast b."
+  },
+  {
+    "id": "mlp5_faq_3_cache",
+    "question": "Why should training forward passes store `(A^(l-1), Z^(l))` in a per-layer Forward Cache?",
+    "answer": "Backpropagation requires incoming activation `A^(l-1)` for `dW` and pre-activation `Z^(l)` for `f'(Z)` without recomputing forward passes.",
+    "hint": "Cache reuse."
+  },
+  {
+    "id": "mlp5_faq_4_infer_nocache",
+    "question": "When running inference or test scoring (`model.eval() + no_grad()`), what happens to the Forward Cache?",
+    "answer": "Skipped completely—RAM frees immediately after computing each layer so serving runs lean in memory.",
+    "hint": "No infer cache."
+  },
+  {
+    "id": "mlp5_faq_5_outer_bug",
+    "question": "Explain the dangerous NumPy `(B, 1) - (B,)` broadcast bug!",
+    "answer": "Subtracting 1D `(32,)` from 2D `(32, 1)` silently creates a `(32, 32)` outer matrix computing cross-sample errors unless `y.reshape(-1, 1)` locks shapes!",
+    "hint": "Outer trap!"
+  },
+  {
+    "id": "mlp5_faq_6_he_std",
+    "question": "What does `std(A^(6))` equal roughly on a 6-layer ReLU MLP if weights use He Init (`sqrt(2 / n_in)`)?",
+    "answer": "Stays healthy near input unit scale (`~0.6–1.2`), preventing exponential signal blowup or collapse.",
+    "hint": "Stable ~1."
+  },
+  {
+    "id": "mlp5_faq_7_under_6",
+    "question": "What happens by Layer 6 if someone initializes weights 2x smaller (`0.5 * sqrt(2/n_in)`) without BatchNorm?",
+    "answer": "Standard deviation shrinks roughly `(0.5)^6 ~ 1/64` toward zero (`vanishing signal!`).",
+    "hint": "0.5^6 shrink."
+  },
+  {
+    "id": "mlp5_faq_8_over_6",
+    "question": "What happens by Layer 6 if someone initializes weights 2x larger (`2.0 * sqrt(2/n_in)`) without Norm?",
+    "answer": "Standard deviation blows up roughly `(2.0)^6 = 64x` upward (`risking NaN overflow!`).",
+    "hint": "2^6 blowup."
+  },
+  {
+    "id": "mlp5_faq_9_bn_stab",
+    "question": "How does Batch Normalization stabilize Forward Propagation variance dynamically?",
+    "answer": "Rescales every batch's hidden logits cleanly to zero mean and unit variance inside every block regardless of mild weight-init mistakes.",
+    "hint": "BN stabilizer."
+  },
+  {
+    "id": "mlp5_faq_10_shapes_chain",
+    "question": "Verify tensor shapes through `[D=20 -> H1=64 -> H2=32 -> K=3]` for `B = 16`:",
+    "answer": "A0:(16,20) -> W1:(20,64) -> A1:(16,64) -> W2:(64,32) -> A2:(16,32) -> W3:(32,3) -> Z3:(16,3).",
+    "hint": "Shape chain."
+  },
+  {
+    "id": "mlp5_faq_11_shape_same",
+    "question": "Does ReLU Forward pass alter tensor dimensions anywhere?",
+    "answer": "Never! Element-wise activations always preserve exact incoming shape `(B, n_l) -> (B, n_l)`.",
+    "hint": "Shape preserved."
+  },
+  {
+    "id": "mlp5_faq_12_cache_opt",
+    "question": "Why is Sigmoid derivative `sigma*(1-sigma)` slightly nicer for forward caching than ReLU slope?",
+    "answer": "Sigmoid/Tanh derivatives depend strictly on post-activation `A^(l)`, whereas ReLU/GELU check pre-activation `Z^(l)` (`ReLU only needs bit mask Z > 0`!).",
+    "hint": "Cache hint."
+  },
+  {
+    "id": "mlp5_faq_13_finite",
+    "question": "During Forward Propagation, what check guarantees no NaNs leaked from bad inputs or large steps?",
+    "answer": "Assert `np.isfinite(Z).all()` cleanly inside debugging loops.",
+    "hint": "Finite guard."
+  },
+  {
+    "id": "mlp5_faq_14_gemm_speed",
+    "question": "Can a GPU process B = 128 Forward samples nearly as fast in wall-clock time as B = 1?",
+    "answer": "Yes (`until GPU Tensor cores saturate!`); batched GEMM amortizes launch latency & weight memory reads cleanly.",
+    "hint": "GPU throughput."
+  },
+  {
+    "id": "mlp5_faq_15_overwrite",
+    "question": "What happens inside `Forward` if two layers accidentally share the same hidden buffer variable `Z` overwritten without saving cache?",
+    "answer": "Backprop crashes or computes wrong gradients using final layer's overwritten `Z`!",
+    "hint": "Overwrite bug."
+  },
+  {
+    "id": "mlp5_faq_16_drop_fwd",
+    "question": "How does Dropout change Forward Propagation output tensors differently in Train vs Eval?",
+    "answer": "Train masks `p` fraction to 0 and scales survivors by `1/(1-p)`; Eval runs untouched identity cleanly.",
+    "hint": "Train vs eval."
+  },
+  {
+    "id": "mlp5_faq_17_b_1n",
+    "question": "If `b^(l)` shape were `(1, n_l)` vs `(n_l,)`, is either safe in `(B, n_l) + b`?",
+    "answer": "Both broadcast cleanly across row dimension `B` in NumPy/PyTorch!",
+    "hint": "Safe 2D bias."
+  },
+  {
+    "id": "mlp5_faq_18_sq_trap",
+    "question": "What happens if `b^(l)` accidentally has shape `(n_l, 1)` when adding to `(B, n_l)` (`with B == n_l` square batch!)?",
+    "answer": "DEADLY SILENT BUG when `B == n_l` (e.g. `32 == 32`): adds bias vertically down rows instead of across columns (`assert b.ndim == 1 or b.shape[0] == 1`!).",
+    "hint": "Square batch trap!"
+  },
+  {
+    "id": "mlp5_faq_19_fp32",
+    "question": "Can Forward Propagation run on CPU in NumPy faster using `float32` vs `float64`?",
+    "answer": "Often `2x` faster SIMD bandwidth and half the memory (`though float64 helps finite-diff checks cleanly!`).",
+    "hint": "FP32 speed."
+  },
+  {
+    "id": "mlp5_faq_20_loss_api",
+    "question": "What happens to final Forward logits before Loss if `Loss` function expects `probabilities` vs `logits`?",
+    "answer": "Verify contract cleanly (`BCEWithLogits / CrossEntropyLoss` want raw logits `Z`; `BCELoss` expects Sigmoid `P`).",
+    "hint": "Loss contract."
+  },
+  {
+    "id": "mlp5_faq_21_logit_bal",
+    "question": "Why check `step 0` forward logits balance across classes (`roughly ~ 0 -> p ~ 1/K`)?",
+    "answer": "Biased initial logits bias early gradients wildly toward one accidental class.",
+    "hint": "Balanced logits."
+  },
+  {
+    "id": "mlp5_faq_22_res_shape",
+    "question": "In Residual block `A_next = A + f(A@W1)@W2`, must `A` and `W2` output hold identical width?",
+    "answer": "Yes—unless a linear skip projection `A @ W_s` matches shapes cleanly.",
+    "hint": "Residual shape."
+  },
+  {
+    "id": "mlp5_faq_23_fuse",
+    "question": "What is `Flash` / Kernel Fusion in Forward Passes?",
+    "answer": "Fusing `MatMul + BiasAdd + ReLU/GELU` in GPU SRAM before writing to slow VRAM, slashing forward memory traffic cleanly.",
+    "hint": "Kernel fusion."
+  },
+  {
+    "id": "mlp5_faq_24_dyn_b",
+    "question": "Why test forward execution on `B = 1, 7, 32` odd batch sizes?",
+    "answer": "Confirms no hardcoded batch constant `32` breaks remainder batches (`N % B != 0`)!",
+    "hint": "Dynamic B."
+  },
+  {
+    "id": "mlp5_faq_25_summary",
+    "question": "Summarize MLP Forward Propagation cleanly.",
+    "answer": "Cascading batched `(B, n_{l-1}) @ (n_{l-1}, n_l) + b` transforms paired with variance-preserving initialization & strict 2D shapes.",
+    "hint": "Clean summary."
+  }
+]

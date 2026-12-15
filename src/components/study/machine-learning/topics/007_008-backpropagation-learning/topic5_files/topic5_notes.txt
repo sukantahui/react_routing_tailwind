@@ -1,0 +1,4 @@
+TOPIC 5 REVISION NOTE - WEIGHT UPDATES
+1. Always complete full backward pass (`all dW, db`) BEFORE mutating ANY weight matrix (`sync barrier`).
+2. Standard loop: zero_grad() -> forward() -> loss() -> backward() -> clip_norm() -> step().
+3. AdamW decouples weight decay outside sqrt(v_hat) and includes 1/(1-beta^t) early bias correction.

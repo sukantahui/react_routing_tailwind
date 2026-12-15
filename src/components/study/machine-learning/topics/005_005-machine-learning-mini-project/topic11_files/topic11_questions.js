@@ -1,279 +1,234 @@
 /**
  * Topic 11: Result interpretation
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Mini Project Viva, Defense & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #1)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "Why is Held-Out Validation Permutation superior to Random Forest `feature_importances_` (`Gini MDI`)?",
+    "shortAnswer": "Gini MDI reflects training purity splits favoring high-cardinality noisy IDs, whereas Permutation checks true held-out validation loss.",
+    "explanation": "Gini MDI reflects training purity splits favoring high-cardinality noisy IDs, whereas Permutation checks true held-out validation loss.",
+    "hint": "Always verify importance out-of-fold.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"val_perm_importance\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #2)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "How should correlated twin variables (`Monthly & Annual Pay`) be handled in Permutation checks?",
+    "shortAnswer": "Permute correlated group pairs together (`Group Permutation`) so neither twin hides the other's signal.",
+    "explanation": "Permute correlated group pairs together (`Group Permutation`) so neither twin hides the other's signal.",
+    "hint": "Cluster collinear groups before shuffling.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"group_perm_importance\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #3)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "What separates Local Explanation from Global Explanation?",
+    "shortAnswer": "Global summarizes overall dataset reliance (`Permutation`), whereas Local decomposes why Customer #42 received prediction `0.78` (`SHAP / w*z`).",
+    "explanation": "Global summarizes overall dataset reliance (`Permutation`), whereas Local decomposes why Customer #42 received prediction `0.78` (`SHAP / w*z`).",
+    "hint": "Use both cleanly in reports.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"global_vs_local\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #4)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "Why is `'SHAP weight +1.2 -> Tell customers to change feature X'` often dangerously wrong?",
+    "shortAnswer": "Observational weights capture correlational symptoms (`e.g. emergency visits correlate with severity`), never guaranteed causal action effects!",
+    "explanation": "Observational weights capture correlational symptoms (`e.g. emergency visits correlate with severity`), never guaranteed causal action effects!",
+    "hint": "Verify causal direction experimentally.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"corr_is_not_cause\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #5)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "What does Error Taxonomy contribute beyond scalar F1/MAE metrics?",
+    "shortAnswer": "Categorizing Top-20 worst errors reveals concrete missing data sources, unit typos, & edge pockets fueling real v2 jumps.",
+    "explanation": "Categorizing Top-20 worst errors reveals concrete missing data sources, unit typos, & edge pockets fueling real v2 jumps.",
+    "hint": "Inspect actual worst rows directly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"error_taxonomy\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #6)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "How do ICE curves expose hidden subgroup patterns invisible inside PDP averages?",
+    "shortAnswer": "Plots individual response trajectories (`showing opposite positive vs negative trends canceling cleanly to a flat average line`).",
+    "explanation": "Plots individual response trajectories (`showing opposite positive vs negative trends canceling cleanly to a flat average line`).",
+    "hint": "Always overlay ICE samples on PDP.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"ice_vs_pdp\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #7)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "Why verify Sign Polarity of coefficients cleanly (`w_dti > 0`, `w_attendance < 0`) during interpretation?",
+    "shortAnswer": "Reversed domain signs warn instantaneously of silent collinear flips or target/treatment leakage.",
+    "explanation": "Reversed domain signs warn instantaneously of silent collinear flips or target/treatment leakage.",
+    "hint": "Sanity audit learned directions.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"domain_sign_sanity\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #8)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
+    "question": "When does `'Native Glass-Box'` beat post-hoc LIME/KernelSHAP approximations?",
+    "shortAnswer": "Whenever regularized Logistic/Ridge/Depth-3 Trees tie ensembles inside `1 SE`—exact math weights show zero explanation fidelity error!",
+    "explanation": "Whenever regularized Logistic/Ridge/Depth-3 Trees tie ensembles inside `1 SE`—exact math weights show zero explanation fidelity error!",
+    "hint": "Choose transparent native math when tied.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"glassbox_fidelity\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #9)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What makes Actionable Recourse practically useful vs empty math counterfactuals?",
+    "shortAnswer": "Constrains suggestions solely to mutable levers (`Reduce card balance`, NEVER `'Be born 8 years earlier'`).",
+    "explanation": "Constrains suggestions solely to mutable levers (`Reduce card balance`, NEVER `'Be born 8 years earlier'`).",
+    "hint": "Constrain mutable columns cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"mutable_recourse\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #10)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do Residual vs Fitted scatterplots diagnose missing non-linearity or skew?",
+    "shortAnswer": "Curved U-bends expose missing quadratic/tree terms; trumpet-shaped spread warrants `log1p(y)` transforms.",
+    "explanation": "Curved U-bends expose missing quadratic/tree terms; trumpet-shaped spread warrants `log1p(y)` transforms.",
+    "hint": "Inspect residuals visually.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"residual_vs_fitted\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #11)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What checks validate a post-hoc surrogate explainer (`e.g. fitting a shallow tree to explain GBDT`)?",
+    "shortAnswer": "Report **Surrogate Fidelity `R²`** (`if < 0.85`, don't claim simplified tree mirrors the ensemble faithfully!).",
+    "explanation": "Report **Surrogate Fidelity `R²`** (`if < 0.85`, don't claim simplified tree mirrors the ensemble faithfully!).",
+    "hint": "Always state surrogate R² fidelity.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"surrogate_r2\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #12)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect BOTH **False Positives** and **False Negatives** separately in error interpretation?",
+    "shortAnswer": "FPs often highlight borderline noisy overlap (`tune cutoff/step-up`), while FNs expose blind spots missing entire sub-triggers!",
+    "explanation": "FPs often highlight borderline noisy overlap (`tune cutoff/step-up`), while FNs expose blind spots missing entire sub-triggers!",
+    "hint": "Dissect FPs vs FNs individually.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"fp_vs_fn_audit\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #13)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does `Waterfall / Force Chart` communicate local SHAP cleanly?",
+    "shortAnswer": "Starts from base population average, stepping green/red driver bars sequentially straight to final prediction.",
+    "explanation": "Starts from base population average, stepping green/red driver bars sequentially straight to final prediction.",
+    "hint": "Intuitive per-case visual breakdown.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"shap_waterfall\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #14)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What warning signals `'Spurious Shortcut Learning'` during interpretation?",
+    "shortAnswer": "Top features prove to be timestamp formatting artifacts, hospital IDs, or pixel watermarks unrelated to core task meaning.",
+    "explanation": "Top features prove to be timestamp formatting artifacts, hospital IDs, or pixel watermarks unrelated to core task meaning.",
+    "hint": "Scrub metadata leaks immediately.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"shortcut_audit\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #15)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why standardize features BEFORE comparing linear coefficient magnitudes `|w_j|`?",
+    "shortAnswer": "Raw units (`Rupees vs Binary Flags`) shrink large-unit weights 10,000x artificially (`compare |w_j * std_j|`!).",
+    "explanation": "Raw units (`Rupees vs Binary Flags`) shrink large-unit weights 10,000x artificially (`compare |w_j * std_j|`!).",
+    "hint": "Compare standardized effect sizes.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"std_coefs\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #16)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can **ALE (`Accumulated Local Effects`)** fix PDP distortion on tightly correlated columns?",
+    "shortAnswer": "Integrates small conditional differences over realistic neighboring points instead of creating fake combinations (`Area=200sqft, Rooms=8`).",
+    "explanation": "Integrates small conditional differences over realistic neighboring points instead of creating fake combinations (`Area=200sqft, Rooms=8`).",
+    "hint": "Use ALE for correlated inputs.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"ale_plot\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #17)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens when a single anomalous category (`'Unverified Special Tier'`) drives huge weights?",
+    "shortAnswer": "Inspect sample count `n` behind that tier (`likely small-sample variance spike needing smoothing / min_frequency!`).",
+    "explanation": "Inspect sample count `n` behind that tier (`likely small-sample variance spike needing smoothing / min_frequency!`).",
+    "hint": "Check frequency alongside magnitude.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"check_rare_cat_n\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #18)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect Top-10 High-Confidence WRONG predictions (`P = 0.96 yet True = 0`) specifically?",
+    "shortAnswer": "Confident misses expose corrupted ground-truth labels (`human mis-clicks`) or extreme out-of-distribution edge payloads cleanly!",
+    "explanation": "Confident misses expose corrupted ground-truth labels (`human mis-clicks`) or extreme out-of-distribution edge payloads cleanly!",
+    "hint": "High-confidence miss check.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"top_loss_audit\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #19)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does **Subgroup Calibration Interpretation** complement Subgroup AUC?",
+    "shortAnswer": "Shows whether minority cohorts suffer systemic probability offset (`10% under-scored everywhere`) fixable via calibration.",
+    "explanation": "Shows whether minority cohorts suffer systemic probability offset (`10% under-scored everywhere`) fixable via calibration.",
+    "hint": "Plot per-slice reliability.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"subgroup_calibration\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #20)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why share Error Taxonomy insights directly with upstream Data Engineering & Product teams?",
+    "shortAnswer": "Fixes upstream missing field bugs, broken form validations, and UX pain points directly at source (`bigger impact than model tweaks!`).",
+    "explanation": "Fixes upstream missing field bugs, broken form validations, and UX pain points directly at source (`bigger impact than model tweaks!`).",
+    "hint": "Partner upstream cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"fix_upstream_source\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #21)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can unsupervised cluster interpretation use **Boxplots / Radar Medians in Raw Units**?",
+    "shortAnswer": "Yes—raw days/rupees distributions across clusters immediately validate clear separation visually.",
+    "explanation": "Yes—raw days/rupees distributions across clusters immediately validate clear separation visually.",
+    "hint": "Compare raw feature spreads across clusters.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"cluster_raw_boxplots\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #22)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why log shifting **Top-5 Feature Importances over Time** in production?",
+    "shortAnswer": "Abrupt drop in top driver's permutation contribution alerts silently broken upstream ETL pipes cleanly.",
+    "explanation": "Abrupt drop in top driver's permutation contribution alerts silently broken upstream ETL pipes cleanly.",
+    "hint": "Track live driver stability.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"importance_drift\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #23)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should uncertain borderline cases (`P ≈ tau*`) be framed verbally to decision makers?",
+    "shortAnswer": "Explicitly highlight conflicting positive/negative pulls (`e.g. Strong Income -0.9 vs High Debt +1.0 -> Low Confidence Margin -> Human Review`).",
+    "explanation": "Explicitly highlight conflicting positive/negative pulls (`e.g. Strong Income -0.9 vs High Debt +1.0 -> Low Confidence Margin -> Human Review`).",
+    "hint": "Embrace balanced ambiguity.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"conflicting_drivers\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #24)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What single rule governs honest Result Interpretation in viva?",
+    "shortAnswer": "Separate clearly: **What model relies on** (`fact`), **Why it helps/fails** (`taxonomy`), vs **What requires controlled testing** (`causality`).",
+    "explanation": "Separate clearly: **What model relies on** (`fact`), **Why it helps/fails** (`taxonomy`), vs **What requires controlled testing** (`causality`).",
+    "hint": "Precise scientific claims.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"claims_precision\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #25)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #26)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #27)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #28)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #29)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Result interpretation: What is a critical conceptual principle of Result interpretation (Concept #30)?",
-    "shortAnswer": "Essential principle of Result interpretation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Result interpretation (Machine Learning Mini Project), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Result interpretation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Result interpretation (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Stage 12 Result Interpretation cleanly:",
+    "shortAnswer": "Val Permutation (grouped) -> Exact Local Drivers -> Correlational Caution -> Top-20 Qualitative Error Taxonomy.",
+    "explanation": "Val Permutation (grouped) -> Exact Local Drivers -> Correlational Caution -> Top-20 Qualitative Error Taxonomy.",
+    "hint": "Understand before trusting.",
+    "level": "Advanced",
+    "codeExample": "# Topic 11: Result interpretation\n# Key Takeaway Check\nrule_check = \"perm_local_taxonomy\""
   }
 ];
 

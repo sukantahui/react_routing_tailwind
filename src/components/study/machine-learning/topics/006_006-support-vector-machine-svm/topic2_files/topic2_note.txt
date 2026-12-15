@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - DECISION BOUNDARY
+1. Exact zero contour {x : f(x) = 0} where predictions flip cleanly (+1 vs -1).
+2. Do NOT confuse Decision Boundary (f=0) with Margin Boundaries (f = +1 and f = -1)!
+3. Points with |f(x)| < 1 still receive deterministic class sign(f(x)), just inside the gutter.
+4. Linear SVM = flat boundary; Polynomial / RBF SVM = curved decision contours in input space.

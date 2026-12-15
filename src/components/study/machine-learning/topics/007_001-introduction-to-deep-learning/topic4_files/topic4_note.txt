@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - DEEP LEARNING WORKFLOW
+1. Simple fast baseline FIRST -> Leak-free Train/Val/Test split & scaling strictly after splitting!
+2. Run mandatory sanity checks: Epoch-0 loss ~ ln(K) & Overfit-1-Tiny-Batch cleanly (< 0.02 loss).
+3. Follow Bias -> Variance order: confirm training fits cleanly first, then add Dropout/Aug/Weight-Decay.
+4. Save checkpoints at min_val_loss, switch model.eval() + no_grad(), evaluate untouched Test ONCE.

@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - SOFTMAX FUNCTION
+1. softmax(z)_k = exp(z_k)/sum exp(z_j) maps R^K onto K-probability simplex (sum = 1.0).
+2. ALWAYS subtract max(z) first (shift invariance) to stop float64 exp overflow NaN!
+3. Pair with Categorical Cross-Entropy -> exact clean gradient (p - y).
+4. Use ONLY for mutually exclusive 1-of-K classes / Attention (NOT multi-label tags!).

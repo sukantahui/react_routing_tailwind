@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd2_faq_1_diff",
+    "question": "Distinguish Loss Function, Cost Function, and Objective Function accurately.",
+    "answer": "Loss evaluates 1 sample; Cost (Empirical Risk) averages across dataset/batch; Objective adds penalties/constraints forming the master optimization target.",
+    "hint": "Hierarchy clarity."
+  },
+  {
+    "id": "gd2_faq_2_max_j",
+    "question": "Can an Objective Function be MAXIMIZED instead of minimized?",
+    "answer": "Yes—e.g. Log-Likelihood or RL expected reward, though standard optimizers negate it into minimizing Negative Objective.",
+    "hint": "Min vs max sign."
+  },
+  {
+    "id": "gd2_faq_3_erm",
+    "question": "What is Empirical Risk Minimization (ERM)?",
+    "answer": "Fitting parameters purely by minimizing average training loss (1/N) sum L_i without regularization.",
+    "hint": "Data-only fit."
+  },
+  {
+    "id": "gd2_faq_4_srm",
+    "question": "What is Structural Risk Minimization (SRM)?",
+    "answer": "Balancing average data loss against model complexity penalty lambda * R(w) to reduce overfitting variance.",
+    "hint": "Capacity tradeoff."
+  },
+  {
+    "id": "gd2_faq_5_p_gt_n",
+    "question": "Why does unregularized OLS fail uniquely when feature count P exceeds sample count N (`P > N`)?",
+    "answer": "Hessian X^T X has at least P - N zero eigenvalues, giving infinitely many zero-loss weights that overfit violently.",
+    "hint": "Zero eigenvalue valley."
+  },
+  {
+    "id": "gd2_faq_6_pd_fix",
+    "question": "How does adding (lambda/2) ||w||^2 to J(w) repair a singular Hessian mathematically?",
+    "answer": "Every eigenvalue increases strictly by +lambda > 0, turning PSD Hessians strictly Positive Definite with one unique minimum.",
+    "hint": "PD repair."
+  },
+  {
+    "id": "gd2_faq_7_no_b",
+    "question": "Why omit scalar bias b from weight decay penalties inside Objective J(w, b)?",
+    "answer": "Penalizing b shifts baseline thresholds artificially toward origin whenever data features aren't zero-centered.",
+    "hint": "Bias freedom."
+  },
+  {
+    "id": "gd2_faq_8_lam_big",
+    "question": "What happens if regularization hyperparameter lambda is set orders of magnitude too huge (`10,000`)?",
+    "answer": "Objective suppresses weights completely toward zero, resulting in severe high-bias underfitting.",
+    "hint": "Over-regularization."
+  },
+  {
+    "id": "gd2_faq_9_map",
+    "question": "How does MAP Bayes inference connect to Objective Function J?",
+    "answer": "Minimizing J = -ln Likelihood - ln Prior equals exact Negative Log-Posterior minimization!",
+    "hint": "Bayes equivalence."
+  },
+  {
+    "id": "gd2_faq_10_cost_j",
+    "question": "What happens if your Objective Function uses symmetric 0-1 accuracy while real costs skew 50:1?",
+    "answer": "Optimizer targets wrong tradeoff; weight minority class hinge/BCE costs cleanly inside J(theta) directly!",
+    "hint": "Cost alignment."
+  },
+  {
+    "id": "gd2_faq_11_adamw",
+    "question": "What is Decoupled Weight Decay (AdamW) vs standard L2 inside Objective J?",
+    "answer": "Adds shrinkage `lr*lambda*w` directly onto parameter updates without corrupting Adam's adaptive inverse gradient scaling!",
+    "hint": "AdamW clarity."
+  },
+  {
+    "id": "gd2_faq_12_log_sep",
+    "question": "Why monitor separate `Data_Loss` and `Reg_Term` instead of ONLY `Total J`?",
+    "answer": "Reveals immediately whether optimization drops `Data_Loss` genuinely or simply shrinks `||w||` slightly.",
+    "hint": "Log visibility."
+  },
+  {
+    "id": "gd2_faq_13_kpi",
+    "question": "Can you optimize a non-differentiable validation metric like Exact Rank/BLEU directly inside `J`?",
+    "answer": "No—use smooth differentiable surrogate objectives (Cross-Entropy / Reinforcement rewards) aligned as closely as possible.",
+    "hint": "Metric surrogate."
+  },
+  {
+    "id": "gd2_faq_14_kappa",
+    "question": "What does `H_obj = H_emp + lambda I` also improve regarding Gradient Descent condition number?",
+    "answer": "Raises smallest denominator eigenvalue `lambda_min` cleanly, tightening `kappa = eig_max / eig_min`!",
+    "hint": "Tighter condition number."
+  },
+  {
+    "id": "gd2_faq_15_enet",
+    "question": "In ElasticNet Objective, what two penalties combine cleanly inside J(w)?",
+    "answer": "L1 Lasso (`alpha ||w||_1`) for feature sparsity PLUS L2 Ridge (`(lam/2) ||w||_2^2`) for correlated stability!",
+    "hint": "L1 + L2."
+  },
+  {
+    "id": "gd2_faq_16_half",
+    "question": "Does multiplying entire Objective `J(theta)` by `0.5` change the optimal parameter `theta*`?",
+    "answer": "Never (`argmin 0.5*J == argmin J`), though gradient sizes halve cleanly!",
+    "hint": "Positive scale inv."
+  },
+  {
+    "id": "gd2_faq_17_sign_nll",
+    "question": "What happens if someone forgets the minus sign when minimizing Log-Likelihood?",
+    "answer": "Gradient descent climbs DOWN toward zero likelihood (`accuracy plunges cleanly toward 0% or crashes NaN!` ).",
+    "hint": "Sign blunder."
+  },
+  {
+    "id": "gd2_faq_18_const",
+    "question": "How do constraints like `||w|| <= B` convert cleanly into unconstrained Objectives?",
+    "answer": "Either add soft Lagrangian penalty `lambda * max(0, ||w|| - B)` or run Projected Gradient Descent (`clip after step`).",
+    "hint": "Projected / Penalty."
+  },
+  {
+    "id": "gd2_faq_19_lab_chk",
+    "question": "Why does `Topic 2 Lab` show unregularized `ERM` scoring `0.000` training MSE while blowing up test MSE?",
+    "answer": "Overdetermined `P > N` memorizes exact 12 training points (including sensor noise!) while straying wildly across unseen space.",
+    "hint": "Memorization proof."
+  },
+  {
+    "id": "gd2_faq_20_t3_prev",
+    "question": "Topic 3 builds the compass needle inside this Objective terrain: what exact vector tells us which direction slopes steepest?",
+    "answer": "The Gradient vector `grad J(theta)` of all partial derivatives pointing straight steepest UPHILL!",
+    "hint": "Gradient preview."
+  },
+  {
+    "id": "gd2_faq_21_ex_j",
+    "question": "Check quick algebra: if Risk = 0.40, lambda = 0.1, ||w||^2 = 6.0 -> what equals `Risk + (lambda/2)||w||^2`?",
+    "answer": "0.40 + 0.05*(6.0) = 0.40 + 0.30 = 0.70 exact.",
+    "hint": "Arithmetic check."
+  },
+  {
+    "id": "gd2_faq_22_bn_wd",
+    "question": "Why should BatchNorm gamma/beta scalars also be excluded from Weight Decay?",
+    "answer": "Shrinking BatchNorm scale gamma toward 0 forces constant activation collapses across residual layers.",
+    "hint": "BN decay skip."
+  },
+  {
+    "id": "gd2_faq_23_scale_mt",
+    "question": "What happens when multi-task losses have scales `[0.001, 500.0]` inside one summed Objective J?",
+    "answer": "Large `500` term dominates 100% of shared backbone gradients unless loss weights or gradient normalization balance them.",
+    "hint": "Scale balancing."
+  },
+  {
+    "id": "gd2_faq_24_svm_j",
+    "question": "In Soft-Margin SVM (`Module 007_004`), write out its complete Objective J(w, b).",
+    "answer": "(1/N) sum max(0, 1 - y_i(w^T x_i + b)) + (lambda / 2) ||w||_2^2.",
+    "hint": "SVM objective."
+  },
+  {
+    "id": "gd2_faq_25_conv_init",
+    "question": "Why is convexity of Objective J so prized across scientific optimization?",
+    "answer": "Eliminates dependency on lucky weight initialization (`starting w = 0 or random lands cleanly at exact global optimum`).",
+    "hint": "Init invariance."
+  }
+]

@@ -1,0 +1,5 @@
+TOPIC 7 REVISION NOTE - NONLINEAR DECISION SURFACES
+1. Bayes QDA (Sigma_1 != Sigma_2) yields quadratic conics: ellipses (bounded), hyperbolas, parabolas.
+2. Always include -0.5 ln|Sigma_k| determinant normalization inside QDA.
+3. Cover's Theorem: nonlinear lifts phi(x) turn tangled 2D rings linearly separable in higher D.
+4. Protect nonlinear boundaries against variance islands with L2 / shrinkage / validation.

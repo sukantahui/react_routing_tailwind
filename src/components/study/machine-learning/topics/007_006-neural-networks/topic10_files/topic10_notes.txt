@@ -1,0 +1,4 @@
+TOPIC 10 REVISION NOTE - PREDICTION
+1. argmax(softmax(z)) == argmax(z) identically; skip Softmax at latency-critical index prediction.
+2. Asymmetric error costs override blind tau=0.50 via optimal Bayes rule tau* = C_FP / (C_FP + C_FN).
+3. Deploy identical saved training preprocessing (mu, std, encoder) alongside eval() + no_grad().

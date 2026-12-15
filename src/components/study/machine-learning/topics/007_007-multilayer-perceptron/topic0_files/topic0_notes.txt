@@ -1,0 +1,4 @@
+TOPIC 0 REVISION NOTE - MULTILAYER PERCEPTRON CONCEPT
+1. An MLP chains Dense affine transformations paired with differentiable nonlinearities across >=1 hidden layers.
+2. Overcomes 1969 single-Perceptron linear limit via compositional curved boundaries (XOR, Two-Moons, Rings).
+3. Forms standalone tabular/classifier engines AND the core FFN inside modern Transformer blocks.

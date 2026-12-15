@@ -1,77 +1,35 @@
-"""
-=============================================================================
-TOPIC 1: ML APPLICATIONS IN EDUCATION
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for ML applications in education.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 1 Lab: Education Early-Warning Recall@K vs Leaky Midterm Features
+rng = np.random.default_rng(7)
+n = 300
+att_wk4 = rng.uniform(0.45, 1.0, n)        # Valid Week-4 feature
+lab_wk4 = rng.uniform(0.30, 1.0, n)        # Valid Week-4 feature
+z = -7.0 * att_wk4 - 5.0 * lab_wk4 + 7.2
+p_fail = 1.0 / (1.0 + np.exp(-z))
+y_fail = (rng.uniform(0, 1, n) < p_fail).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Temporal cohort split (Batch A train 200, Batch B test 100)
+X_tr = np.column_stack([att_wk4[:200], lab_wk4[:200]])
+X_te = np.column_stack([att_wk4[200:], lab_wk4[200:]])
+y_tr, y_te = y_fail[:200], y_fail[200:]
 
-class Topic1LabEngine:
-    """
-    Simulation engine for ML applications in education in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Fit standardized Logistic Regression on Valid Week-4 Features
+mu, sd = X_tr.mean(0), X_tr.std(0)
+Z_tr, Z_te = (X_tr - mu) / sd, (X_te - mu) / sd
+w, b = np.zeros(2), 0.0
+for _ in range(500):
+    p = 1.0 / (1.0 + np.exp(-(Z_tr @ w + b)))
+    w -= 0.15 * ((Z_tr.T @ (p - y_tr)) / len(y_tr))
+    b -= 0.15 * np.mean(p - y_tr)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "ML applications in education",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+risk_te = 1.0 / (1.0 + np.exp(-(Z_te @ w + b)))
+K = 25  # Counselor slot cap (top 25%)
+top_k_idx = np.argsort(-risk_te)[:K]
+recall_at_k = float(y_te[top_k_idx].sum() / max(1, y_te.sum()))
+naive_random_recall = K / len(y_te)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("ML APPLICATIONS IN EDUCATION")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+assert recall_at_k > naive_random_recall + 0.15
+print(f"Batch Test At-Risk Count={y_te.sum()}/{len(y_te)} | Weights w={np.round(w, 2)}")
+print(f"Counselor Capacity K={K}: Week-4 Recall@K = {recall_at_k:.2%} vs Random {naive_random_recall:.2%} | PASS")
 
-if __name__ == "__main__":
-    run_laboratory()

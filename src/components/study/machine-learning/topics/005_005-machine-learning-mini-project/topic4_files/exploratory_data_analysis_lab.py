@@ -1,77 +1,30 @@
-"""
-=============================================================================
-TOPIC 4: EXPLORATORY DATA ANALYSIS
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Exploratory Data Analysis.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 4 Lab: Automated Train-Only EDA — Skewness Trigger, Twins & Target-Leakage Detector
+rng = np.random.default_rng(44)
+n_tr = 300
+sqft = rng.uniform(500, 3500, n_tr)
+# Right-skewed house prices + exact unit twin (sqm) + sneaky target leak ('stamp_duty') + noise!
+price = np.exp(2.6 + 0.0011 * sqft + rng.normal(0, 0.20, n_tr))
+area_sqm = sqft * 0.092903                 # Collinear exact unit twin!
+stamp_duty = 0.06 * price + rng.normal(0, 0.05, n_tr)  # Sneaky target leak!
+noise = rng.normal(0, 1, n_tr)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def skewness(x):
+    z = (x - x.mean()) / max(1e-9, x.std())
+    return float(np.mean(z ** 3))
 
-class Topic4LabEngine:
-    """
-    Simulation engine for Exploratory Data Analysis in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+p_skew = skewness(price)
+r_sqft = float(np.corrcoef(sqft, price)[0, 1])
+r_twin = float(np.corrcoef(sqft, area_sqm)[0, 1])
+r_leak = float(np.corrcoef(stamp_duty, price)[0, 1])
+r_noise = float(np.corrcoef(noise, price)[0, 1])
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Exploratory Data Analysis",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+assert p_skew > 1.0          # Skew triggers log1p!
+assert r_twin > 0.999        # Collinear duplicate twin caught!
+assert r_leak > 0.95         # Suspect target leak triggered!
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("EXPLORATORY DATA ANALYSIS")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+print(f"Train-Only Target Skewness = {p_skew:.2f} (>1.0 -> Recommend log1p(Price)!)")
+print(f"Feature Audit vs Target: sqft r={r_sqft:.3f}, noise r={r_noise:+.3f}")
+print(f"ALERTS -> Collinear Twin (sqft vs sqm) r={r_twin:.4f} | TARGET LEAK SUSPECT (stamp_duty) r={r_leak:.4f} | PASS")
 
-if __name__ == "__main__":
-    run_laboratory()

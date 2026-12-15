@@ -1,0 +1,4 @@
+TOPIC 11 REVISION NOTE - ADVANTAGES AND LIMITATIONS
+1. Pros: Arbitrary concave curves/rings, Auto-K, Noise (-1) isolation, Core order-invariance, O(N log N) low-D tree speed.
+2. Cons: Fails multi-density clusters under 1 global eps; High-D (>25D) distance concentration; scale & Border-tie sensitivity; no built-in .predict().
+3. Fixes: Scale (RobustScaler) + PCA/Cosine -> use HDBSCAN / OPTICS for varying densities -> score new queries via saved Cores.

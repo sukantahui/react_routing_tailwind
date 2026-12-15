@@ -1,0 +1,2242 @@
+[
+  {
+    "id": "ml_006_003_density_based_clustering_q1",
+    "topic": "Density-based clustering concept",
+    "question": "What fundamental physical idea defines a cluster in density-based clustering?",
+    "options": [
+      "A contiguous region of high point concentration separated from other clusters by low-density sparse regions",
+      "A convex Voronoi cell anchored by a single arithmetic centroid mean",
+      "A strictly hierarchical binary tree cut at a fixed total cluster count K",
+      "A parametric Gaussian ellipsoid requiring identical covariance across features"
+    ],
+    "answerIndex": 0,
+    "explanation": "Density-based methods define clusters as connected high-density regions separated by low-density valleys, allowing arbitrary shapes and natural noise isolation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q2",
+    "topic": "Density-based clustering concept",
+    "question": "Why does centroid-based clustering fail on two intertwined crescent moons even when K = 2 is known?",
+    "options": [
+      "K-Means refuses to run unless all input features have zero variance",
+      "Euclidean centroids always classify boundary points as -1 noise",
+      "K-Means requires MinPts to exceed half of the dataset size",
+      "Linear Voronoi bisectors cut across the dense crescent arms based on Euclidean closeness to global means rather than local density connectivity"
+    ],
+    "answerIndex": 3,
+    "explanation": "Voronoi partitions are strictly convex; non-convex crescents and rings curve around each other's centroids, causing K-Means to split true manifolds.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q3",
+    "topic": "Density-based clustering concept",
+    "question": "Which parameter is NOT specified beforehand by the user in DBSCAN?",
+    "options": [
+      "The neighborhood radius epsilon",
+      "The minimum neighbor threshold MinPts",
+      "The number of output clusters K",
+      "The pairwise distance metric"
+    ],
+    "answerIndex": 2,
+    "explanation": "Unlike K-Means or k-Medoids, density-based clustering discovers the number of clusters automatically from dense connected regions and epsilon/MinPts.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q4",
+    "topic": "Density-based clustering concept",
+    "question": "In kernel/density intuition, how does empirical local point density relate to the epsilon-ball count |N_eps(p)|?",
+    "options": [
+      "Local density equals the global variance divided by |N_eps(p)|",
+      "Local Parzen window density estimate f_hat(p) scales proportionally to |N_eps(p)| / (n * V_eps)",
+      "Local density strictly decreases whenever |N_eps(p)| increases",
+      "Local density equals the distance from p to the global centroid mean"
+    ],
+    "answerIndex": 1,
+    "explanation": "Fixing radius epsilon fixes the d-dimensional ball volume V_eps, so counting points inside the closed ball gives a non-parametric top-hat density estimate.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q5",
+    "topic": "Density-based clustering concept",
+    "question": "Why must numerical features with vastly different scales (e.g., age 18-80 vs. income 20,000-200,000) be standardized before density-based clustering?",
+    "options": [
+      "Unscaled high-magnitude axes dominate Euclidean distance, flattening epsilon-balls into degenerate slabs that ignore smaller-scale features",
+      "Standardization forces every resulting cluster to contain equal sample counts",
+      "DBSCAN crashes with division by zero when feature ranges exceed 1,000",
+      "Standardization automatically transforms every non-convex ring into a convex sphere"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because the single radius epsilon applies identically across all coordinates, unstandardized wide-range columns completely mask narrow-range attributes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q6",
+    "topic": "Density-based clustering concept",
+    "question": "How do density-based methods handle extreme spatial outliers compared to K-Means?",
+    "options": [
+      "Every extreme outlier forces the algorithm to decrement MinPts by 1",
+      "Outliers are duplicated until they reach MinPts and form their own core cluster",
+      "Each outlier pulls the arithmetic center of every cluster monotonically outward",
+      "Isolated points falling in low-density valleys are left out as noise (-1) rather than pulling any cluster boundary or centroid"
+    ],
+    "answerIndex": 3,
+    "explanation": "Noise points never become Core points and therefore cannot seed clusters or drag cluster centers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q7",
+    "topic": "Density-based clustering concept",
+    "question": "What happens when a single sparse chain of noisy points accidentally bridges two dense clusters within distance epsilon?",
+    "options": [
+      "The algorithm deletes both islands and assigns every point label -1",
+      "K-Means Voronoi planes automatically sever the bridge at the midpoint",
+      "Single-link chaining can merge both dense islands into one combined cluster if intermediate bridge nodes satisfy Core density",
+      "MinPts doubles at the bridge midpoint to protect both clusters"
+    ],
+    "answerIndex": 2,
+    "explanation": "Density-connectivity acts transitively through Core chains; dense-enough bridge points fuse connected regions into one component.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q8",
+    "topic": "Density-based clustering concept",
+    "question": "Why does pure spherical-ball density estimation struggle in very high dimensions (say D = 500)?",
+    "options": [
+      "The volume of a hypersphere shrinks slower than a hypercube, causing integer overflow",
+      "In high dimensions, pairwise Euclidean distances concentrate around similar values, destroying clear separation between dense neighborhoods and sparse voids",
+      "Every point in D > 100 automatically satisfies MinPts >= 1 regardless of epsilon",
+      "Distance matrices cannot be computed for float64 vectors above 64 dimensions"
+    ],
+    "answerIndex": 1,
+    "explanation": "Under the curse of dimensionality, nearest- and farthest-neighbor distances converge, making a single global epsilon radius unable to discriminate density contrasts.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q9",
+    "topic": "Density-based clustering concept",
+    "question": "Which label value does scikit-learn's DBSCAN assign to non-cluster noise outliers?",
+    "options": [
+      "-1",
+      "0",
+      "NaN",
+      "None"
+    ],
+    "answerIndex": 0,
+    "explanation": "Cluster IDs start at 0 (0, 1, 2, ...), while unclustered noise points receive -1.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q10",
+    "topic": "Density-based clustering concept",
+    "question": "Which density-based extension directly handles clusters with markedly different densities by replacing fixed epsilon with mutual reachability and hierarchical extraction?",
+    "options": [
+      "MiniBatchKMeans",
+      "Gaussian Naive Bayes",
+      "Linear Discriminant Analysis",
+      "HDBSCAN"
+    ],
+    "answerIndex": 3,
+    "explanation": "HDBSCAN varies density scale across the minimum spanning tree of mutual reachability distances and extracts persistent clusters across stability thresholds.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q11",
+    "topic": "DBSCAN",
+    "question": "What does the acronym DBSCAN stand for?",
+    "options": [
+      "Density-Based Spatial Clustering of Applications with Noise",
+      "Distance-Balanced Sequential Centroid Allocation Network",
+      "Dynamic Binary Search Clustering and Adaptive Normalization",
+      "Deterministic Boundary-Separating Agglomerative Node"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ester, Kriegel, Sander, and Xu (1996) introduced Density-Based Spatial Clustering of Applications with Noise (DBSCAN).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q12",
+    "topic": "DBSCAN",
+    "question": "Into which three mutually exclusive roles does DBSCAN partition all points after running?",
+    "options": [
+      "Centroids, Medoids, and Singletons",
+      "Leaf nodes, Root splits, and Pruning nodes",
+      "Support vectors, Slack points, and Bias weights",
+      "Core points, Border points, and Noise points"
+    ],
+    "answerIndex": 3,
+    "explanation": "Every dataset point satisfies either the Core threshold, lies within epsilon of a Core without reaching MinPts (Border), or belongs to no Core neighborhood (Noise).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q13",
+    "topic": "DBSCAN",
+    "question": "What is the exact time complexity of DBSCAN with vs. without a spatial index (assuming balanced low-dimensional queries)?",
+    "options": [
+      "O(n) with a spatial index vs. O(n^3) with brute force",
+      "O(K * n) with an index vs. O(n log K) with brute force",
+      "O(n log n) with an R-tree/KD-tree vs. O(n^2) with brute-force pairwise distances",
+      "O(n^2) with a KD-tree vs. O(n) with brute force"
+    ],
+    "answerIndex": 2,
+    "explanation": "Range queries over n points take O(log n) in low-dimensional spatial trees (giving O(n log n) total), whereas naive pairwise matrices require O(n^2).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q14",
+    "topic": "DBSCAN",
+    "question": "Suppose a fitted DBSCAN model needs to classify a brand-new unseen point at inference time. How is out-of-sample prediction typically performed?",
+    "options": [
+      "Compare the new point against the Border points only and pick the furthest one",
+      "Check distance to stored training Core points; assign the cluster of the nearest Core within epsilon, or -1 if none lies within epsilon",
+      "Compute distance to global cluster centroids, ignoring epsilon completely",
+      "Invoke DBSCAN's native built-in .predict(X_new) method in scikit-learn"
+    ],
+    "answerIndex": 1,
+    "explanation": "Scikit-learn DBSCAN has no .predict() method because training-time assignments depend on stored Core neighborhoods; nearest Core within epsilon preserves training density semantics.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q15",
+    "topic": "DBSCAN",
+    "question": "Why is DBSCAN memory-heavy O(n^2) when users pass precomputed distance matrices for n = 100,000 samples?",
+    "options": [
+      "An n x n float64 distance matrix allocates 10^10 * 8 bytes = 80 GB of RAM before clustering even starts",
+      "DBSCAN stores n^2 separate copies of each cluster ID array",
+      "Every Core point duplicates all cluster neighbors inside a dense tensor",
+      "KD-trees allocate an O(n^2) adjacency hash map per dimension"
+    ],
+    "answerIndex": 0,
+    "explanation": "Materializing all n(n-1)/2 distances as a square float64 table grows quadratically; spatial trees avoid storing the full matrix in low D.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q16",
+    "topic": "DBSCAN",
+    "question": "Which statement accurately compares DBSCAN's output when fed a convex spherical cluster vs. a spiral cluster (with tuned epsilon, MinPts)?",
+    "options": [
+      "DBSCAN recovers spheres only and splits spirals along linear axes",
+      "DBSCAN classifies spiral tips as separate centroids equal to K = MinPts",
+      "DBSCAN merges both shapes into -1 Noise unless features are polynomial-expanded",
+      "DBSCAN recovers both convex blobs and intertwined spirals without any shape assumption"
+    ],
+    "answerIndex": 3,
+    "explanation": "Because clusters expand step-by-step along adjacent epsilon-balls, arbitrary topological manifolds stay connected.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q17",
+    "topic": "DBSCAN",
+    "question": "Can a non-Core point ever seed a new cluster ID in DBSCAN?",
+    "options": [
+      "Yes, whenever an unvisited Border point is visited first in row order",
+      "Yes, if two Noise points sit within 2 * epsilon of each other",
+      "No; only Core points can initiate a new cluster expansion",
+      "Yes, whenever MinPts is even"
+    ],
+    "answerIndex": 2,
+    "explanation": "During the outer scan, non-Core points encountered while unvisited are temporarily marked Noise (-1); they only receive a cluster ID later if reached from a Core.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q18",
+    "topic": "DBSCAN",
+    "question": "In scikit-learn, what does `metric='precomputed'` expect as input to `DBSCAN.fit(X)`?",
+    "options": [
+      "A square array of cosine similarity scores where 1 means identical",
+      "A square symmetric (n x n) array of non-negative pairwise distances",
+      "A pre-trained K-Means centroid matrix of shape (K x d)",
+      "An array of boolean core flags generated by MinPts"
+    ],
+    "answerIndex": 1,
+    "explanation": "`metric='precomputed'` treats X[i, j] directly as dist(i, j), NOT similarity; passing similarities causes close points (high scores) to appear far apart.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q19",
+    "topic": "DBSCAN",
+    "question": "When clustering GPS latitude/longitude coordinates directly with Haversine distance (`metric='haversine'`), what unit MUST both the coordinate columns and epsilon use?",
+    "options": [
+      "Radians (where eps_radians = desired_km / 6371.0088)",
+      "Decimal degrees directly (where eps = desired_km)",
+      "UTM meters converted after multiplying degrees by 100",
+      "Z-scored degrees centered around the Equator"
+    ],
+    "answerIndex": 0,
+    "explanation": "Haversine implementations in radians require lat/lon converted via `np.radians` and epsilon expressed as angular arc distance on Earth's radius.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q20",
+    "topic": "DBSCAN",
+    "question": "Which two points ALWAYS stay in the same cluster regardless of CSV row order in DBSCAN?",
+    "options": [
+      "Any two Border points on opposite edges of two touching clusters",
+      "Any pair of Noise points sitting within 3 * epsilon",
+      "Any Core point and an isolated Noise point",
+      "Any two Core points within the same density-connected Core chain"
+    ],
+    "answerIndex": 3,
+    "explanation": "Core-point connected components depend strictly on pairwise Core-Core distances <= epsilon, which are completely order-invariant.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q21",
+    "topic": "Epsilon (ε)",
+    "question": "Geometrically, what does Epsilon (epsilon) represent around any candidate point p?",
+    "options": [
+      "The exact number of clusters returned at convergence",
+      "The minimum Euclidean distance allowed between any two cluster centroids",
+      "The standard deviation of noise points excluded from clustering",
+      "The maximum closed neighborhood radius around p: { q in D : dist(p, q) <= epsilon }"
+    ],
+    "answerIndex": 3,
+    "explanation": "Epsilon fixes the radius of the closed metric ball N_eps(p) checked when counting nearby neighbors.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q22",
+    "topic": "Epsilon (ε)",
+    "question": "What happens when epsilon is set WAY TOO SMALL relative to typical nearest-neighbor spacings?",
+    "options": [
+      "All clusters merge into one giant Cluster 0 spanning the whole dataset",
+      "Border points automatically promote themselves into Core seeds",
+      "Almost no point meets MinPts within epsilon, causing virtually the entire dataset to collapse into -1 Noise",
+      "The runtime drops to O(1) per sample because N_eps becomes infinite"
+    ],
+    "answerIndex": 2,
+    "explanation": "Too-small epsilon shrinks neighborhoods below MinPts, leaving nearly every point isolated as Noise (-1).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q23",
+    "topic": "Epsilon (ε)",
+    "question": "What happens when epsilon is set WAY TOO LARGE relative to inter-cluster gap widths?",
+    "options": [
+      "Every point turns into -1 Noise due to density dilution",
+      "Separate clusters and distant noise bridge inside overlapping balls, collapsing the dataset into a single giant Cluster 0",
+      "DBSCAN throws a convergence error because K exceeds n",
+      "Only odd-indexed points remain Core points"
+    ],
+    "answerIndex": 1,
+    "explanation": "Oversized epsilon bridges sparse valleys, joining distinct dense groups and outliers into one component.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q24",
+    "topic": "Epsilon (ε)",
+    "question": "What is the boundary convention in standard DBSCAN for a neighbor sitting EXACTLY at distance `dist(p, q) == epsilon`?",
+    "options": [
+      "Included (`dist <= epsilon`), because the epsilon-neighborhood is defined as a closed ball",
+      "Excluded (`dist < epsilon`), because equal distances belong to Border ties",
+      "Randomly included with 50% probability",
+      "Included only when MinPts is odd"
+    ],
+    "answerIndex": 0,
+    "explanation": "Both Ester et al. (1996) and scikit-learn use closed inequalities (`dist(p, q) <= epsilon`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q25",
+    "topic": "Epsilon (ε)",
+    "question": "In the k-Distance Elbow/Knee heuristic for choosing epsilon (with k = MinPts - 1 or MinPts), how is the sorted curve inspected?",
+    "options": [
+      "Pick the minimum value along the sorted k-distance curve so zero noise occurs",
+      "Pick the absolute maximum value along the sorted curve to include all outliers",
+      "Compute the mean of pairwise distances across the entire dataset",
+      "Sort distances from each point to its k-th nearest neighbor in ascending order and pick epsilon near the sharp upward knee/elbow"
+    ],
+    "answerIndex": 3,
+    "explanation": "Points inside dense clusters share small, flat k-distances before a sharp bend marks sparse outliers climbing steeply.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q26",
+    "topic": "Epsilon (ε)",
+    "question": "Wait: Suppose every point is included in its own neighborhood (`dist(p, p) = 0 <= epsilon`). Which neighbor index matches |N_eps(p)| >= MinPts in 0-indexed sorted distance arrays (self at index 0)?",
+    "options": [
+      "Index `MinPts + 1`",
+      "Index `0` (self distance)",
+      "Index `MinPts - 1` (the (MinPts - 1)-th nearest OTHER neighbor)",
+      "Index `n - MinPts`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Counting p at index 0 plus its first MinPts - 1 other neighbors equals MinPts points total, so d_sorted[:, MinPts - 1] <= epsilon matches |N_eps(p)| >= MinPts.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q27",
+    "topic": "Epsilon (ε)",
+    "question": "How does changing feature units from meters to kilometers (without updating epsilon) affect DBSCAN results?",
+    "options": [
+      "It has zero effect because DBSCAN is inherently scale-invariant",
+      "All coordinates shrink 1,000x, making an unchanged meter-scale epsilon act 1,000x larger and likely merging everything into 1 cluster",
+      "Every point automatically becomes -1 Noise because km numbers are smaller",
+      "MinPts scales by 1,000 automatically to compensate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Epsilon is measured in raw coordinate units; shrinking coordinates by 1,000x without dividing epsilon by 1,000 explodes every neighborhood.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q28",
+    "topic": "Epsilon (ε)",
+    "question": "Consider an equilateral triangle of 3 points with side length 1.0, plus MinPts = 3. What is the exact minimum epsilon needed for all 3 points to become Core?",
+    "options": [
+      "epsilon = 1.0",
+      "epsilon = 0.5",
+      "epsilon = 1.732",
+      "epsilon = 0.866"
+    ],
+    "answerIndex": 0,
+    "explanation": "Each vertex already includes itself (count 1) and needs both other vertices at distance 1.0 to reach count 3, so epsilon must be at least 1.0.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q29",
+    "topic": "Epsilon (ε)",
+    "question": "Under identical dataset coordinates and fixed MinPts, comparing Euclidean (L2) vs. Manhattan (L1) balls of the same numeric epsilon shows which set inclusion?",
+    "options": [
+      "The L2 ball is strictly smaller than the L1 ball inside every quadrant",
+      "Both balls contain the exact same points at all diagonal angles",
+      "L1 balls can never contain Core points in 2D space",
+      "The L1 ball is a subset of the L2 ball because ||x||_2 <= ||x||_1 for all vectors x"
+    ],
+    "answerIndex": 3,
+    "explanation": "Since |dx| + |dy| >= sqrt(dx^2 + dy^2), diagonal points inside the L2 circle (e.g., (0.8, 0.8), L2=1.13 vs. L1=1.60) can fall outside the L1 diamond.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q30",
+    "topic": "Epsilon (ε)",
+    "question": "Can different clusters have different optimal densities that defeat ANY single global epsilon choice?",
+    "options": [
+      "No; DBSCAN rescales epsilon dynamically for each new Cluster ID",
+      "Yes, only if K-Means runs first to normalize cluster sizes",
+      "Yes; if Cluster A has tight spacing 0.2 and Cluster B has loose spacing 1.5, a single epsilon either fractures B or merges A with nearby gaps",
+      "No; Border points resize epsilon locally during BFS"
+    ],
+    "answerIndex": 2,
+    "explanation": "A fixed global epsilon is one of standard DBSCAN's classic weaknesses on multi-density datasets.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q31",
+    "topic": "MinPts",
+    "question": "Does the point p itself count toward the MinPts threshold in standard DBSCAN?",
+    "options": [
+      "Yes; p sits at distance 0 <= epsilon from itself and always counts as 1 of the MinPts points",
+      "No; only strictly distinct neighbors q != p are counted",
+      "Only if p is selected as the initial loop index 0",
+      "Only when metric='manhattan' is chosen"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because dist(p, p) = 0 <= epsilon, N_eps(p) is self-inclusive: p needs MinPts - 1 distinct neighbors.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q32",
+    "topic": "MinPts",
+    "question": "What happens trivially if a user sets MinPts = 1?",
+    "options": [
+      "All points collapse into a single cluster regardless of epsilon",
+      "No point can become Core, so everything becomes -1 Noise",
+      "DBSCAN behaves identically to hierarchical complete linkage",
+      "Every single point becomes a Core point of its own singleton cluster (if isolated) and zero Noise points can ever exist"
+    ],
+    "answerIndex": 3,
+    "explanation": "Since |N_eps(p)| >= 1 for every point p, MinPts = 1 makes all n points Core points.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q33",
+    "topic": "MinPts",
+    "question": "What happens when MinPts = 2?",
+    "options": [
+      "Border points become impossible even on sparse chains",
+      "DBSCAN matches K-Means with K = 2",
+      "Every connected component of the epsilon-graph forms a cluster (equivalent to cutting single-linkage clustering at height epsilon), with only completely isolated points becoming Noise",
+      "Clusters require at least 3 distinct points to form"
+    ],
+    "answerIndex": 2,
+    "explanation": "With MinPts = 2, even a pair of points distance <= epsilon from each other turn into two Core points, producing zero noise on tiny spurious pairs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q34",
+    "topic": "MinPts",
+    "question": "For 2D data, what was the classic Ester et al. (1996) rule of thumb for MinPts?",
+    "options": [
+      "MinPts = sqrt(n) strictly for all dimensions",
+      "MinPts >= 4 (and generally MinPts >= D + 1 or ~ 2 * D for D-dimensional feature spaces)",
+      "MinPts = D - 1",
+      "MinPts = 1 always"
+    ],
+    "answerIndex": 1,
+    "explanation": "In 2D, MinPts = 4 smooths spurious 2-3 point noise clumps; generally MinPts >= D + 1 (often 2 * D on noisy data) avoids trivial sub-dimensional clusters.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q35",
+    "topic": "MinPts",
+    "question": "When holding epsilon fixed, how does INCREASING MinPts affect Core counts and Noise counts?",
+    "options": [
+      "Fewer points satisfy the stricter threshold, so Core count decreases (monotonically) and Noise count increases (monotonically)",
+      "More points become Core and Noise count shrinks toward zero",
+      "Both Core count and Cluster size increase together",
+      "MinPts has no effect unless epsilon also changes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Higher MinPts demands denser neighborhoods, demoting weaker Core points into Border or Noise.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q36",
+    "topic": "MinPts",
+    "question": "Suppose 5 identical duplicate sensor rows lie at exact coordinates (2.0, 2.0), far from all other data, and MinPts = 4. How does DBSCAN classify those 5 duplicates?",
+    "options": [
+      "Deduplication automatically collapses them into 1 Noise point",
+      "Zero-distance neighbors are ignored, marking all 5 as Noise",
+      "DBSCAN throws a ZeroDivisionError on identical points",
+      "All 5 points satisfy |N_eps| = 5 >= 4 and form a dense Core cluster!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Closed distance 0 <= epsilon counts every duplicate at identical coordinates, so exact duplicates can manufacture false Core clusters.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q37",
+    "topic": "MinPts",
+    "question": "If MinPts = 6, how many OTHER distinct points (besides p itself, assuming no duplicates) must lie within distance epsilon of p for p to be Core?",
+    "options": [
+      "At least 6 other neighbors",
+      "At least 7 other neighbors",
+      "At least 5 other neighbors",
+      "At least 3 other neighbors"
+    ],
+    "answerIndex": 2,
+    "explanation": "Including p itself (1) plus 5 other neighbors reaches the threshold 6.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q38",
+    "topic": "MinPts",
+    "question": "Suppose a dataset in R^5 has dimension D = 5 and sample count n = 200. Which MinPts setting violates the minimum structural bound `MinPts >= D + 1`?",
+    "options": [
+      "MinPts = 6",
+      "MinPts = 4",
+      "MinPts = 10",
+      "MinPts = 12"
+    ],
+    "answerIndex": 1,
+    "explanation": "With D = 5, `MinPts >= D + 1` requires at least 6 points so clusters span meaningful local volume rather than low-dimensional lines.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q39",
+    "topic": "MinPts",
+    "question": "Why is choosing MinPts too high dangerous on datasets containing genuine small clusters of size 8?",
+    "options": [
+      "If MinPts > 8 (e.g., MinPts = 15), none of those 8 points can ever achieve 15 neighbors inside that isolated island, wiping out the entire real cluster as -1 Noise",
+      "The 8-point island splits into 8 separate clusters",
+      "Every point in the 8-point island becomes a Border point attached to -1",
+      "DBSCAN expands epsilon automatically until 15 points fit"
+    ],
+    "answerIndex": 0,
+    "explanation": "No cluster smaller than MinPts can ever contain a Core point, so setting MinPts larger than small genuine cohorts erases them.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q40",
+    "topic": "MinPts",
+    "question": "If dataset D contains NO duplicate points, and Cluster C has been formed by DBSCAN with parameter MinPts = 5, what is the guaranteed minimum total size |C| of Cluster C?",
+    "options": [
+      "At least 1 point",
+      "At least 4 points",
+      "At least 10 points",
+      "At least 5 points (the seeding Core point plus all members of its epsilon-ball)"
+    ],
+    "answerIndex": 3,
+    "explanation": "To seed Cluster C, at least one Core point p must exist, and all >= MinPts points inside N_eps(p) belong to C.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q41",
+    "topic": "Core point",
+    "question": "What exact mathematical condition defines a Core point p under parameters (epsilon, MinPts)?",
+    "options": [
+      "|{ q in D : dist(p, q) < epsilon }| == MinPts - 1",
+      "There exists at least one centroid within distance epsilon of p",
+      "|{ q in D : dist(p, q) <= epsilon }| >= MinPts",
+      "p sits further than epsilon from every other point in D"
+    ],
+    "answerIndex": 2,
+    "explanation": "A Core point's closed epsilon-neighborhood (inclusive of p) contains at least MinPts points.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q42",
+    "topic": "Core point",
+    "question": "Which exclusive algorithmic powers belong ONLY to Core points in DBSCAN?",
+    "options": [
+      "Assigning -1 labels to adjacent points and pruning edges",
+      "Seeding new clusters and propagating BFS expansion by pushing their N_eps neighbors onto the queue",
+      "Receiving a Border label from a remote outlier",
+      "Computing cluster centroids after convergence"
+    ],
+    "answerIndex": 1,
+    "explanation": "Border points join clusters passively when reached from a Core, but never expand onward or seed new clusters.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q43",
+    "topic": "Core point",
+    "question": "Can a Core point EVER end up labeled -1 (Noise) when DBSCAN completes?",
+    "options": [
+      "Never; every Core point either expands into an existing cluster or seeds its own brand-new cluster ID",
+      "Yes, if visited after two adjacent Border points",
+      "Yes, whenever its neighborhood contains a Noise point",
+      "Yes, if another Core sits slightly further than epsilon"
+    ],
+    "answerIndex": 0,
+    "explanation": "Every Core point visited while unvisited seeds a cluster >= 0, or if already claimed by an earlier Core, holds that cluster ID >= 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q44",
+    "topic": "Core point",
+    "question": "Suppose Core A and Core B lie at distance `dist(A, B) <= epsilon`. Can A and B ever finish in different clusters?",
+    "options": [
+      "Yes, if A appears near the start of the dataset and B appears last",
+      "Yes, whenever a shared Border point touches B first",
+      "Yes, if MinPts is greater than 4",
+      "Impossible; symmetric direct density-reachability fuses both Cores and their sub-graphs into the exact same cluster"
+    ],
+    "answerIndex": 3,
+    "explanation": "BFS starting at whichever Core is encountered first expands through the other Core and unites their entire Core component.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q45",
+    "topic": "Core point",
+    "question": "Why is the Core-point partition (up to Cluster ID renumbering) 100% invariant under row permutation of the dataset?",
+    "options": [
+      "DBSCAN sorts all dataset coordinates lexicographically before starting",
+      "Core points always sit at integer grid coordinates",
+      "Core clusters equal the connected components of the undirected Core graph (edges between Cores with dist <= eps), which has no dependence on row scan order",
+      "Random seeds reset row indices after each BFS step"
+    ],
+    "answerIndex": 2,
+    "explanation": "Pairwise same-cluster equivalence among all Core points is purely graph-theoretic and completely order-independent.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q46",
+    "topic": "Core point",
+    "question": "In scikit-learn, which fitted attribute stores the 0-based indices of all discovered Core points?",
+    "options": [
+      "`dbscan.cluster_centers_`",
+      "`dbscan.core_sample_indices_` (and `dbscan.components_` stores their coordinates)",
+      "`dbscan.border_indices_`",
+      "`dbscan.support_vectors_`"
+    ],
+    "answerIndex": 1,
+    "explanation": "`core_sample_indices_` lists Core sample indices and `components_` copies their feature vectors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q47",
+    "topic": "Core point",
+    "question": "What happens if Core point p initially marks an unvisited neighbor q, and later we discover q is ALSO a Core point?",
+    "options": [
+      "q is added to the active BFS queue so q's own neighbors are also absorbed into p's cluster",
+      "q overwrites p's cluster ID with a new higher cluster number",
+      "q terminates expansion immediately because q was already touched once",
+      "p demotes q into a Border point"
+    ],
+    "answerIndex": 0,
+    "explanation": "When a newly claimed point turns out to be Core, its neighborhood N_eps(q) gets enqueued to continue the density-connected chain.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q48",
+    "topic": "Core point",
+    "question": "If point p has |N_eps(p)| = 6 under (eps=1.0, MinPts=6) and point q has |N_eps(q)| = 7 under the same parameters, can p be Core while losing a neighbor to q?",
+    "options": [
+      "Only q is Core because 7 > 6 overrides p's smaller neighborhood",
+      "p becomes a Border point of q automatically",
+      "Neither can be Core unless |N_eps| is identical",
+      "Both p and q are Core points; Core status depends purely on count >= MinPts regardless of cluster assignment"
+    ],
+    "answerIndex": 3,
+    "explanation": "Neighborhood count comparison above MinPts does not demote any Core point; every point with |N_eps| >= MinPts is unconditionally Core.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q49",
+    "topic": "Core point",
+    "question": "Suppose a graph of Core points splits into 3 connected components under distance threshold `<= epsilon`. How many clusters will DBSCAN output (assuming no zero-Core edges exist)?",
+    "options": [
+      "At most 1 cluster",
+      "At least 6 clusters",
+      "Exactly 3 clusters (assuming no isolated non-Core components exist, which become Noise)",
+      "Equal to MinPts"
+    ],
+    "answerIndex": 2,
+    "explanation": "Every cluster must contain at least one Core component, and disconnected Core components (distance > eps between any pair of Cores across components) can never bridge.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q50",
+    "topic": "Core point",
+    "question": "Consider 4 collinear points on a line at x = [0.0, 0.4, 0.8, 1.2] with epsilon = 0.5 and MinPts = 3. Which points are Core points?",
+    "options": [
+      "All 4 points are Core",
+      "x = 0.4 and x = 0.8 (each has 3 neighbors within 0.5; the two endpoints 0.0 and 1.2 have only 2 neighbors each)",
+      "Only x = 0.0 and x = 1.2 are Core",
+      "Only x = 0.8 is Core"
+    ],
+    "answerIndex": 1,
+    "explanation": "N(0.4)={0.0,0.4,0.8} (3), N(0.8)={0.4,0.8,1.2} (3) -> both Core; N(0.0)={0.0,0.4} (2) and N(1.2)={0.8,1.2} (2) -> Border.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q51",
+    "topic": "Border point",
+    "question": "What are the two defining conditions for a point b to be classified as a Border point?",
+    "options": [
+      "|N_eps(b)| >= MinPts AND dist(b, c) > epsilon",
+      "|N_eps(b)| == 1 AND b touches only Noise points",
+      "|N_eps(b)| < MinPts (NOT Core), AND there exists at least one Core point c such that dist(b, c) <= epsilon",
+      "b lies strictly halfway between two cluster centroids"
+    ],
+    "answerIndex": 2,
+    "explanation": "Border points lack Core density themselves, yet lie inside the closed epsilon-neighborhood of at least one Core point.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q52",
+    "topic": "Border point",
+    "question": "Why does DBSCAN STOP expanding BFS outward when it absorbs a Border point b?",
+    "options": [
+      "Because Border points have undefined coordinates after normalization",
+      "Because b has fewer than MinPts neighbors, it does not satisfy the Core condition required to propagate density-reachability onward",
+      "Because standard implementations mark every Border point as -1 temporarily",
+      "Because expanding from a Border point would decrease cluster IDs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Allowing non-Core points to expand chains would let isolated fringe chains bridge across sparse gaps between clusters.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q53",
+    "topic": "Border point",
+    "question": "Can a Border point sit within epsilon of TWO different Border points without touching ANY Core point?",
+    "options": [
+      "No; if no neighbor in N_eps(b) is a Core point, b is a Noise point (-1), NEVER a Border point",
+      "Yes; two adjacent non-Core points promote each other into Border points",
+      "Yes, whenever epsilon is larger than 1.0",
+      "Yes, if both sit in Cluster 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Border membership strictly requires proximity <= epsilon to at least one genuine Core point.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q54",
+    "topic": "Border point",
+    "question": "When can a Border point's final Cluster ID depend on the row order of the input dataset?",
+    "options": [
+      "Whenever b is located near the dense center of a single giant cluster",
+      "Whenever MinPts equals 2",
+      "Never; Border points are always deterministic under row permutations",
+      "When Border point b lies within epsilon of Core points belonging to TWO DIFFERENT clusters (C0 and C1) — whichever cluster expands first claims b"
+    ],
+    "answerIndex": 3,
+    "explanation": "A shared Border point sitting within epsilon of two separated Core clusters is absorbed by whichever Core cluster runs BFS first.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q55",
+    "topic": "Border point",
+    "question": "In an edge case where Border point b sits within epsilon of Core A (Cluster 0) AND Core B (Cluster 1), can b merge Cluster 0 and Cluster 1 together?",
+    "options": [
+      "Yes; b acts as a bridge linking Cluster 0 and Cluster 1 permanently",
+      "Yes, unless dist(A, B) > 3 * epsilon",
+      "No! Because b is NOT a Core point, BFS enters b from the first cluster and stops at b without crossing onward into the other cluster",
+      "Yes, because Border points duplicate themselves into both clusters"
+    ],
+    "answerIndex": 2,
+    "explanation": "A non-Core shared point never merges separated clusters because it never pushes neighbors onto the BFS queue.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q56",
+    "topic": "Border point",
+    "question": "Suppose DBSCAN visits Border point b BEFORE any adjacent Core point during the outer row scan (`i = 0, 1, ...`). What temporary label does b receive at that moment, and what happens later?",
+    "options": [
+      "b permanently locks label -1 and rejects later Core visits",
+      "b is temporarily marked -1 (Noise), and later gets overwritten to Cluster ID c when a nearby Core point's BFS visits b",
+      "b immediately seeds Cluster 0 and marks nearby Cores as Border",
+      "b throws an UnvisitedNodeError until sorted after Cores"
+    ],
+    "answerIndex": 1,
+    "explanation": "That is why BFS checks `if label[u] in (UNVISITED, NOISE)` so tentative -1 Border candidates can still be rescued by a Core.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q57",
+    "topic": "Border point",
+    "question": "Can one Border point belong simultaneously to BOTH Cluster 0 and Cluster 1 in standard hard DBSCAN output?",
+    "options": [
+      "No; DBSCAN produces a hard partition assigning every sample exactly one integer label",
+      "Yes; DBSCAN stores fractional cluster membership arrays for Border points",
+      "Yes; shared Border points receive label -2",
+      "Yes; both cluster IDs are averaged into a float label"
+    ],
+    "answerIndex": 0,
+    "explanation": "Standard DBSCAN assigns each point a single integer cluster label.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q58",
+    "topic": "Border point",
+    "question": "How does `DBSCAN*` (introduced by Campello, Moulavi & Sander alongside HDBSCAN) treat Border points compared to original DBSCAN?",
+    "options": [
+      "DBSCAN* forces every Border point to become a Core point",
+      "DBSCAN* duplicates Border points across adjacent clusters",
+      "DBSCAN* assigns Border points to whichever cluster has fewer total samples",
+      "DBSCAN* drops the Border point concept entirely, classifying every non-Core point as Noise (-1) so the partition becomes 100% order-invariant"
+    ],
+    "answerIndex": 3,
+    "explanation": "Eliminating Border assignments makes the entire clustering mathematically unique and independent of input scan sequence.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q59",
+    "topic": "Border point",
+    "question": "On the 1D chain x = [0.0, 0.8, 1.6, 2.4] with epsilon = 0.9 and MinPts = 3, classify x = 0.0.",
+    "options": [
+      "Core point",
+      "Noise point",
+      "Border point (|N(0.0)| = 2 < 3, but x = 0.8 is Core and lies at distance 0.8 <= 0.9)",
+      "Centroid point"
+    ],
+    "answerIndex": 2,
+    "explanation": "x = 0.8 sees {0.0, 0.8, 1.6} (3 points -> Core) and reaches x = 0.0 within 0.9, making x = 0.0 a Border point.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q60",
+    "topic": "Border point",
+    "question": "Suppose a non-Core point b has |N_eps(b)| = 2 (consisting of b and neighbor c), and c is ALSO non-Core with |N_eps(c)| = 2. For MinPts = 3, what is b?",
+    "options": [
+      "Border point attached to c",
+      "Noise point (-1) — neither b nor c is Core, so neither can promote the other to Border",
+      "Core point by symmetry",
+      "Cluster 0 seed pair"
+    ],
+    "answerIndex": 1,
+    "explanation": "Without at least one Core point in N_eps(b), b fails the Border definition and stays Noise (-1).",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q61",
+    "topic": "Noise point",
+    "question": "What exact two conditions characterize a Noise point z in DBSCAN?",
+    "options": [
+      "|N_eps(z)| >= MinPts AND z sits near a cluster perimeter",
+      "|N_eps(z)| == 0 strictly (only zero neighbors allowed)",
+      "z lies further than 5 * epsilon from the origin",
+      "|N_eps(z)| < MinPts AND NO point inside N_eps(z) is a Core point"
+    ],
+    "answerIndex": 3,
+    "explanation": "A point can still have 1 or 2 non-Core neighbors (when MinPts >= 4) and remain Noise (-1) as long as none of them are Core.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q62",
+    "topic": "Noise point",
+    "question": "Which integer cluster label represents Noise in standard DBSCAN implementations?",
+    "options": [
+      "0",
+      "999",
+      "-1",
+      "K + 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Cluster 0 is a valid first cluster! `-1` is universally reserved for Noise.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q63",
+    "topic": "Noise point",
+    "question": "Wait: Must a Noise point have `|N_eps(z)| == 1` (zero other neighbors)?",
+    "options": [
+      "Yes; having any single neighbor within epsilon immediately makes a point a Border point",
+      "No! Two or even (MinPts - 1) isolated points sitting near each other can still ALL be Noise if none reaches MinPts neighbors",
+      "Yes, unless MinPts = 2",
+      "Yes; DBSCAN merges any pair within epsilon into Cluster 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Small isolated clumps below size MinPts contain zero Core points, so every member of the tiny clump finishes as -1 Noise.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q64",
+    "topic": "Noise point",
+    "question": "In an imbalanced fraud dataset, why must you NOT automatically treat `-1` Noise points as garbage to delete blindly?",
+    "options": [
+      "True minority anomalies (fraud, rare sensor failures, zero-day attacks) lack dense neighbors and intentionally land in `-1`!",
+      "Deleting `-1` rows invalidates all Core indices and flips remaining labels negative",
+      "`-1` points actually represent the largest majority cluster in scikit-learn",
+      "Deleting `-1` turns Border points into Noise during prediction"
+    ],
+    "answerIndex": 0,
+    "explanation": "In anomaly detection, `-1` outliers are often the exact high-value alerts you wanted to isolate.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q65",
+    "topic": "Noise point",
+    "question": "When computing Silhouette Score across DBSCAN results, what mistake skews cluster evaluation badly?",
+    "options": [
+      "Filtering out `-1` before scoring remaining clusters",
+      "Evaluating Euclidean Silhouette on 2D blobs",
+      "Checking how many percentage points landed in `-1`",
+      "Including `-1` points as if `-1` were a cohesive real cluster (since scattered Noise points span across the entire feature space)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Scattered outliers grouped together under `-1` have huge intra-cluster dispersion, misleading Silhouette if not excluded or reported alongside the noise fraction.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q66",
+    "topic": "Noise point",
+    "question": "In DBSCAN, are ALL points assigned label `-1` located close to one another?",
+    "options": [
+      "Yes; DBSCAN enforces that all `-1` points sit within 2 * epsilon",
+      "Yes; `-1` points share a single synthetic centroid",
+      "No! `-1` is just a catch-all flag for unrelated sparse outliers spread anywhere across sparse space",
+      "Yes; `-1` is always Cluster 0 renamed"
+    ],
+    "answerIndex": 2,
+    "explanation": "`-1` is NOT a spatial group — two `-1` outliers may lie on opposite extremes of feature space.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q67",
+    "topic": "Noise point",
+    "question": "Suppose 95% of your dataset receives `-1` after fitting DBSCAN on standardized features. What is the FIRST diagnostic step you should inspect?",
+    "options": [
+      "Switch immediately to MinPts = 1",
+      "Plot the sorted k-distance curve (k = MinPts - 1) to verify whether your chosen epsilon lies far below the curve's cluster plateau",
+      "Replace Euclidean distance with Manhattan and multiply data by 100",
+      "Delete half the columns randomly until noise drops to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Massive noise ratios almost always signal an undersized epsilon relative to the true k-distance distribution.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q68",
+    "topic": "Noise point",
+    "question": "Can a point labeled `-1` early in the outer scan ever turn into a real cluster member before DBSCAN terminates?",
+    "options": [
+      "Yes — if it was actually a Border point sitting within epsilon of an unvisited Core encountered later in the loop!",
+      "Never; once `-1` is written into `labels[i]`, DBSCAN freezes it",
+      "Only if it seeds its own cluster later in the loop",
+      "Only in K-Means, never in DBSCAN"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because the outer scan assigns tentative `-1` to non-Core points before neighboring Cores run BFS, genuine Border points get updated from `-1` to `cid` later.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q69",
+    "topic": "Noise point",
+    "question": "Can a cluster ID (`>= 0`) and a Noise label (`-1`) overlap within the same Core neighborhood? Wait: Can a point WITHIN distance `<= epsilon` of a Core point finish as `-1` Noise?",
+    "options": [
+      "Yes, if its own neighbor count is less than 2",
+      "Yes, whenever it appears before the Core point in row order",
+      "Yes, if `dist == epsilon` exactly",
+      "Impossible! Every point inside a Core point's closed epsilon-ball is either another Core or a Border point of that Core's cluster (never `-1`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Any point inside N_eps(Core) is visited during BFS from that Core and receives a cluster ID `>= 0`.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q70",
+    "topic": "Noise point",
+    "question": "Under fixed dataset coordinates and fixed MinPts = 5, if you HALVE epsilon, what happens to the total number of Noise points?",
+    "options": [
+      "It strictly decreases to zero",
+      "It stays mathematically constant regardless of epsilon",
+      "It increases or stays the same (monotonically non-decreasing)",
+      "It flips sign from negative to positive"
+    ],
+    "answerIndex": 2,
+    "explanation": "Shrinking epsilon shrinks every neighborhood |N_eps(p)|, so fewer points qualify as Core or Border.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q71",
+    "topic": "Cluster formation",
+    "question": "Define 'Direct Density-Reachability' from point q to point p in DBSCAN.",
+    "options": [
+      "Both p and q have distance <= epsilon regardless of Core status",
+      "p is a Core point even if q is a Border point",
+      "p and q sit in the same Voronoi partition",
+      "p lies inside N_eps(q) (`dist(q, p) <= epsilon`) AND q is a Core point (`|N_eps(q)| >= MinPts`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Note directionality: q MUST be Core and reach p within epsilon; p itself can be Core OR Border.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q72",
+    "topic": "Cluster formation",
+    "question": "Why is Direct Density-Reachability ASYMMETRIC in general?",
+    "options": [
+      "Because Euclidean distance `dist(c, b)` differs from `dist(b, c)`",
+      "Because Border points sit strictly outside Core epsilon-balls",
+      "When Core c reaches Border b (`dist(c, b) <= epsilon`), c->b holds, yet b->c FAILS because Border b is not a Core point",
+      "Because cluster IDs increment only in reverse order"
+    ],
+    "answerIndex": 2,
+    "explanation": "Distance is symmetric, while the Core premise applies only to the source point — so reachability from Border back to Core fails.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q73",
+    "topic": "Cluster formation",
+    "question": "Define 'Density-Connected' between two arbitrary points p and q.",
+    "options": [
+      "p and q lie within distance epsilon of each other directly",
+      "There exists a third point o (a Core ancestor) from which BOTH p and q are density-reachable via Core chains",
+      "Both p and q have identical neighbor counts",
+      "p and q are both labeled Noise (-1)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Density-connectivity IS symmetric, enabling two Border points on opposite ends of a Core chain to belong to the same cluster via shared Core chains.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q74",
+    "topic": "Cluster formation",
+    "question": "Wait: Is Density-Connectivity transitive across ALL point types (including Border points)?",
+    "options": [
+      "NO! Two clusters touching at a shared Border point b do NOT chain across b (since b is non-Core). Density-connectivity is transitive across CORE intermediaries only",
+      "Yes; any chain through Border points connects all clusters transitively",
+      "Yes; Border points automatically gain Core status when shared",
+      "No; Density-Connectivity is anti-symmetric and never chains through Cores either"
+    ],
+    "answerIndex": 0,
+    "explanation": "A shared Border point b is density-connected to Core C0 and Core C1, yet C0 and C1 need not be density-connected to each other!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q75",
+    "topic": "Cluster formation",
+    "question": "What are the two formal axioms that define every maximal DBSCAN Cluster C (Ester et al., 1996)?",
+    "options": [
+      "Minimum variance within C and uniform count across clusters",
+      "Convex boundary hull and zero Noise adjacency",
+      "Centroid orthogonality and strictly ascending Core IDs",
+      "Maximality (everything density-reachable from any Core in C is inside C) and Connectivity (every pair in C is density-connected)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Maximality pulls every reachable point into C, while Connectivity ensures all members share a reachable Core ancestry.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q76",
+    "topic": "Cluster formation",
+    "question": "Why does DBSCAN expand a cluster via queue-based graph traversal (BFS/DFS) rather than iteratively recalculating cluster centroids?",
+    "options": [
+      "Graph traversal reduces time complexity to O(1) total",
+      "Centroids cannot be computed in 2D floating-point arithmetic",
+      "Non-convex manifolds have no single representative center; traversal follows local Core neighborhoods wherever the manifold curves",
+      "BFS guarantees equal cluster counts across all outputs"
+    ],
+    "answerIndex": 2,
+    "explanation": "Local epsilon-hops adapt seamlessly to rings, crescents, S-curves, and filaments.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q77",
+    "topic": "Cluster formation",
+    "question": "In an inner BFS loop, suppose queue pops neighbor u which is ALREADY labeled with `cid` (already visited in this same cluster). Should u's neighbors be re-enqueued?",
+    "options": [
+      "Yes, three times to verify triangle density",
+      "No! Re-enqueueing already-expanded Core points causes an infinite cycle; only points transitioning OUT of unvisited (`UNVISITED`) into `cid` should expand if Core",
+      "Yes, unless u is a Border point",
+      "Only if u's index is smaller than the seed index"
+    ],
+    "answerIndex": 1,
+    "explanation": "Skipping already-expanded nodes prevents infinite loops while ensuring tentative `-1` points don't get skipped when claimed as Border (nor re-expanded if non-Core).",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q78",
+    "topic": "Cluster formation",
+    "question": "Look closely at a subtle bug: if unvisited point u is ALSO a Core point, could u have EVER been marked `-1` before its cluster runs?",
+    "options": [
+      "No! Only points with `not is_core[i]` can ever receive temporary `-1` in the outer loop, so any Core point reached during BFS is guaranteed to have `label[u] == UNVISITED`",
+      "Yes; outer loops mark Cores as `-1` first until sorted",
+      "Yes, whenever u sits next to a Border point",
+      "Only when `MinPts` is odd"
+    ],
+    "answerIndex": 0,
+    "explanation": "Checking `was_unvisited = (label[u] == UNVISITED)` cleanly guarantees every Core point expands once and tentative `-1` Borders get rescued cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q79",
+    "topic": "Cluster formation",
+    "question": "Does standard DBSCAN ever SPLIT an already-formed cluster later during the algorithm?",
+    "options": [
+      "Yes; whenever a large cluster exceeds 2 * MinPts points",
+      "Yes; during a final K-Means refinement pass",
+      "Yes, if a Border point refuses two Cores",
+      "Never; clusters grow monotonically during BFS and never split or merge retroactively across separate Core components"
+    ],
+    "answerIndex": 3,
+    "explanation": "Once BFS finishes for a connected Core component, its membership is closed under reachability.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q80",
+    "topic": "Cluster formation",
+    "question": "What happens when the queue inside `expandCluster` finally becomes empty?",
+    "options": [
+      "The algorithm restarts BFS from index 0 with smaller epsilon",
+      "All remaining points in the dataset immediately become `-1`",
+      "The current Cluster ID is complete; `cid` increments (`cid += 1`) and the outer scan resumes searching for the next unvisited Core point",
+      "DBSCAN merges Cluster `cid` with Cluster `cid - 1`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Emptying the BFS queue finishes one connected density component before scanning for the next unvisited Core.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q81",
+    "topic": "Density-based neighborhood",
+    "question": "Under Euclidean (L2) distance in 2D, what geometric shape is the closed neighborhood N_eps(p)?",
+    "options": [
+      "A diamond rotated at 45 degrees",
+      "An axis-aligned square of side length epsilon",
+      "A filled circular disk of radius epsilon centered at p",
+      "An unbounded Voronoi half-plane"
+    ],
+    "answerIndex": 2,
+    "explanation": "In R^2, {q : sqrt((q_x-p_x)^2 + (q_y-p_y)^2) <= eps} is the closed disk of radius epsilon.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q82",
+    "topic": "Density-based neighborhood",
+    "question": "Under Manhattan (L1) distance in 2D, what geometric shape is N_eps(p)?",
+    "options": [
+      "A circle of diameter epsilon",
+      "A diamond rotated 45 degrees with corner distance epsilon along each coordinate axis",
+      "An axis-aligned square spanning [-eps, +eps] in both coordinates independently",
+      "An ellipse aligned along the principal eigenvector"
+    ],
+    "answerIndex": 1,
+    "explanation": "Under |dx| + |dy| <= eps, boundary points trace a 45-degree diamond whose diagonal points sit closer in axis projections than circle boundaries.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q83",
+    "topic": "Density-based neighborhood",
+    "question": "Under Chebyshev (L_infinity) distance in 2D, what geometric shape is N_eps(p)?",
+    "options": [
+      "An axis-aligned square [-eps, +eps] x [-eps, +eps] around p",
+      "A circular disk",
+      "A 45-degree diamond",
+      "A triangle of height epsilon"
+    ],
+    "answerIndex": 0,
+    "explanation": "max(|dx|, |dy|) <= eps bounds each coordinate independently within +/- epsilon, forming an axis-aligned hypercube.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q84",
+    "topic": "Density-based neighborhood",
+    "question": "Compare point q = p + (0.8, 0.8) against p under epsilon = 1.2 for L2 vs. L1 distances.",
+    "options": [
+      "q lies inside L1 and outside L2",
+      "q lies outside BOTH L1 and L2",
+      "q lies strictly inside BOTH L1 and L2",
+      "q lies inside the L2 circle (dist = 1.131 <= 1.2) yet OUTSIDE the L1 diamond (dist = 1.600 > 1.2)"
+    ],
+    "answerIndex": 3,
+    "explanation": "0.8^2 + 0.8^2 = 1.28 -> sqrt(1.28) ~= 1.131 <= 1.2, whereas |0.8| + |0.8| = 1.60 > 1.2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q85",
+    "topic": "Density-based neighborhood",
+    "question": "For normalized unit-length text embeddings (`||u|| = ||v|| = 1`), how is Cosine distance `1 - cos(u, v)` related to Euclidean distance `||u - v||_2`?",
+    "options": [
+      "d_cosine equals d_L2 directly without scaling",
+      "||u - v||_2 = 1 - d_cosine",
+      "||u - v||_2^2 = 2 * (1 - cos(u, v)) = 2 * d_cosine, so epsilon_L2 = sqrt(2 * epsilon_cosine)",
+      "Cosine neighborhoods are independent of L2 angles on the unit sphere"
+    ],
+    "answerIndex": 2,
+    "explanation": "On the unit hypersphere, chord length squared equals 2(1 - dot(u, v)), directly coupling cosine range queries to L2 balls.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q86",
+    "topic": "Density-based neighborhood",
+    "question": "Why does Cosine distance fail if applied blindly when vector magnitudes carry real physical density (e.g., total dollar spend in two clusters)?",
+    "options": [
+      "Cosine distance overflows float64 whenever coordinates exceed 100",
+      "Cosine distance normalizes vector norms away, collapsing (1, 2) and (1000, 2000) to distance 0",
+      "Cosine neighborhoods require MinPts = 1 strictly",
+      "Cosine distance can never detect Core points"
+    ],
+    "answerIndex": 1,
+    "explanation": "Scale invariance ignores radial magnitude differences, merging low-spend and ultra-high-spend vectors along identical rays.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q87",
+    "topic": "Density-based neighborhood",
+    "question": "Which spatial index builds axis-aligned binary partitions supporting O(log n) range queries well in low dimensions (D <= ~15) yet degrades in high dimensions?",
+    "options": [
+      "KD-tree",
+      "Hash Bloom filter",
+      "Skip list over 1D labels",
+      "Singular Value Decomposition table"
+    ],
+    "answerIndex": 0,
+    "explanation": "KD-trees split orthogonal axes cleanly in low D, whereas in high D nearly every hypercube branch overlaps the query ball.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q88",
+    "topic": "Density-based neighborhood",
+    "question": "When passing a custom arbitrary non-metric callable into `BallTree` / `KDTree`, why can `KDTree` reject or fail on custom metrics like Haversine?",
+    "options": [
+      "`KDTree` supports integer labels only",
+      "`BallTree` forbids floating-point inputs",
+      "`KDTree` only works when MinPts < 4",
+      "`KDTree` relies on coordinate axis-aligned bounding boxes, whereas `BallTree` partitions hyperspheres compatible with any true metric (e.g., Haversine)"
+    ],
+    "answerIndex": 3,
+    "explanation": "`BallTree` supports generalized true metrics via triangle-inequality hypersphere bounds.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q89",
+    "topic": "Density-based neighborhood",
+    "question": "For a fixed center p, which neighborhood ordering ALWAYS holds for identical radius epsilon > 0?",
+    "options": [
+      "N_Linf(p, eps) subset of N_L2(p, eps) subset of N_L1(p, eps)",
+      "N_L2(p, eps) subset of N_L1(p, eps) subset of N_Linf(p, eps)",
+      "N_L1(p, eps) subset of N_L2(p, eps) subset of N_Linf(p, eps)",
+      "All three sets are always identical across every diagonal point"
+    ],
+    "answerIndex": 2,
+    "explanation": "Because ||x||_inf <= ||x||_2 <= ||x||_1, smaller norms enclose larger regions for the same numerical epsilon radius.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q90",
+    "topic": "Density-based neighborhood",
+    "question": "Suppose two points sit at (37.7749, -122.4194) and (37.8044, -122.2712). If you cluster GPS latitudes/longitudes with naive 2D Euclidean distance instead of Haversine, what geometric distortion occurs near high latitudes?",
+    "options": [
+      "Latitudes turn negative north of the Equator",
+      "Longitude degree spacing shrinks by cos(latitude), squishing East-West distances artificially compared to North-South distances",
+      "Cosine(latitude) doubles North-South kilometer widths near poles",
+      "Euclidean distance automatically corrects Earth curvature up to 500 km"
+    ],
+    "answerIndex": 1,
+    "explanation": "At 60 deg N, 1 deg longitude is only half as wide in km as 1 deg latitude, warping naive Euclidean epsilon disks into tilted ellipses.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q91",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "What initial sentinel state does DBSCAN assign to all n data points before the outer scan starts?",
+    "options": [
+      "Assigned uniformly to Cluster 0",
+      "Sorted randomly into Border and Core buckets",
+      "Assigned to nearest random seed K",
+      "UNVISITED (distinct from -1 Noise and Cluster IDs >= 0)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Keeping UNVISITED separate from tentative -1 Noise prevents confusion between points never checked yet and non-Core candidates awaiting possible Core rescue.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q92",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "Walk through Phase 1 when the outer loop encounters an UNVISITED point p whose |N_eps(p)| < MinPts.",
+    "options": [
+      "Immediately throw p out of the dataset forever",
+      "Seed a brand-new Cluster ID at p and halt BFS",
+      "Mark p tentatively as Noise (-1) and advance to the next index in the outer loop",
+      "Expand BFS from p's neighbors until a Core appears"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tentative -1 leaves the door open: if a later Core reaches p via BFS, p upgrades from -1 to that Core's Cluster ID.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q93",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "Inside `expandCluster`, why MUST `was_unvisited = (labels[u] == UNVISITED)` be saved BEFORE overwriting `labels[u] = cid`?",
+    "options": [
+      "Because otherwise `cid` increments inside the BFS loop",
+      "So we enqueue u's neighborhood ONLY on its first transition out of UNVISITED — preventing infinite loops while still rescuing tentative -1 Borders",
+      "Because Core points can arrive with tentative label -1",
+      "So Border points can overwrite adjacent Cores"
+    ],
+    "answerIndex": 1,
+    "explanation": "Once `labels[u]` flips to `cid`, checking `was_unvisited` afterwards would always read False if not stored first!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q94",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "Using the NumPy FIFO index-cursor pattern `q = list(adj[p]); h = 0; while h < len(q): u = q[h]; h += 1`, why is advancing `h` better than `q.pop(0)`?",
+    "options": [
+      "`q.pop(0)` shifts every Python list element in O(m) per pop (O(m^2) overall), whereas index cursor `h += 1` runs in O(1)",
+      "`q.pop(0)` crashes on integer arrays",
+      "`h += 1` automatically sorts cluster indices",
+      "`q.pop(0)` visits Noise points before Core points"
+    ],
+    "answerIndex": 0,
+    "explanation": "Using `collections.deque.popleft()` or an integer read cursor avoids quadratic array shifting inside dense clusters.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q95",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "If point p has ALREADY received a valid cluster ID (>= 0) during an earlier Core's expansion, what does the outer loop do when reaching index p?",
+    "options": [
+      "Re-runs BFS from p to double-check Core degree",
+      "Increments `cid` and reassigns p to a higher cluster",
+      "Demotes p to Border",
+      "Skips p immediately (`continue`) because p already belongs to a completed cluster"
+    ],
+    "answerIndex": 3,
+    "explanation": "Already-clustered nodes have already been expanded (if Core) or claimed (if Border), so the outer loop skips them in O(1).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q96",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "What bug occurs if an engineer initializes ALL labels to `-1` and skips anything with `labels[u] != -1` in BFS?",
+    "options": [
+      "Nothing fails; -1 and UNVISITED are completely redundant",
+      "All clusters collapse into Cluster -2",
+      "Tentative Noise points visited earlier look indistinguishable from unvisited points, OR if marked permanent they never get re-expanded/rescued cleanly depending on exact check order",
+      "Euclidean distances invert signs"
+    ],
+    "answerIndex": 2,
+    "explanation": "Separating UNVISITED (-2) from NOISE (-1) makes state transitions completely explicit and bug-free.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q97",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "What bug happens if BFS forgets to check `is_core[u]` before appending `adj[u]` to the queue?",
+    "options": [
+      "Noise points disappear completely only if `is_core` is checked",
+      "Border points expand outward across non-Core neighbors, violating DBSCAN's Core-propagation axiom and letting fringe chains merge clusters",
+      "The algorithm fails to assign any Cluster 0",
+      "Queue traversal runs backward from end to start"
+    ],
+    "answerIndex": 1,
+    "explanation": "Only Core points (`is_core[u] == True`) are allowed to append `adj[u]` onto the expansion queue.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q98",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "During BFS for Cluster 0, how can a single cluster grow far wider than diameter `2 * epsilon`?",
+    "options": [
+      "Each newly discovered Core u pushes N_eps(u) into the queue, stepping chain-by-chain across thousands of overlapping epsilon-balls",
+      "DBSCAN doubles epsilon after every 10 queue iterations",
+      "Border points bounce points outward across sparse valleys",
+      "K-Means merges nearby clusters post-convergence"
+    ],
+    "answerIndex": 0,
+    "explanation": "Core chaining creates macroscopic elongated manifolds out of strictly local radius-epsilon neighborhoods.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q99",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "What is the total number of outer-loop cluster expansions (`cid` increments) executed over an entire DBSCAN run?",
+    "options": [
+      "Equal to total dataset size n",
+      "Equal to number of Core points",
+      "Equal to total Noise points minus 1",
+      "Exact number of distinct discovered clusters K (zero wasted expansions on Border or Noise points)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Each BFS call exhaustively expands one connected Core component and assigns all reachable Cores inside it before `cid` advances.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q100",
+    "topic": "DBSCAN algorithm workflow",
+    "question": "If ALL points in a dataset receive `-1` during the workflow, what was true at every step of the outer loop?",
+    "options": [
+      "`expandCluster` ran n times and reset all labels to -1 at the end",
+      "The first point was Core, then pruned as noise",
+      "Not a single point in the dataset passed `|N_eps(p)| >= MinPts`, so `expandCluster` never executed once",
+      "BFS overflowed the queue limit"
+    ],
+    "answerIndex": 2,
+    "explanation": "Every cluster ID >= 0 requires at least one Core point to trigger expansion.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q101",
+    "topic": "DBSCAN vs K-Means",
+    "question": "Which algorithm requires the user to specify the number of clusters K upfront, and which discovers K automatically?",
+    "options": [
+      "DBSCAN requires K upfront; K-Means discovers K automatically",
+      "K-Means requires K upfront; DBSCAN discovers cluster count automatically from (epsilon, MinPts)",
+      "Both algorithms require K upfront",
+      "Neither algorithm takes any hyperparameters"
+    ],
+    "answerIndex": 1,
+    "explanation": "K-Means partitions data into K centroids specified before training; DBSCAN infers K from connected high-density components.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q102",
+    "topic": "DBSCAN vs K-Means",
+    "question": "How do K-Means and DBSCAN behave differently toward extreme outliers?",
+    "options": [
+      "K-Means assigns every outlier to some centroid (pulling that centroid toward the outlier), whereas DBSCAN isolates sparse outliers as `-1` Noise",
+      "DBSCAN averages outliers into cluster centroids; K-Means outputs `-1`",
+      "Both discard extreme outliers automatically",
+      "K-Means assigns `-2` to any point beyond 2 standard deviations"
+    ],
+    "answerIndex": 0,
+    "explanation": "Least-squares centroids shift linearly under extreme outliers; DBSCAN excludes isolated points without altering clusters.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q103",
+    "topic": "DBSCAN vs K-Means",
+    "question": "Compare runtime and memory scaling on `n = 5,000,000` points in `D = 200` dimensions.",
+    "options": [
+      "DBSCAN scales as O(log n) in D = 200 while K-Means hits O(n^2)",
+      "Both algorithms run in identical O(n) memory regardless of dimension",
+      "K-Means cannot run above D = 50",
+      "MiniBatchKMeans runs effortlessly in O(n * K * D) with tiny memory, whereas DBSCAN slows toward O(n^2) in D = 200 and hits distance concentration"
+    ],
+    "answerIndex": 3,
+    "explanation": "In high D, spatial trees lose pruning effectiveness and Euclidean distances equalize, making MiniBatchKMeans far more scalable on huge high-D tables.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q104",
+    "topic": "DBSCAN vs K-Means",
+    "question": "Suppose a dataset consists of 3 well-separated spherical Gaussian clouds of DIFFERENT densities (a super-tight core cloud, medium cloud, and broad diffuse cloud). Which algorithm is safer out of the box if K = 3 is known?",
+    "options": [
+      "Standard DBSCAN with tiny epsilon",
+      "Standard DBSCAN with MinPts = 1",
+      "K-Means (or GMM/HDBSCAN), because a single fixed DBSCAN epsilon either splits the diffuse cloud into Noise or merges the tight cloud with stray points",
+      "Neither; K-Means cannot fit spherical blobs of different densities"
+    ],
+    "answerIndex": 2,
+    "explanation": "K-Means separates distinct spherical centers regardless of internal spread variance, whereas single-epsilon DBSCAN struggles with cross-cluster density contrast.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q105",
+    "topic": "DBSCAN vs K-Means",
+    "question": "Why does K-Means fail completely on concentric rings centered at the origin `(0, 0)`?",
+    "options": [
+      "K-Means cannot accept negative feature coordinates",
+      "Both rings share nearly the same centroid `(0, 0)`, so any Voronoi linear cut through the center slices BOTH rings in half",
+      "Concentric rings always have identical density and infinite variance",
+      "K-Means treats inner-ring points as `-1` outliers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Euclidean distance to centroids ignores radial band structure and splits concentric circles pie-wedge style.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q106",
+    "topic": "DBSCAN vs K-Means",
+    "question": "Compare training determinism vs. order invariance between K-Means and DBSCAN.",
+    "options": [
+      "K-Means depends on random centroid initialization (local minima) unless seeded, whereas DBSCAN Core components are 100% deterministic and initialization-free",
+      "DBSCAN depends heavily on random initial seeds while K-Means is globally convex",
+      "Both algorithms always guarantee global SSE optimality",
+      "K-Means never varies across random restarts"
+    ],
+    "answerIndex": 0,
+    "explanation": "DBSCAN needs zero random initialization; K-Means relies on k-means++ restarts to avoid poor local minima.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q107",
+    "topic": "DBSCAN vs K-Means",
+    "question": "Which model provides trivial constant-time O(K * D) `.predict(X_new)` out of the box for streaming telemetry?",
+    "options": [
+      "DBSCAN (`predict_density()` in O(1))",
+      "Agglomerative Hierarchical Clustering",
+      "MeanShift only without distance computation",
+      "K-Means (`argmin ||x_new - mu_k||`), whereas DBSCAN requires nearest-Core search or HDBSCAN `approximate_predict`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Voronoi partition assignment only checks distances to K fixed centroids.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q108",
+    "topic": "DBSCAN vs K-Means",
+    "question": "Wait: Does K-Means ALWAYS produce clusters of equal sample counts?",
+    "options": [
+      "Yes; K-Means hard-enforces `n / K` samples per cluster",
+      "Yes, whenever Euclidean metric is used",
+      "No — Voronoi cells share equal spatial partition rules (convex half-spaces), NOT equal counts, though huge density imbalances can skew larger centroids toward dense regions",
+      "Only when `n_init = 1`"
+    ],
+    "answerIndex": 2,
+    "explanation": "K-Means optimizes within-cluster sum of squares (WCSS), producing geometric Voronoi regions rather than strict count-balanced buckets.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q109",
+    "topic": "DBSCAN vs K-Means",
+    "question": "When comparing cluster outputs visually on crescent moons + 10% uniform noise, what Adjusted Rand Index (ARI) pattern do you expect?",
+    "options": [
+      "K-Means achieves ARI = 1.0 and DBSCAN gets ARI = 0.0",
+      "DBSCAN approaches ARI ~= 1.0 on the moons (ignoring `-1` or separating it), while K-Means yields low ARI near 0.25-0.50 due to bisecting the crescents",
+      "Both achieve identical ARI = 1.0",
+      "ARI cannot exceed 0.50 when noise exists"
+    ],
+    "answerIndex": 1,
+    "explanation": "DBSCAN tracks curved high-density crescents accurately; K-Means slices cleanly across their straight Voronoi bisector.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q110",
+    "topic": "DBSCAN vs K-Means",
+    "question": "If you want non-convex clusters WITHOUT noise rejection AND want fast inference without keeping all training Core samples, what hybrid pattern sometimes bridges K-Means and DBSCAN?",
+    "options": [
+      "Run mini-batch K-Means into many micro-clusters (e.g., K = 100), then apply DBSCAN over the 100 micro-centroids (or cluster DB cores then train a fast classifier)",
+      "Run DBSCAN with MinPts = n",
+      "Average all clusters into K = 1",
+      "Disable scaling on K-Means features"
+    ],
+    "answerIndex": 0,
+    "explanation": "Compressing large data into representative micro-clusters or distilling labels into a fast supervised classifier speeds up downstream inference.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q111",
+    "topic": "Advantages and limitations",
+    "question": "Which combination lists three genuine strengths of DBSCAN?",
+    "options": [
+      "No need to pre-specify K, arbitrary non-convex shape recovery, and built-in robustness to noise (`-1`)",
+      "Guaranteed constant O(1) prediction, immunity to 1,000 dimensions, and native handling of varying densities",
+      "Always beats HDBSCAN on sparse clouds, scale invariance without normalization, and convex Voronoi partitions",
+      "Zero hyperparameters needed and deterministic Border ties under all permutations"
+    ],
+    "answerIndex": 0,
+    "explanation": "DBSCAN shines precisely on unknown K, arbitrary shapes, and outlier isolation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q112",
+    "topic": "Advantages and limitations",
+    "question": "Which weakness is the #1 classical failure mode of standard DBSCAN when clusters sit inside the SAME dataset at widely differing densities?",
+    "options": [
+      "DBSCAN cannot label two clusters with integer IDs 0 and 1",
+      "DBSCAN refuses to run when datasets contain more than 100 rows",
+      "DBSCAN always treats spherical clusters as Noise",
+      "A single global (epsilon, MinPts) pair cannot simultaneously resolve tight dense islands and diffuse sparse clouds"
+    ],
+    "answerIndex": 3,
+    "explanation": "Constant radius epsilon fixes one density cutoff across the entire space.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q113",
+    "topic": "Advantages and limitations",
+    "question": "Explain why DBSCAN's runtime degrades from O(n log n) toward O(n^2) once feature dimensionality reaches D = 100+.",
+    "options": [
+      "Python loops reject dimensions above 64 automatically",
+      "High-dimensional matrices force MinPts to grow exponentially",
+      "Spatial trees (KD-Tree / Ball-Tree) must inspect almost every tree branch because distances concentrate in high dimensions, reverting to brute-force scan speed",
+      "Euclidean distance becomes complex-valued above 50 features"
+    ],
+    "answerIndex": 2,
+    "explanation": "Range-query pruning breaks down under the curse of dimensionality.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q114",
+    "topic": "Advantages and limitations",
+    "question": "Why is standard DBSCAN sensitive to row permutation on rare edge cases, and which subset of points is affected?",
+    "options": [
+      "Core points randomly flip into Noise whenever rows shuffle",
+      "Only Border points sitting within epsilon of two separated clusters can switch cluster IDs depending on scan order; Core points and Noise never change",
+      "The total cluster count K changes wildly under every permutation",
+      "Only Noise points switch into Core points when shuffled"
+    ],
+    "answerIndex": 1,
+    "explanation": "Shared Border tie-breaking is the sole non-deterministic artifact of scan order in classical DBSCAN.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q115",
+    "topic": "Advantages and limitations",
+    "question": "Wait: How does HDBSCAN overcome DBSCAN's variable-density weakness?",
+    "options": [
+      "By defining mutual reachability distance (adaptive local core distance scaling) and extracting clusters with maximal persistence across the density hierarchy",
+      "By pre-fixing epsilon = 0.5 after running PCA down to 1D",
+      "By switching from Euclidean distance to K-Means Voronoi cuts",
+      "By forcing every cluster to contain equal point counts"
+    ],
+    "answerIndex": 0,
+    "explanation": "HDBSCAN effectively replaces global epsilon cutting with excess-of-mass stability across hierarchical density levels.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q116",
+    "topic": "Advantages and limitations",
+    "question": "How does OPTICS overcome DBSCAN's sensitivity to global epsilon while staying in a single run?",
+    "options": [
+      "OPTICS deletes all Border points permanently before ordering",
+      "OPTICS converts every point to binary indicators",
+      "OPTICS locks K = 2 regardless of dataset density",
+      "OPTICS produces an augmented ordering (reachability plot) capturing cluster structure across ALL epsilon thresholds simultaneously below an upper bound `max_eps`"
+    ],
+    "answerIndex": 3,
+    "explanation": "OPTICS reachability valleys reveal multi-density nested clusters that a single flat epsilon cut misses.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q117",
+    "topic": "Advantages and limitations",
+    "question": "Suppose a multi-modal clustering pipeline mixes binary flags, 50-category one-hot columns, and skewed dollar metrics without dimensionality reduction or scaling. What happens to DBSCAN?",
+    "options": [
+      "One-hot vectors automatically improve KD-tree pruning",
+      "DBSCAN switches internally to chi-squared decision trees",
+      "Mixed one-hot sparsity + high dimension + unscaled dollar magnitudes destroy Euclidean density contrast, collapsing everything to Noise or one giant blob",
+      "Euclidean balls equalize all feature scales automatically"
+    ],
+    "answerIndex": 2,
+    "explanation": "High-D mixed sparse/skewed inputs require proper preprocessing (e.g., UMAP/Gower/scaling) before running Euclidean DBSCAN.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q118",
+    "topic": "Advantages and limitations",
+    "question": "True or False: 'DBSCAN guarantees optimal clustering without touching ANY hyperparameters.'",
+    "options": [
+      "True; default parameters eps=0.5, min_samples=5 work universally on raw unscaled tables",
+      "False; DBSCAN removes K yet remains VERY sensitive to (epsilon, MinPts), distance metric, and feature scaling",
+      "True; only MinPts matters because epsilon tunes itself",
+      "False; DBSCAN requires specifying K plus 3 hyperparameters"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tuning epsilon (via k-distance plots), MinPts, and scaling carefully is mandatory.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q119",
+    "topic": "Advantages and limitations",
+    "question": "When does 'single-link bridge chaining' hurt DBSCAN even when densities are well-tuned?",
+    "options": [
+      "When a thin filament of accidental noise points bridges within epsilon across the valley between two distinct clusters, merging both clusters into one",
+      "When two spherical clusters lie 50 * epsilon apart",
+      "When all points in a cluster share identical coordinates",
+      "When MinPts = n"
+    ],
+    "answerIndex": 0,
+    "explanation": "Even 2-3 lucky noisy stepping-stone points exceeding MinPts can chain separate islands into a single component.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q120",
+    "topic": "Advantages and limitations",
+    "question": "In summary, when should an ML engineer prefer HDBSCAN over vanilla DBSCAN?",
+    "options": [
+      "Only when clustering 1D sorted integers",
+      "Only when every cluster is guaranteed to have identical spacing and size",
+      "When no Noise label `-1` is permitted at all",
+      "When clusters exhibit strongly varying local densities or epsilon tuning feels brittle across production batches"
+    ],
+    "answerIndex": 3,
+    "explanation": "HDBSCAN eliminates delicate epsilon sensitivity across multi-density spatial data.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q121",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "Suppose 1D points sit at A=1.0, B=2.0, C=2.8, D=6.0 with epsilon = 1.1 and MinPts = 2. Which points are Core, Border, or Noise?",
+    "options": [
+      "Only B is Core; A and C are Border; D is Noise",
+      "All 4 points are Core",
+      "A and B are Core; C and D are Noise",
+      "A, B, and C are ALL Core points (each has >= 2 neighbors within 1.1); D is Noise (-1) with only itself in N_eps(D)"
+    ],
+    "answerIndex": 3,
+    "explanation": "|N(A)|={A,B}=2>=2 (Core), |N(B)|={A,B,C}=3>=2 (Core), |N(C)|={B,C}=2>=2 (Core), |N(D)|={D}=1<2 (Noise).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q122",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "Re-evaluate the SAME 1D coordinates A=1.0, B=2.0, C=2.8, D=6.0 with epsilon = 1.1, now raising MinPts = 3. Classify A, B, C, and D.",
+    "options": [
+      "A, B, and C all remain Core",
+      "B is Core while A, C, and D all become Noise",
+      "B is Core (3); A and C are Border (size 2 each, touching Core B within 1.1); D is Noise (1)",
+      "Only C is Border while A and D are Noise"
+    ],
+    "answerIndex": 2,
+    "explanation": "Now only B meets |N(B)|={A,B,C}=3>=3; A and C drop to count 2 yet touch Core B within 1.0 and 0.8 <= 1.1 -> Border!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q123",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "Given Euclidean points P0=(0,0), P1=(1,0), P2=(0,1), P3=(1,1), P4=(2.2, 0), P5=(5, 5), with epsilon = 1.5 and MinPts = 4: what is `|N_eps(P0)|` (dist(P0,P3)=sqrt(2)~=1.414)?",
+    "options": [
+      "3 ({P0, P1, P2}) -> P0 is a Border point",
+      "4 ({P0, P1, P2, P3}) -> P0 is a Core point!",
+      "5 ({P0, P1, P2, P3, P4})",
+      "1 ({P0}) -> P0 is Noise"
+    ],
+    "answerIndex": 1,
+    "explanation": "Distances from P0: P0=0, P1=1.0, P2=1.0, P3=1.414<=1.5, P4=2.2>1.5, P5=7.07 -> 4 points -> Core!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q124",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "Continuing that same 2D setup (P0=(0,0), P1=(1,0), P2=(0,1), P3=(1,1), P4=(2.2, 0), P5=(5,5), eps=1.5, MinPts=4), classify P4 = (2.2, 0).",
+    "options": [
+      "Border point — |N_eps(P4)| = {P1, P4} = 2 < 4, and P1 is a Core point (within dist 1.2 <= 1.5)",
+      "Noise point (-1)",
+      "Core point (4)",
+      "Unvisited sentinel (-2)"
+    ],
+    "answerIndex": 0,
+    "explanation": "d(P1, P4)=1.2<=1.5 while d(P3,P4)=sqrt(1.44+1)=1.562>1.5, so P4 has 2 neighbors including Core P1 -> Border!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q125",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "In a neighbor-list exam question, suppose N_eps(X) = {X, Y, Z} and MinPts = 4. Can you conclude X is Noise WITHOUT checking Y and Z's own neighbor lists?",
+    "options": [
+      "Yes! Any point with |N_eps| < MinPts is instantly guaranteed to be Noise",
+      "Yes, whenever X has fewer than 3 neighbors",
+      "No, only because X automatically becomes Core on the second pass",
+      "No! You must still check whether Y or Z is a Core point (`|N_eps(Y)| >= 4` or `|N_eps(Z)| >= 4`); if either is Core, X is Border, otherwise Noise"
+    ],
+    "answerIndex": 3,
+    "explanation": "You can rule out Core immediately (`3 < 4`), but distinguishing Border vs. Noise ALWAYS requires checking neighbor Core statuses.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q126",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "Point X sits at exact distance `dist(X, C) = 1.500` from Core C, with `epsilon = 1.500` and `|N_eps(X)| = 1`? Wait: if `dist(X, C) = 1.500 <= 1.500`, what is minimum `|N_eps(X)|`?",
+    "options": [
+      "|N_eps(X)| = 1 so X is Noise",
+      "X lies on the open boundary so it is excluded",
+      "|N_eps(X)| >= 2 (at least {X, C}), so X is a Border point (provided MinPts >= 3), NEVER Noise",
+      "X becomes a Core point automatically"
+    ],
+    "answerIndex": 2,
+    "explanation": "Symmetry of metric distance guarantees if C is in N_eps(X), X is in N_eps(C) too (and vice versa), so count >= 2 and Core C makes X Border.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q127",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "Verify a sanity check on an n x n boolean reachability matrix `A = (D <= epsilon)`: what must be true along the diagonal `A[i, i]` and off-diagonal `A[i, j] == A[j, i]`?",
+    "options": [
+      "`A[i, i]` must be False so self does not count",
+      "`A[i, i]` is ALWAYS True (self-inclusion) and `A` is symmetric (`A == A.T`) for any true distance metric",
+      "`A[i, j]` is asymmetric between Core and Border",
+      "Row sums of `A` always equal MinPts"
+    ],
+    "answerIndex": 1,
+    "explanation": "Because `dist(p, p) = 0 <= eps` and `dist(p, q) = dist(q, p)`, `A` has ones on its diagonal and is symmetric.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q128",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "If you sum row `i` of boolean matrix `A = (D <= epsilon)`, what quantity does `A[i].sum()` give you?",
+    "options": [
+      "Exact neighborhood count |N_eps(p_i)| ready to compare directly against `>= MinPts`",
+      "Exact cluster ID of point p_i",
+      "Average distance from p_i to cluster centers",
+      "Total number of Noise points in the dataset"
+    ],
+    "answerIndex": 0,
+    "explanation": "Row sums of `D <= eps` vectorize Step 1 (Core detection) in one line: `core = (D <= eps).sum(axis=1) >= MinPts`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q129",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "Given symmetric 5-point distance matrix where P0-P1=0.6, P1-P2=0.7, P0-P2=1.2, P2-P3=0.8, P3-P4=0.7 (all other pairs > 1.0), and parameters eps=0.85, MinPts=3, which points are Core?",
+    "options": [
+      "Only P2 is Core",
+      "Only P1 and P3 are Core; P2 is Noise",
+      "P0, P1, P2, P3, P4 are ALL Noise",
+      "P1 ({P0,P1,P2} = 3) and P2 ({P1,P2,P3} = 3)! Wait: check P0={P0,P1} (2), P3={P2,P3,P4} (3)! So P1, P2, P3 are ALL Core; P0 and P4 are Border"
+    ],
+    "answerIndex": 3,
+    "explanation": "Checking every distance <= 0.85: P0 sees {0,1}(2), P1 sees {0,1,2}(3->Core), P2 sees {1,2,3}(3->Core), P3 sees {2,3,4}(3->Core), P4 sees {3,4}(2->Border via Core P3).",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q130",
+    "topic": "Worked Example 1: Identifying core, border and noise points",
+    "question": "In step-by-step worked examples, why do we classify ALL Core/Border/Noise flags FIRST (from `D <= eps`) before tracing cluster IDs?",
+    "options": [
+      "Because DBSCAN requires deleting Noise rows before Step 2",
+      "Because Border counts change after each Cluster ID finishes",
+      "Because every point's Core status is globally fixed by (epsilon, MinPts) before scan order ever begins, separating unambiguous ground-truth Core components from BFS trace steps",
+      "Because MinPts updates after finding Cluster 0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Precomputing `|N_eps(i)| >= MinPts` makes tracing BFS expansion transparent and error-free on paper exams.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q131",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "Suppose Cluster 0 starts from index 0 (Core P0) and reaches Core P1 and Border P2, leaving P3 unvisited. Does Cluster 0 stop after expanding P1's neighbors if P1 sees nothing new?",
+    "options": [
+      "Yes — the queue becomes empty, finishing Cluster 0, and the outer loop continues to i = 3",
+      "No — Cluster 0 automatically jumps across any gap to claim P3",
+      "Yes, and the algorithm exits immediately without checking P3",
+      "No — P2 pushes its neighbors to look for P3"
+    ],
+    "answerIndex": 0,
+    "explanation": "Once every neighbor of every Core in Cluster 0 has been checked, BFS terminates cleanly and increments `cid`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q132",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "Given points A(0,0), B(1,0), C(1,1), D(2,0) (with Cluster A-D spacing <= 1.5), N(4,4) (isolated), and E(8,0), F(9,0), G(8,1) (separated by > 6 from A-D), using eps = 1.6 and MinPts = 3, how many clusters + noise appear?",
+    "options": [
+      "1 Cluster spanning all 8 points",
+      "3 Clusters with zero Noise",
+      "Cluster 0 = {A,B,C}, Border = {N}, Cluster 1 = {E,F,G}",
+      "2 Clusters: Cluster 0 = {A,B,C,D}, Cluster 1 = {E,F,G}, plus 1 Noise point {N} (-1)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Both local islands satisfy |N| >= 3 internally, sitting well over eps = 1.6 apart, while N is completely isolated.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q133",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "In a cluster trace where point X (index 0) is a Border point of Core Y (index 3), trace `labels[0]` at step i=0 vs. after step i=3 completes.",
+    "options": [
+      "At i=0: `labels[0]` becomes `0`; at i=3: Y merges into `-1`",
+      "At i=0: `labels[0]` locks permanently at `-1`",
+      "At i=0: `labels[0]` turns `-1` (tentative Noise); during i=3 BFS from Core Y: `labels[0]` updates from `-1` to `0` (Cluster 0)",
+      "At i=0: X seeds Cluster 0 before Y runs"
+    ],
+    "answerIndex": 2,
+    "explanation": "Seeing tentative `-1` get overwritten to `0` during a Core's BFS pass is the classic worked-example trace milestone.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q134",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "Wait: What if Core B appears at index 1 BEFORE Core A at index 2 (inside the same connected cluster), vs. Core A appearing first? Does membership change?",
+    "options": [
+      "Yes; starting BFS from B drops all points adjacent only to A",
+      "No! Both Cores yield the exact same cluster set (possibly just different Cluster ID numbering if an unrelated cluster appeared between them in another permutation)",
+      "Yes; the cluster splits into two halves when B goes first",
+      "Yes, because BFS visits neighbors in opposite numerical sign"
+    ],
+    "answerIndex": 1,
+    "explanation": "Undirected Core reachability guarantees identical connected sets regardless of which Core initiates the traversal.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q135",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "After running full DBSCAN on an 8-point dataset, you verify `labels`. Which value MUST NOT appear anywhere inside the returned array `labels`?",
+    "options": [
+      "The internal UNVISITED sentinel (e.g., `-2`)",
+      "`0`",
+      "`-1`",
+      "`1`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Every single point must end up in `-1` (Noise) or some Cluster ID `>= 0`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q136",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "Suppose two clusters Cluster 0 (Core C0 at x=0.0) and Cluster 1 (Core C1 at x=1.8) lie further apart than eps=1.0 (`1.8 > 1.0`), yet Border point B sits at x=0.9 (dist 0.9 to BOTH!). If the input puts C1 BEFORE C0, which cluster claims B?",
+    "options": [
+      "C0 steals B away from C1 at the end of the scan",
+      "B merges C0 and C1 into one combined Cluster 0",
+      "B becomes `-1` because of the tie",
+      "Cluster 0 (seeded by C1 since C1 appeared first!) claims B, leaving C0 in Cluster 1 without B"
+    ],
+    "answerIndex": 3,
+    "explanation": "B only moves into `cid` when `labels[B]` is still UNVISITED or -1; once assigned to the first Core cluster's ID, the second Core skips rewriting `labels[B]`!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q137",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "Why is checking `was_unvisited` strictly inside `if labels[u] in (UNVISITED, NOISE)` critical during a cluster trace?",
+    "options": [
+      "Because Core points can be marked `-1` before BFS runs",
+      "Because otherwise `cid` decreases instead of increasing",
+      "If `u` was already `-1`, we DO assign `labels[u] = cid`, yet do NOT expand `u` (and even if `was_unvisited` were checked, non-Cores never expand anyway)",
+      "Because queue length doubles on every step"
+    ],
+    "answerIndex": 2,
+    "explanation": "Clean guarding prevents both dropped Borders and redundant queue entries.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q138",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "Check BFS correctness on a ring of 6 Core points C0..C5 spaced 0.9 apart around circumference, eps=1.0, MinPts=3. If C0 seeds Cluster 0, how many steps until ALL 6 join?",
+    "options": [
+      "Only C0, C1, and C5 join; C3 becomes Cluster 1",
+      "All 6 join inside Cluster 0 in a single BFS pass because C0->C1->C2->...->C5->C0 forms one connected Core cycle",
+      "Two separate clusters split across opposite halves of the ring",
+      "An infinite loop hangs DBSCAN on cycles"
+    ],
+    "answerIndex": 1,
+    "explanation": "`if labels[u] in (UNVISITED, NOISE)` immediately skips already-labeled Core C0 when closing the ring from C5, preventing infinite cycles!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q139",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "In an exam table trace, why is maintaining explicit columns `[Step, Popped u, Action / labels[u], Queue Snapshot]` foolproof?",
+    "options": [
+      "It catches subtle errors like expanding Border nodes, overwriting already-assigned shared Borders, or failing to rescue tentative `-1` points",
+      "It turns O(n^2) distance computation into O(1)",
+      "It proves clusters are always convex",
+      "It skips computing Euclidean distances"
+    ],
+    "answerIndex": 0,
+    "explanation": "Explicit queue + label tracking leaves zero ambiguity on dry runs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q140",
+    "topic": "Worked Example 2: Simple DBSCAN clustering",
+    "question": "After finishing a DBSCAN worked trace, how can you cross-check every `-1` point rapidly?",
+    "options": [
+      "Check that its Euclidean distance to `(0,0)` exceeds 10",
+      "Check that its index is greater than half the dataset",
+      "Verify that it touches at least two separate clusters",
+      "Verify that none of its neighbors within epsilon has a Core mark (otherwise it MUST have been claimed by that Core's cluster!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Any point sitting within epsilon of a Core can never remain `-1`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q141",
+    "topic": "Practice Problems",
+    "question": "Practice Drill: A dataset has 5 points on 1D line [0, 0.5, 1.0, 4.0, 4.4] with eps=0.6, MinPts=2. How many clusters + noise appear?",
+    "options": [
+      "1 Cluster spanning all 5 points",
+      "2 Clusters ({0, 0.5, 1.0} and {4.0, 4.4}) and 0 Noise points",
+      "2 Clusters + 1 Noise point at 4.4",
+      "0 Clusters; all 5 become Noise"
+    ],
+    "answerIndex": 1,
+    "explanation": "First trio has spacings 0.5 <= 0.6; pair {4.0, 4.4} has spacing 0.4 <= 0.6 and MinPts=2 turns both into Cores!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q142",
+    "topic": "Practice Problems",
+    "question": "Practice Drill: Take the same points [0, 0.5, 1.0, 4.0, 4.4] with eps=0.6, now setting MinPts=3. What happens to {4.0, 4.4}?",
+    "options": [
+      "Cluster 0 = {0, 0.5, 1.0} (with Core 0.5 and Borders 0, 1.0), while BOTH 4.0 and 4.4 turn into Noise (-1)!",
+      "{4.0, 4.4} remains Cluster 1 with two Border points",
+      "Only 4.4 turns into Noise; 4.0 stays Border",
+      "Both clusters merge into Cluster 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "The isolated pair {4.0, 4.4} only has cardinality 2 < 3, containing zero Cores!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q143",
+    "topic": "Practice Problems",
+    "question": "Debug Bug Trap: Your teammate clusters `(lat_deg, lon_deg)` with `DBSCAN(eps=0.05, metric='haversine')` and gets 1 giant cluster covering half a continent! What happened?",
+    "options": [
+      "MinPts=5 is too small for GPS data; it must exceed 1,000",
+      "Haversine expects height altitude in meters as a 3rd column",
+      "Earth radius in radians equals 1.0",
+      "They passed degrees instead of radians AND `eps=0.05 rad` equals `0.05 * 6371 ~= 318 km`! Converting coords with `np.radians` and `eps = km / 6371.0088` fixes it"
+    ],
+    "answerIndex": 3,
+    "explanation": "1 radian equals ~6,371 km, so unscaled epsilon or un-converted degree vectors produce absurdly huge distances.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q144",
+    "topic": "Practice Problems",
+    "question": "Debug Bug Trap: A teammate computes pairwise cosine similarity matrix `S` (`S[i,i]=1.0`) and runs `DBSCAN(eps=0.2, metric='precomputed').fit(S)`. Why did identical points (`S=1.0`) become Noise?",
+    "options": [
+      "Cosine distance must always be negative",
+      "`DBSCAN` ignores the diagonal when `metric='precomputed'`",
+      "`metric='precomputed'` expects DISTANCE (`1 - S`, where identical=0.0), NOT similarity! Passing `S=1.0 > eps=0.2` made identical items look far apart",
+      "Precomputed matrices must be rectangular (n x d)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Convert similarity `S` to clipped non-negative distance `np.clip(1.0 - S, 0.0, None)` before `metric='precomputed'`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q145",
+    "topic": "Practice Problems",
+    "question": "Practice Drill: Two points sit at (0,0) and (0.6, 0.8). Which distance metrics place them inside an epsilon = 1.1 neighborhood? (Hint: L2 = 1.0, L1 = 1.4)",
+    "options": [
+      "Manhattan includes them while Euclidean excludes them",
+      "Euclidean (L2 = 1.0 <= 1.1) and Chebyshev (Linf = 0.8 <= 1.1) include each other, while Manhattan (L1 = 1.4 > 1.1) excludes them!",
+      "All three metrics include them",
+      "None of the three metrics includes them"
+    ],
+    "answerIndex": 1,
+    "explanation": "6-8-10 Pythagorean triple gives L2 = 1.0 <= 1.1, Linf = max(0.6, 0.8) = 0.8 <= 1.1, while L1 = 0.6 + 0.8 = 1.4 > 1.1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q146",
+    "topic": "Practice Problems",
+    "question": "Design Drill: You have 4 million e-commerce transactions in 150 features with mixed categoricals/continuous metrics and need real-time outlier clustering. Should you run vanilla `sklearn.cluster.DBSCAN` directly on the 4M x 150 matrix?",
+    "options": [
+      "No — vanilla DBSCAN hits O(n^2) memory/compute degradation in D=150 and lacks `.predict()`. Use dimensionality reduction (PCA/UMAP) + HDBSCAN (`approximate_predict`) or sample/MiniBatchKMeans + anomaly scoring",
+      "Yes — `DBSCAN(metric='euclidean')` runs in O(n) RAM on 4M x 150 matrices",
+      "Yes — just increase `eps` to 500",
+      "No — only change `min_samples=1` and run as-is"
+    ],
+    "answerIndex": 0,
+    "explanation": "Recognising hardware and curse-of-dimensionality boundaries prevents production OOM crashes and runtime hangs.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q147",
+    "topic": "Practice Problems",
+    "question": "Evaluation Drill: Cluster labels are `y_pred = [0, 0, 0, -1, 1, 1, 1, -1]`. How should you compute `silhouette_score` fairly?",
+    "options": [
+      "Pass `y_pred` directly so `-1` counts as a third cluster",
+      "Replace `-1` with `0` before scoring",
+      "Drop Cluster 1 and compare Cluster 0 against `-1`",
+      "Report `noise_fraction = 2 / 8 = 25%` separately and compute `silhouette_score(X[mask], y_pred[mask])` on `mask = (y_pred != -1)` (checking >= 2 clusters exist)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Scoring `-1` as a cluster penalizes scattered outliers unfairly; separating coverage (`noise_fraction`) and non-noise cohesion gives honest diagnostics.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q148",
+    "topic": "Practice Problems",
+    "question": "Practice Drill: On standardized GPS pings, the sorted 4-nearest-neighbor distance curve stays near `0.15` for the bottom 92% of points and rockets past `1.2` for the top 8%. What is a smart initial epsilon candidate?",
+    "options": [
+      "`0.01` (well below all 4-NN distances)",
+      "`2.0` (above the outlier peak)",
+      "Around `0.18 - 0.25` (just above the dense knee before the outlier cliff shoots upward)",
+      "`1.2` strictly"
+    ],
+    "answerIndex": 2,
+    "explanation": "Placing epsilon right at/above the elbow separates the dense 92% cohort cleanly from the sparse 8% tail.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q149",
+    "topic": "Practice Problems",
+    "question": "Practice Drill: How many distinct points does `DBSCAN(eps=0.0, min_samples=3)` EVER group into a cluster?",
+    "options": [
+      "Zero points can ever form a cluster when eps=0.0",
+      "Only exact duplicate points sitting at identical coordinates (`dist == 0.0`) with multiplicity >= 3!",
+      "Every single point becomes Cluster 0",
+      "Only points on the x-axis"
+    ],
+    "answerIndex": 1,
+    "explanation": "Closed inequality `dist <= 0.0` becomes equality `x_i == x_j`, revealing duplicate sensor drops.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q150",
+    "topic": "Practice Problems",
+    "question": "True or False: 'DBSCAN requires passing `n_clusters` whenever datasets contain outliers.'",
+    "options": [
+      "False — DBSCAN NEVER accepts `n_clusters`; it discovers clusters from `(eps, min_samples)` automatically",
+      "True — `n_clusters` must equal Noise + 1",
+      "True — `n_clusters` defaults to 8 unless set",
+      "False — only because K-Means uses `n_clusters=None`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Only `eps` and `min_samples` govern cluster discovery in DBSCAN.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q151",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Feature A spans `[0, 1]` and Feature B spans `[0, 10000]`. Before scaling, DBSCAN uses `eps=0.5`. Why does scaling via `StandardScaler` break an unadjusted `eps=0.5`?",
+    "options": [
+      "StandardScaler rotates coordinates by 90 degrees so DBSCAN flips Cluster 0 and -1",
+      "Because Feature A originally dominated nothing while B dominated everything (or vice versa); once standardized to unit variance, distances rescale completely and `eps` MUST be re-chosen from the scaled k-distance knee!",
+      "StandardScaler preserves all Euclidean distances unchanged",
+      "StandardScaler deletes `-1` labels automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always fit `StandardScaler` FIRST and THEN measure the k-distance curve on the scaled matrix `X_scaled`.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q152",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Which mathematical equivalence holds true for the Core-point clusters of DBSCAN?",
+    "options": [
+      "Core clusters equal the exact connected components of the graph G_core = (CorePoints, { (u,v) : dist(u,v) <= epsilon })",
+      "Core clusters equal Minimum Spanning Tree edges cut solely at median edge weight",
+      "Core clusters equal K-Means centroids rounded to nearest integers",
+      "Core clusters equal single-linkage components across ALL points including Noise"
+    ],
+    "answerIndex": 0,
+    "explanation": "Graph connectivity over Core vertices explains why Core partitions stay deterministic and row-order invariant.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q153",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: What distinguishes HDBSCAN's `approximate_predict(new_pts)` from naive nearest-centroid assignment?",
+    "options": [
+      "It always picks the closest single Border point even 1,000 units away",
+      "It forbids `-1` outputs at inference time",
+      "It re-trains the entire clustering tree from scratch per single query",
+      "HDBSCAN checks density-weighted mutual reachability against learned condensed tree clusters and cleanly outputs `-1` for out-of-distribution outliers"
+    ],
+    "answerIndex": 3,
+    "explanation": "Density-aware out-of-sample prediction preserves outlier rejection rather than forcing novel points into unrelated clusters.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q154",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Suppose Dataset M has 2 intertwined moons + 5% noise. Comparing single-run `K-Means(K=2)`, `GaussianMixture(K=2)`, and tuned `DBSCAN`, which method uniquely recovers BOTH moons AND isolates the 5% outliers as `-1`?",
+    "options": [
+      "K-Means(K=2)",
+      "GaussianMixture(K=2) with tied spherical covariances",
+      "DBSCAN",
+      "Both K-Means and GMM equally"
+    ],
+    "answerIndex": 2,
+    "explanation": "Parametric ellipsoids and Voronoi cuts cannot bend along non-convex S-curves while rejecting uniform ambient noise.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q155",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Given `n = 1,000` points with ZERO noise, if we slowly sweep `epsilon` from `0` up to `diameter(D)`, trace how the cluster count `K(eps)` typically behaves.",
+    "options": [
+      "Strictly decreases linearly from n down to 0",
+      "Starts at K=0 (all Noise at tiny eps), rises as dense islands hit MinPts, peaks across true resolution, then drops via merges back down to K=1 (everything merged at diameter)",
+      "Strictly increases monotonically from 1 up to n",
+      "Remains constant across all positive epsilon"
+    ],
+    "answerIndex": 1,
+    "explanation": "Small eps yields pure Noise (K=0); intermediate eps peaks at true cluster resolution; giant eps merges all components into K=1.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q156",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Why can raising MinPts WITHOUT lowering epsilon sometimes MERGE or SPLIT clusters unexpectedly?",
+    "options": [
+      "Raising MinPts eliminates marginal bridge Core points (splitting chained clusters cleanly!) while pushing fringes into Noise — it never merges separated clusters",
+      "Raising MinPts always merges nearby clusters together",
+      "Raising MinPts turns Border points into bridging Cores",
+      "Raising MinPts expands epsilon radii automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Higher MinPts strips weaker Core intermediaries cleanly, breaking tenuous thin bridges without ever adding new edges.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q157",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Compare Silhouette vs. DBCV (Density-Based Clustering Validation) for evaluating DBSCAN cluster quality on curved crescents.",
+    "options": [
+      "Silhouette gives 1.0 on curved rings automatically while DBCV only handles K-Means",
+      "Both metrics ignore cluster geometry and check only `-1` counts",
+      "DBCV requires ground-truth class labels y_true",
+      "Silhouette penalizes non-convex crescents unfairly because it assumes spherical cluster compactness, whereas DBCV evaluates minimum density sparseness within clusters vs. separation between them"
+    ],
+    "answerIndex": 3,
+    "explanation": "DBCV is specifically designed for density-based non-convex validation.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q158",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: You observe two Core points A and B at `dist(A, B) = 1.9` with `eps = 1.0`, bridged by Core M at `dist(A, M) = 0.95` and `dist(M, B) = 0.95`. Do A and B share one cluster?",
+    "options": [
+      "No, because direct distance 1.9 > 1.0 stops BFS",
+      "Only if M is a Border point",
+      "Yes! Because intermediate M is a CORE point, BFS chains `A -> M -> B`, uniting all three in one cluster",
+      "Only if no other points exist in Cluster 0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Transitivity works across Core chains (`dist(A,M)<=1.0` and `dist(M,B)<=1.0`), even when direct `dist(A,B) > eps`!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q159",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Contrast the EXACT structural role of that intermediate bridge `M` if M has `|N_eps(M)| = 2` vs `|N_eps(M)| >= MinPts` (with `MinPts = 3`) between Core A and Core B.",
+    "options": [
+      "In both cases A and B merge into one cluster",
+      "If M is Core (`>=3`), A and B MERGE into one cluster; if M is Border (`2 < 3`), A and B remain SEPARATE clusters and M takes whichever cluster reaches it first",
+      "If M is Core they separate; if M is Border they merge",
+      "If M is Border it turns into -1 Noise"
+    ],
+    "answerIndex": 1,
+    "explanation": "Core vs. Border on a single midpoint completely flips whether two nearby clusters stay separate or fuse!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_003_density_based_clustering_q160",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Which end-to-end checklist prevents the 3 deadliest real-world DBSCAN deployment bugs?",
+    "options": [
+      "1) Scale/transform features properly (or radians for GPS); 2) Select `(eps, MinPts)` via k-distance knee & D>=D+1 check; 3) Separate `-1` coverage when scoring and assign unseen points strictly via stored Cores <= eps",
+      "1) Keep features raw; 2) Force `min_samples=1`; 3) Score `-1` as a valid cluster in Silhouette",
+      "1) Run K-Means first to overwrite shapes; 2) Pass similarity scores into `metric='precomputed'`; 3) Ignore out-of-sample points",
+      "1) Set `eps=100` universally; 2) Disable Core checks; 3) Always keep duplicate noise rows uninspected"
+    ],
+    "answerIndex": 0,
+    "explanation": "Checking feature geometry, principled `(eps, MinPts)` sizing, and valid evaluation/inference makes DBSCAN rock-solid in production.",
+    "level": "Intermediate"
+  }
+]

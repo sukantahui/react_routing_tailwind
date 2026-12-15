@@ -1,0 +1,4 @@
+TOPIC 9 REVISION NOTE - NUMERICAL EXERCISES
+1. Divide functional margins by ||w||_2 for meters; check C <-> lambda = 1/(N*C).
+2. Double-check N3 signs: w_new = w - lr * grad drops cost 12.625 -> 6.425 cleanly.
+3. Counterfactual x_perp = x - [f(x)/||w||^2] w guarantees w^T x_perp + b == 0.000.

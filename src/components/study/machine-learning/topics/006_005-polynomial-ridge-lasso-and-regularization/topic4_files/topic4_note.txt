@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - POLYNOMIAL PREDICTION
+1. Inference MUST reuse training transformation sequence & train (mean, std) — never fit_transform on test rows!
+2. High-degree curves work smoothly strictly inside [x_min, x_max] (Interpolation).
+3. Outside [x_min, x_max] (Extrapolation), prediction variance scales as x^(2d) and noise dominates via w_d x^d!
+4. Guard endpoints with OOD bounding checks, Ridge shrinkage, or natural cubic splines (linear tails).

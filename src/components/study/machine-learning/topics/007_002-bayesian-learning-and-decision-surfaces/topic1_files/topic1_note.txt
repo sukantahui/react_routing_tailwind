@@ -1,0 +1,5 @@
+TOPIC 1 REVISION NOTE - PRIOR PROBABILITY
+1. Prior P(h) encodes base-rate prevalence or parameter smoothness strictly BEFORE data.
+2. Negative Log Gaussian Prior = L2 Ridge; Negative Log Laplace Prior = L1 Lasso.
+3. Beta(a0, b0) acts literally like a0 + b0 pseudo-observations before data arrives.
+4. Re-adjust deployed base-rate logits whenever production prevalence shifts.

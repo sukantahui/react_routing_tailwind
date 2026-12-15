@@ -1,0 +1,5 @@
+TOPIC 15 REVISION NOTE - WORKED EXAMPLE 1 (IDENTIFYING SUPPORT VECTORS)
+1. If given unnormalized (w_raw, b_raw), divide BOTH by s = min_i y_i(w_raw^T x_i + b_raw) first!
+2. Compute canonical functional margin m_i = y_i(w^T x_i + b) for every point.
+3. m_i == 1 -> Hard/Free SV; m_i < 1 -> Soft Slacker SV (xi = 1 - m_i); m_i > 1 -> Non-SV (alpha=0).
+4. Verify dual alphas satisfy sum(alpha*y) = 0, w = sum(alpha*y*x), and 0.5||w||^2 = 0.5 sum(alpha).

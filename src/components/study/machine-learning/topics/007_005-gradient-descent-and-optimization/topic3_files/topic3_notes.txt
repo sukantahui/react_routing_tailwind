@@ -1,0 +1,4 @@
+TOPIC 3 REVISION NOTE - GRADIENT CONCEPT
+1. grad J(theta) holds all partial derivatives (same shape as theta) and points steepest UPHILL.
+2. Directional proof: -grad J / ||grad J|| drops cost faster than ANY competing unit vector.
+3. Verify custom derivatives via Central Finite Diff [J(w+eps)-J(w-eps)]/(2*eps) (`eps=1e-5..1e-6`, err < 1e-8).

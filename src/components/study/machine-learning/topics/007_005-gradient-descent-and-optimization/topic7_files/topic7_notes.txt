@@ -1,0 +1,4 @@
+TOPIC 7 REVISION NOTE - BATCH GRADIENT DESCENT
+1. Batch GD (B = N) computes exact full-dataset gradient before 1 parameter update per epoch.
+2. Benefits: zero gradient noise, smooth monotonic convergence, exact optimum settlement.
+3. Drawbacks: O(N) compute per single step, huge memory footprint, cannot stream infinite datasets.

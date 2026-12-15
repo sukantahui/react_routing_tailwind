@@ -1,77 +1,39 @@
-"""
-=============================================================================
-TOPIC 9: PREDICTION
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Prediction.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 9 Lab: Safe Frozen Single-Row Inference Contract (NaN Fallback + Bayes tau* + OOD Guard + Reason Codes)
+# Frozen Training Artifacts (learned strictly on Train_Pool!)
+TRAIN_MEDIAN = np.array([0.34, 62.0])
+TRAIN_MU = np.array([0.35, 65.0])
+TRAIN_SD = np.array([0.14, 22.0])
+TRAIN_W = np.array([1.25, -0.85])
+TRAIN_B = -1.65
+TAU_STAR = 0.15  # Bayes asymmetric threshold!
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def safe_predict_one(raw_row_dict):
+    feats = [raw_row_dict.get("dti", np.nan), raw_row_dict.get("income_k", np.nan)]
+    arr = np.array([np.nan if v is None else float(v) for v in feats], dtype=float)
+    imputed = np.where(np.isnan(arr), TRAIN_MEDIAN, arr)
 
-class Topic9LabEngine:
-    """
-    Simulation engine for Prediction in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+    # Frozen .transform() ONLY (NEVER refit on 1 row!)
+    z = (imputed - TRAIN_MU) / TRAIN_SD
+    ood_flag = bool(np.any(np.abs(z) > 4.0))
+    prob = float(1.0 / (1.0 + np.exp(-np.clip(float(z @ TRAIN_W + TRAIN_B), -500, 500))))
+    decision = "MANUAL_OOD_REVIEW" if ood_flag else ("FLAG_HIGH_RISK" if prob >= TAU_STAR else "APPROVE")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Prediction",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+    names = ["Debt-to-Income", "Monthly Income"]
+    contribs = z * TRAIN_W
+    top_driver = names[int(np.argmax(contribs))]
+    return {"prob": round(prob, 4), "decision": decision, "top_risk_driver": top_driver, "ood": ood_flag}
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 9)")
-    print("PREDICTION")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic9LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+res_clean = safe_predict_one({"dti": 0.45, "income_k": 55.0})
+res_nan = safe_predict_one({"dti": 0.58, "income_k": None})     # Live missing field handled safely!
+res_ood = safe_predict_one({"dti": 0.20, "income_k": 900.0})    # Extreme 38 SD outlier caught!
 
-if __name__ == "__main__":
-    run_laboratory()
+assert res_nan["decision"] in {"FLAG_HIGH_RISK", "APPROVE"} and not res_nan["ood"]
+assert res_ood["ood"] is True and res_ood["decision"] == "MANUAL_OOD_REVIEW"
+
+print("N=1 Normal Payload :", res_clean)
+print("N=1 Missing Income :", res_nan)
+print("N=1 OOD Outlier    :", res_ood)
+print("Safe Frozen N=1 Inference Contract Verified | PASS")
+

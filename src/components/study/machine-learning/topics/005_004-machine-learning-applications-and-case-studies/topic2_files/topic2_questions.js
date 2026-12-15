@@ -1,279 +1,234 @@
 /**
  * Topic 2: ML applications in finance
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #1)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "What does EL = PD × LGD × EAD stand for?",
+    "shortAnswer": "Probability of Default × Loss Given Default × Exposure At Default.",
+    "explanation": "Probability of Default × Loss Given Default × Exposure At Default.",
+    "hint": "Core credit expected-loss pricing formula.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"EL = PD*LGD*EAD\""
   },
   {
     "id": 2,
-    "question": "Question 2 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #2)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "Why does 0.50 fail credit underwriting cutoffs?",
+    "shortAnswer": "Losing principal (LGD) far outweighs interest earned on one loan (`break-even PD* often 5%–20%`).",
+    "explanation": "Losing principal (LGD) far outweighs interest earned on one loan (`break-even PD* often 5%–20%`).",
+    "hint": "Compute exact Bayes break-even PD*.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"Margin/(Margin+LGD)\""
   },
   {
     "id": 3,
-    "question": "Question 3 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #3)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "What is Reject Inference bias?",
+    "shortAnswer": "Banks never observe whether declined applicants would have repaid (`missing outcomes`).",
+    "explanation": "Banks never observe whether declined applicants would have repaid (`missing outcomes`).",
+    "hint": "Creates sample selection distortion.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"observed_only_approved\""
   },
   {
     "id": 4,
-    "question": "Question 4 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #4)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "Why inspect Brier Score & Log-Loss in credit models?",
+    "shortAnswer": "Mis-calibrated probabilities underprice tail losses even when ROC-AUC ranks cleanly.",
+    "explanation": "Mis-calibrated probabilities underprice tail losses even when ROC-AUC ranks cleanly.",
+    "hint": "Verify calibration curves.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"brier_score_loss\""
   },
   {
     "id": 5,
-    "question": "Question 5 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #5)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "Why is PR-AUC superior to ROC-AUC on 0.2% fraud?",
+    "shortAnswer": "Large True Negatives keep False Positive Rate small on ROC while precision collapses.",
+    "explanation": "Large True Negatives keep False Positive Rate small on ROC while precision collapses.",
+    "hint": "Focuses on True Frauds per Alert.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"precision_recall_auc\""
   },
   {
     "id": 6,
-    "question": "Question 6 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #6)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "What are Adverse-Action Reason Codes?",
+    "shortAnswer": "Customer-facing legal notice naming top factors causing loan denial or higher APR.",
+    "explanation": "Customer-facing legal notice naming top factors causing loan denial or higher APR.",
+    "hint": "Bars opaque neural/ensemble denials.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"top_negative_drivers\""
   },
   {
     "id": 7,
-    "question": "Question 7 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #7)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "Why apply Monotonic Constraints in credit scoring?",
+    "shortAnswer": "Guarantees higher Debt-to-Income or recent delinquencies never accidentally lower risk.",
+    "explanation": "Guarantees higher Debt-to-Income or recent delinquencies never accidentally lower risk.",
+    "hint": "Protects audit consistency.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"monotone_constraints\""
   },
   {
     "id": 8,
-    "question": "Question 8 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #8)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
+    "question": "Why does random K-Fold leak in algorithmic trading?",
+    "shortAnswer": "Markets exhibit volatility regimes; tomorrow's shocks leak backward into train folds.",
+    "explanation": "Markets exhibit volatility regimes; tomorrow's shocks leak backward into train folds.",
+    "hint": "Use purged walk-forward CV.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"TimeSeriesSplit\""
   },
   {
     "id": 9,
-    "question": "Question 9 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #9)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is a Velocity Feature in card fraud?",
+    "shortAnswer": "Backward transaction frequency/amount within sliding 10-min or 1-hour windows.",
+    "explanation": "Backward transaction frequency/amount within sliding 10-min or 1-hour windows.",
+    "hint": "Detects automated card testing bursts.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"cnt_last_10m\""
   },
   {
     "id": 10,
-    "question": "Question 10 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #10)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why include Step-Up Authentication (OTP/3DS) between auto-approve and block?",
+    "shortAnswer": "Borderline risk receives quick friction rather than losing genuine revenue.",
+    "explanation": "Borderline risk receives quick friction rather than losing genuine revenue.",
+    "hint": "Three-tier decision zones.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"pass / otp / decline\""
   },
   {
     "id": 11,
-    "question": "Question 11 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #11)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should credit models handle thin-file young applicants?",
+    "shortAnswer": "Avoid harsh penalties; use verified cash-flow/utility signals or human underwriting.",
+    "explanation": "Avoid harsh penalties; use verified cash-flow/utility signals or human underwriting.",
+    "hint": "Prevents unfair exclusion.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"human_review_tier\""
   },
   {
     "id": 12,
-    "question": "Question 12 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #12)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why track Vintage Bad-Rate Curves?",
+    "shortAnswer": "Monitors default trajectory at 3, 6, and 12 months per origination cohort.",
+    "explanation": "Monitors default trajectory at 3, 6, and 12 months per origination cohort.",
+    "hint": "Detects underwriting drift early.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"vintage_dpd_90\""
   },
   {
     "id": 13,
-    "question": "Question 13 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #13)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What latency budget governs real-time UPI/Card fraud?",
+    "shortAnswer": "Usually 5–20 milliseconds p99 inside payment authorization gateway.",
+    "explanation": "Usually 5–20 milliseconds p99 inside payment authorization gateway.",
+    "hint": "Disqualifies heavy brute-force KNN.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"p99_ms < 20\""
   },
   {
     "id": 14,
-    "question": "Question 14 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #14)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Population Stability Index (PSI) used for in banking?",
+    "shortAnswer": "Monthly regulatory monitor comparing live applicant feature quantiles against dev baseline.",
+    "explanation": "Monthly regulatory monitor comparing live applicant feature quantiles against dev baseline.",
+    "hint": "Standard validation sign-off metric.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"psi < 0.10\""
   },
   {
     "id": 15,
-    "question": "Question 15 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #15)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid training fraud models purely on confirmed chargebacks alone?",
+    "shortAnswer": "Chargebacks take 30–60 days to file (`label delay`); incorporate investigator queues cleanly.",
+    "explanation": "Chargebacks take 30–60 days to file (`label delay`); incorporate investigator queues cleanly.",
+    "hint": "Prevents stale retraining lag.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"confirmed + manual_review\""
   },
   {
     "id": 16,
-    "question": "Question 16 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #16)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does Target Encoding leak in merchant fraud?",
+    "shortAnswer": "Encoding Merchant_ID fraud rate across full CSV leaks held-out fraud rate.",
+    "explanation": "Encoding Merchant_ID fraud rate across full CSV leaks held-out fraud rate.",
+    "hint": "Fit out-of-fold inside Pipeline.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"TargetEncoder_in_Pipeline\""
   },
   {
     "id": 17,
-    "question": "Question 17 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #17)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why cap extreme income outliers or use log1p in credit regression?",
+    "shortAnswer": "Extreme billionaire incomes distort linear weights unless transformed.",
+    "explanation": "Extreme billionaire incomes distort linear weights unless transformed.",
+    "hint": "Apply winsorization or log1p.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"np.log1p(income)\""
   },
   {
     "id": 18,
-    "question": "Question 18 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #18)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep human fraud ops loops?",
+    "shortAnswer": "Adversarial scammers adapt tactics overnight faster than monthly model retrains.",
+    "explanation": "Adversarial scammers adapt tactics overnight faster than monthly model retrains.",
+    "hint": "Rule + ML hybrid defense.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"ops_feedback_loop\""
   },
   {
     "id": 19,
-    "question": "Question 19 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #19)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How is Fair Lending Four-Fifths Rule tested?",
+    "shortAnswer": "Unprivileged approval rate divided by privileged approval rate should be >= 0.80.",
+    "explanation": "Unprivileged approval rate divided by privileged approval rate should be >= 0.80.",
+    "hint": "Minimum Disparate Impact check.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"P_B / P_A >= 0.80\""
   },
   {
     "id": 20,
-    "question": "Question 20 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #20)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid ZIP/PIN code blindly in credit risk?",
+    "shortAnswer": "High correlation with historical redlining & demographic segregation (`proxy bias`).",
+    "explanation": "High correlation with historical redlining & demographic segregation (`proxy bias`).",
+    "hint": "Audit proxy correlation strongly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"drop_segregated_geo\""
   },
   {
     "id": 21,
-    "question": "Question 21 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #21)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens if collection-call timestamps stay in X?",
+    "shortAnswer": "Leak! Collection calls happen AFTER a borrower misses payments.",
+    "explanation": "Leak! Collection calls happen AFTER a borrower misses payments.",
+    "hint": "Exclude all post-origination logs.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"origination_snapshot_only\""
   },
   {
     "id": 22,
-    "question": "Question 22 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #22)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why monitor Net Monetary Value Saved rather than count of frauds caught?",
+    "shortAnswer": "Catching one ₹2,00,000 wire fraud outweighs catching twenty ₹100 test pings.",
+    "explanation": "Catching one ₹2,00,000 wire fraud outweighs catching twenty ₹100 test pings.",
+    "hint": "Weight evaluation by transaction value.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"value_recall\""
   },
   {
     "id": 23,
-    "question": "Question 23 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #23)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should credit limits adapt dynamically (`Line Management`)?",
+    "shortAnswer": "Combine Risk PD tier with spend utility cleanly (`continuous LTV optimization`).",
+    "explanation": "Combine Risk PD tier with spend utility cleanly (`continuous LTV optimization`).",
+    "hint": "Joint risk + reward decision.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"risk_adjusted_limit\""
   },
   {
     "id": 24,
-    "question": "Question 24 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #24)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why maintain Champion-Challenger tests in production?",
+    "shortAnswer": "Safely benchmark refreshed models on 5–10% live volume against incumbent Champion.",
+    "explanation": "Safely benchmark refreshed models on 5–10% live volume against incumbent Champion.",
+    "hint": "Empirical profit verification.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"ab_champion_challenger\""
   },
   {
     "id": 25,
-    "question": "Question 25 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #25)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #26)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #27)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #28)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #29)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on ML applications in finance: What is a critical conceptual principle of ML applications in finance (Concept #30)?",
-    "shortAnswer": "Essential principle of ML applications in finance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in finance (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in finance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in finance (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Financial ML's golden rule:",
+    "shortAnswer": "Calibrated risk × Rupee impact + Strict Time/Leakage audit + Clear Legal Reason Codes.",
+    "explanation": "Calibrated risk × Rupee impact + Strict Time/Leakage audit + Clear Legal Reason Codes.",
+    "hint": "Profitable and compliant.",
+    "level": "Advanced",
+    "codeExample": "# Topic 2: ML applications in finance\n# Key Takeaway Check\nrule_check = \"PD * LGD * EAD\""
   }
 ];
 

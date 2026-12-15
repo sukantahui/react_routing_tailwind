@@ -1,0 +1,5 @@
+TOPIC 17 REVISION NOTE - WORKED EXAMPLE 3 (LASSO)
+1. Standardized orthogonal Hadamard design (X^T X = n I) solves exact Soft-Thresholding in 1 CD sweep!
+2. Correlations [1.80, 0.40, -1.20] -> alpha_max = 1.80; at alpha = 0.60 -> w = [1.20, 0.000, -0.60].
+3. KKT Exact Certificate: active w>0 has g=-alpha; w<0 has g=+alpha; zero w==0 has |g|<=alpha.
+4. Unpenalized intercept preserves b = mean(y) = 10.0 cleanly across every alpha!

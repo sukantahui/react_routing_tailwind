@@ -1,0 +1,4 @@
+TOPIC 8 REVISION NOTE - WORKED EXAMPLE 1
+1. Setup: x=2, w1=0.5, b1=0, ReLU, w2=1.5, b2=0.5, y=1, L=0.5*(y_hat-y)^2.
+2. Forward: z1=1.0 -> a1=1.0 -> y_hat=2.0 -> L=0.5000.
+3. Backward: delta2=+1.0, dW2=+1.0, db2=+1.0, delta1=+1.5, dW1=+3.0, db1=+1.5.

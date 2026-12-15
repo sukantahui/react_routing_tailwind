@@ -1,0 +1,5 @@
+TOPIC 1 REVISION NOTE - POLYNOMIAL FEATURES
+1. Combinatorial column count: C(n + d, d) with constant 1, or C(n + d, d) - 1 without bias.
+2. Degree-2 multivariate creates n linear + n squared + n(n-1)/2 cross-interaction terms.
+3. Always pass include_bias=False if downstream Linear/Ridge uses fit_intercept=True.
+4. Binary {0,1} columns satisfy x^2 == x -> use interaction_only=True to avoid duplicate singularity!

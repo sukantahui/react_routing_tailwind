@@ -1,279 +1,234 @@
 /**
  * Topic 5: Feature selection
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Mini Project Viva, Defense & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #1)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "Why is global `SelectKBest` before Cross-Validation one of the worst ML bugs?",
+    "shortAnswer": "Uses held-out validation targets to rank top columns, fabricating high fake CV scores even on pure Gaussian noise!",
+    "explanation": "Uses held-out validation targets to rank top columns, fabricating high fake CV scores even on pure Gaussian noise!",
+    "hint": "Always place selectors inside CV Pipeline.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"Pipeline(SelectKBest, Model)\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #2)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "Contrast Filter, Wrapper, and Embedded feature selection.",
+    "shortAnswer": "Filter screens fast statistics (`MI/variance`); Embedded selects during fit (`Lasso L1/Trees`); Wrapper searches CV scores (`RFE/Perm`).",
+    "explanation": "Filter screens fast statistics (`MI/variance`); Embedded selects during fit (`Lasso L1/Trees`); Wrapper searches CV scores (`RFE/Perm`).",
+    "hint": "Combine domain -> filter -> embedded -> perm.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"filter_embed_wrap\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #3)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "Why standardize inputs (`Z-score`) prior to Lasso L1 selection?",
+    "shortAnswer": "Without uniform variance, L1 unfairly zeroes huge-unit slope terms while keeping tiny-unit slopes arbitrarily.",
+    "explanation": "Without uniform variance, L1 unfairly zeroes huge-unit slope terms while keeping tiny-unit slopes arbitrarily.",
+    "hint": "StandardScaler strictly before Lasso.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"Pipeline(Scale, Lasso)\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #4)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "When do univariate `f_classif` / `chi2` filters drop crucial signals accidentally?",
+    "shortAnswer": "Whenever strong predictors interact cleanly as pairs (`X1 * X2` XOR) or U-curves with near-zero linear slope.",
+    "explanation": "Whenever strong predictors interact cleanly as pairs (`X1 * X2` XOR) or U-curves with near-zero linear slope.",
+    "hint": "Check Tree / MI or domain interaction terms.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"univariate_misses_xor\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #5)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "Why does Pruning redundant twin features (`Annual vs Monthly Pay`) help Logistic Regression?",
+    "shortAnswer": "Stabilizes coefficient signs (`reduces multicollinearity variance`) without hurting predictive AUC cleanly.",
+    "explanation": "Stabilizes coefficient signs (`reduces multicollinearity variance`) without hurting predictive AUC cleanly.",
+    "hint": "Drop exact/near twins (`|r| > 0.92`).",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"prune_collinear_twins\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #6)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "How does `1-SE` Parsimony apply to shrinking feature sets?",
+    "shortAnswer": "Pick the cleanest compact 8-feature pipeline whenever its CV sits within 1 SE of the messy 40-feature set.",
+    "explanation": "Pick the cleanest compact 8-feature pipeline whenever its CV sits within 1 SE of the messy 40-feature set.",
+    "hint": "Smaller contracts break less in prod.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"cv_k >= cv_all - se\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #7)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "What does Validation Permutation Drop `<= 0` indicate cleanly?",
+    "shortAnswer": "Shuffling that column caused zero/positive validation improvement—proving dead weight noise ready for pruning.",
+    "explanation": "Shuffling that column caused zero/positive validation improvement—proving dead weight noise ready for pruning.",
+    "hint": "Prune `perm_drop <= 0` safely.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"perm_drop <= 0\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #8)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
+    "question": "Why do `Decision Trees` & `Random Forests` handle monotonic scale transforms naturally during selection?",
+    "shortAnswer": "Single-axis threshold splits care strictly about ordering (`age < 30`), invariant to monotone scalings—yet Lasso still demands scaling!",
+    "explanation": "Single-axis threshold splits care strictly about ordering (`age < 30`), invariant to monotone scalings—yet Lasso still demands scaling!",
+    "hint": "Match scaling rule to model family.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"trees_rank_invariant\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #9)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What danger hides inside `RFECV` (`Recursive Feature Elimination`) over wide small samples (`p=400, N=120`)?",
+    "shortAnswer": "Greedy wrapper loops (`400 models`) still carry slight selection variance over tight N—verify finally on Sealed Holdout!",
+    "explanation": "Greedy wrapper loops (`400 models`) still carry slight selection variance over tight N—verify finally on Sealed Holdout!",
+    "hint": "Verify final pruned set on sealed test.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"holdout_verify_rfecv\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #10)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does `VarianceThreshold` work cleanly inside Pipelines?",
+    "shortAnswer": "Removes zero-variance (`constant`) or 99.9%-constant columns automatically on each training fold (`avoid zero-std crashes`).",
+    "explanation": "Removes zero-variance (`constant`) or 99.9%-constant columns automatically on each training fold (`avoid zero-std crashes`).",
+    "hint": "Fast constant-column scrub.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"VarianceThreshold(0.0)\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #11)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep **Domain Causal/Compliance Pruning** ahead of mathematical selection?",
+    "shortAnswer": "Algorithms love correlated proxy ZIP/PIN variables unless humans explicitly veto forbidden/unlawful columns first!",
+    "explanation": "Algorithms love correlated proxy ZIP/PIN variables unless humans explicitly veto forbidden/unlawful columns first!",
+    "hint": "Domain ethics vetoes proxies first.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"ethical_veto_first\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #12)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When does **PCA dimensionality reduction** hurt explainability vs feature selection?",
+    "shortAnswer": "PCA blends all 20 columns into linear principal mixes (`PC1, PC2`), erasing plain single-feature Reason Codes (`use Selection for explainable reports!`).",
+    "explanation": "PCA blends all 20 columns into linear principal mixes (`PC1, PC2`), erasing plain single-feature Reason Codes (`use Selection for explainable reports!`).",
+    "hint": "Use Selection when auditability matters.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"selection_keeps_names\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #13)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should high-cardinality One-Hot columns (`400 cities -> 400 OHE cols`) be filtered cleanly?",
+    "shortAnswer": "Group rare `<1%` buckets first via `min_frequency` or replace with Pipeline Out-of-Fold Target Encoding before linear selection.",
+    "explanation": "Group rare `<1%` buckets first via `min_frequency` or replace with Pipeline Out-of-Fold Target Encoding before linear selection.",
+    "hint": "Prevent 400-column sparse blowup.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"min_frequency_ohe\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #14)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why test `'Zero-Feature Dummy'` alongside `'All Features'` & `'Selected k Features'`?",
+    "shortAnswer": "Quantifies exact value added cleanly per complexity tier inside comparison leaderboards.",
+    "explanation": "Quantifies exact value added cleanly per complexity tier inside comparison leaderboards.",
+    "hint": "Three-tier complexity baseline.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"dummy_vs_selected_vs_all\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #15)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does Lasso behave vs Ridge cleanly when two inputs (`X1 ≈ X2`) correlate identically?",
+    "shortAnswer": "Ridge shrinks both smoothly toward 50/50 weights; Lasso arbitrarily zeroes one and keeps the other (`high instability unless ElasticNet!`).",
+    "explanation": "Ridge shrinks both smoothly toward 50/50 weights; Lasso arbitrarily zeroes one and keeps the other (`high instability unless ElasticNet!`).",
+    "hint": "ElasticNet blends L1 sparsity + L2 grouping.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"ElasticNet(l1+l2)\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #16)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check `sign consistency` of top selected features across the 5 CV folds?",
+    "shortAnswer": "Features flipping positive -> negative across folds reflect noisy instability rather than durable domain drivers.",
+    "explanation": "Features flipping positive -> negative across folds reflect noisy instability rather than durable domain drivers.",
+    "hint": "Inspect fold weight std.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"fold_coef_stability\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #17)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can unsupervised feature selection (`dropping low variance / high correlation`) safely precede splitting cleanly if y isn't used?",
+    "shortAnswer": "Even unsupervised statistics (`mean, std, corr`) technically touch sample distributions slightly—safest engineering wraps ALL steps inside CV Pipelines!",
+    "explanation": "Even unsupervised statistics (`mean, std, corr`) technically touch sample distributions slightly—safest engineering wraps ALL steps inside CV Pipelines!",
+    "hint": "Keep 100% stats inside Pipelines.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"all_stats_in_pipe\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #18)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why audit missing-indicator flags (`missed_lab = 1`) during Feature Selection so L1 doesn't drop sparse indicators blindly?",
+    "shortAnswer": "Verify boolean flags against Mutual Info & Recall@K cleanly when tuning alpha.",
+    "explanation": "Verify boolean flags against Mutual Info & Recall@K cleanly when tuning alpha.",
+    "hint": "Monitor sparse flag impact.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"check_missing_flags\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #19)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do real-time latency constraints drive Feature Selection?",
+    "shortAnswer": "Eliminating expensive multi-table joins (`10 slow columns -> 4 fast local columns`) slashes API p99 milliseconds dramatically!",
+    "explanation": "Eliminating expensive multi-table joins (`10 slow columns -> 4 fast local columns`) slashes API p99 milliseconds dramatically!",
+    "hint": "Feature cost != just accuracy!",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"latency_cost_of_features\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #20)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What breaks Feature Selection if Training columns contain Post-Cutoff Leaks?",
+    "shortAnswer": "Selectors cheerfully crown the leaked column #1 and discard every legitimate early predictor (`cleaning leaks MUST happen before Selection!`).",
+    "explanation": "Selectors cheerfully crown the leaked column #1 and discard every legitimate early predictor (`cleaning leaks MUST happen before Selection!`).",
+    "hint": "Scrub future leaks BEFORE selection!",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"drop_leaks_first\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #21)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect Mutual Information (`mutual_info_classif`) alongside Pearson `r`?",
+    "shortAnswer": "Captures arbitrary non-linear & U-shaped predictive dependency cleanly inside Train filters.",
+    "explanation": "Captures arbitrary non-linear & U-shaped predictive dependency cleanly inside Train filters.",
+    "hint": "Univariate non-linear filter.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"mutual_info\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #22)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens if L1 `C` (`inverse regularization`) is set vastly too tiny (`C = 0.0001`)?",
+    "shortAnswer": "Shrinks ALL weights cleanly to zero—collapsing into Underfitted Constant Majority Predictor!",
+    "explanation": "Shrinks ALL weights cleanly to zero—collapsing into Underfitted Constant Majority Predictor!",
+    "hint": "Tune L1 strength over Validation CV.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"tune_C_l1\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #23)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should feature selection results be documented in your Project Report?",
+    "shortAnswer": "Table comparing `'All Features (p=28)'` vs `'Selected Core (p=8)'`: Train/CV score, Std, API latency, & exact kept features.",
+    "explanation": "Table comparing `'All Features (p=28)'` vs `'Selected Core (p=8)'`: Train/CV score, Std, API latency, & exact kept features.",
+    "hint": "Shows principled complexity control.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"report_pruning_table\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #24)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep derived ratios (`DTI = EMI / Income`) even when raw numerators & denominators exist individually?",
+    "shortAnswer": "Linear models and Axis-Aligned Trees struggle expressing slanted division ratios (`a / b`) directly without explicit domain ratio engineering!",
+    "explanation": "Linear models and Axis-Aligned Trees struggle expressing slanted division ratios (`a / b`) directly without explicit domain ratio engineering!",
+    "hint": "Explicit domain ratios simplify splits.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"dti_ratio_feature\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #25)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #26)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #27)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #28)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #29)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Feature selection: What is a critical conceptual principle of Feature selection (Concept #30)?",
-    "shortAnswer": "Essential principle of Feature selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection (Machine Learning Mini Project), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Stage 6 Feature Selection cleanly:",
+    "shortAnswer": "Drop Leaks & Ethics Proxies -> Wrap Filter/L1/Perm inside CV Pipelines -> Certify compact 1-SE subset.",
+    "explanation": "Drop Leaks & Ethics Proxies -> Wrap Filter/L1/Perm inside CV Pipelines -> Certify compact 1-SE subset.",
+    "hint": "Never select on full X before CV.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: Feature selection\n# Key Takeaway Check\nrule_check = \"inside_cv_1se\""
   }
 ];
 

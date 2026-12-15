@@ -1,0 +1,5 @@
+TOPIC 8 REVISION NOTE - LASSO REGRESSION
+1. Loss: (1/2n)||y - Xw||^2 + alpha * sum|w_j| — shrinks weights AND zeros redundant features cleanly!
+2. Non-differentiable corner at w_j = 0 -> solved via iterative Coordinate Descent (soft-thresholding) or LARS.
+3. Any alpha >= alpha_max = max(|X_j^T y_c|/n) zeroes ALL coefficients cleanly.
+4. Selects <= min(n, P) active variables and picks 1 arbitrarily among twins (upgrade to ElasticNet if grouped!).

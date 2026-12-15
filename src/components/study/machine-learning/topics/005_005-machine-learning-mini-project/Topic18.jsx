@@ -1,299 +1,223 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MiniProjectTopicShell from "../../miniproject/MiniProjectTopicShell";
 import labCode from "./topic18_files/example_project_4_loan_approval_prediction_lab.py?raw";
 import noteText from "./topic18_files/topic18_note.txt?raw";
-import questions from "./topic18_files/topic18_questions.js";
+import { questions } from "./topic18_files/topic18_questions.js";
 
-const Topic18 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Mini Project • Topic 18
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Example Project 4: Loan Approval Prediction
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Example Project 4: Loan Approval Prediction within the comprehensive framework of Machine Learning Mini Project. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Example Project 4: Loan Approval Prediction
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Mini Project, example project 4: loan approval prediction establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Example Project 4: Loan Approval Prediction Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented example project 4: loan approval prediction models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed example project 4: loan approval prediction pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied example project 4: loan approval prediction algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered example project 4: loan approval prediction classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Example Project 4: Loan Approval Prediction
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Example Project 4: Loan Approval Prediction
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="example_project_4_loan_approval_prediction_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Example Project 4: Loan Approval Prediction — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Example Project 4: Loan Approval Prediction"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 18 Note"
-          downloadFileName="topic18_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Example Project 4: Loan Approval Prediction in Machine Learning Mini Project is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 18,
+  "title": "Example Project 4: Loan Approval Prediction",
+  "badgeCategory": "Complete Capstone 4 • Origination Cutoff, Bayes PD*, Monotonic Reasons & Fair Lending DI",
+  "heroSummary": "Execute Complete Capstone Project 4 (**Loan Approval Prediction**) cleanly end-to-end: sealing future originations upfront (`excluding disbursal/EMI bounce leaks`), tuning Scaled Monotonic Logistic inside 5-Fold CV, beating flat `0.50` rules via **`PD* = Margin/(Margin+LGD)`**, printing **Adverse-Action Reason Codes**, and passing **Four-Fifths `DI >= 0.80` Fairness & PSI Monitor**!",
+  "kpis": [
+    {
+      "label": "Cost Cutoff",
+      "value": "Bayes PD* = 0.12",
+      "sub": "Margin / (Margin + LGD)"
+    },
+    {
+      "label": "Compliance",
+      "value": "Monotonic + Reasons",
+      "sub": "Top-3 adverse codes printed"
+    },
+    {
+      "label": "Equity Screen",
+      "value": "DI >= 0.80 & ΔTPR",
+      "sub": "Passes Four-Fifths audit!"
+    },
+    {
+      "label": "Release Check",
+      "value": "Sealed Holdout + PSI",
+      "sub": "Ready for canary launch"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Complete Production Controls Execute in Example Project 4?",
+      "body": "Charter: Underwrite personal credit applications cleanly (`zero post-origination columns`), scoring calibrated Default Probabilities (`PD`). Compare **Rule Baseline (`DTI >= 0.45`)** vs **Flat `0.50` Cutoff Logistic** vs **Bayes `PD* = 0.12` Scaled Monotonic Logistic**, verifying Net Portfolio Rupee Profit, Adverse-Action Reason Codes, **Disparate Impact >= 0.80**, and Baseline **Score PSI**!",
+      "bulletPoints": [
+        "Strict monotonicity check: higher DTI, delinquencies, & utilization strictly raise PD",
+        "Explicit thin-file / zero-history awareness (`never global mean disguise`)",
+        "Full single-shot certification on Sealed Future Applications (`n=150`)"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why Naive Accuracy + Flat 0.50 Thresholds Bankrupt Retail Lenders",
+      "body": "Because writing off ₹88,000 defaulted principal takes **8 repaid loans (`₹12,000` margin each)** to recover! Accepting borrowers cleanly up to `50%` risk (`0.50`) causes severe portfolio write-offs while Bayes `PD* = 12/(12+88) = 0.12` turns portfolio return decisively positive!"
+    },
+    {
+      "tag": "HOW",
+      "heading": "How Economics, Fairness & Interpretability Unify Inside One Script",
+      "body": "1) Seal Future Originations upfront; 2) Tune Scaled L2 Logistic inside 5-Fold CV maximizing Expected Portfolio Profit at `PD*`; 3) Confirm positive monotonic risk signs; 4) Refit 100% Train Pool -> Score ONCE on Future Holdout verifying Profit > Flat 0.50, `DI >= 0.80`, Reason Codes, & Score PSI!"
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When Borderline Loans Near `PD*` Route to Verification Instead of Hard Rejection",
+      "body": "Create a 3-Tier policy (`< 0.08 Auto-Approve`, `0.08..0.18 Verified Payslip Review`, `> 0.18 Auto-Decline + Reason Codes`), unlocking safe revenue on thin-file earners."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Credit Risk Underwriting as Asymmetric Safety Engineering",
+      "text": "One bridge collapse costs 10x daily toll profits (`LGD >> Margin`)—Bayes `PD* = Margin/(Margin+LGD)` locks structural profitability without human guesswork."
+    },
+    {
+      "title": "Open-Book Denial Receipt Mandatory on Every Refusal",
+      "text": "Printing exact top drivers (`'High Utilization (+0.96), DTI (+0.55)'`) fulfills legal transparency and lets borrowers improve creditworthiness fairly."
+    }
+  ],
+  "comparisonTable": {
+    "title": "Example Project 4 Underwriting Benchmark (Sealed Future Holdout)",
+    "headers": [
+      "Underwriting Policy",
+      "Portfolio Net Profit",
+      "Risk Control",
+      "Compliance & Fairness"
+    ],
+    "rows": [
+      [
+        "Flat `PD < 0.50` Naive Cutoff",
+        "Severe Loss (`high defaults!`)",
+        "Funds 20%–45% risky defaults!",
+        "Passes wrong loans (`write-off bleed`)"
+      ],
+      [
+        "Simple Heuristic (`DTI < 0.45`)",
+        "Modest / Low Profit",
+        "Misses Utilization & Delinquency combo",
+        "Incomplete risk check"
+      ],
+      [
+        "**Scaled LogReg (`Bayes PD* = 0.12`)**",
+        "**Maximum Net Rupee Profit!**",
+        "**Declines expected-loss loans (`p >= 0.12`)**",
+        "**Monotonic + Reason Codes + `DI >= 0.80` OK!**"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Origination Snapshot Cutoff",
+      "definition": "Freezing predictor inputs cleanly prior to underwriting credit check (`excluding approved APR, disbursal, & bounce counts`).",
+      "relevance": "Stops future repayment leakage."
+    },
+    {
+      "term": "Break-Even PD*",
+      "definition": "Exact threshold `Margin / (Margin + LGD)` where expected loan profit hits zero.",
+      "relevance": "Optimal economic approval limit."
+    },
+    {
+      "term": "Adverse-Action Reason Codes",
+      "definition": "Ordered top negative `w_j * z_j` factors printed plainly for every denied application.",
+      "relevance": "Satisfies lending transparency laws."
+    },
+    {
+      "term": "Four-Fifths Parity (`DI`)",
+      "definition": "`Approval(Group B) / Approval(Group A) >= 0.80` screened directly at final production cutoff `PD*`.",
+      "relevance": "Guards against disparate exclusion."
+    }
+  ],
+  "studioMode": "showcase",
+  "formulas": [
+    {
+      "name": "Portfolio Expected Value Threshold",
+      "equation": "Approve iff PD_hat < Margin / (Margin + LGD)   (here 12k / (12k + 88k) = 0.12)",
+      "note": "Converts calibrated default risk directly into maximum net portfolio earnings."
+    },
+    {
+      "name": "Full Production Credit Gate",
+      "equation": "Ship iff Profit(PD*) > Profit(0.50)  AND  all(w > 0)  AND  DI(at PD*) >= 0.80  AND  PSI < 0.25",
+      "note": "Checks profit, monotonic domain logic, fairness parity, and stability simultaneously!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "Project 4 Showcase Walkthrough",
+      "title": "Bayes `PD* = 0.12` Turned Deep Portfolio Losses Into Clean Net Profit + DI=0.89",
+      "detail": "Trained monotonic L2 Logistic across 350 historical loans, verified 5-Fold profit CV vs DTI rule, and certified on 150 sealed future originations.",
+      "outcome": "Emitted plain Reason Codes cleanly on rejections while passing Four-Fifths DI and Score PSI monitors."
+    },
+    {
+      "domain": "Reject Inference Caveat",
+      "title": "Candid Scope Note Highlighted Unobserved Past Declines",
+      "detail": "Report Section 6 transparently disclosed historical labels reflect approved borrowers only (`recommending controlled low-line pilot tests cleanly`).",
+      "outcome": "Demonstrated senior banking validation rigor in final defense."
+    }
+  ],
+  "pitfalls": [
+    "Accepting default `0.50` threshold (`funds expected-negative defaults wildly!`).",
+    "Leaving `first_emi_bounced` or `collection_calls` inside credit scoring columns.",
+    "Dropping protected traits cleanly yet keeping redlined residential PIN codes without running Four-Fifths `DI` check!"
+  ],
+  "bestPractices": [
+    "Audit origination snapshot strictly, derive `PD* = Margin/(Margin+LGD)`, confirm monotonic signs (`w > 0`).",
+    "Emit automated Adverse-Action Reason Codes alongside Three-Tier Manual Docs Verification.",
+    "Test Disparate Impact (`DI >= 0.80`) AT deployment cutoff `PD*` + monitor monthly Score PSI."
+  ],
+  "hintPrompt": "Select `Project 4: Loan Approval PD*` inside Showcase Studio and execute `example_project_4_loan_approval_prediction_lab.py` certifying Profit, Monotonic Signs, Reason Codes, `DI >= 0.80`, & PSI!",
+  "diagnosticQuestions": [
+    {
+      "id": "mp18_d1",
+      "scenario": "Why did flat `PD < 0.50` generate massive net losses in Example Project 4 while `PD < 0.12` yielded strong positive profits (`Margin = ₹12k, LGD = ₹88k`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Any loan between `0.12` and `0.49` has negative expected rupee value (`e.g. at 0.30: 0.70*12k - 0.30*88k = -₹18,000 loss per approved loan!`); cutting at `0.12` blocks losses cleanly!"
+        },
+        {
+          "label": "B",
+          "text": "Because Logistic probabilities break above 0.25"
+        },
+        {
+          "label": "C",
+          "text": "Because 0.50 excludes all good borrowers"
+        },
+        {
+          "label": "D",
+          "text": "Because `LGD` adds profit on defaults"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Every loan above break-even `PD* = Margin/(Margin+LGD) = 0.12` carries negative mathematical expectation."
+    },
+    {
+      "id": "mp18_d2",
+      "scenario": "Why MUST `DI = Approval_B / Approval_A` be tested specifically AT the deployed threshold `PD* = 0.12` rather than strictly at default `0.50`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Group selection rates shift unevenly as cutoff drops from `0.50` to `0.12` (`fairness MUST verify at actual operating policy!`)"
+        },
+        {
+          "label": "B",
+          "text": "Because DI only checks thresholds under 0.20"
+        },
+        {
+          "label": "C",
+          "text": "Because 0.50 deletes Group A"
+        },
+        {
+          "label": "D",
+          "text": "To re-tune Logistic slopes on Test"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Policy compliance governs the exact live cutoff used in production decisions."
+    }
+  ],
+  "labFileName": "example_project_4_loan_approval_prediction_lab.py",
+  "teacherNote": "Example Project 4 stands as a textbook production underwriting model: economic cutoff `PD*`, verified monotonic risk drivers, human Adverse-Action Reason Codes, Four-Fifths DI fairness >= 0.80, and PSI stability verified end-to-end!"
 };
 
-export default Topic18;
+export default function Topic18() {
+  return (
+    <MiniProjectTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

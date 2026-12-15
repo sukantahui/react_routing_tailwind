@@ -1,279 +1,234 @@
 /**
  * Topic 5: ML applications in business
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #1)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "What is the Newsvendor Critical Fractile formula?",
+    "shortAnswer": "`q* = C_underage / (C_underage + C_overage)` determines optimal stocking percentile.",
+    "explanation": "`q* = C_underage / (C_underage + C_overage)` determines optimal stocking percentile.",
+    "hint": "Maximizes net inventory profit.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"Cu / (Cu + Co)\""
   },
   {
     "id": 2,
-    "question": "Question 2 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #2)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "Why does MSE underestimate stockout risk?",
+    "shortAnswer": "MSE aims for the symmetric conditional mean (~50% stockout frequency).",
+    "explanation": "MSE aims for the symmetric conditional mean (~50% stockout frequency).",
+    "hint": "Use Pinball / Quantile loss instead.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"quantile_loss\""
   },
   {
     "id": 3,
-    "question": "Question 3 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #3)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "Why does WAPE beat MAPE in retail operations?",
+    "shortAnswer": "Aggregates total volume in denominator so zero-sale SKUs never yield infinity.",
+    "explanation": "Aggregates total volume in denominator so zero-sale SKUs never yield infinity.",
+    "hint": "Safe standard forecasting KPI.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"sum|e| / sum(y)\""
   },
   {
     "id": 4,
-    "question": "Question 4 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #4)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "What is Forecast Bias?",
+    "shortAnswer": "Signed ratio `sum(yhat - y) / sum(y)` measuring systematic over- or under-prediction.",
+    "explanation": "Signed ratio `sum(yhat - y) / sum(y)` measuring systematic over- or under-prediction.",
+    "hint": "Prevents chronic bloat or famine.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"bias_pct\""
   },
   {
     "id": 5,
-    "question": "Question 5 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #5)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "What is Horizon Leakage in demand models?",
+    "shortAnswer": "Using actual next-day weather or traffic in a 7-day ahead forecast.",
+    "explanation": "Using actual next-day weather or traffic in a 7-day ahead forecast.",
+    "hint": "Freeze strictly to lead-time lags.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"lag >= horizon\""
   },
   {
     "id": 6,
-    "question": "Question 6 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #6)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "Why require Predictive Maintenance lead time (e.g. 48h)?",
+    "shortAnswer": "Alarms arriving 10 seconds before breakdown prevent zero scheduled repair savings.",
+    "explanation": "Alarms arriving 10 seconds before breakdown prevent zero scheduled repair savings.",
+    "hint": "Predict failure inside `[t+12h, t+48h]`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"rul_window\""
   },
   {
     "id": 7,
-    "question": "Question 7 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #7)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "What simple baseline must every business forecast beat?",
+    "shortAnswer": "Seasonal Naive (`same weekday last week`) or 4-week rolling average.",
+    "explanation": "Seasonal Naive (`same weekday last week`) or 4-week rolling average.",
+    "hint": "Validates added engineering ROI.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"y_hat = y[t-7]\""
   },
   {
     "id": 8,
-    "question": "Question 8 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #8)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
+    "question": "How do intermittent slow-moving spare parts behave?",
+    "shortAnswer": "Mostly zeros with rare spikes—Croston or simple min-max safety buffers beat standard MSE.",
+    "explanation": "Mostly zeros with rare spikes—Croston or simple min-max safety buffers beat standard MSE.",
+    "hint": "Recognize zero-inflated intermittency.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"zero_inflated\""
   },
   {
     "id": 9,
-    "question": "Question 9 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #9)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep human exception overrides for holidays/pandemics?",
+    "shortAnswer": "Sudden strikes or unannounced promos lie outside historical features.",
+    "explanation": "Sudden strikes or unannounced promos lie outside historical features.",
+    "hint": "Planner + ML override workflow.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"manual_promo_flag\""
   },
   {
     "id": 10,
-    "question": "Question 10 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #10)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is B2B Lead Scoring?",
+    "shortAnswer": "Ranking inbound enterprise inquiries by closed-deal propensity + expected ACV.",
+    "explanation": "Ranking inbound enterprise inquiries by closed-deal propensity + expected ACV.",
+    "hint": "Focuses sales rep call time.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"prob_close * acv\""
   },
   {
     "id": 11,
-    "question": "Question 11 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #11)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid training support routing exclusively on manual department tags without auditing?",
+    "shortAnswer": "Agents bounce difficult tickets across queues (`noisy historical reassignments`).",
+    "explanation": "Agents bounce difficult tickets across queues (`noisy historical reassignments`).",
+    "hint": "Predict final resolver team.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"final_resolver_dept\""
   },
   {
     "id": 12,
-    "question": "Question 12 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #12)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should supplier delay models handle seasonality?",
+    "shortAnswer": "Use calendar cyclical features (`monsoon, festival week`) and expanding CV.",
+    "explanation": "Use calendar cyclical features (`monsoon, festival week`) and expanding CV.",
+    "hint": "Prevents winter/summer overfitting.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"expanding_cv\""
   },
   {
     "id": 13,
-    "question": "Question 13 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #13)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What separates Anomaly Detection from Supervised Maintenance?",
+    "shortAnswer": "Rare zero-failure new machines lack labeled crashes -> use unsupervised residual reconstruction first.",
+    "explanation": "Rare zero-failure new machines lack labeled crashes -> use unsupervised residual reconstruction first.",
+    "hint": "Cold-start unlabeled equipment.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"unsupervised_drift\""
   },
   {
     "id": 14,
-    "question": "Question 14 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #14)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why use Pinball Loss for quantile evaluation?",
+    "shortAnswer": "Weights positive vs negative errors asymmetrically by exact target percentile q.",
+    "explanation": "Weights positive vs negative errors asymmetrically by exact target percentile q.",
+    "hint": "Objective for quantile GBDT/Linear.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"max(q*e, (q-1)*e)\""
   },
   {
     "id": 15,
-    "question": "Question 15 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #15)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do inventory systems absorb sudden promotional campaigns?",
+    "shortAnswer": "Include forward-known planned promo depth & email drop flags explicitly in X.",
+    "explanation": "Include forward-known planned promo depth & email drop flags explicitly in X.",
+    "hint": "Separates exogenous levers.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"known_promo_calendar\""
   },
   {
     "id": 16,
-    "question": "Question 16 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #16)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why track Stockout Rate alongside WAPE?",
+    "shortAnswer": "Good global WAPE can hide persistent empty shelves on top-20 high-margin flagship items.",
+    "explanation": "Good global WAPE can hide persistent empty shelves on top-20 high-margin flagship items.",
+    "hint": "Monitor top-A SKU tiers separately.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"abc_tier_audit\""
   },
   {
     "id": 17,
-    "question": "Question 17 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #17)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When should manufacturing alerts trigger automated machine shutdown vs technician audit?",
+    "shortAnswer": "Shutdown only on validated imminent safety limits; advisory ML triggers scheduled inspect.",
+    "explanation": "Shutdown only on validated imminent safety limits; advisory ML triggers scheduled inspect.",
+    "hint": "Balances safety vs false downtime.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"two_tier_thresholds\""
   },
   {
     "id": 18,
-    "question": "Question 18 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #18)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check residual autocorrelation in weekly sales?",
+    "shortAnswer": "Correlated residuals expose missing trend, holiday, or carryover signals.",
+    "explanation": "Correlated residuals expose missing trend, holiday, or carryover signals.",
+    "hint": "Inspect ACF of OOF errors.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"acf_residuals\""
   },
   {
     "id": 19,
-    "question": "Question 19 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #19)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does multi-warehouse clustering help routing?",
+    "shortAnswer": "Groups similar store demand velocities (`high-turn metro vs slow rural`) for pooled shrinkage.",
+    "explanation": "Groups similar store demand velocities (`high-turn metro vs slow rural`) for pooled shrinkage.",
+    "hint": "Stabilizes sparse store curves.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"hierarchical_pooling\""
   },
   {
     "id": 20,
-    "question": "Question 20 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #20)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why store prediction confidence intervals alongside point forecasts?",
+    "shortAnswer": "Allows finance teams to simulate best/worst-case cash flow buffers cleanly.",
+    "explanation": "Allows finance teams to simulate best/worst-case cash flow buffers cleanly.",
+    "hint": "Serve `[P10, P50, P90]`.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"quantile_intervals\""
   },
   {
     "id": 21,
-    "question": "Question 21 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #21)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Concept Drift in post-pandemic retail?",
+    "shortAnswer": "Structural shift from in-store footfall to e-commerce delivery changes baselines permanently.",
+    "explanation": "Structural shift from in-store footfall to e-commerce delivery changes baselines permanently.",
+    "hint": "Retrain with recent window weights.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"recency_weighted_fit\""
   },
   {
     "id": 22,
-    "question": "Question 22 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #22)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why audit SLA Latency on customer support classifiers?",
+    "shortAnswer": "Live ticket triage must classify inside <100ms before routing queue waits.",
+    "explanation": "Live ticket triage must classify inside <100ms before routing queue waits.",
+    "hint": "Prefer compact TF-IDF + Logistic.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"tfidf_logreg\""
   },
   {
     "id": 23,
-    "question": "Question 23 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #23)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do cost-weighted confusion matrices guide staffing?",
+    "shortAnswer": "Overstaffing a support shift costs wage; understaffing drops CSAT and loses contracts.",
+    "explanation": "Overstaffing a support shift costs wage; understaffing drops CSAT and loses contracts.",
+    "hint": "Optimize expected total ops cost.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"shift_cost_min\""
   },
   {
     "id": 24,
-    "question": "Question 24 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #24)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why validate multi-horizon predictions (`t+1` .. `t+14`) step-by-step?",
+    "shortAnswer": "Recursive multi-step forecasts compound error unless evaluated directly at day 14.",
+    "explanation": "Recursive multi-step forecasts compound error unless evaluated directly at day 14.",
+    "hint": "Log horizon-by-horizon WAPE.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"wape_h1_to_h14\""
   },
   {
     "id": 25,
-    "question": "Question 25 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #25)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #26)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #27)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #28)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #29)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on ML applications in business: What is a critical conceptual principle of ML applications in business (Concept #30)?",
-    "shortAnswer": "Essential principle of ML applications in business covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in business (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in business operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in business (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Operational Business ML discipline:",
+    "shortAnswer": "Beat Seasonal Naive -> Align Cost Quantiles (`q*`) -> Use WAPE + Bias -> Monitor Seasonality & Lead Time.",
+    "explanation": "Beat Seasonal Naive -> Align Cost Quantiles (`q*`) -> Use WAPE + Bias -> Monitor Seasonality & Lead Time.",
+    "hint": "Profitable unit economics.",
+    "level": "Advanced",
+    "codeExample": "# Topic 5: ML applications in business\n# Key Takeaway Check\nrule_check = \"WAPE + Pinball + Bias\""
   }
 ];
 

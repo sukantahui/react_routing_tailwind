@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd3_faq_1_def",
+    "question": "Define the Gradient vector grad J(theta) mathematically.",
+    "answer": "Column vector stacking partial derivatives [dJ/dtheta_1, ..., dJ/dtheta_P]^T across all trainable parameters.",
+    "hint": "Partial derivative vector."
+  },
+  {
+    "id": "gd3_faq_2_sign",
+    "question": "Why does Gradient Descent subtract `-grad J` instead of adding `+grad J`?",
+    "answer": "Because positive +grad J always points in the direction of steepest UPHILL cost ascent!",
+    "hint": "Steepest ascent."
+  },
+  {
+    "id": "gd3_faq_3_cs",
+    "question": "How do you prove `-grad J` is locally the sharpest possible downhill move?",
+    "answer": "By Cauchy-Schwarz, directional derivative grad J . u = ||grad J|| cos(theta) minimizes strictly at cos(theta) = -1 (`u = -grad J / ||grad J||`).",
+    "hint": "Directional derivative proof."
+  },
+  {
+    "id": "gd3_faq_4_orth",
+    "question": "What geometric angle does grad J make with contour level curves J(theta) = const?",
+    "answer": "Strictly 90 degrees orthogonal everywhere with non-zero gradient.",
+    "hint": "Contour normal."
+  },
+  {
+    "id": "gd3_faq_5_zero_g",
+    "question": "What does `||grad J(theta)|| == 0` signify geometrically?",
+    "answer": "A flat stationary point—either local minimum, local maximum, or Saddle Point.",
+    "hint": "Stationary point."
+  },
+  {
+    "id": "gd3_faq_6_cen",
+    "question": "Why use Central Finite Differences `[J(w+eps) - J(w-eps)] / (2*eps)` instead of Forward Differences?",
+    "answer": "Cancels first-order O(eps) quadratic remainder symmetrically, cutting numerical truncation error down to O(eps^2) (~1e-10!).",
+    "hint": "Second-order probe."
+  },
+  {
+    "id": "gd3_faq_7_eps15",
+    "question": "What happens if you choose finite-difference step eps TOO small (`1e-15`)?",
+    "answer": "IEEE float64 subtractive cancellation wipes out all significant precision digits (`use 1e-5 or 1e-6!`).",
+    "hint": "Roundoff collapse."
+  },
+  {
+    "id": "gd3_faq_8_bp_op",
+    "question": "Does computing grad J via Backpropagation scale linearly or quadratically with parameter count P?",
+    "answer": "Strictly linearly O(P) in ONE forward + ONE backward sweep—making deep nets feasible!",
+    "hint": "Backprop O(P)."
+  },
+  {
+    "id": "gd3_faq_9_neg_g",
+    "question": "If `dJ / dw_3 = -4.2`, should weight `w_3` increase or decrease during Gradient Descent?",
+    "answer": "Increase! Subtracting `-eta * (-4.2) = +4.2*eta` raises `w_3` downhill toward lower loss.",
+    "hint": "Double negative update."
+  },
+  {
+    "id": "gd3_faq_10_clip",
+    "question": "What is Gradient Norm Clipping?",
+    "answer": "Scaling grad *= max_norm / ||grad|| whenever ||grad|| exceeds threshold max_norm, preserving direction while stopping spikes.",
+    "hint": "Explosion shield."
+  },
+  {
+    "id": "gd3_faq_11_clip_ang",
+    "question": "Does Gradient Norm Clipping alter the downhill direction angle?",
+    "answer": "Never—uniform positive scalar scaling keeps vector angle 100% preserved!",
+    "hint": "Angle preserved."
+  },
+  {
+    "id": "gd3_faq_12_nz_probe",
+    "question": "Why must finite-difference grad checks test weights AWAY from zero (`e.g. random N(0, 0.5)`)?",
+    "answer": "Initializing at exact symmetry w = 0 hides asymmetric bugs, transpose flips, and ReLU kinks!",
+    "hint": "Random nonzero probe."
+  },
+  {
+    "id": "gd3_faq_13_jac",
+    "question": "How does the Jacobian matrix differ from a Gradient vector?",
+    "answer": "Gradients apply to scalar functions (`R^P -> R`); Jacobians store partial derivatives of vector-valued mappings (`R^P -> R^M`).",
+    "hint": "Scalar vs vector map."
+  },
+  {
+    "id": "gd3_faq_14_norm_dec",
+    "question": "Compare `||grad J||_2` near initialization vs near converged minimum on smooth bowls.",
+    "answer": "Starts large far from bottom and decays monotonically toward 0.0 as parameters settle on minimum.",
+    "hint": "Stopping criterion."
+  },
+  {
+    "id": "gd3_faq_15_exp_g",
+    "question": "What causes Gradient Explosion in deep stacks or unclipped RNNs?",
+    "answer": "Repeatedly multiplying weights > 1 or sharp curvature terms across L layers amplifies gradients exponentially.",
+    "hint": "Exponential amp."
+  },
+  {
+    "id": "gd3_faq_16_ex_grad",
+    "question": "Check quick calculus: for J(w_1, w_2) = 3w_1^2 + w_2^2 at (2, -1), compute grad J.",
+    "answer": "[6w_1, 2w_2] = [12, -2].",
+    "hint": "Quick derivative."
+  },
+  {
+    "id": "gd3_faq_17_tang",
+    "question": "For that exact grad [12, -2], verify a vector lying tangent along contour J = const.",
+    "answer": "Swap coordinates and negate one -> [2, 12] (dots to 12*2 + (-2)*12 = 0 exact!).",
+    "hint": "Tangent check."
+  },
+  {
+    "id": "gd3_faq_18_shape",
+    "question": "Why is the Gradient vector guaranteed to share the EXACT array shape of parameter theta?",
+    "answer": "Because every scalar parameter entry receives exactly one matching partial derivative slot.",
+    "hint": "Shape invariant."
+  },
+  {
+    "id": "gd3_faq_19_gx",
+    "question": "Can you evaluate gradients wrt INPUT features `grad_x J(x)` instead of weights?",
+    "answer": "Yes! Computing `grad_x` powers Saliency Maps (Explainable CV) AND crafts Adversarial Examples!",
+    "hint": "Input sensitivity."
+  },
+  {
+    "id": "gd3_faq_20_local",
+    "question": "What if a function drops linearly along one steep cliff while staying flat along the valley floor?",
+    "answer": "Local gradient points mostly sideways at cliff walls rather than straight toward distant minimum (`momentum fixes!` ).",
+    "hint": "Local blindness."
+  },
+  {
+    "id": "gd3_faq_21_rel_err",
+    "question": "In NumPy, how do you assert central gradcheck passed reliably across 1,000 parameters?",
+    "answer": "Assert `np.linalg.norm(ga - gn) / (np.linalg.norm(ga) + np.linalg.norm(gn) + 1e-12) < 1e-7`.",
+    "hint": "Relative norm check."
+  },
+  {
+    "id": "gd3_faq_22_dbg",
+    "question": "What happens if `J(w)` fails gradcheck at `1e-2` relative error on a single line of Backprop?",
+    "answer": "Almost certainly a missing `1/N`, missing transpose `.T`, or wrong chain-rule activation slope sign!",
+    "hint": "Bug signature."
+  },
+  {
+    "id": "gd3_faq_23_safe_probe",
+    "question": "When checking Softmax + Cross-Entropy analytically vs numerically, why subtract `max(z)` inside BOTH?",
+    "answer": "Prevents numeric overflow errors during perturbed `+eps` finite-difference loss passes.",
+    "hint": "Stable probe."
+  },
+  {
+    "id": "gd3_faq_24_t4_prev",
+    "question": "Topic 4 turns this exact compass into active movement: what defines the Gradient Descent algorithm step-by-step?",
+    "answer": "Iterative updating `theta_{t+1} = theta_t - eta * grad J(theta_t)` monotonically descending L-smooth bowls!",
+    "hint": "GD algorithm preview."
+  },
+  {
+    "id": "gd3_faq_25_lab_chk",
+    "question": "Check Topic 3 Lab result: how accurate was Central Finite Diff relative to Forward Diff?",
+    "answer": "Central hit `~1e-11` (`>10,000x` sharper than Forward Diff `~1e-5` at identical `eps = 1e-5`)!",
+    "hint": "Lab precision."
+  }
+]

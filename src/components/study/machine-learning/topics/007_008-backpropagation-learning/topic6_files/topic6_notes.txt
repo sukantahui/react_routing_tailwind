@@ -1,0 +1,4 @@
+TOPIC 6 REVISION NOTE - BIAS UPDATES
+1. db^(l) = sum(delta^(l), axis=0) because dZ/db = 1 across every sample.
+2. Exclude biases from L2 weight decay (no origin pull!).
+3. Use bias=False immediately before BatchNorm/LayerNorm because mean-centering cancels +b.

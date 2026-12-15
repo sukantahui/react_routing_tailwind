@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd9_faq_1_def",
+    "question": "What is Mini-Batch Gradient Descent?",
+    "answer": "Computing average loss gradient over B shuffled samples (1 < B < N) before each parameter update.",
+    "hint": "Hybrid sweet spot."
+  },
+  {
+    "id": "gd9_faq_2_var_law",
+    "question": "How does gradient variance scale with batch size B?",
+    "answer": "Inversely proportional to B (Var ~ sigma^2 / B), meaning standard deviation falls as 1 / sqrt(B).",
+    "hint": "1/B law."
+  },
+  {
+    "id": "gd9_faq_3_pow2",
+    "question": "Why are powers of 2 (32, 64, 128, 256) popular for mini-batch size B?",
+    "answer": "They align naturally with GPU warp widths (32), tensor cores, and memory cache lines for maximal throughput.",
+    "hint": "Hardware fit."
+  },
+  {
+    "id": "gd9_faq_4_calc",
+    "question": "How many updates occur per Epoch for N = 50,000 and B = 100?",
+    "answer": "50,000 / 100 = 500 parameter updates per epoch.",
+    "hint": "N / B updates."
+  },
+  {
+    "id": "gd9_faq_5_remainder",
+    "question": "What happens if N is not evenly divisible by B?",
+    "answer": "The final partial remainder batch has size r = N % B; compute its mean gradient over r (or set drop_last=True).",
+    "hint": "Tail batch."
+  },
+  {
+    "id": "gd9_faq_6_gen_gap",
+    "question": "Why do giant batches (e.g., B = 16,384) sometimes test worse than B = 64 even at identical training loss?",
+    "answer": "Ultra-low gradient noise settles into narrow sharp minima (`Generalization Gap`), whereas B=64 noise biases toward wide flat minima!",
+    "hint": "Sharp vs flat."
+  },
+  {
+    "id": "gd9_faq_7_lin_scale",
+    "question": "What is the Linear Scaling Rule when doubling mini-batch size?",
+    "answer": "Multiply learning rate eta by the batch scaling ratio (e.g., 2x batch -> 2x eta) along with brief Warmup.",
+    "hint": "LR scaling."
+  },
+  {
+    "id": "gd9_faq_8_crit_b",
+    "question": "Does Linear Scaling work indefinitely as B approaches N?",
+    "answer": "No! Above critical batch size, gradient noise disappears so doubling B stops helping per-epoch convergence.",
+    "hint": "Critical B."
+  },
+  {
+    "id": "gd9_faq_9_accum",
+    "question": "How does Gradient Accumulation solve GPU Out-Of-Memory?",
+    "answer": "Accumulate averaged gradients over K small batches B_micro, divide total by K, and perform 1 optimizer step for B_eff = K*B_micro.",
+    "hint": "Virtual large B."
+  },
+  {
+    "id": "gd9_faq_10_accum_bn",
+    "question": "Does Gradient Accumulation alter BatchNorm behavior?",
+    "answer": "Yes! BatchNorm computes mean/var purely per micro-batch B_micro rather than virtual K*B_micro.",
+    "hint": "BN caveat."
+  },
+  {
+    "id": "gd9_faq_11_shuffle",
+    "question": "Why must mini-batches be freshly shuffled every epoch?",
+    "answer": "Reshuffling avoids recurring batch pairings and exposes the optimizer to fresh gradient noise combinations.",
+    "hint": "Fresh partitions."
+  },
+  {
+    "id": "gd9_faq_12_ramp_b",
+    "question": "Can you increase mini-batch size mid-training instead of decaying learning rate?",
+    "answer": "Yes! 'Don't Decay the Learning Rate, Increase the Batch Size' achieves mathematically analogous noise reduction.",
+    "hint": "Batch ramp trick."
+  },
+  {
+    "id": "gd9_faq_13_bn_min",
+    "question": "What minimum batch size does Batch Normalization safely expect?",
+    "answer": "Typically B >= 16 (ideally >= 32) per device so sample variance isn't distorted by tiny draws.",
+    "hint": "BN minimum."
+  },
+  {
+    "id": "gd9_faq_14_ddp",
+    "question": "When training on multiple GPUs via DataParallel / DDP, what is Global Batch Size?",
+    "answer": "Per-GPU local batch size multiplied by number of GPU workers (`B_global = B_local * num_gpus`).",
+    "hint": "Distributed batch."
+  },
+  {
+    "id": "gd9_faq_15_mem_b",
+    "question": "Why does memory usage scale roughly linearly with mini-batch size B?",
+    "answer": "Backpropagation caches hidden-layer activations for all B forward rows simultaneously to compute layer weight gradients.",
+    "hint": "Activation memory."
+  },
+  {
+    "id": "gd9_faq_16_shrink_eta",
+    "question": "If you shrink B from 128 to 32 without adjusting anything else, what should happen to eta?",
+    "answer": "Typically shrink eta proportionally (or sqrt) because gradient variance just jumped 4x!",
+    "hint": "Shrink eta."
+  },
+  {
+    "id": "gd9_faq_17_epoch",
+    "question": "What does `Epoch` strictly mean in Mini-Batch GD?",
+    "answer": "One complete sweep visiting every training sample once across all ceil(N/B) mini-batch steps.",
+    "hint": "Full pass."
+  },
+  {
+    "id": "gd9_faq_18_wallclock",
+    "question": "Compare Mini-Batch B=64 vs B=1 on wall-clock speed for 1 Epoch.",
+    "answer": "B=64 runs ~10–50x faster in real seconds on modern vectorized CPUs/GPUs due to parallel BLAS operations.",
+    "hint": "Wall-clock winner."
+  },
+  {
+    "id": "gd9_faq_19_imbalance",
+    "question": "How do you handle highly imbalanced classes inside mini-batches?",
+    "answer": "Ensure large enough B (or stratified batch sampling) so minority positive examples appear consistently inside batches.",
+    "hint": "Minority coverage."
+  },
+  {
+    "id": "gd9_faq_20_nonmono",
+    "question": "Does Mini-Batch GD guarantee monotonic loss drops at every iteration?",
+    "answer": "No! Individual noisy batches can briefly bump overall full-dataset loss up slightly while trending sharply down over epochs.",
+    "hint": "Small jitter."
+  },
+  {
+    "id": "gd9_faq_21_fp16_b",
+    "question": "What is mixed-precision training's relationship with larger mini-batches?",
+    "answer": "Halving tensor activation footprint (FP16/BF16) frees VRAM to double mini-batch throughput!",
+    "hint": "Throughput boost."
+  },
+  {
+    "id": "gd9_faq_22_b_eq_n",
+    "question": "What happens when B == N inside Mini-Batch code?",
+    "answer": "It cleanly reduces identically to deterministic Full Batch Gradient Descent!",
+    "hint": "Unified edge case."
+  },
+  {
+    "id": "gd9_faq_23_b_eq_1",
+    "question": "What happens when B == 1 inside Mini-Batch code?",
+    "answer": "It reduces identically to pure online Stochastic Gradient Descent!",
+    "hint": "Unified edge case."
+  },
+  {
+    "id": "gd9_faq_24_zero_grad",
+    "question": "How do gradient accumulation errors happen most often in custom scripts?",
+    "answer": "Forgetting to divide summed loss/gradients by K (`effective batch step multiplies LR by K!`) or forgetting zero_grad()!",
+    "hint": "Common bug."
+  },
+  {
+    "id": "gd9_faq_25_mantra",
+    "question": "State Yann LeCun / modern DL rule-of-thumb on mini-batch size.",
+    "answer": "Start with B = 32..128; larger batches buy hardware parallelism, not automatically better test generalization.",
+    "hint": "Practical mantra."
+  }
+]

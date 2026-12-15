@@ -21,7 +21,7 @@ export default function Topic19() {
             Comprehensive Module Evaluation
           </span>
           <span className="px-3 py-1 text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full">
-            1050 Question Master Bank
+            200-Question Curated Master Bank
           </span>
         </div>
 
@@ -30,17 +30,17 @@ export default function Topic19() {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-300 max-w-4xl leading-relaxed">
-          Comprehensive evaluation covering all 19 topics in this module with 50 dedicated questions per topic plus 100 integrated mixed scenarios. Test your knowledge in focus or list mode with instant feedback and honor roll certificate generation.
+          Comprehensive evaluation covering all 19 stages &amp; example projects in this module with 10 scenario-driven questions per topic plus 10 integrated Mixed Synthesis cases. Test your knowledge in focus or list mode with instant feedback and honor roll certificate generation.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800/80 text-xs sm:text-sm">
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-indigo-400 font-bold">✓</span>
-            <span><strong>50 Qs / Topic:</strong> 19 Topic Areas</span>
+            <span><strong>10 Qs / Topic:</strong> 19 Topic Areas</span>
           </div>
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-emerald-400 font-bold">✓</span>
-            <span><strong>100 Qs:</strong> Mixed Synthesis</span>
+            <span><strong>10 Qs:</strong> Mixed Synthesis</span>
           </div>
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-amber-400 font-bold">✓</span>

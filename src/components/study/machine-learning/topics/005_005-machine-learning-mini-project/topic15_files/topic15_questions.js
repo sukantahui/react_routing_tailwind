@@ -1,279 +1,234 @@
 /**
  * Topic 15: Example Project 1: House Price Prediction
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Mini Project Viva, Defense & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #1)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "Why did Project 1 invert predictions via `expm1()` INSIDE the CV loop before computing fold MAE?",
+    "shortAnswer": "Guarantees tuning L2 optimizes exact Rupee errors cleanly comparable against raw baselines.",
+    "explanation": "Guarantees tuning L2 optimizes exact Rupee errors cleanly comparable against raw baselines.",
+    "hint": "Optimize raw target metric directly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"expm1_inside_cv\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #2)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "Why benchmark `Median_PSF * Area` baseline alongside Raw OLS and Log1p-Ridge?",
+    "shortAnswer": "Proves genuine ML gain past quick neighborhood spreadsheet valuation rules.",
+    "explanation": "Proves genuine ML gain past quick neighborhood spreadsheet valuation rules.",
+    "hint": "Benchmark domain rule floor.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"psf_rule_floor\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #3)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "What causes Raw OLS to underperform Log1p-Ridge sharply on skewed housing prices?",
+    "shortAnswer": "Squared loss chases top luxury mansions disproportionally while failing proportional `±%` accuracy on normal apartments.",
+    "explanation": "Squared loss chases top luxury mansions disproportionally while failing proportional `±%` accuracy on normal apartments.",
+    "hint": "Log1p balances proportional error.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"log1p_proportional\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #4)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "Which housing CSV fields MUST fail Stage 1/4 Leakage Audit immediately?",
+    "shortAnswer": "`Price_per_SqFt`, `Registration_Tax`, `Loan_Disbursed_Amount`, & `Brokerage_Fee`.",
+    "explanation": "`Price_per_SqFt`, `Registration_Tax`, `Loan_Disbursed_Amount`, & `Brokerage_Fee`.",
+    "hint": "Computed directly from target sale price.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"strip_derived_price\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #5)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "What does `PPE15 = 78%` tell buyers or bank mortgage underwriters?",
+    "shortAnswer": "78% of automated appraisals land cleanly within ±15% of actual transaction closing deals.",
+    "explanation": "78% of automated appraisals land cleanly within ±15% of actual transaction closing deals.",
+    "hint": "Intuitive underwriting KPI.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"abs_pct_err <= 0.15\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #6)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "Why seal recent 2025 sales chronologically instead of taking a random 25% slice across 2022–2025?",
+    "shortAnswer": "Captures inflation, RBI interest-rate hikes, and urban infrastructure shifts honestly.",
+    "explanation": "Captures inflation, RBI interest-rate hikes, and urban infrastructure shifts honestly.",
+    "hint": "Chronological market validation.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"future_year_holdout\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #7)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "How should missing `Parking_Count` / `Basement_SqFt` on high-rise apartments be coded?",
+    "shortAnswer": "Set `0.0` + `has_parking = 0` explicit flag (`never impute house averages onto flats`).",
+    "explanation": "Set `0.0` + `has_parking = 0` explicit flag (`never impute house averages onto flats`).",
+    "hint": "Structural zero semantics.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"domain_zero_flag\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #8)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
+    "question": "What guarantees `pred_log_fut = np.expm1(...)` never produces bizarre negative house prices?",
+    "shortAnswer": "Exponential `e^z - 1` stays strictly positive for any realistic real-estate log score.",
+    "explanation": "Exponential `e^z - 1` stays strictly positive for any realistic real-estate log score.",
+    "hint": "Structural positivity enforcement.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"expm1_positive\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #9)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does Project 1 prevent locality target-encoding leakage if adding neighborhood names?",
+    "shortAnswer": "Compute empirical-Bayes smoothed zone averages strictly out-of-fold inside `Train_Pool` Pipelines.",
+    "explanation": "Compute empirical-Bayes smoothed zone averages strictly out-of-fold inside `Train_Pool` Pipelines.",
+    "hint": "Fit target encoder per CV fold.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"oof_zone_smoothing\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #10)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect Top-3 worst 2025 residual houses qualitatively cleanly (`Report Section 5`)?",
+    "shortAnswer": "Reveals unlogged renovations, distorted distress sales, or rare unit typos (`800 sqm vs 8000 sqft`).",
+    "explanation": "Reveals unlogged renovations, distorted distress sales, or rare unit typos (`800 sqm vs 8000 sqft`).",
+    "hint": "Qualitative residual audit.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"inspect_top3_residuals\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #11)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Wait: why do `exp(E[log y])` predictions occasionally carry slight `-1%` downward Jensen Bias on arithmetic means?",
+    "shortAnswer": "Because `E[exp(Z)] > exp(E[Z])` cleanly for noisy residuals (`check signed Bias = mean(yhat - y)` on CV & calibrate via Duan smearing if material!).",
+    "explanation": "Because `E[exp(Z)] > exp(E[Z])` cleanly for noisy residuals (`check signed Bias = mean(yhat - y)` on CV & calibrate via Duan smearing if material!).",
+    "hint": "Check signed INR bias cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"duan_smearing_check\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #12)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When should Project 1 switch target from `MAE` to `Pinball/Upper-Quantile`?",
+    "shortAnswer": "When conservative bank mortgage risk underwriters prioritize bounding **over-appraisals** (`collateral protection`).",
+    "explanation": "When conservative bank mortgage risk underwriters prioritize bounding **over-appraisals** (`collateral protection`).",
+    "hint": "Align loss function to risk bias.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"conservative_quantile\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #13)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What confirms feature sign sanity in Project 1 (`w_sqft > 0, w_metro < 0, w_age < 0`)?",
+    "shortAnswer": "Larger carpet area adds value while longer metro walk and older building age deduct value.",
+    "explanation": "Larger carpet area adds value while longer metro walk and older building age deduct value.",
+    "hint": "Domain coefficient polarity check.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"check_house_signs\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #14)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why standardize `[sqft, metro_km, age]` even in Ridge when `sqft ~ 2000` vs `metro ~ 4`?",
+    "shortAnswer": "Unscaled L2 shrinks tiny `w_sqft` negligibly while crushing `w_metro` wildly unless standardized cleanly.",
+    "explanation": "Unscaled L2 shrinks tiny `w_sqft` negligibly while crushing `w_metro` wildly unless standardized cleanly.",
+    "hint": "Scale prior to Ridge L2.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"scale_before_ridge\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #15)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can spatial neighbor comps (`K=5 nearest past sales`) boost accuracy safely without leakage?",
+    "shortAnswer": "Query ONLY past closed sales dated strictly BEFORE the subject home's appraisal date!",
+    "explanation": "Query ONLY past closed sales dated strictly BEFORE the subject home's appraisal date!",
+    "hint": "Causal historical nearest comps.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"past_neighbor_comps\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #16)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why report **MdAPE** right next to **RMSE** cleanly?",
+    "shortAnswer": "One unmodeled luxury heritage bungalow blows up squared RMSE while MdAPE truthfully tracks everyday home errors.",
+    "explanation": "One unmodeled luxury heritage bungalow blows up squared RMSE while MdAPE truthfully tracks everyday home errors.",
+    "hint": "Paired tail + median summary.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"rmse_plus_mdape\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #17)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens if a buyer portal sends raw JSON `{sqft: 1200, metro_km: None}` cleanly at inference?",
+    "shortAnswer": "Pipeline imputes `metro_km` from frozen Training median (plus flags missingness) instead of crashing HTTP 500!",
+    "explanation": "Pipeline imputes `metro_km` from frozen Training median (plus flags missingness) instead of crashing HTTP 500!",
+    "hint": "Test N=1 missing payload.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"test_n1_house_nan\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #18)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How would you monitor Project 1 drift 6 months after launch?",
+    "shortAnswer": "Watch monthly `sqft / metro_km` PSI AND quarterly backfilled MdAPE + Signed Price Inflation Bias!",
+    "explanation": "Watch monthly `sqft / metro_km` PSI AND quarterly backfilled MdAPE + Signed Price Inflation Bias!",
+    "hint": "PSI + inflation bias watch.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"monthly_psi_and_bias\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #19)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why verify whether `Train_Pool` residuals exhibit U-curve against `Age_Yr` (`vintage character`)?",
+    "shortAnswer": "Historic heritage villas vs brand-new towers sometimes dip in mid-life (`suggesting polynomial/spline Age or Tree`).",
+    "explanation": "Historic heritage villas vs brand-new towers sometimes dip in mid-life (`suggesting polynomial/spline Age or Tree`).",
+    "hint": "Check residuals vs Age.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"check_age_u_curve\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #20)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why include exact INR sample range (`₹24L .. ₹195L`) when stating `MAE = ₹6.9L`?",
+    "shortAnswer": "`₹6.9L` means totally different precision relative to a `₹45L` city vs `₹5Cr` luxury portfolio!",
+    "explanation": "`₹6.9L` means totally different precision relative to a `₹45L` city vs `₹5Cr` luxury portfolio!",
+    "hint": "Contextualize MAE against target range.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"mae_with_price_range\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #21)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What fails if an analyst strips extreme luxury homes directly out of `y_fut` test metrics?",
+    "shortAnswer": "Inflates fake reported accuracy (`cherry-picking test rows`); keep all valid sales cleanly inside Sealed Test!",
+    "explanation": "Inflates fake reported accuracy (`cherry-picking test rows`); keep all valid sales cleanly inside Sealed Test!",
+    "hint": "Never filter valid test extremes.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"preserve_all_test_sales\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #22)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can Random Forest capture `Area * Premium_Zone` interactions better than linear Ridge?",
+    "shortAnswer": "Yes when datasets grow large enough (`>1,500 sales`); verify via paired CV against `1-SE` rule!",
+    "explanation": "Yes when datasets grow large enough (`>1,500 sales`); verify via paired CV against `1-SE` rule!",
+    "hint": "Test Ridge vs RF cleanly on CV.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"ridge_vs_rf_cv\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #23)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why present Project 1's error bars (`± 1 SE` across folds) on Slide 4?",
+    "shortAnswer": "Demonstrates disciplined comparison before claiming Champion status.",
+    "explanation": "Demonstrates disciplined comparison before claiming Champion status.",
+    "hint": "Show statistical parity clearly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"cv_fold_se\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #24)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What brief Model Card limitation belongs in Project 1's close?",
+    "shortAnswer": "`Valid strictly for residential flats (500–3,500 sqft) in covered zones; excludes commercial shops & distressed auctions.`",
+    "explanation": "`Valid strictly for residential flats (500–3,500 sqft) in covered zones; excludes commercial shops & distressed auctions.`",
+    "hint": "Clear property scope boundary.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"residential_scope_limit\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #25)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #26)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #27)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #28)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #29)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Example Project 1: House Price Prediction: What is a critical conceptual principle of Example Project 1: House Price Prediction (Concept #30)?",
-    "shortAnswer": "Essential principle of Example Project 1: House Price Prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Example Project 1: House Price Prediction (Machine Learning Mini Project), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Example Project 1: House Price Prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Example Project 1: House Price Prediction (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Example Project 1 cleanly:",
+    "shortAnswer": "Scrub price leaks -> Chronological Holdout -> Beat PSF Rule + Raw OLS via Scaled Log1p-Ridge (`expm1`) -> Certify INR MAE/MdAPE.",
+    "explanation": "Scrub price leaks -> Chronological Holdout -> Beat PSF Rule + Raw OLS via Scaled Log1p-Ridge (`expm1`) -> Certify INR MAE/MdAPE.",
+    "hint": "Clean AVM capstone blueprint.",
+    "level": "Advanced",
+    "codeExample": "# Topic 15: Example Project 1: House Price Prediction\n# Key Takeaway Check\nrule_check = \"log1p_expm1_avm\""
   }
 ];
 

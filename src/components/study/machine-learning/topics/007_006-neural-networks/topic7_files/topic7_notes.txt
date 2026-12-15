@@ -1,0 +1,4 @@
+TOPIC 7 REVISION NOTE - FORWARD PROPAGATION
+1. Cascades inputs forward via Z^(l) = A^(l-1) W^(l) + b^(l) and A^(l) = f^(l)(Z^(l)).
+2. Training caches (Z, A) per layer for backpropagation; Inference uses no_grad() + eval() freeing RAM cleanly.
+3. Inverted Dropout divides surviving training units by (1 - p) so inference requires zero rescaling.

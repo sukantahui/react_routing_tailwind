@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - RVM FOR REGRESSION
+1. Closed-form conjugate Gaussian posterior Sigma = (beta Phi^T Phi + A)^-1, mu = beta Sigma Phi^T t.
+2. Predictive distribution: mean = mu^T phi(x*), variance = 1/beta + phi^T Sigma phi (native error bars!).
+3. Automatically discovers observation noise std 1/sqrt(beta) cleanly — zero SVR C or epsilon CV tuning!
+4. Retains ~2-10% RVs (vs many SVR vectors) — note GP remains better strictly for far-OOD exploration.

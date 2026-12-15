@@ -1,0 +1,4 @@
+TOPIC 5 REVISION NOTE - OUTPUT LAYER
+1. Identity + MSE for unbounded continuous Regression; Sigmoid + BCE for Binary (1 unit); Softmax + CE for 1-of-K Multi-Class.
+2. Multi-Label non-exclusive tags use K independent Sigmoids (NOT Softmax sum=1).
+3. Keep fused logit losses un-normalized (pass raw logits z); all canonical pairs satisfy clean dL/dz = pred - y.

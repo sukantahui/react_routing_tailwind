@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - BAYESIAN DECISION CONCEPT
+1. Separate probability estimation P(omega | x) from action costs L(a, omega).
+2. Pick action minimizing R(a | x) = sum_j L(a, omega_j) P(omega_j | x).
+3. Binary asymmetric cutoff: P(C1 | x) > L_FP / (L_FP + L_FN) (not naive 0.50!).
+4. Bayes Error Rate R* is irreducible overlap floor; Reject abstains when max P < 1 - lambda_r.

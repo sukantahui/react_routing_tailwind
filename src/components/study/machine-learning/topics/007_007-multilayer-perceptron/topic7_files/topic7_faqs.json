@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp7_faq_1_joint",
+    "question": "How does an MLP perform multi-class classification jointly across K categories?",
+    "answer": "Passes shared hidden representation `h^(L-1)` into K linear output logits normalized simultaneously via Softmax.",
+    "hint": "Joint Softmax."
+  },
+  {
+    "id": "mlp7_faq_2_share_feat",
+    "question": "Why does sharing one MLP Hidden Backbone across all K classes outperform K independent One-vs-Rest models?",
+    "answer": "Hidden neurons reuse general visual/feature detectors across every class, cutting parameter bloat and calibrating mutually competing probabilities.",
+    "hint": "Shared features."
+  },
+  {
+    "id": "mlp7_faq_3_spiral",
+    "question": "What happened when classifying 3 intertwined Spiral Arms in `Topic 7 Lab`?",
+    "answer": "Linear Softmax stalled below ~60%, while a 2-Hidden `[2, 32, 32, 3]` ReLU MLP carved curved regions past 93%+ unseen test accuracy!",
+    "hint": "Spiral breakthrough."
+  },
+  {
+    "id": "mlp7_faq_4_three_heads",
+    "question": "When do you choose Binary Sigmoid Output vs Multi-Class Softmax vs Independent Sigmoids?",
+    "answer": "1 Sigmoid for binary exclusive; K Softmax for 1-of-K exclusive; K independent Sigmoids for multi-label non-exclusive tags!",
+    "hint": "Three heads."
+  },
+  {
+    "id": "mlp7_faq_5_stratify",
+    "question": "What does Stratified Train/Test splitting prevent on imbalanced classification datasets?",
+    "answer": "Prevents random splits from accidentally starving Validation/Test folds of rare minority class rows.",
+    "hint": "Preserve class %."
+  },
+  {
+    "id": "mlp7_faq_6_acc_trap",
+    "question": "Why is `Accuracy` dangerous alone on a `99%` Class-0 / `1%` Class-1 fraud classifier?",
+    "answer": "A broken classifier predicting `all 0s` achieves `99.0%` Accuracy with **zero** fraud caught (`Macro F1 ~ 0.49` exposes it instantly!).",
+    "hint": "Accuracy trap."
+  },
+  {
+    "id": "mlp7_faq_7_conf_mat",
+    "question": "What shows *which exact pairs* of categories a multi-class MLP confuses most (`e.g. Dog vs Wolf`)?",
+    "answer": "The K x K **Confusion Matrix**, tracking off-diagonal true-vs-predicted misclassifications.",
+    "hint": "Confusion matrix."
+  },
+  {
+    "id": "mlp7_faq_8_svm_vs_mlp",
+    "question": "Why do large `N = 5,000,000` datasets switch from Kernel RBF SVMs to Mini-Batch MLPs?",
+    "answer": "Kernel SVM Gram matrices grow O(N^2) exhausting RAM, whereas MLPs execute fixed O(B) mini-batches smoothly at arbitrary dataset sizes.",
+    "hint": "Scale advantage."
+  },
+  {
+    "id": "mlp7_faq_9_train_norm",
+    "question": "Why is it critical to fit `StandardScaler` ONLY on `X_train` before training an MLP classifier?",
+    "answer": "Using `X_test` mean/variance leaks test distribution into preprocessing and breaks live deployment calibration.",
+    "hint": "Zero leakage."
+  },
+  {
+    "id": "mlp7_faq_10_overfit",
+    "question": "When an MLP classifier achieves 99.8% Train Accuracy yet only 72% Validation Accuracy, what happened?",
+    "answer": "Classic Overfitting Variance—cure via **Dropout (`0.2..0.5`), L2 Weight Decay, Data Augmentation, or Early Stopping**.",
+    "hint": "Overfit fix."
+  },
+  {
+    "id": "mlp7_faq_11_early_stop",
+    "question": "How do you prevent an Early-Stopping classifier from degrading after overfitting noisy late epochs?",
+    "answer": "Record a `.copy()` checkpoint of model weights every time Validation Loss/F1 sets a new record, restoring it at stop!",
+    "hint": "Checkpoint copy."
+  },
+  {
+    "id": "mlp7_faq_12_ood",
+    "question": "Should Softmax outputs be trusted blindly when facing an Out-Of-Distribution (`alien`) sample?",
+    "answer": "No! Standard ReLU+Softmax MLPs frequently output 99%+ confidence far outside training distributions (`monitor OOD distance / entropy!` ).",
+    "hint": "OOD caveat."
+  },
+  {
+    "id": "mlp7_faq_13_cls_wt",
+    "question": "How does `class_weight='balanced'` adjust Cross-Entropy during imbalanced MLP training?",
+    "answer": "Multiplies each sample's loss inversely proportionally to its class frequency so minority errors carry equal collective leverage!",
+    "hint": "Balanced loss."
+  },
+  {
+    "id": "mlp7_faq_14_wt_calib",
+    "question": "Wait: after training with strong `class_weight`, are raw predicted probabilities still calibrated to real population priors?",
+    "answer": "No—upweighting positives shifts predicted logits upward (`recall improves`, yet raw probabilities overestimate true positive baseline prevalence unless recalibrated!).",
+    "hint": "Calibration drift."
+  },
+  {
+    "id": "mlp7_faq_15_auc",
+    "question": "In Binary MLP Classification, how do you inspect model separation quality independent of one chosen threshold `tau`?",
+    "answer": "Compute **ROC-AUC** (ranking quality across all thresholds) and **PR-AUC** (precision-recall curve area, strict on rare positives).",
+    "hint": "Threshold-free."
+  },
+  {
+    "id": "mlp7_faq_16_eval_on",
+    "question": "Why must Dropout stay switched OFF (`model.eval()`) when evaluating classification accuracy?",
+    "answer": "Active Dropout during validation drops random features causing fluctuating, artificially degraded test scores.",
+    "hint": "Eval mode!"
+  },
+  {
+    "id": "mlp7_faq_17_sparse_ce",
+    "question": "Can an MLP learn multi-class classification if target integers `[0, 1, 2]` pass directly WITHOUT One-Hot encoding (`sparse labels`)?",
+    "answer": "Yes—cross-entropy frameworks index logits directly via integer label `y_idx` without creating giant One-Hot dense arrays!",
+    "hint": "Sparse index."
+  },
+  {
+    "id": "mlp7_faq_18_tie",
+    "question": "On a 3-class MLP, notice `z = [3.0, 3.0, -5.0]` creates `p = [0.50, 0.50, ~0.0]`. What geometrically is happening?",
+    "answer": "The input sits dead on the boundary hyperplane splitting Class 0 and Class 1 (`maximum pairwise tie!` ).",
+    "hint": "Decision tie."
+  },
+  {
+    "id": "mlp7_faq_19_maj_collapse",
+    "question": "What fixes an MLP classifier collapsing to predict ONLY the single majority class early in training?",
+    "answer": "Check class imbalance weights, inspect learning rate (`too hot collapsed logits`), and verify feature standardization.",
+    "hint": "Collapse debug."
+  },
+  {
+    "id": "mlp7_faq_20_lbl_sm",
+    "question": "How does Label Smoothing (`0.1`) help multi-class MLP generalization on noisy Crowd-labeled datasets?",
+    "answer": "Prevents gradient descent from over-confidently driving giant weights solely to match occasional mislabeled samples.",
+    "hint": "Noise shield."
+  },
+  {
+    "id": "mlp7_faq_21_var_len",
+    "question": "Can an MLP classify variable-length sentences (`5 words vs 500 words`) directly without pooling/embeddings?",
+    "answer": "No—fixed dense Layer 1 width `D` requires fixed-size vectors (`average/pool embeddings first or use Transformer/RNN!` ).",
+    "hint": "Fixed D limit."
+  },
+  {
+    "id": "mlp7_faq_22_macro_ex",
+    "question": "Compute Macro F1 quickly for 2 classes: Class 0 F1 = 0.90, Class 1 F1 = 0.30.",
+    "answer": "(0.90 + 0.30) / 2 = 0.60 (`drags down strongly vs high accuracy if Class 1 is rare`!).",
+    "hint": "Macro 0.60."
+  },
+  {
+    "id": "mlp7_faq_23_zero_idx",
+    "question": "What sanity test checks `Multi-Class` label alignment (`0..K-1` vs `1..K`) before training?",
+    "answer": "Verify `y.min() == 0 and y.max() == K - 1` (`1-indexed labels [1, 2, 3]` trigger IndexError or silent class mismatch!` ).",
+    "hint": "0-index check."
+  },
+  {
+    "id": "mlp7_faq_24_ece",
+    "question": "How do you measure classification calibration numerically?",
+    "answer": "Expected Calibration Error (**ECE**): bin predictions by confidence (`e.g. 0.8–0.9`) and check distance between average confidence and empirical accuracy.",
+    "hint": "ECE metric."
+  },
+  {
+    "id": "mlp7_faq_25_summary",
+    "question": "Summarize reliable MLP Classification engineering.",
+    "answer": "Stratified split + train-only scaling + He/ReLU backbone + L2/Dropout/EarlyStop + Fused CE + Confusion Matrix / Macro F1 evaluation!",
+    "hint": "Full checklist."
+  }
+]

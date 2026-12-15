@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn11_faq_1_terms",
+    "question": "In Worked Example 1 (`x=[2,3], w=[0.5,-0.4], b=0.7`), what equals each individual weighted product?",
+    "answer": "Term 1: 0.5 * 2 = +1.00; Term 2: -0.4 * 3 = -1.20.",
+    "hint": "Exact terms."
+  },
+  {
+    "id": "nn11_faq_2_dot_neg",
+    "question": "Why did weighted sum dot product w^T x equal -0.20 before adding bias?",
+    "answer": "Because inhibitory contribution (-1.20) slightly exceeded excitatory contribution (+1.00).",
+    "hint": "Dot = -0.20."
+  },
+  {
+    "id": "nn11_faq_3_bias_lift",
+    "question": "What turned pre-activation z positive (+0.50) despite negative dot product?",
+    "answer": "Positive bias offset +0.70 lifted total z cleanly from -0.20 up to +0.50.",
+    "hint": "Bias lift."
+  },
+  {
+    "id": "nn11_faq_4_relu_out",
+    "question": "What outputs ReLU(z) when z = +0.50?",
+    "answer": "Exact +0.50 (`max(0, 0.50) = 0.50`, unchanged!).",
+    "hint": "ReLU = 0.50."
+  },
+  {
+    "id": "nn11_faq_5_step_diff",
+    "question": "Compare ReLU(0.50) vs Binary Step(0.50).",
+    "answer": "ReLU returns continuous +0.50; Binary Step thresholds rigidly to integer 1.",
+    "hint": "Continuous vs step."
+  },
+  {
+    "id": "nn11_faq_6_sig_calc",
+    "question": "How do we compute exact Sigmoid(0.50) = 0.6225 by hand/calculator?",
+    "answer": "1 / (1 + e^-0.50) = 1 / (1 + 0.60653) = 1 / 1.60653 = 0.622459.",
+    "hint": "Sigmoid calc."
+  },
+  {
+    "id": "nn11_faq_7_cls1",
+    "question": "Since Sigmoid(0.50) = 0.6225 >= 0.50, what discrete binary class prediction results?",
+    "answer": "Class 1 (`positive`!).",
+    "hint": "Class 1."
+  },
+  {
+    "id": "nn11_faq_8_sig_sym",
+    "question": "Using Sigmoid symmetry, what equals Sigmoid(-0.50) immediately without calculating exp()?",
+    "answer": "1 - 0.622459 = 0.377541!",
+    "hint": "Symmetry shortcut."
+  },
+  {
+    "id": "nn11_faq_9_tanh_math",
+    "question": "What equals Tanh(+0.50) and its local derivative?",
+    "answer": "Tanh(0.50) = 0.462117; local slope = 1 - 0.462117^2 = 0.786448.",
+    "hint": "Tanh math."
+  },
+  {
+    "id": "nn11_faq_10_slope_cmp",
+    "question": "Why is Sigmoid local slope (`0.2350`) smaller than Tanh (`0.7864`) and ReLU (`1.000`) right at `z = +0.50`?",
+    "answer": "Sigmoid squeezes inputs twice as gently around origin (max derivative strictly 0.25 vs 1.0).",
+    "hint": "Slope rank."
+  },
+  {
+    "id": "nn11_faq_11_b0_dead",
+    "question": "If bias b dropped cleanly from +0.7 down to 0.0, what happened to ReLU output?",
+    "answer": "Pre-activation drops to z = -0.20 < 0, so ReLU clamps cleanly to 0.00 (silent unit!).",
+    "hint": "Silent ReLU."
+  },
+  {
+    "id": "nn11_faq_12_sign_err",
+    "question": "If someone accidentally wrote `+0.4` instead of `-0.4` on w_2, what wrong z appears?",
+    "answer": "1.0 + 1.2 + 0.7 = +2.90 -> Sigmoid leaps to 0.9478!",
+    "hint": "Sign flip check."
+  },
+  {
+    "id": "nn11_faq_13_x_new",
+    "question": "Verify hint answer cleanly: for `x_new = [4.0, 5.0]`, compute z and ReLU.",
+    "answer": "0.5(4) - 0.4(5) + 0.7 = 2.0 - 2.0 + 0.7 = +0.70 -> ReLU = +0.70.",
+    "hint": "New sample."
+  },
+  {
+    "id": "nn11_faq_14_grad_z",
+    "question": "If target truth for x=[2, 3] was y = 1.0 under Sigmoid+BCE, what equals exact output gradient dL/dz?",
+    "answer": "Prediction minus truth = 0.6225 - 1.0 = -0.3775 (`pushes weights smoothly UP!` ).",
+    "hint": "Backprop delta."
+  },
+  {
+    "id": "nn11_faq_15_up_step",
+    "question": "Using that delta dL/dz = -0.3775 and eta = 0.1, how would w_1, w_2, b shift in 1 SGD step?",
+    "answer": "gw = [-0.3775*2, -0.3775*3] = [-0.755, -1.132], gb = -0.3775 -> weights move +0.0755, +0.1132!",
+    "hint": "Update link."
+  },
+  {
+    "id": "nn11_faq_16_w2_shift",
+    "question": "Notice why w_2 was negative (-0.4), yet gradient update moves it slightly MORE positive on y=1!",
+    "answer": "Because input x_2 = +3.0 contributed cleanly when target wanted higher probability `1.0`.",
+    "hint": "Positive shift."
+  },
+  {
+    "id": "nn11_faq_17_mse_ex",
+    "question": "What if instead we ran Linear Identity neuron against continuous target y = 2.5? Compute MSE/2 loss at z=0.5.",
+    "answer": "0.5 * (0.5 - 2.5)^2 = 0.5 * (-2.0)^2 = 2.00.",
+    "hint": "MSE example."
+  },
+  {
+    "id": "nn11_faq_18_aug_3d",
+    "question": "Can you represent Worked Example 1 as one clean 3D augmented dot product?",
+    "answer": "[0.5, -0.4, 0.7] . [2.0, 3.0, 1.0] = +0.50 identically!",
+    "hint": "Bias trick."
+  },
+  {
+    "id": "nn11_faq_19_vec_10k",
+    "question": "How fast does vectorization extend Worked Example 1 to 10,000 samples `X (10000, 2)`?",
+    "answer": "Replace `w @ x` with `X @ w + b`, computing all 10,000 activations concurrently in one array pass!",
+    "hint": "Batch scale."
+  },
+  {
+    "id": "nn11_faq_20_scale_x",
+    "question": "What occurs to Sigmoid output if inputs multiply by 10 (`x = [20, 30]`, same `w, b=0.7`)?",
+    "answer": "Dot jumps to -2.0 + 0.7 = -1.30 -> Sigmoid drops to 0.2142 (unlike biased shift, proportional scale flips sign strength!).",
+    "hint": "Scale shift."
+  },
+  {
+    "id": "nn11_faq_21_b_star",
+    "question": "At what exact bias value `b*` does `w^T x + b*` sit directly ON the binary threshold boundary `z = 0` (`p = 0.50`) for `x = [2, 3]`?",
+    "answer": "Since dot = -0.20, setting exact `b* = +0.20` lands dead on boundary `z = 0.00 -> p = 0.50`!",
+    "hint": "Exact boundary."
+  },
+  {
+    "id": "nn11_faq_22_kink_0",
+    "question": "Why isn't ReLU differentiable strictly AT `b* = +0.20` (`z = 0.0`)?",
+    "answer": "Left slope equals 0 and right slope equals 1 (`sharp corner kink`); frameworks pick subgradient 0 safely.",
+    "hint": "Hinge corner."
+  },
+  {
+    "id": "nn11_faq_23_neg_out",
+    "question": "Which activation among ReLU, Sigmoid, and Tanh returns negative outputs (`< 0`) when z < 0?",
+    "answer": "Tanh (`(-1, 0)`) and Identity (`(-Inf, 0)`); both ReLU (`0`) and Sigmoid (`> 0`) stay strictly non-negative!",
+    "hint": "Negative check."
+  },
+  {
+    "id": "nn11_faq_24_track_z",
+    "question": "Why is tracking both pre-activation `z` AND post-activation `a` vital when debugging?",
+    "answer": "Because seeing `a = 0` on ReLU tells you nothing about *how far* below zero (`-0.2` vs `-200`) `z` sat!",
+    "hint": "z reveals depth."
+  },
+  {
+    "id": "nn11_faq_25_recap",
+    "question": "Summarize Worked Example 1 arithmetic in one line.",
+    "answer": "0.5(2) + (-0.4)(3) + 0.7 = +0.50 -> ReLU = 0.50, Sigmoid = 0.6225, Tanh = 0.4621.",
+    "hint": "Exact recap."
+  }
+]

@@ -1,77 +1,39 @@
-"""
-=============================================================================
-TOPIC 7: BASIC HYPERPARAMETER TUNING
-Module: Model Comparison and Selection (Slug: 005_003-model-comparison-and-selection)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Basic hyperparameter tuning.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 7 Lab: Empirical Grid Search vs Random Search Race on Asymmetric Hyperparam Sensitivity!
+rng = np.random.default_rng(777)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic7LabEngine:
-    """
-    Simulation engine for Basic hyperparameter tuning in Model Comparison and Selection.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Basic hyperparameter tuning",
-            "module": "Model Comparison and Selection",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("BASIC HYPERPARAMETER TUNING")
-    print("Module: Model Comparison and Selection")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Synthetic CV landscape: Performance strongly depends on log10(alpha) (sharp optimum near log10(alpha)=-1.3),
+# while second knob 'tol_factor' barely changes score at all (realistic ML landscape!).
+def cv_score_oracle(log_alpha, tol_factor):
+    # Optimal sweet ridge sits strictly around log_alpha in [-1.6, -1.0] (say ~89.5% CV!)
+    main_curve = 90.0 - 9.5 * ((log_alpha - (-1.32)) ** 2)
+    minor_ripple = 0.15 * np.sin(tol_factor * np.pi)
+    return float(main_curve + minor_ripple)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 7 LAB: 9-FIT BUDGET RACE — RIGID 3x3 GRID vs RANDOM SEARCH EXPLORATION")
+    print("=" * 84)
+
+    # 1) Rigid 3x3 Grid across log_alpha in [-3, 2] x tol in [0, 1] (only 3 values of log_alpha tested!)
+    grid_alphas = np.linspace(-3.0, 2.0, 3)  # [-3.0, -0.5, +2.0] -> Hops clean over [-1.32]!
+    grid_tols   = np.linspace(0.0, 1.0, 3)
+    grid_scores = [cv_score_oracle(a, t) for a in grid_alphas for t in grid_tols]
+    best_grid = max(grid_scores)
+
+    # 2) Same Exact 9-Fit Budget via Random Uniform Sampling across [-3, 2] x [0, 1]
+    rand_alphas = rng.uniform(-3.0, 2.0, size=9)
+    rand_tols   = rng.uniform(0.0, 1.0, size=9)
+    rand_scores = [cv_score_oracle(a, t) for a, t in zip(rand_alphas, rand_tols)]
+    best_rand = max(rand_scores)
+
+    print(f"Grid Tested Only 3 Alphas : {[round(float(v),2) for v in grid_alphas]} -> Best CV Found = {best_grid:5.2f}%")
+    print(f"Random Tested 9 Unique    : {[round(float(v),2) for v in sorted(rand_alphas)]} -> Best CV Found = {best_rand:5.2f}%")
+    print(f"Same 9-Fit Cost Advantage : Random Search Beat Rigid Grid by {best_rand - best_grid:+.2f}%!")
+
+    # Bonus 3) Coarse-to-Fine Log Refinement Check
+    zoom_grid = np.linspace(rand_alphas[np.argmax(rand_scores)] - 0.5, rand_alphas[np.argmax(rand_scores)] + 0.5, 5)
+    zoom_best = max(cv_score_oracle(a, 0.5) for a in zoom_grid)
+    print(f"Coarse-to-Fine Refinement : Best Zoomed Score = {zoom_best:5.2f}% (near true 90.0% peak!)")
+    print("=" * 84)

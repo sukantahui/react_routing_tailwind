@@ -1,0 +1,4 @@
+TOPIC 10 REVISION NOTE - BATCH OPTIMIZATION
+1. Large batches reduce gradient noise variance but hit diminishing compute efficiency past Critical Batch Size.
+2. Pair large mini-batches with Linear LR Warmup to survive steep random initialization cliffs.
+3. Momentum (beta=0.9) amplifies steady valleys 1/(1-beta) while cancelling opposing ravine oscillations.

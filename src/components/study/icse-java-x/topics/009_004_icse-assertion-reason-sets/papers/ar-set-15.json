@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-15",
+  "title": "ICSE Class X Assertion & Reason Question Set 15 — java.lang.Math Library Methods (ceil, floor, rint, round, pow, sqrt, abs, random)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: java.lang.Math Library Methods (ceil, floor, rint, round, pow, sqrt, abs, random). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** `Math.pow(2, 3)` returns integer `8` (`int`).\n**Reason (R):** `Math.pow(double, double)` ALWAYS returns a `double` value (`8.0`), even when inputs and result are whole integers.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns 8.0`). Reason (R) is true.",
+          "hint": "Check return type of `Math.pow`!"
+        },
+        {
+          "q": "2. **Assertion (A):** `Math.sqrt(-16)` throws an `ArithmeticException` at runtime.\n**Reason (R):** `Math.sqrt()` returns `Double.NaN` (`Not a Number`) silently on negative arguments without crashing.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`emits NaN, no ArithmeticException`). Reason (R) is true.",
+          "hint": "What does `Math.sqrt(-9)` print?"
+        },
+        {
+          "q": "3. **Assertion (A):** `Math.cbrt(-27)` evaluates cleanly to `-3.0` (`whereas Math.sqrt(-9) returns NaN`).\n**Reason (R):** Real cube roots exist natively for negative numbers (`(-3)^3 == -27`), unlike real square roots.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `cbrt(-27)` returns `-3.0` cleanly.",
+          "hint": "Check negative inputs on `sqrt` vs `cbrt`."
+        },
+        {
+          "q": "4. **Assertion (A):** `Math.floor(-4.1)` evaluates to `-5.0`, whereas `Math.floor(4.9)` evaluates to `4.0`.\n**Reason (R):** `Math.floor()` always returns the largest integer (as `double`) LESS than or equal to its argument (`leftward on number line`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`-5.0 < -4.1` while `4.0 < 4.9`) and R states exact `floor` rules.",
+          "hint": "Draw negative decimals on a horizontal number line!"
+        },
+        {
+          "q": "5. **Assertion (A):** `Math.round(double x)` returns a `long` integer, while `Math.round(float x)` returns an `int`.\n**Reason (R):** Unlike `Math.floor()` and `Math.ceil()` (`which return double`), `Math.round()` returns integral types (`long`/`int`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`famous CISCE return-type question!`) and R highlights the return-type contrast.",
+          "hint": "Compare `round` (`long`/`int`) vs `rint`/`ceil`/`floor` (`double`)."
+        },
+        {
+          "q": "6. **Assertion (A):** `Math.round(-8.5)` evaluates to `-8`, whereas `Math.round(8.5)` evaluates to `9`.\n**Reason (R):** `Math.round(x)` computes `Math.floor(x + 0.5)`: `-8.5 + 0.5 = -8.0`, and `8.5 + 0.5 = 9.0`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`huge negative rounding subtlety!`) and R gives Java's exact specification formula `floor(x + 0.5)`!",
+          "hint": "Apply `Math.floor(x + 0.5)` to `-8.5`!"
+        },
+        {
+          "q": "7. **Assertion (A):** `Math.abs(-12)` returns `int` `12`, whereas `Math.abs(-12.5)` returns `double` `12.5`.\n**Reason (R):** `Math.abs()` is overloaded across `int`, `long`, `float`, and `double`, returning the exact same data type passed in.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and overloading by argument type explains matching return types.",
+          "hint": "Does `Math.abs(-5)` return `5` or `5.0`?"
+        },
+        {
+          "q": "8. **Assertion (A):** `Math.max(10, 20, 30)` compiles cleanly to return the maximum of three numbers.\n**Reason (R):** `Math.max()` and `Math.min()` strictly accept TWO arguments (`max(a, b)`), requiring nesting `Math.max(a, Math.max(b, c))` for three values.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`3-argument Math.max fails compilation`). Reason (R) is true.",
+          "hint": "How many parameters does `Math.max()` take?"
+        },
+        {
+          "q": "9. **Assertion (A):** `Math.pow(16, 0.5)` returns `4.0` identically to `Math.sqrt(16)`.\n**Reason (R):** Raising a non-negative number to power `0.5` (`a^(1/2)`) calculates its principal square root as a `double`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `pow(x, 0.5)` equals `sqrt(x)` cleanly.",
+          "hint": "Recall fractional exponent `x^0.5`."
+        },
+        {
+          "q": "10. **Assertion (A):** In `(int)(Math.random() * 6) + 1`, the outcome ranges cleanly from `1` to `6` inclusive (`never 7`).\n**Reason (R):** `Math.random()` returns a `double` strictly less than `1.0` (`0.0 <= x < 1.0`), so multiplying by `6` never reaches `6.0`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`[0.0, 6.0)` casts down to `0..5`, and `+ 1` shifts to `1..6`) and R explains why `7` can never appear!",
+          "hint": "Test bounds on `(int)(Math.random() * 6) + 1`."
+        },
+        {
+          "q": "11. **Assertion (A):** `Math.rint(-3.5)` evaluates to `-4.0` while `Math.rint(-2.5)` evaluates to `-2.0`.\n**Reason (R):** `Math.rint()` resolves exact `.5` halfway ties to the nearest EVEN integer (`whether positive or negative`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`-4` and `-2` are even!) and R explains tie-to-even cleanly.",
+          "hint": "Contrast `Math.rint(-3.5)` vs `Math.round(-3.5)` (`-3`)."
+        },
+        {
+          "q": "12. **Assertion (A):** `Math.ceil(5.0)` returns `6.0` because `ceil` always pushes every input upward by `1`.\n**Reason (R):** `Math.ceil(x)` leaves exact whole integers unchanged (`returning 5.0 when input is 5.0`), incrementing only when a non-zero fractional part exists.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`Math.ceil(5.0) == 5.0`). Reason (R) is true.",
+          "hint": "What does `Math.ceil(5.0)` return?"
+        },
+        {
+          "q": "13. **Assertion (A):** `Math.pow(5, 0)` returns `1.0`, and `Math.pow(5, -2)` returns `0.04`.\n**Reason (R):** `Math.pow(a, b)` computes `a^b` cleanly even for zero or negative exponents (`returning 1 / 25 = 0.04`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains zero/negative exponents.",
+          "hint": "Recall `x^0 = 1` and `x^(-2) = 1/x^2`."
+        },
+        {
+          "q": "14. **Assertion (A):** All methods inside `java.lang.Math` require writing `import java.lang.Math;` explicitly at the top of a class.\n**Reason (R):** `Math` belongs to `java.lang`, which the compiler automatically imports into every Java file.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`import is unnecessary`). Reason (R) is true.",
+          "hint": "Which package contains `Math`?"
+        },
+        {
+          "q": "15. **Assertion (A):** `Math.sin(30)` computes the sine of `30` degrees directly (`0.5`).\n**Reason (R):** Trigonometric functions (`Math.sin`, `Math.cos`, `Math.tan`) interpret angle inputs strictly in **radians** (`requiring Math.toRadians(30)` for degrees!).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`Math.sin(30)` computes sine of 30 radians = -0.988!). Reason (R) is true.",
+          "hint": "Radians vs Degrees in `java.lang.Math`."
+        },
+        {
+          "q": "16. **Assertion (A):** `Math.log10(1000)` returns `3.0` (`double`), while `Math.log(Math.E)` returns `1.0`.\n**Reason (R):** `Math.log()` computes natural logarithm base `e`, whereas `Math.log10()` computes common base-10 logarithm.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R clarifies base `10` vs base `e`.",
+          "hint": "Distinguish `Math.log` vs `Math.log10`."
+        },
+        {
+          "q": "17. **Assertion (A):** `Math.min(-5, -10)` returns `-5`.\n**Reason (R):** `-10` is numerically smaller (`further left on the number line`) than `-5`, so `Math.min(-5, -10)` returns `-10`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns -10`). Reason (R) is true.",
+          "hint": "Be careful comparing negative numbers!"
+        },
+        {
+          "q": "18. **Assertion (A):** Evaluating `Math.sqrt(Math.pow(3, 2) + Math.pow(4, 2))` calculates hypotenuse `5.0`.\n**Reason (R):** `Math.pow(3, 2) = 9.0` and `Math.pow(4, 2) = 16.0`, summing to `25.0` whose square root is `5.0`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R verifies the exact `3-4-5` Pythagorean trace.",
+          "hint": "Trace inner `Math.pow` terms first."
+        },
+        {
+          "q": "19. **Assertion (A):** `Math.floor(Math.ceil(3.4))` equals `4.0`.\n**Reason (R):** `Math.ceil(3.4)` returns `4.0`, and `Math.floor(4.0)` leaves integer `4.0` unchanged.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R traces the nested composition cleanly.",
+          "hint": "Evaluate inside-out: `Math.ceil(3.4)` first."
+        },
+        {
+          "q": "20. **Assertion (A):** `Math.rint(2.5)` and `Math.round(2.5)` always return identical values and identical Java types.\n**Reason (R):** `Math.rint(2.5)` returns `2.0` (`double`, round-to-even), whereas `Math.round(2.5)` returns `3L` (`long`, round-half-up).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`both value 2.0 vs 3 AND type double vs long differ here!`). Reason (R) explains why!",
+          "hint": "Notice this ultimate ICSE `2.5` tie-breaker (`rint` vs `round`)!"
+        }
+      ]
+    }
+  ]
+}

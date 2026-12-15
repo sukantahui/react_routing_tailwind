@@ -1,0 +1,5 @@
+TOPIC 7 REVISION NOTE - CLUSTER FORMATION
+1. Directly Density-Reachable (p -> q): p is Core & q in N_eps(p) (asymmetric if q is Border).
+2. Density-Reachable (p ~> q): Core chain p = p1 -> ... -> pk = q.
+3. Density-Connected (p ~ q): symmetric equivalence via shared Core ancestor o (o ~> p and o ~> q).
+4. Clusters fuse ONLY through connected Cores; Borders sit strictly as terminal chain leaves.

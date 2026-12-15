@@ -1,0 +1,5 @@
+TOPIC 9 REVISION NOTE - WORKED EXAMPLE 1
+1. Prior 0.02 + Sens 0.95 + FP 0.08 -> Joint (0.0190 vs 0.0784) -> P(Crack|+) = 19.51%.
+2. Natural Frequency view (10,000 blades): 190 real crack alarms + 784 false alarms = 974.
+3. Loss Matrix ($100k miss vs $2k check): R(Shut)=$1.61k << R(Run)=$19.51k -> SHUTDOWN wins!
+4. Quiet state P(Crack|-) = 0.111% < 1.96% threshold -> SAFE TO RUN.

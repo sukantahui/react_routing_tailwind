@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - DECISION BOUNDARY
+1. H = {x : w^T x + b = 0}: w.(x2-x1) = 0 proves w stands strictly 90-deg orthogonal.
+2. Signed distance = (w^T x + b) / ||w||_2; Origin gap = |b| / ||w||_2.
+3. Canonical street gutters f = +-1 sit strictly 2 / ||w||_2 Euclidean units apart.
+4. Shortest counterfactual / adversarial perturbation runs straight along -w / ||w||_2.

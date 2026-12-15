@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "ml_007_008_bp_q1",
+    "topic": "Backpropagation concept",
+    "question": "What core deep learning problem does Backpropagation solve cleanly in O(1) passes?",
+    "options": [
+      "Multi-Layer Credit Assignment: computing all P parameter gradients in one backward sweep",
+      "Hyperparameter grid tuning",
+      "Unsupervised k-means clustering",
+      "Generating random weights at initialization"
+    ],
+    "answerIndex": 0,
+    "explanation": "Backprop propagates output loss sensitivities backward across all layers simultaneously in one sweep.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q2",
+    "topic": "Backpropagation concept",
+    "question": "Mathematically, Backpropagation is a specialized application of which automatic differentiation mode?",
+    "options": [
+      "Forward-Mode AutoDiff",
+      "Reverse-Mode Automatic Differentiation",
+      "Symbolic Polynomial Integration",
+      "Stochastic Finite Differences"
+    ],
+    "answerIndex": 1,
+    "explanation": "Because ML losses compress P weights down to 1 scalar Loss (N -> 1), Reverse-Mode AutoDiff wins completely.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q3",
+    "topic": "Backpropagation concept",
+    "question": "Is Backpropagation itself an optimization algorithm like SGD or AdamW?",
+    "options": [
+      "Yes, it updates weights directly",
+      "No—Backprop strictly computes the exact gradient vector; optimizers apply parameter updates separately",
+      "Only when bias is disabled",
+      "Only for convex linear regression"
+    ],
+    "answerIndex": 1,
+    "explanation": "Separating gradient calculation (Backprop) from step policy (SGD/AdamW) is a fundamental ML distinction.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q4",
+    "topic": "Backpropagation concept",
+    "question": "For a network with P = 100,000,000 weights, how many full passes does Centered Finite Differences require per step?",
+    "options": [
+      "1 pass",
+      "3 passes",
+      "200,000,000 forward passes (2*P)",
+      "log2(P) passes"
+    ],
+    "answerIndex": 2,
+    "explanation": "Each coordinate needs +/- eps forward evaluation, scaling O(P) instead of Reverse-Mode O(1).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q5",
+    "topic": "Backpropagation concept",
+    "question": "Why does Backpropagation cache intermediate activations (A^(l-1), Z^(l)) during the Forward Pass?",
+    "options": [
+      "To skip validation tests",
+      "Reverse local derivatives (like A.T @ delta and phi'(Z)) directly require those forward values",
+      "To compress disk checkpoints",
+      "To prevent ReLU sparsity"
+    ],
+    "answerIndex": 1,
+    "explanation": "Trading activation cache memory for backward reuse is why reverse-mode AD avoids redundant recomputation.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q6",
+    "topic": "Backpropagation concept",
+    "question": "What happens during Reverse Backprop when one tensor node fans out into two forward branches (e.g., ResNet x + F(x))?",
+    "options": [
+      "Only the longer branch receives gradient",
+      "The two branch gradients multiply",
+      "Incoming reverse gradients from BOTH branches SUM at the split node",
+      "The skip branch resets gradient to zero"
+    ],
+    "answerIndex": 2,
+    "explanation": "Multivariate total derivative rule sums partial upstream sensitivities across every fan-out branch.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q7",
+    "topic": "Backpropagation concept",
+    "question": "Why are non-differentiable hard binary Step functions incompatible with standard Backpropagation?",
+    "options": [
+      "Their output exceeds float64",
+      "Derivative equals 0 everywhere except undefined jump at 0, blocking gradient credit",
+      "They run too slowly on CPUs",
+      "They cannot be written as matrices"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero slope gives zero credit backward into earlier layers.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q8",
+    "topic": "Backpropagation concept",
+    "question": "What bug occurs if a custom training loop forgets optimizer.zero_grad() before loss.backward()?",
+    "options": [
+      "Weights lock to zero",
+      "Previous step gradients remain added inside .grad buffers, corrupting optimization trajectories",
+      "GPU caches clear twice",
+      "Activation functions flip sign"
+    ],
+    "answerIndex": 1,
+    "explanation": "By design frameworks accumulate (+=) into .grad; you must clear them explicitly each standard step.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q9",
+    "topic": "Backpropagation concept",
+    "question": "When does Forward-Mode AutoDiff actually beat Reverse-Mode Backpropagation?",
+    "options": [
+      "1 input scalar driving millions of outputs (f: R^1 -> R^M)",
+      "Millions of weights driving 1 scalar Loss",
+      "Deep ReLU classifiers",
+      "Transformers with long context"
+    ],
+    "answerIndex": 0,
+    "explanation": "Mode winner depends on Jacobian dimensions: Forward wins when outputs >> inputs; Reverse wins when inputs >> outputs.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q10",
+    "topic": "Backpropagation concept",
+    "question": "How does Gradient Checkpointing reduce VRAM during Backpropagation?",
+    "options": [
+      "Drops L2 regularization",
+      "Discards intermediate activations during forward and recomputes small segments during backward",
+      "Stops updating Layer 1",
+      "Converts weights to int8 permanently"
+    ],
+    "answerIndex": 1,
+    "explanation": "Trades ~30% extra forward compute to dramatically cut peak VRAM activation caching.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q11",
+    "topic": "Training error",
+    "question": "With Half-MSE Loss L = 0.5*(y_hat - y)^2 on a single scalar sample, what is dL/dy_hat?",
+    "options": [
+      "y_hat^2 - y^2",
+      "y_hat - y",
+      "0.5 * (y_hat - y)",
+      "2 * (y_hat - y)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exponent 2 cancels 0.5 cleanly, leaving exact residual (y_hat - y).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q12",
+    "topic": "Training error",
+    "question": "Why does Sigmoid + Binary Cross-Entropy simplify cleanly to delta^(L) = (p_hat - y) / B?",
+    "options": [
+      "BCE sets Sigmoid weights to 1",
+      "Derivative of BCE (-y/p + (1-y)/(1-p)) algebraically cancels Sigmoid's p*(1-p) factor",
+      "BCE eliminates bias",
+      "MSE equals BCE near 0.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "Eliminates saturation gradient slowdown right at the terminal output node!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q13",
+    "topic": "Training error",
+    "question": "What mathematical identity holds across classes for Softmax + Cross-Entropy terminal delta (p - y_onehot)?",
+    "options": [
+      "All entries equal +1",
+      "Row sum across all K classes equals exact 0.0 (zero-sum conservation)",
+      "Positive classes equal negative gradients always",
+      "Norm always equals 1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Since probabilities sum to 1 and one-hot target sums to 1, sum_k(p_k - y_k) = 1 - 1 = 0!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q14",
+    "topic": "Training error",
+    "question": "What happens if you pair Sigmoid Output with Mean Squared Error (MSE) on a confident mistake (p=0.01, y=1.0)?",
+    "options": [
+      "Huge gradient speeds recovery",
+      "Tiny Sigmoid derivative p*(1-p)=0.0099 strangles error delta near zero, slowing learning!",
+      "Loss turns negative",
+      "Softplus activates"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pairing Sigmoid with MSE suffers catastrophic output saturation; always use BCE/CE for classification logits.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q15",
+    "topic": "Training error",
+    "question": "Before feeding raw logits Z into Softmax, why do production engines compute Z - max(Z) row-wise?",
+    "options": [
+      "Increases weight decay",
+      "Prevents exp(Z) float overflow (+inf / NaN) while emitting identical Softmax probabilities",
+      "Improves classification margin",
+      "Forces orthogonal weights"
+    ],
+    "answerIndex": 1,
+    "explanation": "Softmax is shift-invariant: exp(z_k - c)/sum exp(z_j - c) == exp(z_k)/sum exp(z_j) with exponent <= 0!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q16",
+    "topic": "Training error",
+    "question": "How does Huber Loss protect Regression Backpropagation against extreme outlier target labels?",
+    "options": [
+      "Deletes samples silently",
+      "Clips linear residual delta to +/- delta_thresh beyond quadratic cutoff, bounding outlier pull",
+      "Replaces mean with median activation",
+      "Zeroes Layer 1 weights"
+    ],
+    "answerIndex": 1,
+    "explanation": "Quadratic near 0 for smooth convergence, linear outside cutoff so gradient stays bounded +/- threshold.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q17",
+    "topic": "Training error",
+    "question": "If Softmax emits p = [0.20, 0.70, 0.10] for true one-hot class 1 ([0, 1, 0]) at B = 1, what is dL/dz?",
+    "options": [
+      "[+0.20, -0.30, +0.10]",
+      "[-0.20, +0.30, -0.10]",
+      "[0.0, 0.70, 0.0]",
+      "[+0.20, +0.70, +0.10]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Exact formula (p - y_onehot)/1 = [0.20-0, 0.70-1, 0.10-0] = [+0.20, -0.30, +0.10] (sums to 0!).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q18",
+    "topic": "Training error",
+    "question": "Why divide terminal output delta by batch size B when computing Mean Loss?",
+    "options": [
+      "Keeps gradient magnitudes invariant when changing mini-batch size B",
+      "Doubles learning rate",
+      "Removes need for activation functions",
+      "Makes gradients strictly positive"
+    ],
+    "answerIndex": 0,
+    "explanation": "Mean scaling decouples step sizes cleanly from arbitrary batch size selection.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q19",
+    "topic": "Training error",
+    "question": "What causes NaN immediately during naive Cross-Entropy evaluation -log(p) when model confidence nears certainty?",
+    "options": [
+      "Weight decay underflow",
+      "Float underflow producing p = 0.0 -> log(0) = -inf; fix via Log-Sum-Exp!",
+      "Bias addition overflow",
+      "Zero batch mean"
+    ],
+    "answerIndex": 1,
+    "explanation": "Computing log_softmax directly avoids p -> 0 underflow completely.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q20",
+    "topic": "Training error",
+    "question": "When target y_hat already equals exact ground truth y, what signal propagates backward into the network?",
+    "options": [
+      "Unit noise",
+      "Exact 0.0 everywhere—nothing updates when error equals zero",
+      "+1.0 safety floor",
+      "Weight decay pulls weights to 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Residual delta^(L) = 0 multiplies every upstream chain rule term to 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q21",
+    "topic": "Error propagation",
+    "question": "During Error Propagation from Layer l+1 back to Layer l, which weight transformation routes deltas?",
+    "options": [
+      "W^(l+1) without transpose",
+      "Transpose W^(l+1).T (delta^(l+1) @ W^(l+1).T)",
+      "Inverse W^(-1)",
+      "Element-wise W^2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Forward maps (B, H_l) @ (H_l, H_{l+1}); reverse pulls (B, H_{l+1}) @ (H_{l+1}, H_l) via transpose W.T!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q22",
+    "topic": "Error propagation",
+    "question": "Why do we pass error deltas through the element-wise activation gate * phi'(Z^(l))?",
+    "options": [
+      "To reshape matrices",
+      "Only active neurons capable of responding to input perturbations share responsibility for downstream error",
+      "To normalize biases",
+      "To add momentum"
+    ],
+    "answerIndex": 1,
+    "explanation": "Local slope phi'(Z^(l)) scales blame proportionally to how sensitive each neuron is at its operating point.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q23",
+    "topic": "Error propagation",
+    "question": "Suppose Hidden Neuron j outputs ReLU(z_j) with z_j = -2.5. How much upstream error passes backward through neuron j?",
+    "options": [
+      "All error passes unchanged",
+      "-2.5 times upstream delta",
+      "Exact 0.0 (ReLU'(z < 0) = 0 gates off reverse blame)",
+      "Constant +0.1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dead ReLU shuts off both forward signal and backward credit propagation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q24",
+    "topic": "Error propagation",
+    "question": "Why do 10-layer Sigmoid networks suffer catastrophic gradient vanishing backward into Layer 1?",
+    "options": [
+      "ReLU destroys symmetry",
+      "Max Sigmoid derivative is 0.25, causing 0.25^10 ~ 9.5e-7 exponential attenuation",
+      "Biases become infinite",
+      "Transpose swaps sign every layer"
+    ],
+    "answerIndex": 1,
+    "explanation": "Repeated sub-unit Jacobian contraction exponentially erases deep credit before reaching Layer 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q25",
+    "topic": "Error propagation",
+    "question": "What initialization scheme preserves variance ~1 across deep ReLU forward AND backward sweeps?",
+    "options": [
+      "Xavier normal sqrt(1/n)",
+      "He / Kaiming Normal sqrt(2 / n_in)",
+      "Constant 0.0",
+      "Uniform [-5, 5]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Because ReLU zeros out ~half the variance, multiplying by factor 2 restores stable forward and backward variance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q26",
+    "topic": "Error propagation",
+    "question": "When does backward gradient explosion occur across very deep un-clipped networks?",
+    "options": [
+      "When spectral norm / singular values of W exceed ~1 repeatedly across depth (sigma_max > 1)",
+      "When biases start at 0",
+      "When B > 32",
+      "When using Cross-Entropy"
+    ],
+    "answerIndex": 0,
+    "explanation": "Product of Jacobian norms > 1 compounds exponentially backward, requiring norm clipping + residual skip bridges.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q27",
+    "topic": "Error propagation",
+    "question": "What is the Jacobian role of Residual Skip Connection y = F(x) + x during reverse error propagation?",
+    "options": [
+      "Deletes F(x) gradients",
+      "Injects an +I identity bypass so reverse gradient norm retains a safe floor even if F saturates!",
+      "Doubles weight decay",
+      "Freezes Layer 1 biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "dy/dx = dF/dx + I adds downstream error directly upstream.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q28",
+    "topic": "Error propagation",
+    "question": "During Layer l backward propagation, why must W^(l+1) match the EXACT snapshot from Forward Pass?",
+    "options": [
+      "To save GPU power",
+      "Chain rule requires evaluating df/dx at the identical weights used during forward evaluation (Frozen Snapshot Rule)",
+      "Because W.T cannot transpose negative floats",
+      "To eliminate Learning Rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Updating W^(l+1) early invalidates downstream partial derivatives.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q29",
+    "topic": "Error propagation",
+    "question": "If Layer 2 has 4 neurons receiving error delta2 of shape (16, 4) and W2 has shape (8, 4), what shape is dA1 = delta2 @ W2.T?",
+    "options": [
+      "(4, 8)",
+      "(16, 8) matching Layer 1 hidden batch activations A1",
+      "(8, 16)",
+      "(16, 4)"
+    ],
+    "answerIndex": 1,
+    "explanation": "(16, 4) @ (4, 8) yields exact (16, 8) matching A1 and Z1!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q30",
+    "topic": "Error propagation",
+    "question": "What happens if a student accidentally drops * (1 - A1**2) during Tanh error propagation?",
+    "options": [
+      "Loss converges 10x faster",
+      "Saturated neurons (where A1 ~ +/-1 and slope ~0) wrongly propagate full blame upstream, failing finite-diff gradcheck!",
+      "All outputs turn positive",
+      "No bias updates happen"
+    ],
+    "answerIndex": 1,
+    "explanation": "Omitting local activation slope passes wrong unattenuated deltas through saturated units.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q31",
+    "topic": "Chain rule concept",
+    "question": "Given composite scalar function L(g(h(w))) = (3w + 1)^2, what is dL/dw via the scalar Chain Rule at w = 1?",
+    "options": [
+      "8",
+      "12",
+      "24 (2*(3*1+1) * 3)",
+      "6"
+    ],
+    "answerIndex": 2,
+    "explanation": "Outer deriv 2*(4)=8 times inner deriv 3 equals 24 cleanly!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q32",
+    "topic": "Chain rule concept",
+    "question": "Why MUST intermediate nodes with multiple downstream consumers (diamond graphs / skip paths) SUM branch derivatives?",
+    "options": [
+      "Because chain rule multiplies every branch",
+      "Multivariate total derivative dz/dx = sum_k (dz/du_k)(du_k/dx) sums all path contributions!",
+      "To reduce variance by 1/2",
+      "To preserve batch dimension"
+    ],
+    "answerIndex": 1,
+    "explanation": "Fan-out node changes shift EVERY downstream path simultaneously, so their total effect sums!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q33",
+    "topic": "Chain rule concept",
+    "question": "Compare multiplying Local Jacobian explicitly as huge matrix vs computing Jacobian-Vector Product (v^T J):",
+    "options": [
+      "Memory identical",
+      "v^T J evaluates exact delta routing via cheap matrix-vector multiply without ever materializing massive O(D^2) Jacobian!",
+      "Full matrix is always faster",
+      "v^T J only works on 1D vectors"
+    ],
+    "answerIndex": 1,
+    "explanation": "Backprop propagates cotangent vector v = dL/dy backward via cheap O(n^2) VJP ops instead of O(n^4) full tensors.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q34",
+    "topic": "Chain rule concept",
+    "question": "Which forward quantity is NOT needed to differentiate z = a * w backward with respect to w?",
+    "options": [
+      "a (incoming activation)",
+      "w itself (only needed to differentiate wrt a!)",
+      "Upstream error delta",
+      "All 3 are needed"
+    ],
+    "answerIndex": 1,
+    "explanation": "Because d(a*w)/dw = a, weight gradient depends on upstream delta and cached input a, not w!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q35",
+    "topic": "Chain rule concept",
+    "question": "Verify the Product Rule inside f(x) = x * sin(x) at any x: what is df/dx?",
+    "options": [
+      "cos(x)",
+      "sin(x) + x*cos(x)",
+      "x*sin(x)",
+      "2*cos(x)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Both operands share x (fan-out!), summing both branch derivatives cleanly: 1*sin(x) + x*cos(x).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q36",
+    "topic": "Chain rule concept",
+    "question": "Inside a computational graph node, what TWO signatures define a complete autograd operation?",
+    "options": [
+      "init() and plot()",
+      "forward(inputs) returning output + saved context, and backward(grad_output, saved_ctx) returning input grads",
+      "save() and load()",
+      "step() and decay()"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every PyTorch Function/JAX primitive pairs exact forward computation with its reverse VJP rule.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q37",
+    "topic": "Chain rule concept",
+    "question": "If node z = a + b receives upstream sensitivity g_z = +4.0, what gradients flow backward to a and b?",
+    "options": [
+      "+2.0 and +2.0",
+      "+4.0 and +4.0 (Addition copies upstream gradient equally to both inputs!)",
+      "+4.0 and 0.0",
+      "-4.0 and +4.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Since dz/da = 1 and dz/db = 1, Addition is a clean gradient router copying g_z unchanged.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q38",
+    "topic": "Chain rule concept",
+    "question": "If node m = a * b receives g_z = +4.0 with forward cache a = 3.0, b = 5.0, what are g_a and g_b?",
+    "options": [
+      "g_a = 12, g_b = 20",
+      "g_a = 4.0*5.0 = 20.0, g_b = 4.0*3.0 = 12.0 (Multiplier swaps & scales operands!)",
+      "g_a = 4.0, g_b = 4.0",
+      "g_a = 0, g_b = 15"
+    ],
+    "answerIndex": 1,
+    "explanation": "dm/da = b and dm/db = a, swapping inputs cleanly during backward!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q39",
+    "topic": "Chain rule concept",
+    "question": "What differentiates a Max Gate max(a, b) with a = 7, b = 2 receiving g_z = +5.0?",
+    "options": [
+      "Routes +2.5 to both",
+      "Routes +5.0 ONLY to winner a and 0.0 to loser b!",
+      "Routes +5.0 to b",
+      "Divides by 7"
+    ],
+    "answerIndex": 1,
+    "explanation": "Only the active maximum operand changes the output locally.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q40",
+    "topic": "Chain rule concept",
+    "question": "Why did Rumelhart/Autograd graphs eliminate exponential path re-traversal across deep networks?",
+    "options": [
+      "Pruned random edges",
+      "Reverse-mode topological sweep caches/reuses each node's total upstream delta ONCE (Dynamic Programming)!",
+      "Converted all ops to linear",
+      "Used fixed learning rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dynamic programming over DAG nodes cuts exponential path counts cleanly down to linear O(E) graph edges!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q41",
+    "topic": "Gradient calculation",
+    "question": "Given batch activations A^(l-1) shape (B, D) and layer deltas delta^(l) shape (B, H), what is the exact weight gradient dW^(l)?",
+    "options": [
+      "delta^(l) @ A^(l-1)",
+      "A^(l-1).T @ delta^(l)",
+      "A^(l-1) * delta^(l)",
+      "(A^(l-1) @ delta^(l)).T"
+    ],
+    "answerIndex": 1,
+    "explanation": "(D, B) @ (B, H) yields exact shape (D, H) matching W^(l) while summing outer products across samples!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q42",
+    "topic": "Gradient calculation",
+    "question": "How does summing outer products sum_i a_i^(T) delta_i across B samples translate into vectorized BLAS code?",
+    "options": [
+      "Nested Python loops",
+      "Single highly optimized matrix multiply A.T @ delta!",
+      "Reshaping into 4D tensors",
+      "Averaging weights before forward"
+    ],
+    "answerIndex": 1,
+    "explanation": "Vectorized BLAS gemm runs ~1000x faster on CPUs/GPUs than per-sample Python loops.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q43",
+    "topic": "Gradient calculation",
+    "question": "Why do unit tests compare analytical dW against Centered Difference (L(w+eps)-L(w-eps))/(2*eps) instead of One-Sided Difference?",
+    "options": [
+      "Centered error cancels 2nd-order O(eps) truncation error down to O(eps^2) (~1e-11 precision at eps=1e-6!)",
+      "One-sided cannot compute biases",
+      "Centered needs 1 pass",
+      "One-sided flips signs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Symmetric evaluation removes first derivative curvature bias cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q44",
+    "topic": "Gradient calculation",
+    "question": "When computing Centered Finite Differences at eps = 1e-5 or 1e-6 in float64, what happens if you pick eps = 1e-15 instead?",
+    "options": [
+      "Even higher precision",
+      "Catastrophic floating-point cancellation destroys all signal digits!",
+      "Runs faster",
+      "Turns into exact autograd"
+    ],
+    "answerIndex": 1,
+    "explanation": "Subtracting nearly identical float64 numbers loses all ~16 mantissa digits when eps ~ machine epsilon.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q45",
+    "topic": "Gradient calculation",
+    "question": "If a custom layer passes Finite-Diff checks ONLY at B=1 but emits exactly 32x too large at B=32, what broke?",
+    "options": [
+      "Forgot weight initialization",
+      "Omitted / B batch normalization inside terminal delta^(L)!",
+      "Wrong transpose on W",
+      "Disabled momentum"
+    ],
+    "answerIndex": 1,
+    "explanation": "B=1 divides by 1 invisibly; B=32 exposes unaveraged sum loss gradients cleanly!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q46",
+    "topic": "Gradient calculation",
+    "question": "In Multi-Task Learning with Loss = L_class + 2.5 * L_reg, how are parameter gradients computed?",
+    "options": [
+      "Run backward on L_class, discard, run on L_reg",
+      "Call backward() ONCE on scalar L_total; reverse tape automatically sums dL_cls + 2.5*dL_reg!",
+      "Average losses inside W2 only",
+      "Use separate epochs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Linearity of differentiation seamlessly sums weighted task sensitivities in one backward pass.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q47",
+    "topic": "Gradient calculation",
+    "question": "What does RelErr = |g_ana - g_num| / max(1e-12, |g_ana| + |g_num|) equal for healthy autograd backward code on smooth Tanh layers?",
+    "options": [
+      "~0.1",
+      "< 1e-7 (typically 1e-9 to 1e-11)",
+      "> 1.0",
+      "Exact 0.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "Any relative error > 1e-4 indicates a genuine gradient calculation bug!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q48",
+    "topic": "Gradient calculation",
+    "question": "Why might finite-difference checks report tiny mismatch on ReLU nets right near pre-activation z = 0?",
+    "options": [
+      "ReLU outputs NaN",
+      "Crossing z = 0 switches active slope between 0 and 1 inside +/- eps",
+      "Matrix transpose changes dimension",
+      "Biases equal zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Test smooth regions away from exact 0 kinks (or verify Tanh/Softplus layers cleanly).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q49",
+    "topic": "Gradient calculation",
+    "question": "Which matrix shape MUST dW^(l) ALWAYS equal identically?",
+    "options": [
+      "Shape of input X",
+      "Exact shape of W^(l) (`(D_in, D_out)`)",
+      "Shape of delta^(l) (`(B, D_out)`)",
+      "Scalar shape ()"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every parameter update W -= eta * dW requires exact shape compatibility.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q50",
+    "topic": "Gradient calculation",
+    "question": "Suppose A^(l-1) = [[2, -1]] (shape 1x2) and delta^(l) = [[3, 0.5]] (shape 1x2). What is dW^(l) = A.T @ delta?",
+    "options": [
+      "[[6, 1], [-3, -0.5]]",
+      "[[6, -3], [1, -0.5]]",
+      "[[5.5]]",
+      "[[6, -0.5]]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Row 0: 2*[3, 0.5] = [6, 1]; Row 1: -1*[3, 0.5] = [-3, -0.5]. Exact outer product!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q51",
+    "topic": "Weight updates",
+    "question": "Given weight W = 2.5, gradient dL/dW = +4.0, and learning rate eta = 0.05, what is W_new via plain Gradient Descent?",
+    "options": [
+      "2.70",
+      "2.30 (2.5 - 0.05 * 4.0)",
+      "2.45",
+      "-1.50"
+    ],
+    "answerIndex": 1,
+    "explanation": "Positive gradient means increasing W increases Loss, so we SUBTRACT 0.05*4.0 = 0.20 -> 2.30.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q52",
+    "topic": "Weight updates",
+    "question": "Why MUST all layer weight updates apply SIMULTANEOUSLY after finishing the full backward pass (`Frozen Snapshot Rule`)?",
+    "options": [
+      "Prevents GPU thermal throttling",
+      "Updating W^(2) mid-backprop corrupts delta^(1), breaking true gradient direction!",
+      "Doubles weight decay",
+      "Keeps weights orthogonal"
+    ],
+    "answerIndex": 1,
+    "explanation": "All partial derivatives must reflect one consistent parameter vector theta_t.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q53",
+    "topic": "Weight updates",
+    "question": "How does Decoupled Weight Decay (`AdamW`) update W cleanly unlike coupled L2 inside Adam?",
+    "options": [
+      "Multiplies Adam moment m_t by lambda",
+      "Applies W <- W*(1 - eta*lambda) directly OUTSIDE adaptive gradient variance scaling!",
+      "Resets biases to zero",
+      "Divides W by sqrt(v_t)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Decoupling ensures weight shrinkage stays uniform regardless of gradient variance history.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q54",
+    "topic": "Weight updates",
+    "question": "What physical safeguard does Global Gradient Norm Clipping (`||g|| <= tau`) provide BEFORE weight updates?",
+    "options": [
+      "Scales vector uniformly by tau / ||g|| ONLY when norm spikes above tau, preserving exact direction!",
+      "Clips individual matrix rows randomly",
+      "Zeroes Layer 1 weights",
+      "Turns SGD into Second-Order Newton"
+    ],
+    "answerIndex": 0,
+    "explanation": "Prevents deep spikes from vaulting weights out of good loss basins without distorting safe steps.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q55",
+    "topic": "Weight updates",
+    "question": "Why did karpathy's Update Ratio heuristic monitor ||eta * dW|| / ||W|| ~ 1e-3 per step?",
+    "options": [
+      "1.0 means jumping wildly by 100% weight scale; 1e-7 means frozen learning; ~1e-3 tracks healthy stable progression",
+      "Required for softmax normalization",
+      "Predicts validation test size cleanly",
+      "Fixes bias decay bugs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tracking relative update size cleanly diagnoses learning rates across varying layer scales.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q56",
+    "topic": "Weight updates",
+    "question": "If gradient dL/dW is NEGATIVE (-2.5), which way does Weight Update W_new = W - eta*dW move W?",
+    "options": [
+      "Decreases W",
+      "INCREASES W (+2.5 * eta)",
+      "Keeps W unchanged",
+      "Sets W to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Subtracting a negative quantity moves W upward cleanly down the negative slope.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q57",
+    "topic": "Weight updates",
+    "question": "What catastrophic error occurs if a developer accidentally writes W = W + eta * dW instead of minus?",
+    "options": [
+      "Slower convergence",
+      "Gradient ASCENT—climbing directly uphill to maximize Loss into divergence!",
+      "Automatically implements Momentum",
+      "Turns ReLU into Tanh"
+    ],
+    "answerIndex": 1,
+    "explanation": "Descent moves opposite (+) grad L; + eta * dW climbs straight toward divergence!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q58",
+    "topic": "Weight updates",
+    "question": "Why does Vanilla SGD Momentum (v = beta*v + grad; W -= eta*v) outpace plain SGD inside narrow ravine valleys?",
+    "options": [
+      "Ignores gradients",
+      "Averages oscillating perpendicular slopes toward zero while compounding persistent downhill components cleanly!",
+      "Freezes Layer 2 weights",
+      "Removes need for learning rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Accumulated velocity accelerates along consistent directions and dampens zig-zags.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q59",
+    "topic": "Weight updates",
+    "question": "When weight W^(l) starts strictly at identical constants (`e.g. 0.0`) across all neurons in a hidden layer, what fails permanently?",
+    "options": [
+      "Forward pass throws error",
+      "Symmetric Weight Trap: every neuron gets identical deltas, identical updates, and never differentiates features!",
+      "Biases turn NaN",
+      "Learning rate becomes negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Random asymmetric weight initialization (Xavier/He) is mandatory to break multi-neuron symmetry.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q60",
+    "topic": "Weight updates",
+    "question": "How does L2 Weight Decay inside SGD modify the weight update rule?",
+    "options": [
+      "W <- W - eta * (dW + lambda * W)",
+      "W <- W + eta * lambda * W",
+      "b <- b - eta * lambda * b",
+      "Divides eta by lambda"
+    ],
+    "answerIndex": 0,
+    "explanation": "Penalty 0.5*lambda*||W||^2 adds derivative +lambda*W, gently shrinking large weights toward zero.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q61",
+    "topic": "Bias updates",
+    "question": "Given batch delta^(l) shape (B, H) already scaled by 1/B, how is bias gradient db^(l) computed?",
+    "options": [
+      "X.T @ delta^(l)",
+      "np.sum(delta^(l), axis=0) (sum across sample rows!)",
+      "delta^(l) * b^(l)",
+      "np.mean(W^(l))"
+    ],
+    "answerIndex": 1,
+    "explanation": "Since dZ_{i,j}/db_j = 1 for every row i, summing deltas across batch dimension gives exact db.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q62",
+    "topic": "Bias updates",
+    "question": "Why do best-practice optimizer parameter groups explicitly set weight_decay = 0.0 on 1D bias vectors?",
+    "options": [
+      "Biases use float16 only",
+      "Biases hold tiny parameter count (<0.1%) and shouldn't be pulled toward 0, avoiding target-offset underfitting!",
+      "Biases cannot be differentiated",
+      "Weight decay crashes ReLU biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "Shrinking biases harms threshold flexibility with essentially zero variance reduction.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q63",
+    "topic": "Bias updates",
+    "question": "Why should you set bias=False on Linear/Conv layers immediately preceding BatchNorm?",
+    "options": [
+      "BatchNorm doubles biases automatically",
+      "BatchNorm subtracts per-channel mean across the batch, cancelling any additive constant +b completely (dL/db == 0)!",
+      "Biases slow backward transpose",
+      "Python forbids Conv biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "(Z + b) - mean(Z + b) = Z - mean(Z); BN's own beta learns the offset cleanly!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q64",
+    "topic": "Bias updates",
+    "question": "Why is initializing bias vectors b = 0.0 safe while initializing weight matrices W = 0.0 fails?",
+    "options": [
+      "Weights aren't updated",
+      "Randomly initialized weights W already break neuron symmetry across projections even starting from b = 0!",
+      "Biases decay faster",
+      "Sigmoid ignores zero biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "Distinct random weight columns produce distinct neuron outputs cleanly at Step 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q65",
+    "topic": "Bias updates",
+    "question": "Suppose EVERY hidden activation a1 in Layer 1 equals 0.0 (`Dead ReLU`). Can Layer 2 bias b2 STILL update?",
+    "options": [
+      "No, all parameters freeze",
+      "Yes! Output residual delta2 directly yields db2 = sum(delta2) cleanly regardless of a1 = 0!",
+      "Only if W2 = 0",
+      "Only under L2 decay"
+    ],
+    "answerIndex": 1,
+    "explanation": "Because dy_hat/db2 = 1 independent of a1, output bias adapts to dataset mean cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q66",
+    "topic": "Bias updates",
+    "question": "On a severely imbalanced binary dataset (`0.5% positive`), what smart output bias init cuts Epoch-1 loss spikes?",
+    "options": [
+      "b = +10.0",
+      "Log-odds prior: b = ln(p / (1 - p)) = ln(0.005 / 0.995) ~ -5.29!",
+      "b = 0.0 always",
+      "Random N(0, 100)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Predicts true dataset prior base rate at Step 0 before fitting input signals.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q67",
+    "topic": "Bias updates",
+    "question": "Does increasing bias b_j shift a ReLU(w*x + b) decision threshold hyperplane?",
+    "options": [
+      "Rotates weight vector angle",
+      "Translates the hyperplane cleanly in space without changing normal orientation w!",
+      "Scales learning rate",
+      "Changes input shape"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bias controls affine distance from coordinate origin.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q68",
+    "topic": "Bias updates",
+    "question": "If a 3-class Softmax layer outputs deltas delta2 = [[-0.2, +0.5, -0.3]], what is sum(db2) across the 3 classes?",
+    "options": [
+      "+1.0",
+      "Exact 0.0 (-0.2 + 0.5 - 0.3 = 0.0)",
+      "-0.5",
+      "+0.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero-sum conservation across Softmax class residuals carries straight into bias updates!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q69",
+    "topic": "Bias updates",
+    "question": "What silent bug happens if you write np.sum(delta) WITHOUT axis=0 for a multi-neuron bias db?",
+    "options": [
+      "Raises SyntaxError",
+      "Collapses ALL H neuron bias gradients into a single wrong scalar instead of shape (1, H)!",
+      "Transposes X cleanly",
+      "Divides by batch size twice"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always specify axis=0 (and keepdims=True for explicit shape safety!).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q70",
+    "topic": "Bias updates",
+    "question": "What is BitFit (`Bias-only Fine-Tuning`) in transfer learning?",
+    "options": [
+      "Removing all biases cleanly",
+      "Freezing large weight matrices W and training ONLY tiny bias parameters b (~0.1% params) competitively!",
+      "Training only Layer 1 weights",
+      "Doubling learning rate on weights"
+    ],
+    "answerIndex": 1,
+    "explanation": "Demonstrates biases alone powerfully shift internal activations for new tasks!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q71",
+    "topic": "Backpropagation training cycle",
+    "question": "What is the strict correct ordering of the 6 stages inside ONE training cycle?",
+    "options": [
+      "Forward -> Step -> Backward -> Zero -> Loss",
+      "Zero Grad -> Forward (+Cache) -> Loss -> Backward -> Clip Norm -> Optimizer Step",
+      "Backward -> Forward -> Loss -> Zero -> Step",
+      "Loss -> Zero -> Forward -> Step -> Backward"
+    ],
+    "answerIndex": 1,
+    "explanation": "Clear old grads -> forward pass caching states -> evaluate scalar loss -> backward sweep -> optional clip -> apply step!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q72",
+    "topic": "Backpropagation training cycle",
+    "question": "Why do frameworks use with no_grad() + model.eval() during Validation / Test inference?",
+    "options": [
+      "Turns weights negative",
+      "Disables activation graph caching (saving huge VRAM) and switches Dropout/BatchNorm to deterministic eval behavior!",
+      "Runs finite differences instead",
+      "Increases batch size automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Inference never calls backward(), so graph construction and train-time noise are disabled.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q73",
+    "topic": "Backpropagation training cycle",
+    "question": "How does Gradient Accumulation with K = 4 micro-batches simulate a 4x larger batch inside limited VRAM?",
+    "options": [
+      "Accumulate 4 forward+backward passes scaling each loss by 1/4, then run clip + step + zero_grad ONCE every 4th micro-batch!",
+      "Call zero_grad after every forward",
+      "Skip backward on first 3 batches",
+      "Multiply eta by 4 before forward"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linearity of gradients makes summing 4 scaled micro-gradients bit-identical to 1 combined batch!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q74",
+    "topic": "Backpropagation training cycle",
+    "question": "When should Learning Rate Scheduler (`scheduler.step()`) execute relative to `optimizer.step()`?",
+    "options": [
+      "Before zero_grad",
+      "Inside backward",
+      "Strictly AFTER optimizer.step()!",
+      "Before forward pass"
+    ],
+    "answerIndex": 2,
+    "explanation": "Stepping scheduler before optimizer skips Step 1's intended initial LR.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q75",
+    "topic": "Backpropagation training cycle",
+    "question": "What high-ROI sanity check verifies a brand-new Backprop loop has zero subtle wiring bugs in ~30 seconds?",
+    "options": [
+      "Train 100 epochs on 1M rows immediately",
+      "Overfit ONE tiny mini-batch (e.g. 4 samples) down to ~0.0001 loss within ~100 steps!",
+      "Disable activation functions",
+      "Remove all biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "If your model cannot memorize 4 samples smoothly, a bug lurks in forward/loss/backward/step!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q76",
+    "topic": "Backpropagation training cycle",
+    "question": "In Mixed-Precision (`FP16`) training, why must Global Gradient Norm Clipping run AFTER unscaling gradients?",
+    "options": [
+      "Unscaled gradients represent real step magnitudes; clipping while scaled by 65536x falsely crushes normal steps!",
+      "Clip turns FP16 into int8",
+      "Only biases exist in FP16",
+      "Forward needs clipped norms"
+    ],
+    "answerIndex": 0,
+    "explanation": "Loss scaling shifts exponents temporarily solely to protect tiny FP16 underflows.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q77",
+    "topic": "Backpropagation training cycle",
+    "question": "Suppose dataset N = 1,000 samples and mini-batch size B = 50. How many Backprop Training Cycles execute in ONE Epoch?",
+    "options": [
+      "50 cycles",
+      "20 cycles (1,000 / 50)",
+      "1,000 cycles",
+      "5 cycles"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each Epoch steps through N / B = 20 mini-batch iterations.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q78",
+    "topic": "Backpropagation training cycle",
+    "question": "Why shuffle training rows before slicing mini-batches at the start of each new Epoch?",
+    "options": [
+      "Faster disk read",
+      "Prevents cyclic ordering bias or correlated consecutive sample streaks from skewing SGD momentum!",
+      "Normalizes target scale",
+      "Clears optimizer buffers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Shuffling ensures unbiased mini-batch gradient estimates across iterations.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q79",
+    "topic": "Backpropagation training cycle",
+    "question": "What happens if `model.eval()` runs at the end of Epoch 1 and you forget `model.train()` entering Epoch 2?",
+    "options": [
+      "Code crashes immediately",
+      "Dropout stays off and BatchNorm freezes running stats throughout all remaining training epochs!",
+      "Weights reset to zero",
+      "Losses become negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always switch explicitly back to model.train() after validation passes!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q80",
+    "topic": "Backpropagation training cycle",
+    "question": "Which live telemetry pair best exposes whether stalled training suffers from Vanishing vs Exploding gradients?",
+    "options": [
+      "Epoch count & CPU temp",
+      "Loss trajectory + Global Gradient L2 Norm ||g||_2 across layers!",
+      "File size & seed",
+      "Batch shuffling index"
+    ],
+    "answerIndex": 1,
+    "explanation": "Grad norms near 1e-7 reveal vanishing/dead nets; wild spikes >1e3 expose explosion.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q81",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "In Worked Example 1 (`x=2.0, w1=0.5, b1=0.0, ReLU, w2=1.5, b2=0.5`), what are cached forward values (z1, a1, y_hat)?",
+    "options": [
+      "(0.5, 0.5, 1.25)",
+      "(1.0, 1.0, 2.0)",
+      "(2.0, 2.0, 3.5)",
+      "(1.0, 0.0, 0.5)"
+    ],
+    "answerIndex": 1,
+    "explanation": "z1 = 0.5*2 + 0 = 1.0 -> a1 = ReLU(1.0) = 1.0 -> y_hat = 1.5*1.0 + 0.5 = 2.0!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q82",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "With Target y = 1.0 and Half-MSE Loss L = 0.5*(y_hat - y)^2 in Worked Example 1, what are L and delta2?",
+    "options": [
+      "L = 1.0, delta2 = +2.0",
+      "L = 0.50, delta2 = +1.0",
+      "L = 0.25, delta2 = +0.5",
+      "L = 0.50, delta2 = -1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "L = 0.5*(2.0 - 1.0)^2 = 0.50; delta2 = y_hat - y = 2.0 - 1.0 = +1.0!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q83",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "Continuing Worked Example 1 backward (`delta2 = +1.0, a1 = 1.0`), what are dL/dw2 and dL/db2?",
+    "options": [
+      "dW2 = +2.0, db2 = +1.0",
+      "dW2 = +1.0, db2 = +1.0",
+      "dW2 = +1.5, db2 = +0.5",
+      "dW2 = +0.5, db2 = +0.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "dW2 = delta2 * a1 = 1.0*1.0 = +1.0; db2 = delta2 * 1 = +1.0!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q84",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "In Worked Example 1, how much error routes into hidden Layer 1 (`delta1 = dL/dz1`)?",
+    "options": [
+      "+1.0",
+      "+1.5 (`delta2 * w2 * ReLU'(1.0) = 1.0 * 1.5 * 1.0`)",
+      "+3.0",
+      "+0.75"
+    ],
+    "answerIndex": 1,
+    "explanation": "Upstream error +1.0 multiplies edge weight 1.5 and active ReLU slope 1.0 cleanly!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q85",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "Finally in Worked Example 1 (`delta1 = +1.5, x = 2.0`), what are exact Layer 1 gradients (dL/dw1, dL/db1)?",
+    "options": [
+      "(+1.5, +1.5)",
+      "(+3.0, +1.5)",
+      "(+3.0, +3.0)",
+      "(+0.75, +1.5)"
+    ],
+    "answerIndex": 1,
+    "explanation": "dL/dw1 = delta1 * x = 1.5 * 2.0 = +3.0; dL/db1 = delta1 * 1 = +1.5!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q86",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "Why is dL/dw1 = +3.0 three times larger than dL/dw2 = +1.0 in Worked Example 1?",
+    "options": [
+      "Layer 1 uses smaller weights",
+      "Because changing w1 amplifies through BOTH input x = 2.0 AND weight w2 = 1.5 (2.0 * 1.5 = 3x leverage!)",
+      "Half-MSE doubles Layer 1 only",
+      "ReLU multiplies by 3"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every downstream multiplier along the path enters dL/dw1 via the chain rule.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q87",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "If student wrote dL/dw2 = +2.0 on Worked Example 1, which cached variable did they wrongly plug in?",
+    "options": [
+      "Used Target y = 1.0 twice",
+      "Plugged network input x = 2.0 instead of hidden activation a1 = 1.0 into dW2 = delta2 * input_to_L2!",
+      "Multiplied by w2",
+      "Forgot 0.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "Layer 2 receives a1 = 1.0, NOT original input x = 2.0!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q88",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "Keep Worked Example 1 identical EXCEPT flip x = -2.0 (`z1 = -1.0 < 0`). What happens to dL/dw1 and db2?",
+    "options": [
+      "Both turn -3.0",
+      "dL/dw1 = 0.0 (ReLU cuts off Layer 1), while output db2 = -0.5 still updates since y_hat = 0.5 vs y = 1.0!",
+      "dL/dw1 stays +3.0",
+      "Loss turns negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Negative z1 shuts ReLU gate off to Layer 1, leaving only output bias active!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q89",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "If Worked Example 1 dropped the 0.5 factor (`L = (y_hat - y)^2`), how do ALL 4 gradients scale?",
+    "options": [
+      "Stay unchanged",
+      "Every gradient multiplies cleanly by 2: (dW2=2.0, db2=2.0, dW1=6.0, db1=3.0)",
+      "Halve cleanly",
+      "Flip negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Scaling Loss by scalar k scales exact gradient vector identically by k.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q90",
+    "topic": "Worked Example 1: Simple backpropagation calculation",
+    "question": "Why are ALL four Worked Example 1 gradients strictly POSITIVE (+1.0, +1.0, +3.0, +1.5)?",
+    "options": [
+      "ReLU only outputs positive gradients",
+      "Current prediction y_hat = 2.0 overshot target y = 1.0 through positive weights—lowering any parameter moves y_hat downward toward 1.0!",
+      "Random seed luck",
+      "MSE gradients cannot be negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gradient sign always aligns cleanly with physical error direction!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q91",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "Applying simultaneous GD update at eta = 0.1 to Worked Example 1 (`w1=0.5, b1=0, w2=1.5, b2=0.5` with grads `3.0, 1.5, 1.0, 1.0`), what are ALL 4 new parameters?",
+    "options": [
+      "w2=1.40, b2=0.40, w1=0.20, b1=-0.15",
+      "w2=1.60, b2=0.60, w1=0.80, b1=+0.15",
+      "w2=1.40, b2=0.40, w1=0.22, b1=-0.14",
+      "w2=1.35, b2=0.40, w1=0.20, b1=-0.15"
+    ],
+    "answerIndex": 0,
+    "explanation": "Subtracting 0.1 * grad simultaneously gives exact [1.40, 0.40, 0.20, -0.15]!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q92",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "Re-evaluating Forward Pass at x = 2.0 on Worked Example 2's new parameters (`w2=1.40, b2=0.40, w1=0.20, b1=-0.15`), what are z1_new and y_hat_new?",
+    "options": [
+      "z1 = 0.50, y_hat = 1.10",
+      "z1 = 0.25, y_hat = 0.75 (0.25*1.40 + 0.40)",
+      "z1 = 0.25, y_hat = 1.00",
+      "z1 = -0.15, y_hat = 0.40"
+    ],
+    "answerIndex": 1,
+    "explanation": "z1_new = 0.20*2 - 0.15 = 0.25 -> a1 = 0.25 -> y_hat_new = 0.35 + 0.40 = 0.75!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q93",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "How much does Half-MSE Loss drop in ONE step of Worked Example 2 (from L0 = 0.5000 at y_hat=2.00 to L1 at y_hat=0.75)?",
+    "options": [
+      "Drops to 0.2500 (-50%)",
+      "Drops to 0.03125 (-93.75%, a 16x reduction in 1 step!)",
+      "Increases to 0.5625",
+      "Drops to 0.0000 exact"
+    ],
+    "answerIndex": 1,
+    "explanation": "0.5 * (0.75 - 1.0)^2 = 0.5 * 0.0625 = 0.03125 — massive 93.75% error drop!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q94",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "Why did Worked Example 2's Prediction move slightly below Target 1.0 (`2.00 -> 0.75`)? Is Step 1 broken?",
+    "options": [
+      "Broken—always divergence",
+      "Benign small overshoot: absolute residual dropped 4x (|1.0| -> |0.25|), and Step 2 gently raises y_hat back toward 1.0!",
+      "Requires swapping y_hat and y",
+      "Means w2 turned negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Overshooting while shrinking distance smoothly settles on target within iterations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q95",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "What exact mistake produces stale buggy value w1_new = 0.22 instead of true 0.20?",
+    "options": [
+      "Dividing by eta instead of multiplying",
+      "Updating w2 -> 1.40 IN-PLACE BEFORE computing Layer 1's backward delta1 (`1.0*1.4=1.4 -> dW1=2.8`)!",
+      "Forgetting ReLU derivative",
+      "Adding bias twice"
+    ],
+    "answerIndex": 1,
+    "explanation": "Violating the Frozen Snapshot Rule mixes step t+1 weights into step t derivatives!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q96",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "Using Worked Example 2's symbolic survival bound `z1_new = 1.0 - 7.5 * eta`, what happens at eta = 0.15?",
+    "options": [
+      "Converges 50% faster",
+      "z1_new = -0.125 < 0 kills the hidden ReLU neuron dead right on Step 1!",
+      "Loss hits exact zero",
+      "Biases stay unchanged"
+    ],
+    "answerIndex": 1,
+    "explanation": "Any eta > 1/7.5 = 0.1333 drives z1 negative on Step 1, demonstrating how oversized LR fractures ReLU networks!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q97",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "On Step 2 starting from Worked Example 2's state (y_hat = 0.75, y = 1.0), what sign do ALL 4 gradients take?",
+    "options": [
+      "Remain positive",
+      "Flip NEGATIVE (since y_hat < y), gently increasing weights upward toward y_hat = 1.0!",
+      "All equal exact zero",
+      "Alternate signs randomly"
+    ],
+    "answerIndex": 1,
+    "explanation": "delta2 = 0.75 - 1.0 = -0.25 < 0 flips downstream sensitivity cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q98",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "Had someone added `+ 0.1 * grad` instead of `- 0.1 * grad` on Worked Example 1, what would y_hat jump to?",
+    "options": [
+      "1.00",
+      "3.40 (exploding Loss from 0.50 upward to 2.88!)",
+      "0.75",
+      "0.00"
+    ],
+    "answerIndex": 1,
+    "explanation": "Moving along +grad ascends Loss directly (`w2=1.6, b2=0.6, w1=0.8, b1=0.15 -> y_hat=1.6*1.75+0.6=3.40`)!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q99",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "With L2 Weight Decay lambda = 0.5 applied ONLY to weights (not biases) on Worked Example 2 (`eta=0.1`), what is w1_new?",
+    "options": [
+      "0.20",
+      "0.175 (`0.5 - 0.1 * (3.0 + 0.5 * 0.5)`)",
+      "0.225",
+      "0.15"
+    ],
+    "answerIndex": 1,
+    "explanation": "Coupled weight decay adds lambda*w1 = +0.25 to gradient 3.0 before multiplying -0.1.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q100",
+    "topic": "Worked Example 2: Weight update concept",
+    "question": "Why do coupled layers w1 * w2 prevent predicting exact L_new purely from linear Taylor approximation -eta*||grad||^2?",
+    "options": [
+      "Because Taylor ignores matrix shapes",
+      "Because simultaneous updates multiply new_w1 * new_w2 non-linearly, introducing 2nd-order cross-term curvature!",
+      "Because ReLU lacks derivative",
+      "Because float32 drops precision"
+    ],
+    "answerIndex": 1,
+    "explanation": "Deep compositions curve non-linearly even over single linear MSE steps.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q101",
+    "topic": "Numerical Exercises",
+    "question": "In Exercise A (`x=1, w1=0, b1=0, Sigmoid -> w2=2, b2=-1, Sigmoid+BCE, y=1`), forward emits a1=0.5, y_hat=0.5. What is delta2?",
+    "options": [
+      "-0.125",
+      "-0.50 (`p - y = 0.5 - 1.0`, BCE cancels output sigmoid deriv!)",
+      "-1.00",
+      "+0.50"
+    ],
+    "answerIndex": 1,
+    "explanation": "BCE + Sigmoid cancellation eliminates p(1-p) at the output head!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q102",
+    "topic": "Numerical Exercises",
+    "question": "Continuing Exercise A (`delta2=-0.50, w2=2.0, a1=0.5` hidden Sigmoid), what is hidden delta1 = dL/dz1?",
+    "options": [
+      "-1.00",
+      "-0.50",
+      "-0.25 (`(-0.50 * 2.0) * (0.5 * 0.5)`)",
+      "+0.25"
+    ],
+    "answerIndex": 2,
+    "explanation": "Hidden Sigmoid still applies local slope a1*(1-a1) = 0.25, scaling -1.0 down 4x to -0.25!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q103",
+    "topic": "Numerical Exercises",
+    "question": "Why does switching Exercise A from BCE Loss to Half-MSE Loss shrink BOTH delta2 and delta1 cleanly by 4x?",
+    "options": [
+      "MSE adds 0.25 constant",
+      "Half-MSE keeps output Sigmoid derivative p*(1-p) = 0.25 (`delta2 = -0.5*0.25 = -0.125`!)",
+      "BCE scales weights by 4",
+      "Hidden slope vanishes"
+    ],
+    "answerIndex": 1,
+    "explanation": "Proves directly why classification rejects MSE on Sigmoid outputs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q104",
+    "topic": "Numerical Exercises",
+    "question": "In Exercise B (`x=2, w1=-1, b1=0.5 -> z1=-1.5 < 0, ReLU, w2=3, b2=1 -> y_hat=1, y=2, Half-MSE`), what is dL/dw2?",
+    "options": [
+      "-3.0",
+      "-1.0",
+      "Exact 0.0 (`dW2 = delta2 * a1 = (-1.0) * 0.0 = 0.0`!)",
+      "+1.0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dead hidden neuron emits a1 = 0.0, zeroing out incoming weight gradient dW2 too!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q105",
+    "topic": "Numerical Exercises",
+    "question": "In Exercise B (`Dead ReLU`), which single parameter STILL receives a non-zero gradient update?",
+    "options": [
+      "w1",
+      "b1",
+      "w2",
+      "b2 ONLY (`db2 = y_hat - y = -1.0`!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Because output bias adds directly (`dy_hat/db2 = 1.0`), only b2 continues adapting!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q106",
+    "topic": "Numerical Exercises",
+    "question": "What changes in Exercise B if we replace standard ReLU with LeakyReLU(alpha = 0.1)?",
+    "options": [
+      "Nothing changes",
+      "a1 = -0.15 and slope = 0.1 restore non-zero gradients to ALL 4 parameters cleanly!",
+      "dW1 flips infinitely",
+      "b2 turns zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-zero negative slope eliminates complete neuron shutdown permanently.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q107",
+    "topic": "Numerical Exercises",
+    "question": "In Exercise C (`B=2, X=I_2, W1=diag(1,-1), ReLU, W2=[2,1]^T, y=[1,1]^T, Half-MSE`), what is A1?",
+    "options": [
+      "[[1, 0], [0, -1]]",
+      "[[1, 0], [0, 0]] (Neuron 2 on Sample 1 hits z = -1 -> ReLU = 0)",
+      "[[2, 0], [0, 1]]",
+      "[[0, 0], [0, 0]]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sample 0 activates Neuron 1 (+1); Sample 1 fails Neuron 2 (-1 -> 0).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q108",
+    "topic": "Numerical Exercises",
+    "question": "Continuing Exercise C (`Y_hat = [2, 0]^T, Y = [1, 1]^T, B = 2`), what is batch-averaged terminal dZ2 = (Y_hat - Y)/2?",
+    "options": [
+      "[[+1.0], [-1.0]]",
+      "[[+0.5], [-0.5]]",
+      "[[0.0], [0.0]]",
+      "[[+0.25], [-0.25]]"
+    ],
+    "answerIndex": 1,
+    "explanation": "(2-1)/2 = +0.5; (0-1)/2 = -0.5. Notice net sum equals 0.0 (`db2 = 0.0`)!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q109",
+    "topic": "Numerical Exercises",
+    "question": "In Exercise C, what exact matrix equals dW1 = X.T @ dZ1?",
+    "options": [
+      "[[1.0, 0.0], [0.0, -0.5]]",
+      "[[1.0, 0.0], [0.0, 0.0]]",
+      "[[0.5, 0.0], [0.0, 0.5]]",
+      "[[2.0, 0.0], [0.0, 1.0]]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Row 0: delta1_0 = 0.5 * 2 * 1 = +1.0; Row 1: Neuron 2 dead (z=-1), yielding exact zero row!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q110",
+    "topic": "Numerical Exercises",
+    "question": "What benchmark coin-flip Cross-Entropy Loss value appears whenever Sigmoid(0) predicts p = 0.50?",
+    "options": [
+      "0.500",
+      "ln(2) = 0.69315",
+      "1.000",
+      "2.718"
+    ],
+    "answerIndex": 1,
+    "explanation": "-ln(0.5) = ln(2) ~ 0.69315 baseline loss for binary balanced targets.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q111",
+    "topic": "Practice Problems",
+    "question": "During a Gradcheck at B = 8, analytical_dW2 / finite_diff_dW2 equals exact 8.0000 cleanly across every entry. What is the bug?",
+    "options": [
+      "Learning rate 8x high",
+      "Forgot / B (dividing by batch size 8) inside terminal Loss or dZ^(L)!",
+      "Wrong matrix transpose",
+      "Dead ReLU neurons"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exact factor-of-B multiplier is the classic unaveraged sum-vs-mean gradient bug!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q112",
+    "topic": "Practice Problems",
+    "question": "Why does a unit test using B = 1 and X = 0 FAIL to catch common custom-backprop bugs?",
+    "options": [
+      "Runs too slow",
+      "B = 1 hides missing /B scaling AND X = 0 hides broken dW/activation slopes!",
+      "Throws NumPy dimension error",
+      "Divides by zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always run Finite-Diff gradcheck on random non-zero floats with B >= 4.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q113",
+    "topic": "Practice Problems",
+    "question": "In ResNet skip block y = F(x) + x, what exact gradient dL/dx reaches input x?",
+    "options": [
+      "dL/dy * dF/dx",
+      "(dL/dy * dF/dx) + dL/dy (sums BOTH F's gradient AND direct identity error highway!)",
+      "(dL/dy) / 2",
+      "dL/dy * x"
+    ],
+    "answerIndex": 1,
+    "explanation": "Fan-out addition ensures gradient signal passes +1.0 unimpeded even if F saturates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q114",
+    "topic": "Practice Problems",
+    "question": "When an 8-layer Sigmoid MLP shows Layer 1 gradient norm ~ 1e-5 * Layer 8 gradient norm, what solves this structurally?",
+    "options": [
+      "Increase weight scale to 10.0",
+      "Switch from Sigmoid to He-Initialized ReLU + Residual Skip connections!",
+      "Decrease batch size to 1",
+      "Add L2 weight decay to biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "ReLU + Skip preserves O(1) gradient flow smoothly across deep architectures.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q115",
+    "topic": "Practice Problems",
+    "question": "Why did a 2-16-16-1 ReLU MLP solve Concentric Rings (>=98% accuracy) while Logistic Regression stalled near 50%?",
+    "options": [
+      "ReLU outputs probabilities directly",
+      "Two hidden ReLU layers fold 2D radial coordinates into linearly separable convex regions cleanly!",
+      "Concentric rings have no bias",
+      "Momentum disables linear classifiers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-linear composition trained via joint Backprop bends hyperplanes around concentric classes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q116",
+    "topic": "Practice Problems",
+    "question": "If custom square layer D == H = 8 accidentally transposes `dW = delta @ A.T` instead of `A.T @ delta`, what catches it?",
+    "options": [
+      "Shape check (both produce 8x8!)",
+      "Finite-Difference Gradcheck immediately flags large RelErr > 0.1!",
+      "ReLU throws error",
+      "Nothing—results stay identical"
+    ],
+    "answerIndex": 1,
+    "explanation": "Square matrices hide transpose bugs from shape checks; only numerical gradient checking catches it!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q117",
+    "topic": "Practice Problems",
+    "question": "Suppose Loss increases cleanly into NaN by Step 4 after clean Losses on Steps 1–2. Which 2 culprits top the checklist?",
+    "options": [
+      "Batch size too even or bias zero",
+      "Missing zero_grad() accumulation blowup OR unclipped high-LR / exp(z) logit overflow!",
+      "Dropout disabled",
+      "Seed too small"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exponential runaway in very early iterations points immediately to LR explosion, logit overflow, or stale .grad.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q118",
+    "topic": "Practice Problems",
+    "question": "Why should you clamp extreme logits (e.g., [-30, 30]) or use Log-Sum-Exp inside custom NumPy Sigmoid/Softmax BCE?",
+    "options": [
+      "Makes training 10x faster",
+      "Prevents exp(1000) float64 inf/NaN overflow late in confident classification training!",
+      "Acts as hidden regularization",
+      "Removes bias updates"
+    ],
+    "answerIndex": 1,
+    "explanation": "High-confidence margins push logits large cleanly; stable implementations clamp or shift max safely.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q119",
+    "topic": "Practice Problems",
+    "question": "In RNN Backpropagation Through Time (`BPTT`), how are gradients for shared recurrent matrix W computed across T time steps?",
+    "options": [
+      "Take only last step t=T",
+      "Unroll T steps and SUM per-step gradients sum_{t=1..T} dL/dW_t cleanly!",
+      "Average weights after Epoch",
+      "Use Forward-Mode AD"
+    ],
+    "answerIndex": 1,
+    "explanation": "Shared matrix W fans out into every step 1..T, so reverse autograd sums every step's gradient.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q120",
+    "topic": "Practice Problems",
+    "question": "If a developer mistakenly runs np.maximum(0, dZ1) inside ReLU backward instead of dZ1 * (Z1 > 0), what breaks?",
+    "options": [
+      "Forward pass fails",
+      "Discards ALL negative error deltas cleanly, permitting weights to decrease only and never move upward!",
+      "Doubles bias updates",
+      "Runs finite differences"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mask must inspect forward pre-activation Z1 > 0, never threshold the incoming error sign!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q121",
+    "topic": "Mixed Synthesis",
+    "question": "Trace complete flow: Forward caches `(A, Z)`, terminal delta starts `delta^(L) = dL/dZ^(L)`, reverse loop computes `dW = A.T @ delta` and `delta_prev = (delta @ W.T) * phi'(Z)`. What order do `theta -= eta * grad` run?",
+    "options": [
+      "After each layer immediately inside loop",
+      "Strictly AFTER the entire backward sweep finishes for ALL layers simultaneously!",
+      "Before forward pass",
+      "Only on Layer 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Frozen Snapshot Rule forbids modifying weights until every gradient across Step t finishes!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q122",
+    "topic": "Mixed Synthesis",
+    "question": "Which pair of formulas forms an exact matched classification couple avoiding output saturation?",
+    "options": [
+      "Sigmoid + MSE",
+      "Softmax + Cross-Entropy (`or Sigmoid + BCE`), cancelling activation Jacobian into clean (p - y)!",
+      "Step + MAE",
+      "ReLU + Huber"
+    ],
+    "answerIndex": 1,
+    "explanation": "Clean (p - y) terminal residuals prevent confidence-saturated stalls.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q123",
+    "topic": "Mixed Synthesis",
+    "question": "In Worked Example 1 + 2 combined (`x=2, w1=0.5, b1=0, ReLU, w2=1.5, b2=0.5, y=1, eta=0.1`), which single sequence matches truth?",
+    "options": [
+      "dW1=1.5 -> w1=0.35 -> L=0.20",
+      "dW1=3.0 -> w1=0.20 -> y_hat_new=0.75 -> L_new=0.03125 (-93.75%)",
+      "dW1=3.0 -> w1=0.22 -> L=0.016",
+      "dW1=0.0 -> dead ReLU"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exact verified numerical chain across Topics 8 & 9!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q124",
+    "topic": "Mixed Synthesis",
+    "question": "Why do biases b avoid L2 weight decay AND sit as bias=False right before BatchNorm?",
+    "options": [
+      "Biases aren't real numbers",
+      "Biases shift hyperplanes without amplifying input variance, and BN's mean-centering cancels +b identically!",
+      "Because ReLU sets b=0",
+      "Only weights fit on GPUs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unifies both bias engineering rules cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q125",
+    "topic": "Mixed Synthesis",
+    "question": "When debugging a slow-learning deep Tanh MLP, Global Gradient Norm drops monotonically from L10=0.8 down to L1=1e-6. Root cause?",
+    "options": [
+      "Dead ReLU bias decay",
+      "Classic deep vanishing gradients from sub-unit weight/Tanh contraction; fix via Residual Skips + Norm / ReLU!",
+      "Missing zero_grad",
+      "Over-large batch B"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exponential layer-wise gradient decay backward points directly to vanishing chain factors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q126",
+    "topic": "Mixed Synthesis",
+    "question": "What occurs if gradient accumulation runs K = 8 micro-batches WITHOUT scaling loss by 1/8 AND keeping fixed LR?",
+    "options": [
+      "Effective learning rate scales 8x upward (8x larger step norm!)",
+      "Zero change at all",
+      "Biases stop updating",
+      "Validation accuracy doubles automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Summing 8 un-divided gradients increases effective step size 8-fold cleanly!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_008_bp_q127",
+    "topic": "Mixed Synthesis",
+    "question": "Between ReLU(z < 0) and Sigmoid(z = +20), compare what happens to backward gradients:",
+    "options": [
+      "Both pass 100% cleanly",
+      "ReLU gives EXACT 0.0 (hard dead gate); Sigmoid gives ~2e-9 (soft near-zero saturation!)—both choke credit backward!",
+      "Sigmoid gives 1.0",
+      "ReLU gives -1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Understanding both hard death (ReLU<0) and soft saturation (|Sigmoid| large) prevents deep deadlocks.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q128",
+    "topic": "Mixed Synthesis",
+    "question": "Which single verification check guarantees BOTH analytical calculus AND transpose dimensions across any multi-layer forward/backward implementation?",
+    "options": [
+      "Printing loss after 100 epochs",
+      "Centered Finite-Difference Gradcheck `(L(p+1e-6)-L(p-1e-6))/(2e-6)` on random non-zero batch B>=4 expecting RelErr < 1e-7!",
+      "Checking weights start positive",
+      "Setting seed=42"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gold-standard empirical proof of exact Backprop wiring.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_008_bp_q129",
+    "topic": "Mixed Synthesis",
+    "question": "In PyTorch's 5-line loop (`opt.zero_grad(); L=fn(m(X),Y); L.backward(); clip(params, 1.0); opt.step()`), which lines perform Reverse-Mode AD vs Optimization?",
+    "options": [
+      "zero_grad + step are AD",
+      "L.backward() executes Reverse-Mode AD; zero_grad + clip + opt.step() manage buffer lifecycle and Optimization step!",
+      "fn(m(X),Y) runs Optimization",
+      "Only clip runs AD"
+    ],
+    "answerIndex": 1,
+    "explanation": "Crisply delineates gradient calculus (Backprop) from step policy (Optimizer).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_008_bp_q130",
+    "topic": "Mixed Synthesis",
+    "question": "What unifies Backpropagation across MLPs, CNNs, RNNs (`BPTT`), and Transformers?",
+    "options": [
+      "All use 3x3 filters",
+      "All construct a forward computational tape caching activations and reverse-apply the Exact Chain Rule summing fan-out branches in O(1) sweeps!",
+      "All require MSE loss",
+      "All forbid bias parameters"
+    ],
+    "answerIndex": 1,
+    "explanation": "One universal Reverse-Mode AD engine powers every modern deep architecture!",
+    "level": "Intermediate"
+  }
+]

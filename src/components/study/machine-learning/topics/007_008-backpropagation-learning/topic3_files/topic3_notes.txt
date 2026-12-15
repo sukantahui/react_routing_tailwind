@@ -1,0 +1,4 @@
+TOPIC 3 REVISION NOTE - CHAIN RULE CONCEPT
+1. Chain rule decomposes deep graphs: multiply sequential slopes `(dL/dy)(dy/du)(du/dx)` locally.
+2. Fork / Skip / Weight-Tied branches MUST sum incoming backward derivatives together.
+3. Broadcast Forward (1 bias -> B rows) dualizes cleanly to Sum Backward (`db = sum(dZ, axis=0)`).

@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MiniProjectTopicShell from "../../miniproject/MiniProjectTopicShell";
 import labCode from "./topic9_files/prediction_lab.py?raw";
 import noteText from "./topic9_files/topic9_note.txt?raw";
-import questions from "./topic9_files/topic9_questions.js";
+import { questions } from "./topic9_files/topic9_questions.js";
 
-const Topic9 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Mini Project • Topic 9
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Prediction
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Prediction within the comprehensive framework of Machine Learning Mini Project. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Prediction
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Mini Project, prediction establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Prediction Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented prediction models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed prediction pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied prediction algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered prediction classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Prediction
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Prediction
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="prediction_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Prediction — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Prediction"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 9 Note"
-          downloadFileName="topic9_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Prediction in Machine Learning Mini Project is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 9,
+  "title": "Prediction",
+  "badgeCategory": "Stage 10 • Inference Pipeline, .predict_proba() vs .predict(), Inverse Transforms & Contracts",
+  "heroSummary": "Inference (`Prediction`) bridges trained weights to live decisions—demanding **exact raw-to-Pipeline parity**, using **`predict_proba()[:, 1]` with cost threshold `tau*`** (`never blind .predict() = 0.50!`), enforcing **`expm1()` inversion**, and **validating malformed inputs** gracefully!",
+  "kpis": [
+    {
+      "label": "Cls Interface",
+      "value": ".predict_proba()",
+      "sub": "Apply Bayes tau*, not blind 0.50!"
+    },
+    {
+      "label": "Reg Interface",
+      "value": "expm1(y_log)",
+      "sub": "Emit true INR / Marks units"
+    },
+    {
+      "label": "Contract Check",
+      "value": "Handle NaNs & OOV",
+      "sub": "Never crash HTTP 500!"
+    },
+    {
+      "label": "Output Log",
+      "value": "Score + Reason + Ver",
+      "sub": "Full prediction auditability"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Executes During One Production `.predict()` / Inference API Call?",
+      "body": "Raw JSON / Test rows enter the **exact serialized Pipeline** -> Schema Validator clamps ranges & logs OOD flags -> Imputer/OHE transforms using frozen training constants -> Estimator outputs continuous calibrated `p` (`or y_log`) -> Post-processor applies **Cost Threshold `tau*`** (or `expm1`) + attaches **Top-3 Reason Codes**!",
+      "bulletPoints": [
+        "Never re-fit StandardScaler on the incoming Test batch (`giant batch-leak bug!`)",
+        "Single-row JSON scoring must work cleanly (`batch size = 1`, zero batch mean dependency!)",
+        "Keep model version tag & raw input audit log for monitoring/appeals"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why `.predict()` at `0.50`, Missing `expm1()`, & Test Re-Scaling Cause Production Outages",
+      "body": "Calling `pipe.predict(X_test)` defaults silently to `p >= 0.50`, breaking F2/Credit profit cutoffs completely! Even worse, calling `scaler.fit_transform(X_test)` re-centers test inputs (`single-row prediction becomes 0.0 -> all NaN variance crashes!`), and forgetting `expm1` prints house price `'14.6'` instead of `'₹22,00,000'`!",
+      "bulletPoints": [
+        "`scaler.fit_transform(1 row)` divides `(x - x) / 0` -> crashes or zeroes every single API user!",
+        "Hard `0/1` `.predict()` loses confidence ranking required for 3-tier `Pass / Docs / Decline` routing",
+        "OOD extreme values (`Age = 240`) silently extrapolate linear slopes wildly unless guarded!"
+      ]
+    },
+    {
+      "tag": "HOW",
+      "heading": "How the Safe `predict_decision(raw_payload)` Wrapper Operates",
+      "body": "Validate schema keys & numeric ranges -> Transform using **frozen `mu_tr, sd_tr`** inside Pipeline -> Score `prob = model.predict_proba` -> Compare against **frozen `tau*`** -> Emit crisp JSON `{prob, decision, tier, top_reasons, ood_warning, model_ver}`!"
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When Batch Scoring vs Real-Time Streaming Inference Should Run",
+      "body": "Daily CRM churn retention or weekly student mentor queues score comfortably in **nightly batch jobs** (`throughput prioritized`); UPI fraud gateways or interactive checkout home appraisers need **< 20–50ms single-row REST endpoints**."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Read-Only Recipe Card at Runtime",
+      "text": "A bakery chef following a printed recipe never recalculates flour ratios (`fit_transform`) from a single customer's muffin order (`1 row`)—`.transform()` applies frozen constants cleanly!"
+    },
+    {
+      "title": "Continuous Thermometer Reading vs Binary Light Switch",
+      "text": "`.predict_proba()` hands you `38.2°C` (`allowing nuanced medical triage / stepped loan offers`); `.predict()` throws away magnitude into blunt `Hot / Cold` at fixed `0.50`."
+    }
+  ],
+  "comparisonTable": {
+    "title": "Broken Prediction Anti-Patterns vs Safe Inference Wrapper",
+    "headers": [
+      "Inference Step",
+      "Dangerous Anti-Pattern",
+      "Safe Production Standard"
+    ],
+    "rows": [
+      [
+        "Scaling at Predict",
+        "`StandardScaler().fit_transform(X_test)`",
+        "`frozen_pipeline.predict_proba(X_test)` (`.transform` only!)"
+      ],
+      [
+        "Single-Row Input",
+        "Fails on `1D` shapes or `NaN` fields",
+        "2D DataFrame/Schema guard + Imputer fallback cleanly"
+      ],
+      [
+        "Classification Output",
+        "Bare `model.predict()` (`hard 0.50 cutoff`)",
+        "`probs = predict_proba[:, 1]` -> apply `tau*` / 3-tier bands"
+      ],
+      [
+        "Log-Target Output",
+        "Returns `13.6` uninverted log predictions",
+        "Automatic **`expm1()`** returning true INR / Marks"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Batch vs Real-Time Scoring",
+      "definition": "Offline scheduled table evaluation (`nightly CRM`) vs live single-request millisecond API prediction (`checkout/fraud`).",
+      "relevance": "Governs model complexity & latency architecture."
+    },
+    {
+      "term": "Frozen `.transform()` Contract",
+      "definition": "Applying exclusively saved training mean/SD/medians (`zero refitting!`) during test & live inference.",
+      "relevance": "Stops 1-row NaN division crashes."
+    },
+    {
+      "term": "Three-Tier Decision Routing",
+      "definition": "Mapping probability cleanly into `Auto-Approve (<0.08) / Manual Review (0.08..0.22) / Auto-Decline (>0.22)`.",
+      "relevance": "Minimizes borderline human/model error cost."
+    },
+    {
+      "term": "OOD (Out-of-Distribution) Flag",
+      "definition": "Warning flag raised when live input falls far outside training `[min, max]` boundaries (`e.g. |Z| > 5`).",
+      "relevance": "Triggers human review instead of wild extrapolation."
+    }
+  ],
+  "studioMode": "modeling",
+  "formulas": [
+    {
+      "name": "Frozen Inference Standardization (Never Re-Fit!)",
+      "equation": "z_live = (x_live - mu_TRAIN) / sd_TRAIN   (works cleanly even for N = 1 single row!)",
+      "note": "Calling `(x_live - mean(x_live)) / std(x_live)` on 1 row yields `0/0 = NaN` crash!"
+    },
+    {
+      "name": "Three-Tier Cost & Uncertainty Routing",
+      "equation": "Approve if p < tau_low  |  Human Verify if tau_low <= p < tau_high  |  Flag/Reject if p >= tau_high",
+      "note": "Routes uncertain middle band cleanly toward human judgment or OTP verification."
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "Single-Row API Crash Fix",
+      "title": "Eliminating `fit_transform(X_live)` Rescued Live Microservice NaN Outage",
+      "detail": "API worked in 100-row CSV tests yet crashed 100% on 1-customer mobile requests because `fit_transform` divided single-row SD = 0!",
+      "outcome": "Switching to frozen `.transform()` inside serialized Pipeline passed 100k load tests smoothly."
+    },
+    {
+      "domain": "Three-Tier Borderline Triage",
+      "title": "Adding `'Verify Bank Statement'` Band Cut False Declines 34%",
+      "detail": "Applicants sitting within `±0.05` of Bayes `PD* = 0.14` triggered light 1-step income proof instead of flat rejection.",
+      "outcome": "Unlocked safe loans for steady gig/self-employed borrowers."
+    }
+  ],
+  "pitfalls": [
+    "Calling `.fit_transform(X_test)` cleanly at test/prediction time (`both leaks AND crashes N=1 APIs!`).",
+    "Passing `.predict()` hard `0/1` outputs into `roc_auc_score` or `threshold tau* != 0.50` logic.",
+    "Forgetting `expm1()` target un-logging when serving house prices or revenue predictions."
+  ],
+  "bestPractices": [
+    "Always test inference explicitly on `N = 1` single row AND `N = 1` dirty row containing `NaN` + unseen strings!",
+    "Serve calibrated `.predict_proba()[:, 1]` combined with domain threshold `tau*` & Reason Codes.",
+    "Emit structured OOD warnings whenever inputs stray past `[Q_0.001, Q_0.999]` training bounds."
+  ],
+  "hintPrompt": "Run Topic 9's pure-NumPy Prediction Contract Lab confirming how `scaler.fit_transform` breaks 1-row inference vs Frozen Pipeline `.transform()` handling `N=1`, missing fields, `tau*`, and OOD flags!",
+  "diagnosticQuestions": [
+    {
+      "id": "mp9_d1",
+      "scenario": "An inference microservice crashes cleanly with `NaN` outputs strictly on live single-user mobile calls (`N=1`) even though 500-row batch evaluation worked! Probable bug?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Called `.fit_transform(payload)` at inference (`SD of 1 row = 0 -> 0/0 NaN!`) instead of frozen `pipeline.transform(payload)` / `pipeline.predict_proba(payload)`!"
+        },
+        {
+          "label": "B",
+          "text": "Mobile JSON strings lack float64 bits"
+        },
+        {
+          "label": "C",
+          "text": "Bayes cutoff tau* requires batch sizes > 10"
+        },
+        {
+          "label": "D",
+          "text": "Missing `expm1()` inversion"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Re-fitting scalers during live inference fails immediately when a batch contains 1 observation (and ruins batch independence)."
+    },
+    {
+      "id": "mp9_d2",
+      "scenario": "Why use `probs = pipe.predict_proba(X_test)[:, 1]` even when final UI displays binary Approve/Flag labels?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Enables applying domain cost threshold `tau*` (`!= 0.50`), 3-tier human review zones, & proper PR-AUC / ROC-AUC ranking checks!"
+        },
+        {
+          "label": "B",
+          "text": "Because `.predict()` takes 50x longer CPU time"
+        },
+        {
+          "label": "C",
+          "text": "Because `.predict()` disables Pipeline scalers"
+        },
+        {
+          "label": "D",
+          "text": "Because integers can't enter JSON"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Probabilities unlock asymmetric cutoffs, calibration metrics, ranking curves, and uncertainty triage bands."
+    }
+  ],
+  "labFileName": "prediction_lab.py",
+  "teacherNote": "Test every Mini Project pipeline on ONE dirty single JSON/dict row (`containing one NaN and an unseen category`) prior to declaring done—if single-row inference returns clean calibrated output + Reason Codes + OOD guard, it is truly production ready!"
 };
 
-export default Topic9;
+export default function Topic9() {
+  return (
+    <MiniProjectTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

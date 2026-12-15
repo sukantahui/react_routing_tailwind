@@ -1,0 +1,5 @@
+TOPIC 0 REVISION NOTE - PERCEPTRON CONCEPT
+1. Rosenblatt (1957): linear binary threshold unit y_hat = 1 if (w.x + b >= 0) else 0.
+2. Threshold conversion: w.x >= theta <==> w.x + (-theta) >= 0 (b = -theta).
+3. Solves any linearly separable logic gate (AND, OR, NAND, NOR) with 0 errors.
+4. Impossible to solve XOR with one straight hyperplane (ceiling <= 75%).

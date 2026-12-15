@@ -1,0 +1,4 @@
+TOPIC 4 REVISION NOTE - GRADIENT DESCENT
+1. Loop: Init (0 for convex, random for MLPs) -> Compute grad -> w -= eta*grad -> Stop checks.
+2. Descent Lemma: 0 < eta < 2/L guarantees strict loss drop; eta* = 1/L is safest optimal step.
+3. Never init hidden neural weights all to zero (symmetry lock!).

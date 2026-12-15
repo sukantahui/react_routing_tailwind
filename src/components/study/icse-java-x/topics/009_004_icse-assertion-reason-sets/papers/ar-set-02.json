@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-02",
+  "title": "ICSE Class X Assertion & Reason Question Set 2 — Official ICSE Board Pattern Mix II (Code Trace, Libraries & Arrays)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: Official ICSE Board Pattern Mix II (Code Trace, Libraries & Arrays). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** A class acts as a blueprint (`object factory`) from which multiple distinct objects can be instantiated.\n**Reason (R):** Every object created using `new` gets its own separate copy of instance variables.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true, and allocating per-object instance memory explains why a single class acts as an object factory.",
+          "hint": "Contrast `class` template vs `new` instances."
+        },
+        {
+          "q": "2. **Assertion (A):** In `int x = 5; int y = x++ + ++x;`, `y` receives the value `12`.\n**Reason (R):** `x++` returns the old value (`5`) before incrementing to `6`, and `++x` increments `6` to `7` before returning `7`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Evaluating left-to-right gives `5 + 7 = 12`. Both A and R are true, and R traces A accurately.",
+          "hint": "Trace `x` cleanly left-to-right."
+        },
+        {
+          "q": "3. **Assertion (A):** `Math.rint(4.5)` returns `4.0` while `Math.rint(5.5)` returns `6.0`.\n**Reason (R):** `Math.rint()` resolves exact `.5` ties using round-half-to-even (nearest even integer as `double`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and Reason (R) states the exact IEEE round-to-even rule used by `Math.rint()`.",
+          "hint": "Recall why `.5` goes to even integers in `Math.rint()`."
+        },
+        {
+          "q": "4. **Assertion (A):** `Character.toUpperCase('9')` changes `'9'` into a runtime error.\n**Reason (R):** `Character.toUpperCase(ch)` leaves non-alphabetic characters unchanged.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false because `'9'` simply returns `'9'`. Reason (R) accurately describes the method contract.",
+          "hint": "What does `toUpperCase` do on digits or symbols?"
+        },
+        {
+          "q": "5. **Assertion (A):** Using `Scanner.next()` reads only a single whitespace-delimited token rather than an entire sentence with spaces.\n**Reason (R):** `Scanner.nextLine()` reads characters up to the newline character `'\\n'`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both A and R are true independently, though `nextLine()` behaviour doesn't cause `next()` to stop at whitespace.",
+          "hint": "Compare `next()` vs `nextLine()`."
+        },
+        {
+          "q": "6. **Assertion (A):** A `default` block inside `switch-case` is mandatory for a Java program to compile.\n**Reason (R):** The `default` case executes when none of the explicit `case` constants match the selector expression.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false because `default` is optional in `switch`. Reason (R) is true.",
+          "hint": "Will Java compile a `switch` without `default`?"
+        },
+        {
+          "q": "7. **Assertion (A):** The `final` keyword placed before a variable makes its value constant once initialized.\n**Reason (R):** All methods inside the `Math` class are declared `static` so they can be invoked via `Math.methodName()` without creating a `Math` object.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both A and R are true statements in Java, yet static `Math` methods are unrelated to why `final` creates constants.",
+          "hint": "Check if R explains A."
+        },
+        {
+          "q": "8. **Assertion (A):** In Bubble Sort on `n` elements (`ascending`), each pass bubbles the next largest unsorted element to its final rear position.\n**Reason (R):** Selection Sort swaps adjacent elements on every single out-of-order comparison.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) describes Bubble Sort accurately (`true`), while Reason (R) falsely describes Bubble Sort's inner step as Selection Sort (which scans for the min and swaps once per pass).",
+          "hint": "Distinguish adjacent swaps vs scanning for minimum index."
+        },
+        {
+          "q": "9. **Assertion (A):** In `\"BLUEJ\".substring(1, 4)`, the returned string is `\"LUE\"`.\n**Reason (R):** `substring(start, end)` includes character index `start` and excludes index `end`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Indices `1, 2, 3` correspond to `'L'`, `'U'`, `'E'` (`excluding index 4 'J'`). Both are true and R explains A.",
+          "hint": "Remember `endIndex` is exclusive in Java."
+        },
+        {
+          "q": "10. **Assertion (A):** Every non-static variable declared inside a class outside all methods is initialized to default values automatically if no constructor assigns it.\n**Reason (R):** Local variables declared inside a method also receive automatic `0` default initialization in Java.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Instance variables get defaults (`0`, `0.0`, `null`, `false`), making (A) true, whereas local method variables MUST be explicitly initialized before reading, making (R) false.",
+          "hint": "Contrast instance variables vs local variables."
+        },
+        {
+          "q": "11. **Assertion (A):** The statement `byte b = 130;` compiles successfully without an explicit cast.\n**Reason (R):** The valid signed range of Java's `byte` primitive type is `-128` to `+127`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false because `130` exceeds `byte`'s `127` ceiling and causes lossy conversion error. Reason (R) is true.",
+          "hint": "Calculate `-2^7` to `2^7 - 1`."
+        },
+        {
+          "q": "12. **Assertion (A):** A class can contain multiple constructors as long as their parameter lists differ.\n**Reason (R):** This feature is called Constructor Overloading and enables flexible object creation.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both A and R are true, and R directly explains and names this capability.",
+          "hint": "Look at parameter list differences among constructors."
+        },
+        {
+          "q": "13. **Assertion (A):** In `\"SUCCESS\".indexOf('S')`, the method returns `0`.\n**Reason (R):** `lastIndexOf('S')` on `\"SUCCESS\"` returns `5`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true (first `'S'` is at index `0`), whereas Reason (R) is false because `\"S-U-C-C-E-S-S\"` has its last `'S'` at index `6`, not `5`.",
+          "hint": "Count characters of `\"SUCCESS\"` starting at `0`."
+        },
+        {
+          "q": "14. **Assertion (A):** In a 2D array `int m[][] = new int[3][4];`, `m.length` returns `12`.\n**Reason (R):** `m.length` gives the number of rows (`3`), while `m[0].length` gives the number of columns (`4`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`m.length` is `3`, total elements `3 * 4 = 12`). Reason (R) is true.",
+          "hint": "What does `.length` inspect on an array of arrays?"
+        },
+        {
+          "q": "15. **Assertion (A):** `Boolean.parseBoolean(\"TRUE\")` returns primitive `true`.\n**Reason (R):** `Boolean.parseBoolean(String s)` ignores case when checking for `\"true\"`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both A and R are true, and case-insensitive matching explains why `\"TRUE\"` parses to `true`.",
+          "hint": "Check case sensitivity of `Boolean.parseBoolean`."
+        },
+        {
+          "q": "16. **Assertion (A):** An infinite loop arises when a loop's test condition never evaluates to `false`.\n**Reason (R):** `for( ; ; )` is a syntactically valid infinite loop header in Java.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true statements about loops, but `for(;;)` syntax doesn't explain why missing termination conditions create infinite loops in general.",
+          "hint": "Assess whether R causes A or gives an example syntax."
+        },
+        {
+          "q": "17. **Assertion (A):** The ternary expression `(a > b) ? a : b` computes the maximum of `a` and `b`.\n**Reason (R):** In Java, `? :` is the only ternary operator taking three operands (`condition ? trueExpr : falseExpr`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true independently; being the sole ternary operator describes its arity (`3 operands`), while choosing `a` when `a > b` explains why it returns the maximum.",
+          "hint": "Check if R explains *why* it picks the max."
+        },
+        {
+          "q": "18. **Assertion (A):** Java allows invoking an overloaded method with a `char` argument even when only an `int` parameter version exists.\n**Reason (R):** Java widens smaller numeric/char types (`char -> int -> long -> float -> double`) implicitly when an exact match is absent.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and implicit widening promotion directly explains this behaviour.",
+          "hint": "Trace Java type promotion hierarchy."
+        },
+        {
+          "q": "19. **Assertion (A):** The expression `\"10\" + 20 + 30` yields `\"1050\"`.\n**Reason (R):** `+` evaluates strictly left-to-right, so `\"10\" + 20` becomes `\"1020\"`, and `\"1020\" + 30` becomes `\"102030\"`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`result is \"102030\"`), while Reason (R) traces the exact left-to-right evaluation truthfully.",
+          "hint": "Trace operator `+` associativity from left to right."
+        },
+        {
+          "q": "20. **Assertion (A):** Logical errors produce syntactically valid bytecode yet emit wrong outputs on test inputs.\n**Reason (R):** Syntax errors are detected before execution by the Java compiler (`javac`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurate descriptions of error classes, though syntax compiler detection does not explain why logical flaws run with wrong outputs.",
+          "hint": "Distinguish compilation vs flawed algorithm logic."
+        }
+      ]
+    }
+  ]
+}

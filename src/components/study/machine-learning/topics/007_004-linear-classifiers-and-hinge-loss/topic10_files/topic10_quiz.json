@@ -1,0 +1,1542 @@
+[
+  {
+    "id": "ml_007_004_hl_q1",
+    "topic": "Linear classifier concept",
+    "question": "Under signed target coding y in {-1, +1}, what exact condition verifies point (x_i, y_i) sits correctly classified by f(x) = w^T x + b?",
+    "options": [
+      "f(x_i) > 0 regardless of y_i",
+      "y_i * (w^T x_i + b) > 0 (positive sign agreement)",
+      "||w||_2 == 1.0",
+      "b > 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Positive times positive AND negative times negative both produce strict positive product.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q2",
+    "topic": "Linear classifier concept",
+    "question": "Why does Hinge Loss max(0, 1 - y*f(x)) fail on the negative class if labels stay encoded as y in {0, 1}?",
+    "options": [
+      "y = 0 multiplies f(x) to exact 0, creating constant gradient-free penalty 1.0 everywhere!",
+      "y = 1 causes overflow",
+      "Hinge cannot accept bias terms",
+      "Weights become complex numbers"
+    ],
+    "answerIndex": 0,
+    "explanation": "Class-0 examples require negative sign y = -1 so y*f < 1 pushes f downward.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q3",
+    "topic": "Linear classifier concept",
+    "question": "What is the inference time complexity of a linear classifier in D dimensions across training size N?",
+    "options": [
+      "O(N * D)",
+      "O(N^2)",
+      "O(D) — single dot product independent of dataset size N!",
+      "O(D^3)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Only D + 1 parameters are stored once trained, enabling microsecond inference.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q4",
+    "topic": "Linear classifier concept",
+    "question": "What is the VC Dimension of an affine linear hyperplane classifier in R^D?",
+    "options": [
+      "D + 1",
+      "2^D",
+      "D^2",
+      "Infinite"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear hyperplanes shatter up to D+1 general points cleanly, keeping variance controlled.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q5",
+    "topic": "Linear classifier concept",
+    "question": "Why do regularized linear models frequently beat Tree ensembles on 50,000-D TF-IDF document classification?",
+    "options": [
+      "Sparse dot products aggregate thousands of weak linear features with low variance and O(nonzeros) compute",
+      "Linear models handle nonlinear XOR natively",
+      "Decision trees ignore biases",
+      "Linear weights always equal integers"
+    ],
+    "answerIndex": 0,
+    "explanation": "High-D sparse text is naturally well-suited to smooth linear combination.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q6",
+    "topic": "Linear classifier concept",
+    "question": "Do Perceptron, Logistic Regression, and Linear SVM draw different shapes of decision boundaries?",
+    "options": [
+      "No—all three trace strictly flat (D - 1) affine hyperplanes w^T x + b = 0, differing only in how weights are optimized",
+      "Yes—Logistic draws circles",
+      "Yes—SVM draws trees",
+      "Only Perceptron draws straight lines"
+    ],
+    "answerIndex": 0,
+    "explanation": "Identical parametric boundary class; distinct losses trade calibration, outliers, and margins.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q7",
+    "topic": "Linear classifier concept",
+    "question": "Why can't MSE / Ordinary Least Squares `(y - f)^2` serve safely as a default linear classification loss?",
+    "options": [
+      "MSE heavily penalizes super-confident correct predictions (`m = +20`), wrecking clean boundary tilts!",
+      "MSE refuses binary outputs",
+      "MSE requires GPU compute",
+      "MSE ignores intercepts"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hinge and Logistic stay nearly zero on super-confident correct predictions.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q8",
+    "topic": "Linear classifier concept",
+    "question": "Why standardize feature columns before inspecting `|w_j|` magnitudes or applying L2 regularization?",
+    "options": [
+      "Equal units ensure ||w||_2 penalizes every variable fairly and makes weights comparable sensitivities",
+      "Standardization turns nonlinear data linear",
+      "Converts labels from {0,1} to {-1,+1}",
+      "Eliminates bias b automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Raw unit discrepancies (millimeters vs kilometers) artificially invert |w_j| magnitudes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q9",
+    "topic": "Linear classifier concept",
+    "question": "How can a linear classifier solve 2D concentric circle clouds cleanly?",
+    "options": [
+      "Lift inputs with engineered polynomial features like phi(x) = [x_1, x_2, x_1^2 + x_2^2] and apply linear plane in lifted space",
+      "Increase learning rate 100x",
+      "Drop bias intercept b",
+      "Switch labels to {0, 1}"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linearity holds with respect to weights w even over non-linear basis expansions phi(x).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q10",
+    "topic": "Linear classifier concept",
+    "question": "Why do modern deep vision/language heads place a linear classifier atop final backbone embeddings?",
+    "options": [
+      "Deep hidden hierarchies disentangle raw patterns into linearly separable latent features sliced cleanly by W_out * h + b",
+      "Backbones cannot compute non-linearly",
+      "Final ReLU layers collapse",
+      "GPUs forbid trees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Representation learning renders classes linearly separable right before final linear readout.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q11",
+    "topic": "Linear decision function",
+    "question": "What exact value does f(x) = w^T x + b return at coordinate origin x = (0, ..., 0)?",
+    "options": [
+      "0.0 always",
+      "Scalar bias intercept b",
+      "||w||_2",
+      "1 / b"
+    ],
+    "answerIndex": 1,
+    "explanation": "f(0) = w^T(0) + b = b directly tests which side owns origin.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q12",
+    "topic": "Linear decision function",
+    "question": "Compare f_A(x) = x_1 + x_2 - 2 and f_B(x) = 20 x_1 + 20 x_2 - 40 at (3, 1).",
+    "options": [
+      "f_B reads 20x larger raw score (+40 vs +2), yet BOTH produce identical boundary wall and identical Euclidean distance 1.414!",
+      "f_B sits 20x physically farther from (3, 1)",
+      "f_A and f_B flip labels",
+      "f_B rotates 45 degrees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing by ||w||_2 cancels arbitrary positive constant scaling factor c = 20 cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q13",
+    "topic": "Linear decision function",
+    "question": "Why should intercept bias b be EXCLUDED from L2 regularization penalty lambda ||w||^2?",
+    "options": [
+      "Penalizing b^2 breaks translation invariance and drags optimal thresholds falsely toward origin on uncentered features",
+      "Biases stay invariant under gradient descent",
+      "Python cannot square scalars",
+      "b^2 causes overfitting always"
+    ],
+    "answerIndex": 0,
+    "explanation": "Slope magnitude ||w|| controls smoothness; bias shift b translates boundaries freely.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q14",
+    "topic": "Linear decision function",
+    "question": "What rate df / dx_j governs linear function sensitivity to feature x_j?",
+    "options": [
+      "Constant weight coordinate w_j everywhere across space",
+      "b * x_j",
+      "w_j / ||w||^2",
+      "Zero away from origin"
+    ],
+    "answerIndex": 0,
+    "explanation": "Partial derivative of w_1 x_1 + ... + w_D x_D + b wrt x_j equals exact w_j.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q15",
+    "topic": "Linear decision function",
+    "question": "How does homogeneous feature augmentation write f(x) = w^T x + b cleanly as one dot product?",
+    "options": [
+      "w_tilde^T x_tilde using w_tilde = [w; b] and x_tilde = [x; 1]",
+      "[w; 0]^T [x; b]",
+      "x^T x + b",
+      "w^T w"
+    ],
+    "answerIndex": 0,
+    "explanation": "Appending 1 to x multiplies b directly in matrix form.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q16",
+    "topic": "Linear decision function",
+    "question": "Why feed continuous decision_function(X) scores rather than binary predictions into ROC-AUC evaluation?",
+    "options": [
+      "ROC curves sweep variable cutoff thresholds tau across continuous scores to trace full TPR vs FPR tradeoff",
+      "Discrete {-1,+1} returns NaN in NumPy",
+      "Continuous scores always equal probabilities",
+      "Only negative scores enter ROC"
+    ],
+    "answerIndex": 0,
+    "explanation": "Thresholded binary labels collapse ROC into one single discrete operating corner.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q17",
+    "topic": "Linear decision function",
+    "question": "Do raw outputs f(x) = w^T x + b from a Hinge-trained linear classifier represent true posterior probabilities directly?",
+    "options": [
+      "No—f(x) measures unbounded margin distance; Platt scaling or Logistic calibration is required for probabilities",
+      "Yes automatically between 0 and 1",
+      "Only when b = 0",
+      "Yes after dividing by N"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hinge scores stay unconstrained reals unless passed through a calibrated Sigmoid.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q18",
+    "topic": "Linear decision function",
+    "question": "What does negating BOTH w and b (`-w, -b`) do geometrically and predictively?",
+    "options": [
+      "Preserves the exact same zero hyperplane wall while flipping predicted Class +1 and -1 sides everywhere!",
+      "Translates plane +2 units",
+      "Rotates normal 90 degrees",
+      "Clears all Hinge losses to zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Reversed normal flips half-space signs without moving boundary loci.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q19",
+    "topic": "Linear decision function",
+    "question": "For two linear classifiers w_1 and w_2, what measures angular alignment between hyperplane orientations independent of scale?",
+    "options": [
+      "Cosine similarity (w_1 . w_2) / (||w_1|| ||w_2||)",
+      "Difference |b_1 - b_2|",
+      "Euclidean distance ||w_1|| - ||w_2||",
+      "Product b_1 * b_2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Cosine normalization strips scaling freedom cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q20",
+    "topic": "Linear decision function",
+    "question": "If feature x_k jumps by Delta x = +3.0 while all other features freeze, how much does f(x) shift?",
+    "options": [
+      "Exact 3.0 * w_k",
+      "3.0 + b",
+      "3.0 / ||w||",
+      "Zero unless x_k > 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Additivity makes feature contributions completely modular.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q21",
+    "topic": "Decision boundary",
+    "question": "How do you prove algebraically that w stands strictly 90-degree perpendicular to hyperplane w^T x + b = 0?",
+    "options": [
+      "For any boundary x_1, x_2, subtracting w^T x_1 + b = 0 and w^T x_2 + b = 0 yields w^T (x_2 - x_1) = 0",
+      "By setting x_1 = 0",
+      "By normalizing b = 1",
+      "By computing Hinge loss"
+    ],
+    "answerIndex": 0,
+    "explanation": "Every vector lying inside the boundary surface dots cleanly to zero against w.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q22",
+    "topic": "Decision boundary",
+    "question": "What exact Euclidean distance separates parallel gutters w^T x + b = +1 and w^T x + b = -1?",
+    "options": [
+      "1 / ||w||_2",
+      "2 / ||w||_2 (total street width across boundary!)",
+      "||w||_2",
+      "|b| / ||w||_2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Half-margin on each side measures 1 / ||w||_2, summing to total corridor width 2 / ||w||_2.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q23",
+    "topic": "Decision boundary",
+    "question": "Compute perpendicular distance from Origin (0, 0) to boundary 6x_1 - 8x_2 + 10 = 0.",
+    "options": [
+      "10 / sqrt(36 + 64) = 10 / 10 = 1.00 unit",
+      "10.0 units",
+      "0.50 units",
+      "2.00 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "|b| / ||w||_2 = 10 / 10 = 1.00 exact.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q24",
+    "topic": "Decision boundary",
+    "question": "Given misclassified point x, what vector step gives the absolute SHORTEST L2 perturbation crossing f(x) = 0?",
+    "options": [
+      "delta_flip = -[ (w^T x + b) / ||w||_2^2 ] * w (perpendicular orthogonal projection)",
+      "Stepping along +x_1 axis only",
+      "Stepping purely along bias b",
+      "Doubling w"
+    ],
+    "answerIndex": 0,
+    "explanation": "Orthogonal projection achieves minimum Euclidean length |f(x)| / ||w||_2 cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q25",
+    "topic": "Decision boundary",
+    "question": "In 2D boundary w_1 x_1 + w_2 x_2 + b = 0, what geometric feature arises when w_2 = 0?",
+    "options": [
+      "Strictly vertical decision line x_1 = -b / w_1 ignoring x_2 completely",
+      "Strictly horizontal line",
+      "Closed circle",
+      "45-degree diagonal"
+    ],
+    "answerIndex": 0,
+    "explanation": "Coordinate x_2 carries weight 0, leaving vertical constraint on x_1 only.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q26",
+    "topic": "Decision boundary",
+    "question": "If hyperplane A has w_1 = [2, -4] and hyperplane B has w_2 = [-1, 2], are they parallel?",
+    "options": [
+      "Yes—w_1 = -2 * w_2 (scalar multiple normals share identical boundary hyperplane orientation!)",
+      "No—opposite signs make them orthogonal",
+      "Depends on bias b",
+      "They form an ellipse"
+    ],
+    "answerIndex": 0,
+    "explanation": "Collinear normal vectors produce strictly parallel hyperplanes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q27",
+    "topic": "Decision boundary",
+    "question": "What geometric set does inequality `|w^T x + b| <= 1` carve inside R^D?",
+    "options": [
+      "A flat safety margin slab/corridor bounded symmetrically between f = -1 and f = +1 hyperplanes",
+      "A curved sphere",
+      "A closed simplex",
+      "A single dot at origin"
+    ],
+    "answerIndex": 0,
+    "explanation": "Parallel bounding walls trap all inside-margin Support Vectors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q28",
+    "topic": "Decision boundary",
+    "question": "What exact Euclidean clearance separates two parallel planes w^T x + b_1 = 0 and w^T x + b_2 = 0?",
+    "options": [
+      "|b_1 - b_2| / ||w||_2",
+      "|b_1 + b_2|",
+      "||w||_2 / |b_1 - b_2|",
+      "b_1 * b_2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Offset difference divided by common normal magnitude gives orthogonal street gap.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q29",
+    "topic": "Decision boundary",
+    "question": "On 6x_1 - 8x_2 + 10 = 0 at point q = (4, 3) (where f = +10), can ANY L2 perturbation vector shorter than 1.00 unit flip predictions?",
+    "options": [
+      "Never! All random vectors of norm < 1.00 preserve f > 0 strictly because minimum orthogonal distance equals exact 1.00",
+      "Yes along vertical x_2 axis",
+      "Only if bias changes",
+      "Yes at 45 degrees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Guaranteed minimum adversarial flip radius equals exact |f(x)| / ||w||_2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q30",
+    "topic": "Decision boundary",
+    "question": "Why does dividing (w, b) by 2 double the street width 2 / ||w||_2 cleanly?",
+    "options": [
+      "Halving ||w||_2 cuts denominator in half, pushing parallel +-1 gutters 2x farther out without moving f = 0 wall!",
+      "Rotates plane 90 degrees",
+      "Increases errors 2x",
+      "Deletes bias b"
+    ],
+    "answerIndex": 0,
+    "explanation": "Weight shrinkage directly expands canonical +-1 margin boundaries.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q31",
+    "topic": "Margin-based classification",
+    "question": "How does Geometric Margin differ mathematically from Functional Margin?",
+    "options": [
+      "Geometric Margin divides Functional Margin y*(w^T x + b) by ||w||_2 to measure scale-invariant Euclidean distance",
+      "Functional Margin divides by ||w||_2",
+      "Geometric Margin squares Functional Margin",
+      "They are always numerically identical"
+    ],
+    "answerIndex": 0,
+    "explanation": "Division by ||w||_2 removes arbitrary weight magnitude scaling.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q32",
+    "topic": "Margin-based classification",
+    "question": "What happens to Functional vs Geometric Margin if you multiply BOTH weights w and b by 5?",
+    "options": [
+      "Functional Margin jumps 5x identically while Geometric Margin stays 100% invariant!",
+      "Both jump 5x cleanly",
+      "Both shrink 5x",
+      "Geometric Margin drops to 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Scaling cancels identically in Euclidean ratio y*(5w^T x + 5b) / ||5w||_2.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q33",
+    "topic": "Margin-based classification",
+    "question": "Why do Wide-Margin linear cuts generalize far better on noisy test clouds than thin 0-error Perceptron splits?",
+    "options": [
+      "Wider physical distance to boundary absorbs larger unseen measurement perturbations without flipping label sign!",
+      "Thin splits refuse to classify negative classes",
+      "Wide margins ignore bias b",
+      "Perceptron assigns negative weights only"
+    ],
+    "answerIndex": 0,
+    "explanation": "Vapnik Margin Bound controls complexity cleanly via (R / gamma)^2.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q34",
+    "topic": "Margin-based classification",
+    "question": "What does canonical normalization (`min_i |w^T x_i + b| == 1`) accomplish for SVM optimization?",
+    "options": [
+      "Locks scale freedom uniquely so maximizing Euclidean margin 1 / ||w|| equates straight to minimizing 0.5 ||w||_2^2!",
+      "Forces weights to sum to 1",
+      "Sets all slacks xi_i = 1",
+      "Eliminates Support Vectors"
+    ],
+    "answerIndex": 0,
+    "explanation": "Removes trivial w -> inf cheating while formulating a clean convex QP.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q35",
+    "topic": "Margin-based classification",
+    "question": "Classify a sample holding Functional Margin m = +0.35:",
+    "options": [
+      "Predicted with RIGHT sign (> 0), YET violates safety street (< 1.0) incurring Slack violation xi = 0.65!",
+      "Misclassified severely",
+      "Zero violation outside gutter",
+      "Exact Support gutter m = 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Margins in (0, 1) lie on right side yet still fall inside protective buffer.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q36",
+    "topic": "Margin-based classification",
+    "question": "What value does slack variable xi_i equal for a misclassified sample sitting at m = -0.80?",
+    "options": [
+      "xi_i = 1 - (-0.80) = 1.80 (> 1.0 signals actual error misclassification!)",
+      "xi_i = 0.20",
+      "xi_i = 0.00",
+      "xi_i = -0.80"
+    ],
+    "answerIndex": 0,
+    "explanation": "Error margins always hold xi_i > 1.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q37",
+    "topic": "Margin-based classification",
+    "question": "What fails immediately if you attempt Hard-Margin (`xi_i = 0` strictly) optimization on overlapping noisy classes?",
+    "options": [
+      "Zero feasible separating hyperplane exists -> optimization fails/diverges as infeasible!",
+      "Street widens automatically",
+      "Convergence doubles speed",
+      "Accuracy hits 100% cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Overlapping datasets mandate Soft-Margin slack variables xi_i >= 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q38",
+    "topic": "Margin-based classification",
+    "question": "Compute Geometric Margin when w = [3, 4], b = -2, x = (2, 2), and true label y = +1.",
+    "options": [
+      "f = 6 + 8 - 2 = +12 -> / ||[3,4]||=5 -> +2.40 Euclidean units",
+      "+12.0 units",
+      "-2.40 units",
+      "+0.40 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "Functional +12 divided by norm 5 gives +2.40 exact.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q39",
+    "topic": "Margin-based classification",
+    "question": "In Vapnik-Chervonenkis Margin Theory, what ratio bounds error independently of raw dimension D?",
+    "options": [
+      "(Data enclosing sphere Radius R / Geometric Margin gamma)^2",
+      "N / D",
+      "||b|| / C",
+      "sqrt(D * N)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Wide geometric clearance constrains effective model complexity cleanly even in huge feature spaces.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q40",
+    "topic": "Margin-based classification",
+    "question": "If Classifier 1 reports min functional margin +3.0 (`||w|| = 6`) vs Classifier 2 (`+1.2`, `||w|| = 1`), which holds wider real Euclidean clearance?",
+    "options": [
+      "Classifier 2 (+1.2 / 1 = 1.20m) is more than 2x wider than Classifier 1 (+3.0 / 6 = 0.50m)!",
+      "Classifier 1 (+3.0 > +1.2)",
+      "Both tie equally",
+      "Cannot compare without knowing bias b"
+    ],
+    "answerIndex": 0,
+    "explanation": "Never skip normalizing by ||w||_2 when comparing functional clearances!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q41",
+    "topic": "Hinge loss",
+    "question": "Write exact binary Hinge Loss formula over signed target y in {-1, +1} and score f(x).",
+    "options": [
+      "L = max(0, 1 - y * f(x))",
+      "L = max(0, y - f(x))",
+      "L = (y - f(x))^2",
+      "L = ln(1 + exp(y * f(x)))"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero beyond margin +1, linear ramp slope -1 below +1.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q42",
+    "topic": "Hinge loss",
+    "question": "Why is Hinge Loss valid as a convex surrogate for optimizing discrete 0-1 error?",
+    "options": [
+      "Hinge is convex everywhere AND upper-bounds discrete 0-1 step loss across all margins m!",
+      "Hinge equals 0-1 step identically",
+      "Hinge ignores errors completely",
+      "Hinge relies on non-convex Sigmoids"
+    ],
+    "answerIndex": 0,
+    "explanation": "Minimizing a tight convex upper bound drives 0-1 mistakes efficiently downward without NP-hardness.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q43",
+    "topic": "Hinge loss",
+    "question": "Evaluate Hinge Loss and Gradient wrt f(x) at confident safe sample (y = +1, f(x) = +3.5).",
+    "options": [
+      "Loss = 0.000 AND Gradient dL/df = 0.000",
+      "Loss = 2.50 AND Gradient = +1.0",
+      "Loss = 0.000 AND Gradient = -0.03",
+      "Loss = 1.00 AND Gradient = 0.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Beyond m = +1.0, Hinge shuts off cleanly with zero penalty and zero weight pull.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q44",
+    "topic": "Hinge loss",
+    "question": "How does Hinge Loss (`m = +5 -> 0`) outperform Squared Error (`(1 - m)^2 -> 16`) on super-safe points?",
+    "options": [
+      "MSE wastes huge penalties pulling boundaries backward over far safe predictions, whereas Hinge ignores m >= 1 safely!",
+      "MSE forgets negative class",
+      "Hinge squares positive predictions",
+      "Squared error stops at 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Symmetric MSE pulls boundaries cleanly off-center toward extreme far outliers.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q45",
+    "topic": "Hinge loss",
+    "question": "What smooth modification fixes Hinge Loss's non-differentiable sharp kink at m = 1?",
+    "options": [
+      "Squared Hinge Loss L = max(0, 1 - m)^2 (smooth continuous derivative at m = 1!)",
+      "Step Threshold",
+      "Absolute L1 Loss",
+      "Zero Loss"
+    ],
+    "answerIndex": 0,
+    "explanation": "Used by default in scikit-learn LinearSVC for rapid L2 dual/L-BFGS convergence.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q46",
+    "topic": "Hinge loss",
+    "question": "Write Multiclass Crammer-Singer Hinge Loss over K classes with true label y.",
+    "options": [
+      "max(0, 1 + max_{k != y} f_k(x) - f_y(x))",
+      "sum_k max(0, f_k(x))",
+      "exp(f_y) / sum exp(f_k)",
+      "(1 - f_y)^2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Enforces true score f_y to beat highest runner-up logit by margin >= 1.0.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_004_hl_q47",
+    "topic": "Hinge loss",
+    "question": "Compare Hinge Subgradient vs Logistic Log-Loss gradient when m = -15 (extreme mislabeled anomaly).",
+    "options": [
+      "Both cap gradient magnitude cleanly near 1.0 (`Hinge exact -1.0`), avoiding Squared Hinge's massive -32.0 jump!",
+      "Hinge gradient reaches -16.0",
+      "Logistic hits exact 0.0",
+      "Both explode quadratically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear tails give Hinge and Logistic natural outlier resilience.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q48",
+    "topic": "Hinge loss",
+    "question": "At what exact margin m does Perceptron Loss max(0, -y*f) sit relative to Hinge Loss max(0, 1 - y*f)?",
+    "options": [
+      "Perceptron places hinge elbow at m = 0 (missing the +1 safety buffer and admitting trivial w = 0)",
+      "Perceptron shifts elbow to m = +2",
+      "They are identical",
+      "Perceptron squares Hinge"
+    ],
+    "answerIndex": 0,
+    "explanation": "The +1 target hurdle separates max-margin optimization from plain zero-error lines.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q49",
+    "topic": "Hinge loss",
+    "question": "Compute Hinge Loss for negative sample y = -1 predicting f(x) = +0.5.",
+    "options": [
+      "m = -0.5 -> max(0, 1 - (-0.5)) = 1.50",
+      "max(0, 1 - 0.5) = 0.50",
+      "0.00",
+      "2.50"
+    ],
+    "answerIndex": 0,
+    "explanation": "Remember m = y*f flips sign cleanly when y = -1.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q50",
+    "topic": "Hinge loss",
+    "question": "Which loss in Support Vector Regression (`SVR`) mirrors Classification Hinge sparsity cleanly?",
+    "options": [
+      "Epsilon-Insensitive Tube Loss max(0, |y - f(x)| - eps) — creating zero gradient inside the safety tube!",
+      "Mean Squared Error",
+      "Binary Cross-Entropy",
+      "Log-Cosine Loss"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero flat region past accuracy threshold yields sparse support points in both SVMs and SVRs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q51",
+    "topic": "Hinge loss intuition",
+    "question": "Summarize the core intuition of Hinge Loss (`max(0, 1 - m)`) in one crisp principle:",
+    "options": [
+      "Leave safe passing samples (m >= 1) completely alone with zero force; focus optimization strictly on borderline/wrong cases (m < 1)!",
+      "Adjust weights infinitely on every core point",
+      "Maximize squared margin differences",
+      "Minimize probability variance"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero tension outside +1 creates compact Support Vector boundaries.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q52",
+    "topic": "Hinge loss intuition",
+    "question": "Why does deleting 80% of far clear points (`m > 1.2`) leave a converged Hinge + L2 SVM untouched?",
+    "options": [
+      "Because deleted points held 0.0 loss and 0.0 gradient, exerting zero equilibrium tension on w*!",
+      "Because SVM memorizes dataset mean only",
+      "Because bias b holds all 80% coordinates",
+      "Because Logistic drops points too"
+    ],
+    "answerIndex": 0,
+    "explanation": "Safe points are completely absent from KKT Support Vector expansion w = sum alpha_i y_i x_i.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q53",
+    "topic": "Hinge loss intuition",
+    "question": "Does deleting 80% of safe core points similarly leave Dense Logistic Regression untouched?",
+    "options": [
+      "No—Logistic Loss has e^-m > 0 everywhere, so even deep safe cores tug w* gently and shift when deleted!",
+      "Yes identically to SVM",
+      "Logistic drops 95% of data automatically",
+      "Only if b = 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Smooth Log-Loss lacks Hinge's hard zero cutoff past m = +1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q54",
+    "topic": "Hinge loss intuition",
+    "question": "In the Tug-of-War equilibrium between L2 and Hinge Loss, which force tries to WIDEN street width 2 / ||w||_2?",
+    "options": [
+      "L2 regularizer (0.5 ||w||^2) shrinks ||w||_2 downward, widening 2 / ||w||_2 outward until boundary SVs stop it!",
+      "Hinge gradient shrinks ||w||_2 directly",
+      "Intercept b widens streets",
+      "Bias noise removes SVs"
+    ],
+    "answerIndex": 0,
+    "explanation": "L2 pulls ||w|| toward 0 while Hinge pushes w out just enough to separate active border SVs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q55",
+    "topic": "Hinge loss intuition",
+    "question": "Why can decreasing regularization C (`wider soft street`) actually INCREASE the count of active SVs (`m <= 1`)?",
+    "options": [
+      "Widening the street corridor scoops MORE borderline training points inside |f| <= 1!",
+      "Small C shrinks street to zero",
+      "Decreasing C flips labels",
+      "Larger street ignores Support Vectors"
+    ],
+    "answerIndex": 0,
+    "explanation": "Wider +-1 margins encompass broader border slabs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q56",
+    "topic": "Hinge loss intuition",
+    "question": "What intuition stops an optimizer using Perceptron Loss `max(0, -m)` from matching SVM?",
+    "options": [
+      "Perceptron elbow at 0 allows thin zero-margin lines (`or w = 0!`), lacking any +1 curb clearance buffer.",
+      "Perceptron uses squared hinge",
+      "Perceptron diverges on separable data",
+      "Perceptron cannot handle bias b"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hinge +1 anchor demands explicit margin safety.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q57",
+    "topic": "Hinge loss intuition",
+    "question": "Why do noisy outlier typos distort Linear Hinge far LESS than Squared Hinge?",
+    "options": [
+      "Linear Hinge slope caps at fixed amplitude 1.0 even for m = -50, unlike unbounded 2*(1 - m) quadratic amplification!",
+      "Linear Hinge gives 0 loss on outliers",
+      "Squared Hinge clips at 1.0",
+      "Hinge deletes outliers automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Constant bounded pull keeps wild mislabels from tilting hyperplanes dramatically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q58",
+    "topic": "Hinge loss intuition",
+    "question": "Can removing ONE Support Vector sitting inside m < 1 shift the converged SVM boundary?",
+    "options": [
+      "Yes—active points hold real KKT balance tension alpha_i > 0, so dropping an SV alters equilibrium!",
+      "No—deleting ANY training point never shifts SVM",
+      "Only if m > 5",
+      "Only biases change"
+    ],
+    "answerIndex": 0,
+    "explanation": "Boundary depends specifically on the Support Vector subset.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q59",
+    "topic": "Hinge loss intuition",
+    "question": "If sample x sits at m = +0.4 (already positive sign right!), why does Hinge still fire gradient `-y * x`?",
+    "options": [
+      "Because +0.4 lies dangerously inside the +1.0 corridor where minor noise flips predictions wrong unless pushed clear!",
+      "Because Hinge thinks +0.4 is wrong label",
+      "Because subgradient turns positive",
+      "Because Logistic forces m = +1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Safety buffer demands margin clearance >= 1.0, not mere > 0.0 sign agreement.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q60",
+    "topic": "Hinge loss intuition",
+    "question": "Why must raw Hinge SVM outputs undergo Platt scaling before plugging into asymmetric Bayesian risk cutoff `L_FP/(L_FP + L_FN)`?",
+    "options": [
+      "Ignoring safe density tails beyond m > 1 prevents raw f(x) from forming calibrated probabilities naturally",
+      "Platt scaling converts {-1,+1} labels",
+      "Hinge scores cannot exceed +1",
+      "Bayes cutoffs require MSE"
+    ],
+    "answerIndex": 0,
+    "explanation": "Calibrated probabilities bridge SVM margins back to cost-optimal risk thresholds.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q61",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "How does Constrained Soft-Margin SVM (`min 0.5 ||w||^2 + C sum xi_i`) convert straight into Unconstrained Hinge Loss?",
+    "options": [
+      "Optimal slack satisfies xi_i* = max(0, 1 - y_i f_i), substituting constraints directly into objective min 0.5||w||^2 + C sum max(0, 1 - y_i f_i)!",
+      "By multiplying constraints by 0",
+      "By setting C = 0 always",
+      "Only via RBF kernels"
+    ],
+    "answerIndex": 0,
+    "explanation": "Eliminates all N inequality slack constraints algebraically in one substitution.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q62",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "Translate SVM C cleanly to empirical average L2 parameter lambda in `(1/N) sum Hinge + (lambda/2) ||w||^2`:",
+    "options": [
+      "lambda = 1 / (N * C)",
+      "lambda = N * C",
+      "lambda = C / N",
+      "lambda = 1 / C always ignoring N"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing total objective by N * C maps exact SVM C directly onto empirical regularizer lambda.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q63",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "Do Primal Unconstrained L2 + Hinge SGD (`Pegasos`) and Dual Box-QP (`SMO`) find DIFFERENT hyperplanes on convex data?",
+    "options": [
+      "No—strict convexity (`0.5 ||w||^2`) guarantees zero duality gap and ONE exact shared global optimum `(w*, b*)`!",
+      "Primal converges to random local minima",
+      "Dual ignores margins cleanly",
+      "Primal lacks L2 norm"
+    ],
+    "answerIndex": 0,
+    "explanation": "Strong convex duality guarantees identical global minimizer w*.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q64",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "When should engineers choose Primal Hinge SGD (`LinearSVC / Pegasos`) over Dual Kernel QP (`SVC`)?",
+    "options": [
+      "When N is very large (50k–10M rows) or sparse NLP, avoiding O(N^2) kernel RAM matrices cleanly!",
+      "When using RBF nonlinear kernels on N = 500 rows",
+      "Whenever probabilities sum > 1",
+      "Never—Dual is always faster"
+    ],
+    "answerIndex": 0,
+    "explanation": "Primal scales cleanly O(N * D) without N x N Gram storage.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q65",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "What does raising C from 0.1 to 100 do geometrically inside SVM Hinge objective?",
+    "options": [
+      "Weakens L2 penalty lambda = 1/(NC) 1000x, shrinking street corridor narrowly to minimize training violations (`higher variance`!)",
+      "Widens margin street infinitely",
+      "Drops Support Vectors cleanly to 0",
+      "Turns linear plane into ellipse"
+    ],
+    "answerIndex": 0,
+    "explanation": "High C enforces near-hard-margin adherence onto tight borderline anomalies.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q66",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "Map KKT Dual multipliers `alpha_i in [0, C]` cleanly back onto the 3 Hinge regions:",
+    "options": [
+      "m > 1: alpha_i = 0 | m == 1: 0 < alpha_i < C (Free SV) | m < 1: alpha_i = C (Slack SV)",
+      "m > 1: alpha_i = C | m < 1: alpha_i = 0",
+      "All samples hold alpha_i = C",
+      "alpha_i = 1 - m always"
+    ],
+    "answerIndex": 0,
+    "explanation": "KKT complementarity locks zero alpha outside street and caps violators at ceiling C.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_004_hl_q67",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "At `N = 200, C = 0.5`, compute exact equivalent L2 weight lambda inside `(1/N) sum Hinge + (lambda/2) ||w||^2`.",
+    "options": [
+      "lambda = 1 / (200 * 0.5) = 0.010",
+      "0.50",
+      "100.0",
+      "0.0025"
+    ],
+    "answerIndex": 0,
+    "explanation": "1 / 100 = 0.010 exact.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q68",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "Why can't pure Hinge Loss WITHOUT `0.5 ||w||^2` solve max-margin classification cleanly?",
+    "options": [
+      "Without L2 regularizer shrinking ||w||, separable clouds inflate w arbitrarily with no widest-street preference!",
+      "Hinge needs L2 only for negative biases",
+      "Without L2 Hinge turns non-convex",
+      "L2 adds bias automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Both terms are indispensable partners: Hinge measures violations while 0.5 ||w||^2 maximizes margin.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q69",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "What proves numerically that Primal Subgradient and Dual QP have BOTH finished converging to exact optimality?",
+    "options": [
+      "Duality Gap (Primal Objective - Dual Objective) drops cleanly near 0.0!",
+      "All alpha_i equal 0",
+      "b equals 0.000",
+      "Loss drops strictly negative"
+    ],
+    "answerIndex": 0,
+    "explanation": "Strong duality ensures Primal >= Dual everywhere with equality at global optimum.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q70",
+    "topic": "Relationship between hinge loss and SVM",
+    "question": "How does weighted SVM (`class_weight='balanced'`) modify the Hinge objective for rare positive class misses?",
+    "options": [
+      "Applies larger penalty slope C_+ > C_- selectively onto positive-class hinge terms inside sum!",
+      "Doubles weight norm ||w||^2 only",
+      "Deletes majority samples",
+      "Changes y to {0, 1}"
+    ],
+    "answerIndex": 0,
+    "explanation": "Asymmetric C weights steer margins asymmetrically away from costly minority errors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q71",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "In Worked Example 1 (`w=[1, -0.5], b=0.2`), compute f(x) and Hinge Loss for P1 = ([2, 2], +1).",
+    "options": [
+      "f = +1.20 -> m = +1.20 >= 1 -> Hinge = 0.00 (Safe!)",
+      "f = +0.20 -> Hinge = 0.80",
+      "f = +2.20 -> Hinge = 1.20",
+      "f = -1.20 -> Hinge = 2.20"
+    ],
+    "answerIndex": 0,
+    "explanation": "1(2) - 0.5(2) + 0.2 = 1.20 -> clear past +1.0 gutter!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q72",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "In Worked Example 1, evaluate P2 = ([1, 2], +1) score and Hinge Loss.",
+    "options": [
+      "f = +0.20 -> m = +0.20 -> Hinge = 0.80 (inside corridor slack!)",
+      "f = +1.20 -> Hinge = 0.00",
+      "f = -0.20 -> Hinge = 1.20",
+      "f = 0.00 -> Hinge = 1.00"
+    ],
+    "answerIndex": 0,
+    "explanation": "1(1) - 0.5(2) + 0.2 = +0.20 -> 1 - 0.20 = 0.80.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q73",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "In Worked Example 1, compute f(x) and Hinge Loss for P3 = ([-0.5, -2], y = -1).",
+    "options": [
+      "f = +0.70 -> m = (-1)(+0.70) = -0.70 -> Hinge = 1.70!",
+      "f = +0.70 -> Hinge = 0.30",
+      "f = -0.70 -> Hinge = 0.30",
+      "f = -1.70 -> Hinge = 0.00"
+    ],
+    "answerIndex": 0,
+    "explanation": "-0.5 + 1.0 + 0.2 = +0.70; multiplying by y=-1 flips margin to -0.70 -> Hinge = 1 - (-0.70) = 1.70.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q74",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "In Worked Example 1, compute Total Hinge Sum and Initial Primal Cost J (`C = 2.0`, `0.5||w||^2 = 0.625`).",
+    "options": [
+      "Hinge Sum = 0 + 0.8 + 1.7 + 0 = 2.50 -> J = 0.625 + 2.0*(2.50) = 5.625",
+      "Hinge Sum = 1.70 -> J = 4.025",
+      "Hinge Sum = 3.50 -> J = 7.625",
+      "Hinge Sum = 0.80 -> J = 2.225"
+    ],
+    "answerIndex": 0,
+    "explanation": "Both P1 (+1.2) and P4 (+1.3) sit clear at zero Hinge.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q75",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "Which points in Worked Example 1 (`P1, P2, P3, P4`) contribute non-zero weight subgradients?",
+    "options": [
+      "Strictly {P2, P3} — since only they hold m < 1.0!",
+      "All four {P1, P2, P3, P4}",
+      "Strictly {P1, P4}",
+      "Only P3 alone"
+    ],
+    "answerIndex": 0,
+    "explanation": "Safe points P1 and P4 contribute zero subgradient.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q76",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "Verify exact weight subgradient vector `dJ / dw = w - C * sum_{active}(y_i * x_i)` in Worked Example 1.",
+    "options": [
+      "[1.0, -0.5] - 2.0*([1, 2] - [-0.5, -2])? Wait: y_2*x_2 + y_3*x_3 = (+1)[1,2] + (-1)[-0.5,-2] = [1.5, 4.0] -> dJ/dw = [1, -0.5] - 2*[1.5, 4.0] = [-2.0, -8.5]!",
+      "[+2.0, +8.5]",
+      "[-0.5, -4.5]",
+      "[0.0, 0.0]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sum y_i x_i = [1.5, 4.0]; subtracting C=2 times that from w=[1, -0.5] yields exact [-2.0, -8.5].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q77",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "Why did bias gradient dJ / db equal 0.000 in Worked Example 1?",
+    "options": [
+      "Active set holds one +1 point (P2) and one -1 point (P3), so sum(-C*y_i) = -2*(+1 - 1) = 0!",
+      "Because b was frozen at 0.2",
+      "Because L2 penalized b",
+      "Because P1 balanced P4"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear bias gradient depends solely on net class count balance inside m < 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q78",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "After step `lr = 0.05`, `w_new = [1.0, -0.5] - 0.05*[-2.0, -8.5] = [1.10, -0.075]`. Evaluate new Hinge on P2 and P3!",
+    "options": [
+      "P2 clears completely to f = +1.15 (L=0.00!); P3 flips right to f = -0.20 (L drops 1.70 -> 0.80!)",
+      "P3 jumps higher to L = 2.50",
+      "Both stay at 0.80",
+      "P1 flips wrong"
+    ],
+    "answerIndex": 0,
+    "explanation": "Total Primal Cost drops steeply from 5.625 down to 2.2078 in one step!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q79",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "What single arithmetic slip drops `J_new` calculations frequently at P3 = (-0.5, -2)?",
+    "options": [
+      "Miscomputing (-0.075)*(-2) as negative instead of +0.15 when summing f = -0.55 + 0.15 + 0.20 = -0.20",
+      "Forgetting C = 2",
+      "Forgetting b = 0.2",
+      "All three above!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Writing explicit term-by-term multiplication eliminates signed product slips.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q80",
+    "topic": "Worked Example 1: Hinge loss calculation",
+    "question": "At `w_new = [1.10, -0.075], b = 0.20`, what exact value equals updated Primal Objective J_new?",
+    "options": [
+      "0.5*(1.215625) + 2.0*(0.80) = 2.2078",
+      "5.6250",
+      "1.6000",
+      "0.8000"
+    ],
+    "answerIndex": 0,
+    "explanation": "Less than 40% of initial cost after one single subgradient step!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q81",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "Model A (`0.6x_1 + 0.8x_2 - 1.6`, ||w||=1) vs Model B (`2.4x_1 + 3.2x_2 - 6.4`, ||w||=4): compare sample S4 = ([-1, 2], -1).",
+    "options": [
+      "Model A: Func=+0.60, Geom=+0.60 | Model B: Func=+2.40 (4x higher!), Geom=+0.60 (IDENTICAL meters!)",
+      "Model B Geom Margin is +2.40 (4x safer!)",
+      "Model A classifies S4 wrong",
+      "Both have Geom Margin +2.40"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing by ||w||_B = 4.0 proves physical margin clearance stayed fixed at 0.60 units.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q82",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "Between Model A (min geom 0.60) and Model C (`x_1 - 0.5 = 0`, min geom 0.50 on S3=[0,0]), which survives larger L2 noise?",
+    "options": [
+      "Model A survives up to 0.60 L2 perturbation radius cleanly, while Model C flips S3 wrong at delta = [+0.55, 0]!",
+      "Model C survives +0.90 noise",
+      "Both fail identically at 0.50",
+      "Model B fails at 0.25"
+    ],
+    "answerIndex": 0,
+    "explanation": "True worst-case geometric clearance dictates worst-case noise immunity.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q83",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "Why did Model B (`4 * A`) have 0.00 Hinge Loss on ALL four points while Model A had 0.40 Hinge on S4?",
+    "options": [
+      "Model B shrunk its canonical +-1 gutter street width `2 / ||w||` 4x narrower (`0.50` vs `2.00`), leaving 0.60m S4 completely outside!",
+      "Model B rotated boundary away from S4",
+      "Model A misclassified S4",
+      "Hinge ignores negative labels in Model B"
+    ],
+    "answerIndex": 0,
+    "explanation": "Same geometric wall; inflated ||w|| tightens +-1 ruler street without widening real data clearance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q84",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "In Model A, what exact geometric clearance separates S1 = ([3, 1], +1) from the boundary?",
+    "options": [
+      "0.6(3) + 0.8(1) - 1.6 = +1.00 -> / 1.0 = +1.00 unit (`sitting right ON the canonical +1 gutter SV!`)",
+      "+0.60 units",
+      "+2.00 units",
+      "0.00 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "S1 sits strictly on f_A = +1.00 gutter.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q85",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "Verify S2 = ([2, 3], +1) geometric clearance under Model A (`||w|| = 1`).",
+    "options": [
+      "0.6(2) + 0.8(3) - 1.6 = 1.2 + 2.4 - 1.6 = +2.00 Euclidean units",
+      "+1.00 units",
+      "+0.80 units",
+      "+4.00 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "Farthest safe core point cleanly outside street.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q86",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "If Model C (`1.0 x_1 - 0.5 = 0`) shifted bias b from -0.5 to -1.0 (`x_1 - 1.0 = 0`), what happens to S3(0,0) vs S2(2,3)?",
+    "options": [
+      "Min geometric margin doubles cleanly from 0.50m up to +1.00m (`equidistant between x_1=0 and x_1=2!`)!",
+      "Shrinks down to 0.25m",
+      "S4 (-1,2) crosses wrong side",
+      "Rotates 90 deg"
+    ],
+    "answerIndex": 0,
+    "explanation": "Optimizing bias threshold cleanly centers the vertical hyperplane across the gap!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q87",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "In Model A (`0.6x_1+0.8x_2-1.6=0`), find exact counterfactual projection moving S4 = (-1, 2) onto boundary f=0.",
+    "options": [
+      "(-1, 2) - (-0.60 / 1.0)*[0.6, 0.8] = (-0.64, 2.48)",
+      "(0.0, 2.0)",
+      "(-1.0, 2.75)",
+      "(+1.0, +1.0)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Check: 0.6*(-0.64) + 0.8*(2.48) - 1.6 = -0.384 + 1.984 - 1.6 = 0.000 exact!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_004_hl_q88",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "If Model A scales down by 0.60 (`w/0.60, b/0.60`) so min_i y_i f_i == 1.0, what does canonical street width 2 / ||w|| become?",
+    "options": [
+      "Exact 1.20 units (`= 2 * 0.60`, matching true physical class separation gap!)",
+      "0.60 units",
+      "2.00 units",
+      "0.30 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "Canonical normalization sets 2 / ||w|| identically equal to full physical gap.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q89",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "What cosine angle separates Model A (`[0.6, 0.8]`) and vertical Model C (`[1.0, 0.0]`) normals?",
+    "options": [
+      "cos(theta) = 0.60 -> 53.13 degrees apart",
+      "90 degrees perpendicular",
+      "0 degrees parallel",
+      "45 degrees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dot product of unit vectors gives exact orientation angle.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q90",
+    "topic": "Worked Example 2: Margin interpretation",
+    "question": "Which golden rule avoids ruler-scaling illusions across ALL margin interpretation audits?",
+    "options": [
+      "Always compute min_i [ y_i*(w^T x_i + b) / ||w||_2 ] directly instead of trusting raw unnormalized functional scores",
+      "Always pick larger ||w||_2",
+      "Compare raw Hinge losses without checking C or ||w||",
+      "Ignore signs on negative classes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Normalization exposes true physical clearance directly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q91",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N1: For `4x_1 - 3x_2 - 12 = 0`, compute ||w||_2, Origin distance, and Street Width `2 / ||w||_2`.",
+    "options": [
+      "||w|| = 5, Origin dist = 12/5 = 2.40, Street Width = 2/5 = 0.40",
+      "||w|| = 7, Origin = 1.71, Street = 0.28",
+      "||w|| = 5, Origin = 12.0, Street = 2.0",
+      "||w|| = 25, Origin = 0.48, Street = 0.08"
+    ],
+    "answerIndex": 0,
+    "explanation": "3-4-5 right triangle gives exact ||w|| = 5.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q92",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N1 check: What is Geometric Margin of positive point (7, 2) on `4x_1 - 3x_2 - 12 = 0`?",
+    "options": [
+      "f = 28 - 6 - 12 = +10 -> / 5 = +2.00 Euclidean units",
+      "+10.0 units",
+      "+1.40 units",
+      "-2.00 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "Functional +10 divided by 5 = +2.00 exact.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q93",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N2: Given margins m = [+1.5, -0.2, +0.4], compute total Linear Hinge Sum vs Squared Hinge Sum.",
+    "options": [
+      "Linear Hinge Sum = 0 + 1.2 + 0.6 = 1.80 | Squared Hinge Sum = 0 + 1.44 + 0.36 = 1.80 (exact tie!)",
+      "Linear = 1.80 | Squared = 3.24",
+      "Linear = 0.80 | Squared = 0.64",
+      "Linear = 2.30 | Squared = 1.80"
+    ],
+    "answerIndex": 0,
+    "explanation": "+0.24 rise at 1.2^2 offsets -0.24 drop at 0.6^2 exactly!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q94",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N3: At w=[0.5, -1.0], b=0, C=3.0 on A=([2,1], +1) and B=([0,-2], -1), compute initial Primal Objective J.",
+    "options": [
+      "0.5*(1.25) + 3.0*(1.0 + 3.0) = 0.625 + 12.0 = 12.625",
+      "1.25 + 4.0 = 5.25",
+      "0.625 + 3.0 = 3.625",
+      "4.000"
+    ],
+    "answerIndex": 0,
+    "explanation": "f_A=0 (m=0 -> L=1), f_B=+2 (m=-2 -> L=3) -> J = 0.625 + 3*4 = 12.625.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q95",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N3 step: Compute grad_w = w - C * (y_A x_A + y_B x_B) and updated w_new at lr = 0.05.",
+    "options": [
+      "grad_w = [-5.5, -10.0] -> w_new = [0.775, -0.50]",
+      "grad_w = [+5.5, +10.0] -> w_new = [0.225, -1.50]",
+      "grad_w = [-2.0, -3.0] -> w_new = [0.60, -0.85]",
+      "grad_w = [0.5, -1.0]"
+    ],
+    "answerIndex": 0,
+    "explanation": "[0.5,-1] - 3([2,1] + [0,2]) = [-5.5, -10.0]; w - 0.05*grad = [0.775, -0.50].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q96",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N4: On N = 400 rows, what L2 lambda matches LinearSVC(C = 0.25) cleanly?",
+    "options": [
+      "lambda = 1 / (400 * 0.25) = 0.010",
+      "0.25",
+      "100.0",
+      "0.000625"
+    ],
+    "answerIndex": 0,
+    "explanation": "lambda = 1 / (N * C) = 1 / 100 = 0.010.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q97",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N5: Compute shortest counterfactual projection x_perp onto `x_1 + 2x_2 - 5 = 0` from Q = (1, 1).",
+    "options": [
+      "f(1,1) = -2 -> x_perp = (1,1) - (-2/5)*[1,2] = (1.40, 1.80)",
+      "(2.00, 1.50)",
+      "(1.80, 1.60)",
+      "(0.60, 0.20)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Check: 1.40 + 2(1.80) - 5 = 0.000 exact.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q98",
+    "topic": "Numerical Exercises",
+    "question": "Exercise N6: Compare Logistic Loss `ln(1 + e^-m)` vs Hinge Loss `max(0, 1 - m)` right at margin boundary m = 0.0.",
+    "options": [
+      "Logistic = ln(2) = 0.6931 < Hinge = 1.0000",
+      "Logistic = 1.00 > Hinge = 0.50",
+      "Both equal 0.000",
+      "Logistic = +infinity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Only Base-2 Log-Loss rescales m=0 up to 1.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q99",
+    "topic": "Numerical Exercises",
+    "question": "In Exercise N5, what is the exact Euclidean perturbation distance moved from Q=(1,1) to (1.40, 1.80)?",
+    "options": [
+      "sqrt(0.4^2 + 0.8^2) = sqrt(0.80) = 0.8944 (= 2 / sqrt(5))",
+      "2.000",
+      "1.200",
+      "0.400"
+    ],
+    "answerIndex": 0,
+    "explanation": "Matches |f(Q)| / ||w||_2 = 2 / sqrt(5) exact!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q100",
+    "topic": "Numerical Exercises",
+    "question": "In Exercise N3, check A=([2,1], +1) at updated `w_new = [0.775, -0.50], b=0`: why does A now have zero loss?",
+    "options": [
+      "f_new(A) = 2(0.775) - 0.50(1) = +1.05 >= +1.0 -> Hinge = 0.000!",
+      "f_new(A) = -1.05",
+      "A dropped out due to bias",
+      "P3 canceled A"
+    ],
+    "answerIndex": 0,
+    "explanation": "One single gradient step carried A cleanly out past the +1.0 margin fence.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q101",
+    "topic": "Mixed Synthesis",
+    "question": "Which complete triad summarizes Linear SVM Margin Classification in one mathematical view?",
+    "options": [
+      "f(x) = w^T x + b hyperplane + Euclidean margin 1/||w||_2 + Slack Hinge Penalty max(0, 1 - y*f)!",
+      "Softmax + MSE + K-Means",
+      "Non-linear ReLU collapse + QDA ellipses",
+      "OLS regression + {0, 1} labels"
+    ],
+    "answerIndex": 0,
+    "explanation": "Affine hyperplane, normalized clearance, and hinge regularization form one unified framework.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q102",
+    "topic": "Mixed Synthesis",
+    "question": "Connect Module 007_003 (Activations) cleanly to 007_004 (Hinge): notice mathematically `max(0, 1 - m)` IS simply:",
+    "options": [
+      "Shifted ReLU applied strictly to margin residual `1 - y*f(x)` (`ReLU(1 - m)`)!",
+      "Logistic Sigmoid squared",
+      "Negative Hyperbolic Tanh",
+      "Softmax divided by N"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hinge(m) = ReLU(1 - m) — sharing exact piecewise-linear 0/1 subgradients!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q103",
+    "topic": "Mixed Synthesis",
+    "question": "Why does L2 regularization + Hinge produce a SPARSE Dual solution (`alpha_i = 0` on safe cores) while L2 + Logistic produces a DENSE solution?",
+    "options": [
+      "Hinge has an exact flat zero derivative plateau for m >= 1.0; smooth Logistic keeps e^-m > 0 everywhere!",
+      "L2 forces weights to 0 in SVM",
+      "Logistic drops safe samples cleanly",
+      "Dual QP cannot support Logistic"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dead-zone flat plateau at m >= 1 creates KKT Support Vector sparsity natively.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q104",
+    "topic": "Mixed Synthesis",
+    "question": "If an engineer switches labels {-1, +1} -> {0, 1} AND swaps Hinge -> Binary Cross-Entropy (`Sigmoid`), what stays identical conceptually?",
+    "options": [
+      "Linear hyperplane w^T x + b = 0 remains the exact same geometric separation family, moving only via Logistic vs Hinge border forces!",
+      "Nothing—Logistic uses circular contours",
+      "Cross-Entropy freezes class 0",
+      "Street width doubles automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Both learn flat hyperplanes; Log-Loss models calibrated odds cleanly while Hinge maximizes hard margins.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q105",
+    "topic": "Mixed Synthesis",
+    "question": "What two mistakes guarantee a Linear Hinge pipeline fails silently in Python?",
+    "options": [
+      "Leaving targets y in {0, 1} AND forgetting to exclude bias b from homogeneous L2 weight decay on shifted features!",
+      "Using float64 precision",
+      "Plotting margin boundaries in 2D",
+      "Running Pegasos 1/(lambda*t) schedule"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always verify y in {-1, +1} and standardize features / separate bias b!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q106",
+    "topic": "Mixed Synthesis",
+    "question": "Suppose Dual QP gives `w*` and you double C (`C -> 2C`): what happens to effective L2 `lambda` and margin street?",
+    "options": [
+      "Effective L2 `lambda` drops in HALF (`1/(2NC)`), tightening street width narrowly to obey borderline margin violations closer",
+      "Margin street widens 2x",
+      "Weights w* become identically 0",
+      "Duality gap grows to infinity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Larger C fights slack violations aggressively at the expense of narrower street margins.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q107",
+    "topic": "Mixed Synthesis",
+    "question": "In Explainable AI & Adversarial Safety, what identical vector solves BOTH 'shortest edit to flip loan approval' AND 'shortest L2 attack'?",
+    "options": [
+      "Orthogonal hyperplane projection delta = -[f(x) / ||w||_2^2] * w",
+      "Gradient of Softmax",
+      "Mean centroid mu_1",
+      "Bias vector b"
+    ],
+    "answerIndex": 0,
+    "explanation": "Perpendicular projection onto H sits identically at minimum Euclidean crossing length.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_004_hl_q108",
+    "topic": "Mixed Synthesis",
+    "question": "Which loss allows fast streaming O(N*D) training on 10 million rows WITHOUT ever allocating an N x N matrix?",
+    "options": [
+      "Unconstrained Primal Hinge SGD (`Pegasos` / `SGDClassifier(loss='hinge')`)!",
+      "Exact Kernel SMO Dual SVC",
+      "Gaussian Process Exact Cholesky",
+      "Full RVM Marginal Evidence"
+    ],
+    "answerIndex": 0,
+    "explanation": "Primal linear subgradient updates run in O(D) RAM cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q109",
+    "topic": "Mixed Synthesis",
+    "question": "Wait: why shouldn't you use Hinge Loss inside hidden deep layers of a multi-layer network?",
+    "options": [
+      "Hinge is a supervised TARGET LOSS comparing output f(x) against truth y—hidden neurons lack truth labels and use ReLU/GELU!",
+      "ReLU has zero gradient",
+      "Hinge needs y in {-1, +1} truth targets",
+      "Both A and C!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Hinge evaluates supervised error at outputs (whereas ReLU(z) acts unsupervised as hidden non-linearity!).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_004_hl_q110",
+    "topic": "Mixed Synthesis",
+    "question": "Next module `007_005` covers Gradient Descent & Optimization—how does Hinge Loss connect directly into Optimization?",
+    "options": [
+      "Training Primal Hinge (`min J(w)`) directly requires subgradient descent, step-size schedules, L2 tradeoffs, and convex convergence!",
+      "Optimization replaces Hinge with Step functions",
+      "Gradient descent only works on OLS",
+      "Hinge solves closed-form matrix inverses cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Subgradient descent optimization bridges Margin Theory directly into Segment 7's optimization engine!",
+    "level": "Beginner"
+  }
+]

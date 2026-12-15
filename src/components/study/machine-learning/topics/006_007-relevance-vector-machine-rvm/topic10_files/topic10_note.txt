@@ -1,0 +1,5 @@
+TOPIC 10 REVISION NOTE - WORKED EXAMPLE 1 (CONCEPTUAL RVM CLASSIFICATION)
+1. Verify 0 <= gamma_j = 1 - alpha_j * Sigma_jj <= 1 before computing alpha_new = gamma_j / w_j^2.
+2. Useful cluster centers keep gamma ~ 1 and small alpha_new; weak noise sees alpha_new shoot upward toward pruning.
+3. During inference, touch ONLY surviving RVs: a* = sum w_j exp(-gamma ||x* - x_j||^2) + w_0.
+4. Soften logit via MacKay factor kappa = (1 + pi*s*^2 / 8)^-0.5 -> always pulls confidence slightly toward 0.5.

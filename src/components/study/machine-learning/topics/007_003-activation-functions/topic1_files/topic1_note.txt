@@ -1,0 +1,4 @@
+TOPIC 1 REVISION NOTE - STEP FUNCTION
+1. Unipolar H(z) in {0,1}; Bipolar sgn(z) in {-1,+1}: non-linear jump discontinuity at z=0.
+2. Derivative f'(z) = 0 a.e. -> completely blocks standard multi-layer Backpropagation.
+3. Valid only for single-layer Rosenblatt Perceptron, inference cutoffs, or STE quantization.

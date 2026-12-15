@@ -1,279 +1,234 @@
 /**
  * Topic 10: Customer segmentation
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #1)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "Why must Spend and Frequency be scaled before K-Means?",
+    "shortAnswer": "Unscaled ₹50,000 variance dwarfs 1..20 order counts completely inside squared Euclidean distance.",
+    "explanation": "Unscaled ₹50,000 variance dwarfs 1..20 order counts completely inside squared Euclidean distance.",
+    "hint": "Log1p + StandardScaler equalizes axes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"Z = (X - mu)/sd\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #2)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "Why transform Spend with `log1p` prior to StandardScaler?",
+    "shortAnswer": "A few wholesale outliers distort sample mean and compress regular shoppers into one corner.",
+    "explanation": "A few wholesale outliers distort sample mean and compress regular shoppers into one corner.",
+    "hint": "Dampens right-skewed whales.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"np.log1p(spend)\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #3)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "What do R, F, M measure in CRM analytics?",
+    "shortAnswer": "Recency (`days since last order`), Frequency (`count`), Monetary (`total net spend`).",
+    "explanation": "Recency (`days since last order`), Frequency (`count`), Monetary (`total net spend`).",
+    "hint": "Captures customer warmth + loyalty + scale.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"RFM tuple\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #4)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "What is Reverse Profiling of clusters?",
+    "shortAnswer": "Computing median Days, Orders, & INR on original unscaled units per fitted cluster.",
+    "explanation": "Computing median Days, Orders, & INR on original unscaled units per fitted cluster.",
+    "hint": "Turns abstract Cluster 0/1/2 into human personas.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"median_raw_per_cluster\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #5)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "Why shouldn't K be picked by minimizing WCSS blindly?",
+    "shortAnswer": "WCSS drops monotonically to 0 when `K = N` (each buyer becomes a useless singleton cluster).",
+    "explanation": "WCSS drops monotonically to 0 when `K = N` (each buyer becomes a useless singleton cluster).",
+    "hint": "Look for diminishing Elbow + Silhouette.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"elbow + silhouette\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #6)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "Why validate cluster stability (`seed / bootstrap ARI`)?",
+    "shortAnswer": "Unstable noisy boundaries flip customers randomly between segments on tiny refreshes.",
+    "explanation": "Unstable noisy boundaries flip customers randomly between segments on tiny refreshes.",
+    "hint": "Test 20 random inits (`n_init=20`) + bootstrap.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"ARI > 0.80\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #7)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "What defines `'At-Risk VIPs'` inside RFM segmentation?",
+    "shortAnswer": "High historical Monetary & Frequency combined with worryingly high Recency (`days idle > 90`).",
+    "explanation": "High historical Monetary & Frequency combined with worryingly high Recency (`days idle > 90`).",
+    "hint": "Top reactivation campaign target!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"high_FM + high_R\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #8)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
+    "question": "How do Returns/Cancellations affect RFM?",
+    "shortAnswer": "Deduct refunded orders; gross spend misclassifies serial returners as `'Champions'`!",
+    "explanation": "Deduct refunded orders; gross spend misclassifies serial returners as `'Champions'`!",
+    "hint": "Compute net non-returned spend.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"net_spend\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #9)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When does Gaussian Mixture (`GMM`) beat K-Means?",
+    "shortAnswer": "When customer clusters stretch elliptically diagonally and soft probability cluster weights help.",
+    "explanation": "When customer clusters stretch elliptically diagonally and soft probability cluster weights help.",
+    "hint": "Allows soft membership scores.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"GaussianMixture\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #10)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When does Hierarchical Clustering help executives?",
+    "shortAnswer": "Small B2B account portfolios (`50–500 clients`) where dendrogram trees visualize merge hierarchy clearly.",
+    "explanation": "Small B2B account portfolios (`50–500 clients`) where dendrogram trees visualize merge hierarchy clearly.",
+    "hint": "Clean taxonomy tree.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"AgglomerativeClustering\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #11)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why beware Silhouette blindly favoring `K=2`?",
+    "shortAnswer": "Extreme whale separation gives high mathematical gap at `K=2` even when business needs 4 lifecycle tiers.",
+    "explanation": "Extreme whale separation gives high mathematical gap at `K=2` even when business needs 4 lifecycle tiers.",
+    "hint": "Balance Silhouette with CRM utility.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"actionable_k\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #12)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do RFM clusters stay updated in production (`Migration Tracking`)?",
+    "shortAnswer": "Re-score monthly and monitor Transition Matrices (`e.g. % Champions sliding into At-Risk`).",
+    "explanation": "Re-score monthly and monitor Transition Matrices (`e.g. % Champions sliding into At-Risk`).",
+    "hint": "Tracks cohort health longitudinally.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"cluster_transition_matrix\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #13)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can categorical product affinities enter K-Means cleanly?",
+    "shortAnswer": "Directly one-hot encoding 200 categories creates sparse Euclidean distortion; compress via category share % (`% Grocery, % Electronics`) or SVD first.",
+    "explanation": "Directly one-hot encoding 200 categories creates sparse Euclidean distortion; compress via category share % (`% Grocery, % Electronics`) or SVD first.",
+    "hint": "Use dense category spend ratios.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"pct_category_mix\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #14)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens if `Customer_ID` missing/guest checkout rows collapse into one `'GUEST'` ID?",
+    "shortAnswer": "Creates one monstrous phantom `'super-whale'` buying 50,000 times (`clean out nulls first!`).",
+    "explanation": "Creates one monstrous phantom `'super-whale'` buying 50,000 times (`clean out nulls first!`).",
+    "hint": "Drop/isolate anonymous guest orders.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"filter(customer_id.notna())\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #15)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why standardize features using Training period constants before tracking migration next month?",
+    "shortAnswer": "Prevents shifting global averages from silently redefining what `'VIP'` means month-to-month.",
+    "explanation": "Prevents shifting global averages from silently redefining what `'VIP'` means month-to-month.",
+    "hint": "Freeze scaler & centroids carefully.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"frozen_rfm_centroids\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #16)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why separate `'Tenure'` from `'Recency'`?",
+    "shortAnswer": "A 2-week-old newcomer (`Recency=5d, Tenure=14d`) differs radically from a 4-year loyalist (`Recency=5d, Tenure=1400d`)!",
+    "explanation": "A 2-week-old newcomer (`Recency=5d, Tenure=14d`) differs radically from a 4-year loyalist (`Recency=5d, Tenure=1400d`)!",
+    "hint": "Add Tenure & Inter-purchase interval.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"tenure_days\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #17)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does DBSCAN differ from K-Means on retail data?",
+    "shortAnswer": "Isolates density pockets and explicitly flags isolated anomaly whales as `-1 Noise` rather than pulling centroids.",
+    "explanation": "Isolates density pockets and explicitly flags isolated anomaly whales as `-1 Noise` rather than pulling centroids.",
+    "hint": "Useful when noise outliers dominate.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"eps, min_samples\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #18)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should marketing validate cluster value financially?",
+    "shortAnswer": "A/B test tailored messages (`VIP early access` vs `winback coupon`) and verify higher response than unsegmented blasts.",
+    "explanation": "A/B test tailored messages (`VIP early access` vs `winback coupon`) and verify higher response than unsegmented blasts.",
+    "hint": "Empirical differential lift check.",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"segment_ab_lift\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #19)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect Medians instead of Means per persona?",
+    "shortAnswer": "A couple remaining extreme whales inflate cluster mean spend falsely.",
+    "explanation": "A couple remaining extreme whales inflate cluster mean spend falsely.",
+    "hint": "Present Median + IQR (`25%..75%`).",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"median_and_iqr\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #20)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Should sensitive demographic traits (`religion, gender`) define segments?",
+    "shortAnswer": "Avoid unless strictly legal & necessary; behavioral RFM predicts buying cleanly without discriminatory leakage.",
+    "explanation": "Avoid unless strictly legal & necessary; behavioral RFM predicts buying cleanly without discriminatory leakage.",
+    "hint": "Pure behavioral clustering.",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"behavior_only_rfm\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #21)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is the curse of dimensionality in 50-feature clustering?",
+    "shortAnswer": "Pairwise Euclidean distances flatten (`max_dist ≈ min_dist`) across 50 noisy dimensions, ruining K-Means!",
+    "explanation": "Pairwise Euclidean distances flatten (`max_dist ≈ min_dist`) across 50 noisy dimensions, ruining K-Means!",
+    "hint": "Keep compact 4–10 orthogonal features / PCA.",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"compact_orthogonal_dims\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #22)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check feature correlation (`Total_Spend` vs `Total_Items`)?",
+    "shortAnswer": "Double-counting redundant correlated features gives that axis 2x hidden weight inside distance.",
+    "explanation": "Double-counting redundant correlated features gives that axis 2x hidden weight inside distance.",
+    "hint": "Include Avg Order Value (`AOV`) + Frequency cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"frequency + aov\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #23)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you assign a brand-new shopper cleanly (`cold start`)?",
+    "shortAnswer": "Place into explicit `'New Onboarding Cohort'` for first 30 days instead of forcing immature 1-order metrics.",
+    "explanation": "Place into explicit `'New Onboarding Cohort'` for first 30 days instead of forcing immature 1-order metrics.",
+    "hint": "Dedicate explicit Day-0 tier.",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"if orders == 1 and tenure < 30\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #24)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What warns that clusters aren't truly distinct?",
+    "shortAnswer": "All K segments convert identically (`~8%`) across past campaigns and Silhouette sits `< 0.18`.",
+    "explanation": "All K segments convert identically (`~8%`) across past campaigns and Silhouette sits `< 0.18`.",
+    "hint": "Data lacks multimodal natural pockets.",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"rule_tiers_instead\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #25)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #26)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #27)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #28)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #29)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Customer segmentation: What is a critical conceptual principle of Customer segmentation (Concept #30)?",
-    "shortAnswer": "Essential principle of Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer segmentation (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer segmentation (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Customer Segmentation cleanly:",
+    "shortAnswer": "Net RFM -> Log1p + StandardScaler -> Stable K-Means (`n_init=20`) -> Reverse-profile INR/Days -> Differential A/B ROI.",
+    "explanation": "Net RFM -> Log1p + StandardScaler -> Stable K-Means (`n_init=20`) -> Reverse-profile INR/Days -> Differential A/B ROI.",
+    "hint": "Actionable CRM personas.",
+    "level": "Advanced",
+    "codeExample": "# Topic 10: Customer segmentation\n# Key Takeaway Check\nrule_check = \"RFM + log1p + scale\""
   }
 ];
 

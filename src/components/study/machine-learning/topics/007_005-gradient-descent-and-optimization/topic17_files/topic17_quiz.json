@@ -1,0 +1,2522 @@
+[
+  {
+    "id": "ml_007_005_gd_q1",
+    "topic": "Optimization concept",
+    "question": "In Machine Learning, training parameters theta mathematically formulates as:",
+    "options": [
+      "Minimizing objective scalar J(theta) over parameter space R^P",
+      "Maximizing input dimension P",
+      "Inverting target labels y",
+      "Dropping all bias terms"
+    ],
+    "answerIndex": 0,
+    "explanation": "Training frames learning as systematic search theta* = argmin J(theta) across R^P.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q2",
+    "topic": "Optimization concept",
+    "question": "What guarantees that ANY point with grad J(theta) = 0 is a global minimum?",
+    "options": [
+      "Having at least 100 features",
+      "Strict convexity of J(theta)",
+      "Using batch size B = 1",
+      "Initializing weights to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every connecting chord lies above a convex surface, eliminating trapped sub-optimal local valleys.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q3",
+    "topic": "Optimization concept",
+    "question": "Why do iterative first-order methods replace Normal Equations (X^T X)^-1 X^T y in large ML/DL?",
+    "options": [
+      "Normal equations require O(P^3) inverse compute and fail nonlinear cross-entropy/ReLU models",
+      "Normal equations are less accurate on tiny linear OLS",
+      "Gradient descent never needs a learning rate",
+      "Matrix inversion cannot handle negative labels"
+    ],
+    "answerIndex": 0,
+    "explanation": "O(P^3) blows up past P ~ 10k and closed-form solutions don't exist for nonlinear deep models.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q4",
+    "topic": "Optimization concept",
+    "question": "In high-dimensional deep learning (P = 10^6), most stationary points with grad J = 0 are:",
+    "options": [
+      "Strict global minima",
+      "Strict local maxima",
+      "Saddle points with mixed positive and negative Hessian eigenvalues",
+      "Linear hyperplanes"
+    ],
+    "answerIndex": 2,
+    "explanation": "Requiring all 10^6 eigenvalues simultaneously positive is vanishingly rare; most crits curve down along at least one axis.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q5",
+    "topic": "Optimization concept",
+    "question": "Hessian matrix H(theta) eigenvalues [+8.0, -3.5, +1.2] at grad J = 0 indicate:",
+    "options": [
+      "Global minimum",
+      "Strict local maximum",
+      "A Saddle Point curving up in 2 axes and down in 1",
+      "Zero curvature plane"
+    ],
+    "answerIndex": 2,
+    "explanation": "Mixed eigenvalue signs identify a Saddle Point.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q6",
+    "topic": "Optimization concept",
+    "question": "What does Condition Number kappa = lambda_max / lambda_min measure?",
+    "options": [
+      "Total training epochs",
+      "Ratio of steepest to flattest valley curvature across directions",
+      "Classification accuracy",
+      "Learning rate schedule length"
+    ],
+    "answerIndex": 1,
+    "explanation": "High kappa > 1000 creates narrow canyons where GD zig-zags painfully.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q7",
+    "topic": "Optimization concept",
+    "question": "How does Z-score feature standardization directly rescue ill-conditioned GD?",
+    "options": [
+      "It deletes small eigenvalues",
+      "It compresses kappa from thousands toward ~1, rounding elongated canyons into bowls",
+      "It turns non-convex networks into OLS",
+      "It sets all gradients to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Balanced feature scales equalize Hessian eigenvalues across coordinates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q8",
+    "topic": "Optimization concept",
+    "question": "Compare per-iteration cost of 1st-order GD vs exact 2nd-order Newton's method for P parameters:",
+    "options": [
+      "GD: O(P^3), Newton: O(P)",
+      "GD: O(B*P), Newton: O(P^3) inverse + O(P^2) Hessian RAM",
+      "Both cost O(P)",
+      "Both cost O(P^3)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Inverting P x P Hessians at P = 10M is impossible, making 1st-order O(B*P) essential.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q9",
+    "topic": "Optimization concept",
+    "question": "Which information tier does Zero-Order (Random / Bayesian) optimization use?",
+    "options": [
+      "Hessian second derivatives",
+      "Exact backprop gradients",
+      "Scalar objective values J(theta) only without derivatives",
+      "Closed-form matrix Cholesky factors"
+    ],
+    "answerIndex": 2,
+    "explanation": "Zero-order solvers treat J as a derivative-free black box.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q10",
+    "topic": "Optimization concept",
+    "question": "Minimizing training loss J(theta) cleanly to exact zero guarantee:",
+    "options": [
+      "Always guarantees peak test generalization",
+      "Optimizes empirical training fit only and may overfit noise unless regularized/early-stopped",
+      "Forces condition number kappa = 1",
+      "Eliminates variance forever"
+    ],
+    "answerIndex": 1,
+    "explanation": "Optimization lowers training J, while validation / regularization protects test accuracy.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q11",
+    "topic": "Loss function",
+    "question": "A Loss Function L(y_hat, y) specifically evaluates error on:",
+    "options": [
+      "Validation hyperparameters",
+      "A single training example (prediction y_hat vs ground truth y)",
+      "Only L2 weight norms",
+      "Learning rate schedules"
+    ],
+    "answerIndex": 1,
+    "explanation": "Loss L scores individual samples; Cost/Objective averages across batches plus optional penalties.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q12",
+    "topic": "Loss function",
+    "question": "Why does raw 0-1 Classification Error fail directly as a Gradient Descent loss?",
+    "options": [
+      "It takes piecewise-constant step jumps with zero gradient almost everywhere and undefined jump at boundary",
+      "It overflows float32",
+      "It cannot handle binary targets",
+      "It only evaluates weights >= 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Flat zero slope gives optimizers zero signal which way to nudge weights.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q13",
+    "topic": "Loss function",
+    "question": "Which smooth convex surrogate upper-bounds 0-1 Error for probabilistic binary classifiers?",
+    "options": [
+      "Mean Squared Error on class IDs",
+      "Binary Cross-Entropy (Log-Loss)",
+      "0-1 Step indicator",
+      "L0 parameter count"
+    ],
+    "answerIndex": 1,
+    "explanation": "Log-Loss -y log p - (1-y) log(1-p) provides smooth gradients everywhere and calibrated probabilities.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q14",
+    "topic": "Loss function",
+    "question": "Why is Mean Squared Error (MSE) risky when combined with Sigmoid outputs vs Binary Cross-Entropy?",
+    "options": [
+      "MSE + Sigmoid becomes non-convex and suffers tiny flat gradients p*(1-p) when predictions sit confidently wrong!",
+      "MSE is strictly faster per step",
+      "Cross-entropy cannot backpropagate",
+      "Sigmoid ignores weights"
+    ],
+    "answerIndex": 0,
+    "explanation": "BCE cancels Sigmoid derivative p*(1-p), leaving strong clean error gradient (p - y).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q15",
+    "topic": "Loss function",
+    "question": "How does Huber Loss behave compared to MSE (L2) and MAE (L1)?",
+    "options": [
+      "Zero everywhere outside [-1, 1]",
+      "Quadratic 0.5*e^2 smoothly around 0 (exact differentiable floor) and linear |e| for large outliers!",
+      "Exponential explosion on outliers",
+      "Undefined for negative errors"
+    ],
+    "answerIndex": 1,
+    "explanation": "Huber gives both smooth near-zero optimization AND outlier robustness.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q16",
+    "topic": "Loss function",
+    "question": "At margin z = y * f(x) = +0.4 in SVM Hinge Loss L = max(0, 1 - z), what is loss and gradient scaling?",
+    "options": [
+      "L = 0, gradient = 0",
+      "L = 0.6 > 0, subgradient pushes margin toward >= 1!",
+      "L = 1.4",
+      "L = -0.6"
+    ],
+    "answerIndex": 1,
+    "explanation": "Even correctly classified samples inside the safety margin (0 < z < 1) incur penalty 1 - 0.4 = 0.6.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q17",
+    "topic": "Loss function",
+    "question": "In Multi-Class Softmax Cross-Entropy over probabilities p_k and one-hot y_k, what is dL / d(logit_k)?",
+    "options": [
+      "log(p_k) - y_k",
+      "p_k - y_k cleanly across every class k!",
+      "(p_k - y_k)^2",
+      "y_k / p_k"
+    ],
+    "answerIndex": 1,
+    "explanation": "Identical linear-looking error delta p_k - y_k makes multi-class gradients clean and fast.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q18",
+    "topic": "Loss function",
+    "question": "Which distribution assumption corresponds cleanly to Minimizing L1 (MAE) Loss under MLE?",
+    "options": [
+      "Gaussian error noise",
+      "Laplace (double-exponential) heavy-tailed residual distribution -> predicts conditional median!",
+      "Bernoulli coin flip",
+      "Uniform noise"
+    ],
+    "answerIndex": 1,
+    "explanation": "Minimizing L1 estimates conditional median and resists extreme outliers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q19",
+    "topic": "Loss function",
+    "question": "For regression with extreme outlier sensor glitches, which loss gives 4x+ gentler gradient reaction?",
+    "options": [
+      "Mean Squared Error (L2)",
+      "Fourth-power loss",
+      "MAE / Huber Loss (linear tails bound outlier gradient magnitude!)",
+      "Binary Cross-Entropy"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bounded +/-1 slope in MAE/Huber prevents 100x outlier residuals from hijacking weight updates.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q20",
+    "topic": "Loss function",
+    "question": "Why must Log-Loss / Softmax Cross-Entropy use logsumexp stabilization instead of naive exp(z) / sum(exp(z))?",
+    "options": [
+      "Large positive logits z = 100 overflow float32/64 exp(100) to Inf or log(0) -> NaN!",
+      "To speed up bias updates by 10x",
+      "To make loss non-convex",
+      "To discard class probabilities"
+    ],
+    "answerIndex": 0,
+    "explanation": "Subtracting max(z) shifts exponents cleanly <= 0 while keeping outputs mathematically identical.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q21",
+    "topic": "Objective function",
+    "question": "How does Objective Function J(theta) typically relate to per-sample Loss L_i?",
+    "options": [
+      "J(theta) equals learning rate times L_i",
+      "J(theta) combines average dataset loss (Empirical Risk) plus complexity Regularization Omega(theta)",
+      "J(theta) tracks CPU temperature",
+      "J(theta) excludes bias gradients"
+    ],
+    "answerIndex": 1,
+    "explanation": "J(theta) = (1/N) sum L_i + lambda * Omega(theta) balances fit and simplicity.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q22",
+    "topic": "Objective function",
+    "question": "In J(w, b) = DataLoss(w, b) + (lambda / 2) * ||w||^2, increasing lambda shifts the minimum toward:",
+    "options": [
+      "Larger unpenalized weights",
+      "Smaller weights closer to origin, reducing variance at slight bias cost (Ridge Shrinkage)",
+      "Higher overfitting on training noise",
+      "Zero learning rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Higher lambda raises complexity penalty, shrinking weights cleanly toward 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q23",
+    "topic": "Objective function",
+    "question": "Should regularization Omega(w) generally penalize intercept bias parameter b?",
+    "options": [
+      "Yes, doubly hard",
+      "No! Bias shifts baseline height independently of input feature noise and shouldn't be shrunk toward zero",
+      "Only on odd iterations",
+      "Only for normalized outputs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exempting bias avoids systematic underprediction offset when target mean != 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q24",
+    "topic": "Objective function",
+    "question": "From a Bayesian perspective, minimizing DataLoss + (lambda/2)||w||^2 equals:",
+    "options": [
+      "Uniform uninformative prior",
+      "Maximum A Posteriori (MAP) estimation under a zero-mean Gaussian weight prior!",
+      "Laplace prior (L1)",
+      "Minimum entropy maximization"
+    ],
+    "answerIndex": 1,
+    "explanation": "-log N(w | 0, sigma^2 I) is proportional directly to ||w||^2 / 2.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q25",
+    "topic": "Objective function",
+    "question": "Minimizing DataLoss + lambda * ||w||_1 (L1 penalty) distinctively encourages:",
+    "options": [
+      "Dense uniform non-zero weights",
+      "Sparse weights driving redundant features strictly to exact 0.0 (Feature Selection)!",
+      "Quadratic convergence without Hessian",
+      "Higher training error only"
+    ],
+    "answerIndex": 1,
+    "explanation": "L1 diamond corners align cleanly with coordinate axes, zeroing weak feature weights.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q26",
+    "topic": "Objective function",
+    "question": "Why does Empirical Risk Minimization (ERM) need Regularization Omega(theta) when N is modest?",
+    "options": [
+      "To minimize runtime memory",
+      "Pure training loss minimization memorizes random training noise, hurting unseen Test performance!",
+      "Because ERM lacks a global gradient",
+      "To double training epochs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Structural Risk Minimization adds Omega(theta) to protect out-of-sample generalization.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q27",
+    "topic": "Objective function",
+    "question": "What happens mathematically when training Logistic Regression on linearly separable data WITHOUT lambda > 0?",
+    "options": [
+      "Weights stay bounded near 1",
+      "Weights grow infinitely toward ||w|| -> Inf trying to push sigma(z) infinitely close to 1.0 and 0.0!",
+      "Optimizer stops on Epoch 1",
+      "Loss diverges upward immediately"
+    ],
+    "answerIndex": 1,
+    "explanation": "Adding L2 > 0 bounds finite optimal w* smoothly and makes Hessian strongly convex.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q28",
+    "topic": "Objective function",
+    "question": "Adding L2 penalty lambda > 0 to an ill-posed collinear Hessian X^T X upgrades optimization by:",
+    "options": [
+      "Dropping minimum eigenvalue mu from 0 up to >= lambda > 0 (guaranteed unique minimum + faster rate!)",
+      "Setting condition number to Infinity",
+      "Making surface non-convex",
+      "Removing all gradients"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shifting diagonal eigenvalues by +lambda ensures invertibility and linear convergence.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q29",
+    "topic": "Objective function",
+    "question": "When tuning hyperparameter lambda cleanly in Ridge / Regularized Objectives, do you evaluate J_train(w) or Validation Error?",
+    "options": [
+      "Raw J_train directly (smaller lambda always gives lower J_train trivially!)",
+      "Unpenalized Validation Metric / Val Loss (since lambda=0 always wins training fit!)",
+      "Total parameter norm only",
+      "Iteration count only"
+    ],
+    "answerIndex": 1,
+    "explanation": "Training objective trivially decreases as lambda shrinks; generalization must be validated on held-out folds.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q30",
+    "topic": "Objective function",
+    "question": "In Structural Risk Minimization J = EmpiricalRisk + lambda * Complexity, what happens if lambda -> Infinity?",
+    "options": [
+      "High-variance overfitting",
+      "All weights collapse toward 0, leaving severe underfitting (High Bias)!",
+      "Exact training interpolation",
+      "Zero validation error always"
+    ],
+    "answerIndex": 1,
+    "explanation": "Overwhelming penalty dominates data fit completely, collapsing predictor to constant baseline.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q31",
+    "topic": "Gradient concept",
+    "question": "The Gradient vector grad J(theta) stacks all partial derivatives [dJ/dtheta_1, ..., dJ/dtheta_P]^T and points in direction of:",
+    "options": [
+      "Steepest local ASCENT (maximum instantaneous increase rate of J!)",
+      "Steepest local descent",
+      "Constant contour line",
+      "Global minimum directly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Positive +grad J points uphill; subtracting -grad J steps strictly downhill!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q32",
+    "topic": "Gradient concept",
+    "question": "Which direction gives the fastest instantaneous DECREASE per unit tiny step on differentiable J?",
+    "options": [
+      "+grad J",
+      "-grad J (Negative Gradient!)",
+      "Orthogonal to grad J",
+      "Along x-axis only"
+    ],
+    "answerIndex": 1,
+    "explanation": "By Cauchy-Schwarz, unit vector u maximizing -grad J . u is exact normalized -grad J / ||grad J||.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q33",
+    "topic": "Gradient concept",
+    "question": "By directional derivative D_u J = grad J . u, moving strictly ALONG a contour level curve (D_u J = 0) requires u to be:",
+    "options": [
+      "Parallel to +grad J",
+      "Orthogonal (perpendicular, angle 90 deg) to grad J!",
+      "Equal to Hessian diagonal",
+      "Infinite length"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gradient always pierces level-set contours at right angles!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q34",
+    "topic": "Gradient concept",
+    "question": "What condition defines an optimal unconstrained minimum point theta* where first-order slope vanishes?",
+    "options": [
+      "||grad J(theta*)|| = Infinity",
+      "grad J(theta*) = 0 vector (Stationary Point)",
+      "J(theta*) < 0",
+      "theta* = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero partial derivatives along every coordinate axis defines a critical point.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q35",
+    "topic": "Gradient concept",
+    "question": "On a 1D parabola J(w) = (w - 3)^2 evaluated at w = 1.0, what is dJ/dw and which way must GD move w?",
+    "options": [
+      "dJ/dw = +4 -> move left",
+      "dJ/dw = -4 -> move RIGHT (+4 -> toward w*=3!)",
+      "dJ/dw = 0 -> stay put",
+      "dJ/dw = -2 -> move left"
+    ],
+    "answerIndex": 1,
+    "explanation": "dJ/dw = 2*(1 - 3) = -4; subtracting negative (-eta*(-4)) shifts w upward toward 3.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q36",
+    "topic": "Gradient concept",
+    "question": "In an elongated ravine with unequal curvatures, why doesn't -grad J point straight toward exact center w*?",
+    "options": [
+      "Because gradient ignores partial derivatives",
+      "Because contour ellipses tilt steeply perpendicular to walls rather than directly down narrow valley axis!",
+      "Because gradient vectors aren't perpendicular to contours",
+      "Because learning rate changes slope"
+    ],
+    "answerIndex": 1,
+    "explanation": "Steep canyon walls dominate gradient magnitude, tilting -grad J off center.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q37",
+    "topic": "Gradient concept",
+    "question": "How does Automatic Differentiation (Backpropagation) compute grad J over P = 10^8 neural weights efficiently?",
+    "options": [
+      "Runs 2*P separate finite-difference forward passes",
+      "Executes 1 forward pass + 1 Reverse-Mode Chain-Rule sweep caching activations -> O(1) pass cost for ALL P derivatives!",
+      "Solves normal equations per layer",
+      "Approximates with random projections"
+    ],
+    "answerIndex": 1,
+    "explanation": "Reverse-mode autodiff computes every partial derivative in cost comparable to one forward sweep.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q38",
+    "topic": "Gradient concept",
+    "question": "Why is Centered Finite-Difference Check preferred over Forward Finite-Difference when verifying gradient math?",
+    "options": [
+      "Centered error scales O(eps^2) (~1e-10 for eps=1e-5), whereas Forward scales O(eps) (~1e-5)",
+      "Centered needs fewer evaluations",
+      "Forward only checks biases",
+      "Centered works without computing J"
+    ],
+    "answerIndex": 0,
+    "explanation": "Symmetric +/- probing cancels linear Taylor truncation terms cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q39",
+    "topic": "Gradient concept",
+    "question": "Why do gradient steps naturally get tinier near the smooth minimum even with FIXED learning rate eta?",
+    "options": [
+      "Because eta decays automatically in Python",
+      "Because local slope norm ||grad J(w)|| vanishes toward 0 as w approaches w*!",
+      "Because N shrinks near optimum",
+      "Because momentum subtracts itself"
+    ],
+    "answerIndex": 1,
+    "explanation": "Step length ||eta * grad J|| shrinks naturally alongside flattening local gradient.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q40",
+    "topic": "Gradient concept",
+    "question": "For non-differentiable convex Hinge or L1 kink points (like w = 0 in |w|), Gradient Descent generalizes using:",
+    "options": [
+      "Zero step everywhere",
+      "Subgradients (any valid lower-supporting slope g in [-1, +1] for |w| at 0!)",
+      "Dividing by zero",
+      "Infinite learning rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Subgradient descent extends optimization cleanly across piecewise-smooth kinks.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q41",
+    "topic": "Gradient descent",
+    "question": "Which single iterative loop lies at the heart of the Gradient Descent algorithm?",
+    "options": [
+      "Guess random w^(t) independently every step",
+      "Evaluate grad J(w^(t)) -> Update w^(t+1) = w^(t) - eta * grad J(w^(t)) -> Repeat until convergence",
+      "Invert Hessian matrix H^-1 at every epoch",
+      "Sort y labels descending"
+    ],
+    "answerIndex": 1,
+    "explanation": "Initialization -> Iterative negative gradient stepping -> Stopping criterion forms full GD.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q42",
+    "topic": "Gradient descent",
+    "question": "What happens if gradient vector is ADDED (+ eta * grad) instead of SUBTRACTED (- eta * grad)?",
+    "options": [
+      "Faster convergence to minimum",
+      "Gradient Ascent: pushes weights UPHILL maximizing J toward Divergence/Overflow!",
+      "Exact OLS solution in 1 step",
+      "Zero change in weights"
+    ],
+    "answerIndex": 1,
+    "explanation": "+grad moves uphill; minimization always subtracts -eta * grad.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q43",
+    "topic": "Gradient descent",
+    "question": "What happens in a 2-layer or deep MLP if ALL weight matrices W are initialized identically to 0.0?",
+    "options": [
+      "Gradient descent converges twice as fast",
+      "Symmetry trap: all hidden neurons output identically and receive identical gradients forever ('1-neuron model')!",
+      "Loss drops cleanly to 0 on step 1",
+      "L2 decay breaks symmetry"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hidden deep weights must break symmetry using random Xavier/He initialization (biases can stay 0).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q44",
+    "topic": "Gradient descent",
+    "question": "When fitting a pure 1D convex parabola from positive w0 > w*, why can GD converge nicely even WITHOUT knowing w* beforehand?",
+    "options": [
+      "Negative gradient flips sign whenever w crosses w*, automatically steering back downhill from either side!",
+      "GD guesses w* analytically",
+      "Parabolic gradients equal w*",
+      "Learning rate equals w*"
+    ],
+    "answerIndex": 0,
+    "explanation": "Convex slopes everywhere point away from w*, so -grad everywhere aims inward.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q45",
+    "topic": "Gradient descent",
+    "question": "Why is checking 'whether full-batch GD can drive training loss near 0 on 10 tiny samples' an indispensable engineering habit?",
+    "options": [
+      "It proves test generalization is 100%",
+      "It acts as a zero-noise smoke test catching backprop/shape/label bugs immediately in seconds!",
+      "It guarantees optimal hyperparameters",
+      "It removes need for validation sets"
+    ],
+    "answerIndex": 1,
+    "explanation": "If GD cannot overfit a tiny 10-row batch cleanly, model code definitely holds a bug.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q46",
+    "topic": "Gradient descent",
+    "question": "For a non-convex multi-valley surface, running GD from multiple random initializations theta^(0) helps solve:",
+    "options": [
+      "Reducing learning rate to zero",
+      "Avoiding getting stuck exclusively in one poor sub-optimal basin via multi-start exploration",
+      "Eliminating gradients completely",
+      "Replacing backpropagation"
+    ],
+    "answerIndex": 1,
+    "explanation": "Initial placement decides which valley basin deterministic first-order descent slides into.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q47",
+    "topic": "Gradient descent",
+    "question": "Why does normalizing loss by dataset/batch size (`mean`) instead of `sum` keep GD dynamics stable across N?",
+    "options": [
+      "Sum scales gradient proportional to N/B, forcing re-tuning eta whenever dataset size shifts!",
+      "Mean removes bias parameter cleanly",
+      "Sum turns MSE non-convex",
+      "Mean guarantees quadratic convergence"
+    ],
+    "answerIndex": 0,
+    "explanation": "Empirical risk expectation preserves uniform gradient scale invariant to N or B.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q48",
+    "topic": "Gradient descent",
+    "question": "Which parameter update occurs when current iterate sits at exact local minimum grad J(w) = 0 (without decay)?",
+    "options": [
+      "Jumps arbitrarily far",
+      "w^(t+1) = w^(t) - eta * 0 = w^(t) (Zero movement — natural fixed point!)",
+      "Sign flips immediately",
+      "Explodes to NaN"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero slope locks GD cleanly at stationary coordinates.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q49",
+    "topic": "Gradient descent",
+    "question": "How does Second-Order Newton's step (-H^-1 grad J) differ geometrically from First-Order GD (-eta * grad J)?",
+    "options": [
+      "Newton divides out local curvature automatically (`inv(H)` scales ravines into symmetric circles!), hitting convex quadratic optima in 1 step!",
+      "Newton never evaluates gradients",
+      "GD requires inverting O(P^3) matrices",
+      "Newton uses B=1 exclusively"
+    ],
+    "answerIndex": 0,
+    "explanation": "Newton uses local curvature whereas vanilla GD relies on scalar global step eta.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q50",
+    "topic": "Gradient descent",
+    "question": "At each valid iteration of Convex Smooth GD (0 < eta <= 1/L), why does progress slow naturally as t grows?",
+    "options": [
+      "As cost nears floor, slope norm ||grad J|| shrinks progressively smaller toward zero",
+      "Data size shrinks every epoch",
+      "Condition number grows to infinity",
+      "NumPy precision degrades"
+    ],
+    "answerIndex": 0,
+    "explanation": "Steep early slopes shrink smoothly near convex minima.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q51",
+    "topic": "Learning rate",
+    "question": "In w <- w - eta * grad J, what physical role does positive scalar Learning Rate eta > 0 play?",
+    "options": [
+      "Slope sign reversal",
+      "Step-size multiplier governing how far along -grad J weights move per iteration!",
+      "Weight regularization count",
+      "Batch sample count"
+    ],
+    "answerIndex": 1,
+    "explanation": "eta converts local slope rate into actual parameter displacement magnitude.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q52",
+    "topic": "Learning rate",
+    "question": "Mathematically, from the Descent Lemma on L-smooth functions, what fixed learning rate maximizes guaranteed single-step drop?",
+    "options": [
+      "eta = 0",
+      "eta = 1 / L (inverse Lipschitz gradient curvature constant!)",
+      "eta = L",
+      "eta = 2 / L"
+    ],
+    "answerIndex": 1,
+    "explanation": "Factor eta*(1 - L*eta/2) attains its maximum cleanly at eta = 1 / L.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q53",
+    "topic": "Learning rate",
+    "question": "Why is constant Learning Rate rarely optimal across all epochs of deep neural network training?",
+    "options": [
+      "Early training needs larger steps to cross distance fast, while late training needs small steps to settle accurately inside narrow valley floors!",
+      "Static LR raises VRAM usage",
+      "GPUs reset LR every epoch",
+      "Constants violate Python typing"
+    ],
+    "answerIndex": 0,
+    "explanation": "Decaying schedules (`Cosine / Step`) unite rapid exploration and sharp settling.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q54",
+    "topic": "Learning rate",
+    "question": "What does setting eta = 0.0 literally cause during Gradient Descent training?",
+    "options": [
+      "Instant optimal fit",
+      "Weights stay 100% frozen at initial w^(0) with zero learning!",
+      "Gradient explosion",
+      "Exact Normal Equation solve"
+    ],
+    "answerIndex": 1,
+    "explanation": "w <- w - 0 * grad = w forever.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q55",
+    "topic": "Learning rate",
+    "question": "Which learning rate schedule multiplies eta progressively down along a smooth wave from eta_max to eta_min?",
+    "options": [
+      "Exponential explosion",
+      "Cosine Annealing Schedule",
+      "Fixed constant LR",
+      "Infinite Warmup"
+    ],
+    "answerIndex": 1,
+    "explanation": "Cosine decay tapers smoothly like 0.5*(1 + cos(pi*progress)).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q56",
+    "topic": "Learning rate",
+    "question": "How does Adaptive Optimizer AdamW scale effective step sizes across parameters compared to plain SGD?",
+    "options": [
+      "Gives huge-gradient weights identically huge jumps",
+      "Maintains per-parameter momentum AND running squared gradient EMA, scaling each axis smoothly by m_hat / sqrt(v_hat + eps)!",
+      "Averages all biases across layers",
+      "Drops learning rate to 0 on step 2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Per-coordinate scaling handles imbalanced gradient scales like sparse embeddings cleanly.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q57",
+    "topic": "Learning rate",
+    "question": "What happens when fine-tuning a pre-trained ImageNet/LLM backbone using a huge fresh-training LR like 0.1?",
+    "options": [
+      "Catastrophic forgetting: massive updates instantly shatter delicate pretrained feature representations!",
+      "Pretrained accuracy doubles on step 1",
+      "Only biases change",
+      "Gradients stay zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Pretrained weights require gentle 10–100x smaller LR or differential head-vs-backbone rates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q58",
+    "topic": "Learning rate",
+    "question": "What happens if you accidentally set negative learning rate eta < 0 (`e.g. eta = -0.01`)?",
+    "options": [
+      "Faster convergence",
+      "Minus * Minus becomes PLUS (+|eta|*grad) -> executes Gradient Ascent and explodes loss!",
+      "Acts identically to positive eta",
+      "Automatically computes L2 decay"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always keep eta strictly positive (> 0).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q59",
+    "topic": "Learning rate",
+    "question": "When doubling mini-batch size cleanly (B -> 2*B) in multi-GPU training, what adjustment often restores convergence pace?",
+    "options": [
+      "Halving eta to 0.5x",
+      "Linear/Sqrt Learning Rate Scaling upward (paired with Warmup!)",
+      "Setting Momentum to 0",
+      "Removing shuffling"
+    ],
+    "answerIndex": 1,
+    "explanation": "Lower gradient variance per doubled batch allows proportionately larger steps once warmed up.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q60",
+    "topic": "Learning rate",
+    "question": "What diagnostic metric measures whether current eta moves weights appropriately per step (`healthy ~ 1e-3`)?",
+    "options": [
+      "Accuracy divided by N",
+      "Update-to-Weight Ratio ||eta * grad|| / ||w||",
+      "Number of features D",
+      "Batch remainder modulo"
+    ],
+    "answerIndex": 1,
+    "explanation": "~0.1% relative parameter adjustment per step flags well-calibrated LR across layers.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q61",
+    "topic": "Weight update",
+    "question": "Why must all coordinate updates w_1, w_2, ..., w_D, b be evaluated BEFORE overwriting any parameter in place?",
+    "options": [
+      "To save half the RAM",
+      "Simultaneous evaluation ensures every partial derivative evaluates at identical state w^(t) rather than stale partially mutated w!",
+      "Because Python arrays forbid element mutation",
+      "To double bias weight"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sequential mutation corrupts later partial derivatives off true steepest descent.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q62",
+    "topic": "Weight update",
+    "question": "Given w = [2.0, -1.0], grad = [4.0, -5.0], eta = 0.5 (no decay), compute w_new cleanly:",
+    "options": [
+      "[0.0, +1.5]",
+      "[4.0, -3.5]",
+      "[0.0, -3.5]",
+      "[-2.0, +4.0]"
+    ],
+    "answerIndex": 0,
+    "explanation": "[2.0 - 0.5*4.0, -1.0 - 0.5*(-5.0)] = [2.0 - 2.0, -1.0 + 2.5] = [0.0, +1.5].",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q63",
+    "topic": "Weight update",
+    "question": "With L2 regularization penalty lambda = 0.2 on weights ONLY (exempting bias b), how does weight w update?",
+    "options": [
+      "w <- w - eta*g",
+      "w <- (1 - eta*lambda)*w - eta*g_data, while b <- b - eta*g_b!",
+      "b <- (1 - eta*lambda)*b - eta*g_b",
+      "w <- w / lambda"
+    ],
+    "answerIndex": 1,
+    "explanation": "L2 adds +lambda*w gradient ONLY on weights, giving shrinkage multiplier (1 - eta*lambda).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q64",
+    "topic": "Weight update",
+    "question": "How does Global Norm Gradient Clipping (`max_norm = C`) protect training when ||g|| > C?",
+    "options": [
+      "Drops batch cleanly",
+      "Multiplies entire gradient vector by scalar (C / ||g||), preserving exact unit direction while capping jump length <= eta*C!",
+      "Resets all weights to 0",
+      "Flips gradient sign"
+    ],
+    "answerIndex": 1,
+    "explanation": "Rescaling the entire vector uniformly preserves direction without distorting steepest angle.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q65",
+    "topic": "Weight update",
+    "question": "Why does Global Norm Clipping beat Coordinate Element-Wise Clipping (`clip(g, -c, c)`) geometrically?",
+    "options": [
+      "Element-wise clipping distorts vector angles away from -grad J, whereas global norm scaling keeps exact gradient orientation!",
+      "Coordinate clipping uses too much RAM",
+      "Global clipping increases variance",
+      "Coordinate clipping turns SGD into Newton"
+    ],
+    "answerIndex": 0,
+    "explanation": "Uniform scaling preserves angle cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q66",
+    "topic": "Weight update",
+    "question": "In PyTorch/NumPy custom loops, what happens if a gradient buffer forgets `zero_grad()` (`+=` accumulation accidentally left on)?",
+    "options": [
+      "No effect",
+      "Gradients from prior batches pile cumulatively across iterations, warping update magnitude & direction violently!",
+      "Loss drops 2x faster",
+      "Bias freezes at zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Clear old gradients before fresh step unless intentionally running K-step Gradient Accumulation.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q67",
+    "topic": "Weight update",
+    "question": "Suppose feature column x_3 == 0 across ALL samples in a batch while weight decay lambda > 0 is active. How does w_3 update?",
+    "options": [
+      "Remains strictly unchanged",
+      "Data gradient dL/dw_3 = 0, yet Weight Decay STILL shrinks w_3 -> (1 - eta*lambda) * w_3!",
+      "Becomes Infinity",
+      "Grows upward"
+    ],
+    "answerIndex": 1,
+    "explanation": "Inactive features still undergo L2 decay contraction smoothly toward 0.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q68",
+    "topic": "Weight update",
+    "question": "In FP16 Mixed Precision training, why are Optimizer Master Weights maintained in FP32?",
+    "options": [
+      "FP16 cannot represent negative floats",
+      "Small updates eta*g (~1e-4) underflow to exact zero when added directly to large FP16 weights (~1.0), halting learning!",
+      "FP32 runs faster matrix products",
+      "FP16 deletes biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "FP32 master copy prevents precision underflow loss of subtle parameter increments.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q69",
+    "topic": "Weight update",
+    "question": "If sample loss is positive and dJ/dw_j > 0, weight w_j updates cleanly:",
+    "options": [
+      "Upward (more positive)",
+      "Downward (w_j decreases by eta * dJ/dw_j)",
+      "Remains fixed",
+      "Turns strictly negative always"
+    ],
+    "answerIndex": 1,
+    "explanation": "Subtracting positive eta * (+slope) lowers w_j.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q70",
+    "topic": "Weight update",
+    "question": "Why do deep learning optimizers wrap weight mutation steps in `torch.no_grad()`?",
+    "options": [
+      "To boost learning rate 10x",
+      "Because optimizer step w <- w - eta*g should NOT be tracked inside the computational differentiation graph!",
+      "To double weight precision",
+      "To skip computing loss"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tracing optimizer mutations inside autograd causes huge memory leaks.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q71",
+    "topic": "Batch gradient descent",
+    "question": "True classical Batch Gradient Descent uses batch size B equal to:",
+    "options": [
+      "B = 1",
+      "B = 32",
+      "B = N (100% of training dataset evaluated before every single parameter update!)",
+      "B = sqrt(N)"
+    ],
+    "answerIndex": 2,
+    "explanation": "BGD sums exact empirical gradients across ALL N rows before taking 1 step.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q72",
+    "topic": "Batch gradient descent",
+    "question": "For N = 80,000 rows trained across 15 epochs using true Batch GD, how many total weight updates execute?",
+    "options": [
+      "80,000 updates",
+      "15 weight updates total (1 exact full-data update per epoch!)",
+      "1,200,000 updates",
+      "2,500 updates"
+    ],
+    "answerIndex": 1,
+    "explanation": "Full Batch performs strictly 1 parameter update per Epoch.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q73",
+    "topic": "Batch gradient descent",
+    "question": "Which major convergence advantage does deterministic Batch GD hold over fixed-eta SGD near w*?",
+    "options": [
+      "Zero sampling variance: glides smoothly and monotonically (eta <= 1/L) to arbitrary machine precision without noise-ball jitter!",
+      "Runs 100x faster on 10M-row GPUs",
+      "Escapes saddles more forcefully via random kicks",
+      "Uses O(1) memory regardless of N"
+    ],
+    "answerIndex": 0,
+    "explanation": "Exact full gradients vanish cleanly at w*, eliminating steady-state bouncing.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q74",
+    "topic": "Batch gradient descent",
+    "question": "Why does true Batch GD crash or crawl miserably on ImageNet (1.28M images) deep CNNs?",
+    "options": [
+      "ImageNet images cannot be converted to arrays",
+      "Holding all 1.28M forward activations simultaneously overflows GPU VRAM (OOM) AND executes only 1 tiny step per full epoch!",
+      "Batch GD gradients are biased",
+      "Cross-entropy cannot sum over 1.28M items"
+    ],
+    "answerIndex": 1,
+    "explanation": "Both activation RAM explosion and slow wall-clock updates make BGD unusable on giant deep datasets.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q75",
+    "topic": "Batch gradient descent",
+    "question": "Which solver family in scikit-learn exploits deterministic Full-Batch zero-noise gradients to converge convex Logistic Regression blazingly fast?",
+    "options": [
+      "B = 1 pure Python loop",
+      "Quasi-Newton solvers like L-BFGS and Conjugate Gradient",
+      "Grid search",
+      "Random Forest"
+    ],
+    "answerIndex": 1,
+    "explanation": "Noise-free batch evaluations permit accurate curvature approximations + backtracking line search.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q76",
+    "topic": "Batch gradient descent",
+    "question": "Given deterministic fixed initial w^(0) and fixed eta, re-running Full Batch GD produces:",
+    "options": [
+      "Slightly different noisy curves every run",
+      "Exact bit-identical reproducible trajectory on every run (0 random sampling)!",
+      "Randomly flipped signs",
+      "Faster updates each rerun"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero randomness inside summing all N rows guarantees deterministic reproducibility.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q77",
+    "topic": "Batch gradient descent",
+    "question": "Which surprising generalization drawback is sometimes observed when training deep networks purely Full-Batch vs Mini-Batch?",
+    "options": [
+      "Batch GD takes too many updates",
+      "Zero-noise Batch GD may drop directly into narrow sharp minima that generalize worse than flat basins favored by stochastic noise!",
+      "Batch GD always diverges below eta=1e-4",
+      "Batch GD fails linear regression"
+    ],
+    "answerIndex": 1,
+    "explanation": "Moderate mini-batch noise acts as an implicit flattener improving out-of-sample generalization.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q78",
+    "topic": "Batch gradient descent",
+    "question": "True or False: In Keras/PyTorch `fit(..., batch_size=32)`, passing `batch_size=32` runs classical Batch Gradient Descent.",
+    "options": [
+      "True",
+      "False! `batch_size=32` runs Mini-Batch Gradient Descent; true Batch GD requires `batch_size = N`!",
+      "True only if N < 1000",
+      "True only with Momentum"
+    ],
+    "answerIndex": 1,
+    "explanation": "Framework naming uses 'batch_size' loosely for mini-batches.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q79",
+    "topic": "Batch gradient descent",
+    "question": "Can Armijo Backtracking Line Search be safely paired with Full Batch GD?",
+    "options": [
+      "No, gradient is too noisy",
+      "Yes! Exact deterministic J(w) lets line search reliably halve eta until exact decrease holds!",
+      "Only when B = 1",
+      "Only on unscaled features"
+    ],
+    "answerIndex": 1,
+    "explanation": "Deterministic cost evaluations prevent noisy false rejections in line search.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q80",
+    "topic": "Batch gradient descent",
+    "question": "How can engineers reproduce Full-Batch exact gradient math on small GPU VRAM without OOM crash?",
+    "options": [
+      "Increase eta by 100x",
+      "Run Gradient Accumulation across all N/B_micro sub-batches, dividing summed grads by total chunks before one update!",
+      "Switch to B = 1 without decay",
+      "Delete BatchNorm layers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Summing micro-batch gradients computes identical full-dataset sum smoothly within tiny memory.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q81",
+    "topic": "Stochastic gradient descent",
+    "question": "True classical Stochastic Gradient Descent (SGD) computes gradient and updates weights after viewing:",
+    "options": [
+      "All N samples",
+      "1 single training example at a time (B = 1 -> N updates per epoch!)",
+      "64 samples",
+      "10 epochs"
+    ],
+    "answerIndex": 1,
+    "explanation": "B = 1 delivers maximal parameter update frequency and O(P) memory.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q82",
+    "topic": "Stochastic gradient descent",
+    "question": "Although single-sample gradient g_i carries huge sampling variance, why does B = 1 SGD still converge downward overall?",
+    "options": [
+      "Because every single g_i points directly at w*",
+      "Because under uniform random shuffling, expectation E_i[g_i] equals exact full gradient grad J(w) (unbiased estimator!)",
+      "Because bias b resets every step",
+      "Because SGD ignores outliers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unbiased expectation ensures net average drift follows exact steepest descent.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q83",
+    "topic": "Stochastic gradient descent",
+    "question": "For N = 20,000 rows over 5 epochs, how many weight updates does pure B = 1 SGD execute?",
+    "options": [
+      "5 updates",
+      "100,000 updates (20,000 updates per epoch x 5!)",
+      "20,000 updates",
+      "312 updates"
+    ],
+    "answerIndex": 1,
+    "explanation": "1 update per example -> N * Epochs = 100,000 updates.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q84",
+    "topic": "Stochastic gradient descent",
+    "question": "What fails catastrophically in B = 1 SGD if training data stays sorted (Class 0 first, Class 1 second) WITHOUT shuffling?",
+    "options": [
+      "Vectorizes too quickly",
+      "Half-epoch stretches push weights purely toward one class before violently swinging opposite, preventing convergence!",
+      "Gradient equals exact zero",
+      "Condition number drops to 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Epoch-wise random shuffling is mandatory to preserve unbiased sampling order.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q85",
+    "topic": "Stochastic gradient descent",
+    "question": "Why does constant-learning-rate SGD fail to settle exactly onto w* on noisy datasets?",
+    "options": [
+      "Even AT w*, individual noisy points have nonzero residuals g_i != 0, forcing w to jitter inside an O(eta * sigma) noise ball forever!",
+      "Because fixed-eta SGD diverges linearly",
+      "Because expectation is biased",
+      "Because E[g_i] = Infinity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shrinking learning rate eta_t -> 0 (Robbins-Monro decay) collapses the variance floor cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q86",
+    "topic": "Stochastic gradient descent",
+    "question": "Which mathematical schedule conditions (Robbins-Monro) guarantee noisy SGD settles strictly to optimal w* on convex smooth tasks?",
+    "options": [
+      "sum(eta_t) < Infinity and eta_t constant",
+      "sum_{t=1}^inf eta_t = Infinity (reach anywhere) AND sum_{t=1}^inf eta_t^2 < Infinity (damp accumulated variance!)",
+      "eta_t growing exponentially",
+      "eta_t = 0 from t=10"
+    ],
+    "answerIndex": 1,
+    "explanation": "Classic example eta_t = c / (1 + k*t) diverges linearly yet has convergent square sum.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q87",
+    "topic": "Stochastic gradient descent",
+    "question": "Why is literal B = 1 SGD noticeably slower in wall-clock seconds on GPUs than Mini-Batch B = 64 despite making 64x more updates/epoch?",
+    "options": [
+      "B = 1 processes 1 vector at a time, leaving thousands of GPU parallel ALU cores starved under launch overhead!",
+      "GPUs cannot run B = 1 math",
+      "B = 1 multiplies by O(N^3)",
+      "B = 1 requires disk reads per bit"
+    ],
+    "answerIndex": 0,
+    "explanation": "Matrix-matrix GEMM (`B = 64`) amortizes hardware kernel latency cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q88",
+    "topic": "Stochastic gradient descent",
+    "question": "Why does Batch Normalization fail completely when batch size literally equals B = 1?",
+    "options": [
+      "Single-sample variance is identically 0, normalizing activations to zero or NaN!",
+      "B = 1 doubles hidden width",
+      "BatchNorm only supports integers",
+      "Weights turn negative"
+    ],
+    "answerIndex": 0,
+    "explanation": "Use LayerNorm or GroupNorm when single-sample batching is unavoidable.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q89",
+    "topic": "Stochastic gradient descent",
+    "question": "What is Polyak / Iterate Averaging in Stochastic Gradient Descent?",
+    "options": [
+      "Shuffling features horizontally",
+      "Returning time-averaged parameter vector w_avg = (1/K) sum w^(t) across tail steps, cancelling random noise-ball jitter!",
+      "Doubling learning rate on tail steps",
+      "Resetting weights every epoch"
+    ],
+    "answerIndex": 1,
+    "explanation": "Averaging tail noisy iterates reduces asymptotic estimation variance dramatically.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q90",
+    "topic": "Stochastic gradient descent",
+    "question": "Where does literal B = 1 online SGD still shine naturally in production systems?",
+    "options": [
+      "Training 70B LLMs on single GPU",
+      "Real-time streaming click/fraud updates (`partial_fit`) or gigantic sparse text streams exceeding RAM!",
+      "Small 50-row tabular Excel files",
+      "Deterministic CAD optimization"
+    ],
+    "answerIndex": 1,
+    "explanation": "Streaming single-row adaptation needs O(P) RAM and learns instantly from live events.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q91",
+    "topic": "Mini-batch gradient descent",
+    "question": "Mini-Batch Gradient Descent evaluates gradient and updates weights every:",
+    "options": [
+      "1 sample",
+      "N samples",
+      "B shuffled samples (typically 1 < B < N, e.g. 32, 64, 128, 256)",
+      "1 feature column"
+    ],
+    "answerIndex": 2,
+    "explanation": "Mini-Batch strikes optimal engineering balance between variance control and hardware throughput.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q92",
+    "topic": "Mini-batch gradient descent",
+    "question": "Increasing mini-batch size cleanly from B = 1 to B = 64 shrinks single-step gradient variance by roughly:",
+    "options": [
+      "8x (std dev drops 64x)",
+      "64x (variance scales as sigma^2 / B, std dev drops sqrt(64) = 8x!)",
+      "2x",
+      "No change"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sampling mean variance divides strictly by sample size B.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q93",
+    "topic": "Mini-batch gradient descent",
+    "question": "With N = 32,000 rows and B = 64 across 10 epochs (including tail/full remainder), total updates equal:",
+    "options": [
+      "10 updates",
+      "5,000 updates (32,000 / 64 = 500 batches/epoch x 10 epochs!)",
+      "320,000 updates",
+      "500 updates"
+    ],
+    "answerIndex": 1,
+    "explanation": "500 mini-batches per epoch times 10 epochs = 5,000 updates.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q94",
+    "topic": "Mini-batch gradient descent",
+    "question": "Why are powers of 2 (32, 64, 128, 256) strongly preferred for Mini-Batch sizes on GPUs?",
+    "options": [
+      "GPUs crash on odd integers",
+      "Powers of 2 align cleanly with CUDA 32-thread warps, tensor core tiles, and cache memory lines!",
+      "Mathematics only defines gradients on 2^k",
+      "2^k removes overfitting completely"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hardware alignment extracts maximum tensor memory bandwidth.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q95",
+    "topic": "Mini-batch gradient descent",
+    "question": "How does Gradient Accumulation emulate effective B = 256 using tiny GPU memory holding only B_micro = 32?",
+    "options": [
+      "Run 8 micro-batches summing normalized (grad / 8) into buffer, THEN fire 1 weight update + zero_grad!",
+      "Drop 7 out of 8 batches permanently",
+      "Multiply learning rate by 8 on B = 32",
+      "Switch CPU floats to int8"
+    ],
+    "answerIndex": 0,
+    "explanation": "Summing K=8 micro-batch gradients divided by K matches B=256 gradient math cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q96",
+    "topic": "Mini-batch gradient descent",
+    "question": "What deadly bug occurs inside manual Gradient Accumulation if you accumulate raw batch losses WITHOUT dividing by K?",
+    "options": [
+      "Weights freeze at zero",
+      "Summed gradient multiplies effective learning rate cleanly by K (`K=8x overshooting -> NaN divergence!`)!",
+      "Training slows down 8x",
+      "Bias stops updating"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always divide micro-batch loss/gradients by accumulation count K before optimizer step.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q97",
+    "topic": "Mini-batch gradient descent",
+    "question": "Why do excessively huge batches (e.g., B = 16,384) often suffer a Generalization Gap vs B = 64–256?",
+    "options": [
+      "B = 16,384 cannot use GPU",
+      "Ultra-low gradient noise settles rigidly into sharp narrow training minima rather than wide flat generalizing basins!",
+      "B = 16,384 adds too much randomness",
+      "Large batches flip label signs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Moderate noise helps escape narrow overfitted valleys toward flatter generalizable regions.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q98",
+    "topic": "Mini-batch gradient descent",
+    "question": "When N = 1,000 and B = 64 (`1,000 % 64 = 40` tail rows), how should the final tail batch be normalized?",
+    "options": [
+      "Divide tail sum by 64 (`underweighting tail!`), OR drop tail / divide properly by actual length 40!",
+      "Ignore division completely",
+      "Always duplicate first 24 rows without adjusting weights",
+      "Divide by 1,000"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing by actual length len(batch) ensures every mini-batch retains unbiased expected scale.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q99",
+    "topic": "Mini-batch gradient descent",
+    "question": "Which Mini-Batch edge values cleanly collapse into Batch GD and pure SGD respectively?",
+    "options": [
+      "B = N -> Batch GD;  B = 1 -> SGD!",
+      "B = 0 -> Batch GD; B = Inf -> SGD",
+      "B = 32 -> Batch GD; B = 64 -> SGD",
+      "B = D -> Batch GD"
+    ],
+    "answerIndex": 0,
+    "explanation": "Mini-Batch parameter B continuously unifies both endpoints smoothly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q100",
+    "topic": "Mini-batch gradient descent",
+    "question": "Should training loss be expected to drop on EVERY individual mini-batch step?",
+    "options": [
+      "Yes; any bump proves NaN is coming",
+      "No! Sampling variance causes tiny noisy jitter step-to-step; watch epoch-averaged / validation curves instead.",
+      "Only on even epochs",
+      "Only when bias = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Small step-to-step variance jitter is healthy in stochastic mini-batch runs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q101",
+    "topic": "Batch optimization",
+    "question": "What does Heavy-Ball Momentum (`v <- beta*v + grad; w <- w - eta*v`) achieve inside narrow canyons?",
+    "options": [
+      "Cancels alternating +/- cross-wall bounces while compounding consistent valley velocity up to 1/(1 - beta)!",
+      "Doubles zig-zag amplitude",
+      "Eliminates need for any learning rate",
+      "Sets gradients to constant 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Temporal EMA filters high-frequency noise and amplifies aligned downhill slope.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q102",
+    "topic": "Batch optimization",
+    "question": "With Momentum coefficient beta = 0.9 on a steady constant slope g, effective steady-state speed boosts cleanly by:",
+    "options": [
+      "0.9x",
+      "1 / (1 - 0.9) = 10x!",
+      "1.9x",
+      "100x"
+    ],
+    "answerIndex": 1,
+    "explanation": "Geometric series 1 + 0.9 + 0.81 + ... converges to 1/(1 - beta) = 10.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q103",
+    "topic": "Batch optimization",
+    "question": "How does Nesterov Accelerated Gradient (NAG) refine standard Heavy-Ball Momentum?",
+    "options": [
+      "Evaluates gradient AFTER taking the lookahead velocity step `grad J(w - eta*beta*v)`, braking smoothly ahead of turns!",
+      "Drops velocity to 0 every 10 steps",
+      "Uses second-order Hessian inversion",
+      "Multiplies gradient by learning rate squared"
+    ],
+    "answerIndex": 0,
+    "explanation": "Lookahead gradient checks slope ahead, curbing overshoot oscillation.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q104",
+    "topic": "Batch optimization",
+    "question": "Why is Learning Rate Linear Warmup essential when training Transformers or large scaled batches (B >= 1,024)?",
+    "options": [
+      "Warmup makes random initializations 0",
+      "Ramping 0 -> eta_max prevents immediate early explosion across sharp erratic initial curvature cliffs!",
+      "GPUs run slower at high temperature initially",
+      "Warmup deletes Adam's second moment"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gentle initial steps safely relax early high-curvature directions before accelerating.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q105",
+    "topic": "Batch optimization",
+    "question": "What does Critical Batch Size `B_crit ~ Tr(Sigma)/||grad||^2` identify?",
+    "options": [
+      "Minimum batch needed for float32",
+      "Threshold batch size beyond which doubling B barely cuts required optimization steps while doubling compute FLOPs!",
+      "Exact optimal number of hidden layers",
+      "Maximum VRAM capacity"
+    ],
+    "answerIndex": 1,
+    "explanation": "Marks saturation where signal gradient beats sampling noise and extra batch parallelism yields diminishing returns.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q106",
+    "topic": "Batch optimization",
+    "question": "In OneCycle LR Policy ('Super-Convergence'), how does eta evolve over training?",
+    "options": [
+      "Remains completely flat",
+      "Ramps up smoothly to peak max_lr then cools far down below initial base within one total training cycle!",
+      "Only increases monotonically",
+      "Flips negative halfway"
+    ],
+    "answerIndex": 1,
+    "explanation": "Combines warmup exploration with deep late settling cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q107",
+    "topic": "Batch optimization",
+    "question": "If multi-GPU DataParallel drops per-GPU local batch size down to B_local = 2, which layer breaks unless synced?",
+    "options": [
+      "Linear weights",
+      "BatchNorm (mean/var over 2 samples corrupts!), fixed via SyncBatchNorm or GroupNorm/LayerNorm!",
+      "ReLU activation",
+      "MSE Loss"
+    ],
+    "answerIndex": 1,
+    "explanation": "BatchNorm statistics collapse unless pooled across GPUs or replaced by sample-level normalizers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q108",
+    "topic": "Batch optimization",
+    "question": "Why does AdamW decouple Weight Decay `(1 - eta*lambda)*w` from Adam's adaptive denominator `sqrt(v_hat)`?",
+    "options": [
+      "Putting L2 inside gradient gets shrunk unpredictably on steep-gradient coordinates; decoupling preserves consistent uniform decay!",
+      "To save 50% GPU RAM",
+      "To eliminate beta1 completely",
+      "To make weights positive"
+    ],
+    "answerIndex": 0,
+    "explanation": "Decoupled decay gives true regularized weight shrinkage independent of historical gradient magnitude.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q109",
+    "topic": "Batch optimization",
+    "question": "Does Momentum state buffer `v` reset to zero cleanly at the start of every new Epoch?",
+    "options": [
+      "Yes, always wipe velocity at every epoch",
+      "No! Momentum velocity persists smoothly across epochs throughout training unless deliberately restarted.",
+      "Only when using B = 1",
+      "Only on bias"
+    ],
+    "answerIndex": 1,
+    "explanation": "Resetting velocity every epoch destroys smooth continuity across epoch boundaries.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q110",
+    "topic": "Batch optimization",
+    "question": "If data loading (`CPU disk decode`) causes GPU compute utilization to hover at 15%, what kind of optimization bottleneck is active?",
+    "options": [
+      "Ill-conditioned Hessian kappa",
+      "I/O DataLoader starvation (fix via multi-worker prefetching / pinned memory rather than math tweaks!)",
+      "Learning rate > 2/L",
+      "Saddle point trap"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hardware pipeline throughput requires keeping GPU tensor cores fed continuously.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q111",
+    "topic": "Convergence",
+    "question": "For an L-smooth convex quadratic function, constant-step Gradient Descent diverges whenever learning rate satisfies:",
+    "options": [
+      "eta > 1 / (2*L)",
+      "eta >= 2 / L (strictly stable ONLY inside 0 < eta < 2/L!)",
+      "eta > L",
+      "eta < 1 / L"
+    ],
+    "answerIndex": 1,
+    "explanation": "Descent Lemma breaks positive above 2/L, amplifying error exponentially.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q112",
+    "topic": "Convergence",
+    "question": "What happens right AT the exact critical boundary eta = 2 / L on 1D objective J(w) = 0.5*L*w^2?",
+    "options": [
+      "Instant zero loss in 1 step",
+      "Error flips sign endlessly (+w -> -w -> +w) in frozen period-2 oscillation without shrinking OR exploding!",
+      "Exponential decay to 0",
+      "Turns into SGD"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplier (1 - (2/L)*L) = -1 preserves exact constant magnitude forever.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q113",
+    "topic": "Convergence",
+    "question": "Adding mu-Strong Convexity (`e.g. L2 > 0`) upgrades smooth convex GD convergence rate from:",
+    "options": [
+      "O(1/t) sublinear up to exponential Linear Convergence O(((kappa-1)/(kappa+1))^t)!",
+      "Constant O(1) to O(t)",
+      "Linear to O(1/sqrt(t))",
+      "No improvement at all"
+    ],
+    "answerIndex": 0,
+    "explanation": "Strict quadratic lower bound accelerates error drop from polynomial 1/t to exponential decay.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q114",
+    "topic": "Convergence",
+    "question": "Plotting `log(J_t - J*)` vs epoch `t` for a strongly convex model under stable GD draws:",
+    "options": [
+      "A flat horizontal wall",
+      "A crisp straight downward-sloping line (confirming Linear Convergence rho^t!)",
+      "An upward parabola",
+      "Random sine wave"
+    ],
+    "answerIndex": 1,
+    "explanation": "Geometric decay (rho^t) maps cleanly onto linear slope log(rho)*t on semilog plots.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q115",
+    "topic": "Convergence",
+    "question": "What optimal constant learning rate minimizes worst-case contraction factor on a mu-strongly convex, L-smooth quadratic?",
+    "options": [
+      "eta = 1 / mu",
+      "eta_opt = 2 / (mu + L), achieving exact contraction factor (kappa - 1) / (kappa + 1)!",
+      "eta = 2 / L",
+      "eta = mu * L"
+    ],
+    "answerIndex": 1,
+    "explanation": "Balances smallest eigenvalue crawl and largest eigenvalue overshoot identically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q116",
+    "topic": "Convergence",
+    "question": "Which stopping criterion mistakenly halts optimization miles away from optimum if learning rate eta is tiny?",
+    "options": [
+      "Checking ||grad J|| < 1e-6",
+      "Checking small loss step change |J_t - J_{t-1}| < 1e-6 alone!",
+      "Checking validation patience",
+      "Checking epoch ceiling"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tiny eta creates tiny delta J even when steep gradient norm shows you're still high on the hill!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q117",
+    "topic": "Convergence",
+    "question": "For general non-convex smooth Neural Networks, vanilla Gradient Descent guarantees convergence to:",
+    "options": [
+      "Exact unique global minimum",
+      "A stationary point ||grad J|| -> 0 (potentially local min or flat plateau/saddle, NOT guaranteed global!)",
+      "Zero test error",
+      "Quadratic convergence rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "First-order smoothness guarantees vanishing gradient norms, not global optimality across multiple basins.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q118",
+    "topic": "Convergence",
+    "question": "How does Early Stopping protect generalization during Neural Network convergence?",
+    "options": [
+      "Halts optimization when training loss hits 0.5",
+      "Stops and restores best weights once held-out Validation loss ceases improving for P patience epochs!",
+      "Deletes 50% of training rows",
+      "Doubles learning rate on plateau"
+    ],
+    "answerIndex": 1,
+    "explanation": "Prevents late-epoch fitting of pure training noise.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q119",
+    "topic": "Convergence",
+    "question": "How does Nesterov Accelerated Momentum improve condition-number iteration complexity vs Vanilla GD?",
+    "options": [
+      "Improves O(kappa * log(1/eps)) cleanly down to O(sqrt(kappa) * log(1/eps))!",
+      "Removes log(1/eps)",
+      "Worsens to O(kappa^2)",
+      "Requires kappa = 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Square-root reduction from kappa=10,000 -> sqrt(10,000)=100 saves 100x iterations.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q120",
+    "topic": "Convergence",
+    "question": "If full-batch convex loss rises steadily smoothly epoch-by-epoch rather than bouncing, what almost certainly happened?",
+    "options": [
+      "Learning rate > 2/L",
+      "Sign error (`+ eta * grad` Ascent instead of `- eta * grad` Descent!)",
+      "Feature scaling too tight",
+      "Too many samples"
+    ],
+    "answerIndex": 1,
+    "explanation": "Smooth uphill climb signals reversed gradient sign; >2/L divergence typically alternates violently.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q121",
+    "topic": "Effect of learning rate",
+    "question": "Sweeping eta on convex `J(w) = 0.5 * L * w^2`: which interval causes damped sign-flipping oscillations back and forth across w*?",
+    "options": [
+      "0 < eta < 1 / L",
+      "1 / L < eta < 2 / L (overshoots w* each step yet shrinks amplitude because |1 - eta*L| < 1!)",
+      "eta = 1 / L",
+      "eta > 2 / L"
+    ],
+    "answerIndex": 1,
+    "explanation": "Negative multiplier in (-1, 0) crosses center each iteration while decaying cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q122",
+    "topic": "Effect of learning rate",
+    "question": "Which symptom in training curves proves eta far exceeds 2 / L?",
+    "options": [
+      "Loss drops 0.001 per 100 epochs",
+      "Loss spikes exponentially (2 -> 15 -> 400 -> NaN/Inf) within a handful of steps!",
+      "Training takes many epochs cleanly",
+      "Accuracy hits 99.9%"
+    ],
+    "answerIndex": 1,
+    "explanation": "|1 - eta*L| > 1 amplifies error exponentially every single iteration.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q123",
+    "topic": "Effect of learning rate",
+    "question": "Once weights blow up cleanly to `NaN` from huge eta, does simply lowering eta mid-run fix weights in place?",
+    "options": [
+      "Yes, NaN converges back slowly",
+      "No! NaN arithmetic propagates permanently (`NaN - eta*g = NaN`); reload clean checkpoint with smaller eta!",
+      "Yes if Momentum = 0",
+      "Only with L2 decay"
+    ],
+    "answerIndex": 1,
+    "explanation": "IEEE NaN taints weights permanently until reset or checkpoint restore.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q124",
+    "topic": "Effect of learning rate",
+    "question": "What does Leslie Smith's Learning Rate Range Test (LR Finder) visually look for?",
+    "options": [
+      "Picking maximal eta before validation ends",
+      "Sweeping eta exponentially from 1e-7 -> 1.0 over 1 epoch and picking eta inside sharpest downward loss slope just before blowup cliff!",
+      "Testing linear values 0.1, 0.2, 0.3",
+      "Minimizing gradient to zero before starting"
+    ],
+    "answerIndex": 1,
+    "explanation": "Log-scale sweep quickly pinpoints the exact usable order of magnitude.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q125",
+    "topic": "Effect of learning rate",
+    "question": "On `J(w) = 4 * w^2` (note leading coefficient 4!), above what eta does Gradient Descent diverge?",
+    "options": [
+      "eta >= 2.0",
+      "d^2J/dw^2 = 8 -> critical boundary eta_crit = 2 / 8 = 0.25!",
+      "eta >= 0.50",
+      "eta >= 1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always differentiate twice! Curvature L = 8 caps safe step strictly below 0.25.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q126",
+    "topic": "Effect of learning rate",
+    "question": "Why can training proceed smoothly for 20 epochs with constant eta, THEN suddenly explode into NaN on Epoch 21?",
+    "options": [
+      "Because non-convex trajectories entered a narrower steeper valley region where local L_local spiked past 2 / eta!",
+      "Because CPU overheated",
+      "Because dataset shrank",
+      "Because Bias became constant"
+    ],
+    "answerIndex": 0,
+    "explanation": "Curvature varies across non-convex terrain; decaying LR or Gradient Clipping prevents sudden mid-run blowups.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q127",
+    "topic": "Effect of learning rate",
+    "question": "Suppose consecutive gradients satisfy negative inner product `g^(t) . g^(t+1) < 0` consistently across iterations. What does that indicate?",
+    "options": [
+      "Perfect monotonic crawl",
+      "Overshooting back-and-forth across a valley wall (`eta` too high for perpendicular curvature -> cut `eta` or boost Momentum!)",
+      "Exact convergence at 0",
+      "Optimal 1-step hit"
+    ],
+    "answerIndex": 1,
+    "explanation": "Negative dot product means consecutive steps reverse direction across valley walls.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q128",
+    "topic": "Effect of learning rate",
+    "question": "When searching learning rate from scratch without prior defaults, best spacing grid is:",
+    "options": [
+      "[0.01, 0.02, 0.03, 0.04]",
+      "Logarithmic multiples ([1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 1e-1])!",
+      "[10, 20, 30]",
+      "[-0.1, 0, +0.1]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Log sweeps quickly bracket correct order of magnitude.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q129",
+    "topic": "Effect of learning rate",
+    "question": "If Adam converges well at lr = 1e-3, plugging lr = 1e-3 directly into raw SGD often causes:",
+    "options": [
+      "Instant NaN divergence",
+      "Glacial slow crawling because SGD does not normalize gradients by running RMS magnitude!",
+      "Immediate global convergence",
+      "Identical trajectory"
+    ],
+    "answerIndex": 1,
+    "explanation": "SGD typically runs 10x–100x larger LR than Adam on standard problems.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q130",
+    "topic": "Effect of learning rate",
+    "question": "What happens in Differential Learning Rates when fine-tuning transfer models?",
+    "options": [
+      "Freezes entire model",
+      "Assigns tiny LR (`~1e-5`) to pretrained backbone weights and larger LR (`~1e-3`) to newly initialized head layers!",
+      "Sets all biases to LR = 1",
+      "Increases LR monotonically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Protects learned low-level features while rapidly training fresh classification heads.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q131",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "In Worked Example 1 [(x=1,y=3), (x=3,y=7)] initialized at w=0, b=0 with J = (1/4) sum (w*x+b-y)^2, initial cost J^(0) equals:",
+    "options": [
+      "5.00",
+      "14.50 (from (9 + 49) / 4 = 58 / 4!)",
+      "29.00",
+      "58.00"
+    ],
+    "answerIndex": 1,
+    "explanation": "Residuals [-3, -7] square to 9 + 49 = 58; dividing by 2N=4 gives 14.50.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q132",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "For Worked Example 1 [(1,3), (3,7)] at w=0, b=0, what are exact partial gradients [dJ/dw, dJ/db]?",
+    "options": [
+      "[-24.0, -10.0]",
+      "[-12.0, -5.0] (gw = (-3*1 + -7*3)/2 = -12; gb = (-3 + -7)/2 = -5!)",
+      "[+12.0, +5.0]",
+      "[-5.0, -12.0]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mean gradient divides sum by N = 2 cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q133",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "Using eta = 0.1 on those exact gradients [-12.0, -5.0] from (0, 0), updated weights (w^(1), b^(1)) become:",
+    "options": [
+      "(-1.20, -0.50)",
+      "(+1.20, +0.50) (moving cleanly toward exact true target (2, 1)!)",
+      "(+2.40, +1.00)",
+      "(+0.12, +0.05)"
+    ],
+    "answerIndex": 1,
+    "explanation": "0 - 0.1*(-12) = +1.20 and 0 - 0.1*(-5) = +0.50.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q134",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "Verify new predictions [y_hat_1, y_hat_2] at (w^(1)=1.20, b^(1)=0.50) on x = [1, 3]:",
+    "options": [
+      "[1.70, 4.10] (residuals [-1.30, -2.90]!)",
+      "[1.20, 3.60]",
+      "[2.20, 4.50]",
+      "[3.00, 7.00]"
+    ],
+    "answerIndex": 0,
+    "explanation": "1.2(1)+0.5 = 1.70 and 1.2(3)+0.5 = 4.10.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q135",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "What is exact new cost J^(1) = (e_1^2 + e_2^2) / 4 after Step 1?",
+    "options": [
+      "14.500",
+      "2.5250 ((1.69 + 8.41) / 4 = 10.10 / 4 — massive 82.6% drop!)",
+      "10.100",
+      "1.250"
+    ],
+    "answerIndex": 1,
+    "explanation": "1.3^2 + 2.9^2 = 1.69 + 8.41 = 10.10 -> divide by 4 = 2.5250.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q136",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "In Worked Example 1, why does point (x=3, y=7) pull dJ/dw 3x stronger per unit error than (x=1, y=3)?",
+    "options": [
+      "Because d(w*x_i + b)/dw = x_i directly weights residual e_i by input x_i!",
+      "Because y_2 is prime",
+      "Because b multiplies x_i",
+      "Because Sample 2 is last"
+    ],
+    "answerIndex": 0,
+    "explanation": "Larger input feature lever arms create proportionally steeper partial slopes wrt w.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q137",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "Compute exact Step 2 gradients [gw^(1), gb^(1)] from Worked Example 1 residuals [-1.3, -2.9]:",
+    "options": [
+      "[-5.00, -2.10]",
+      "[-10.0, -4.2]",
+      "[-2.50, -1.05]",
+      "[+5.00, +2.10]"
+    ],
+    "answerIndex": 0,
+    "explanation": "gw1 = (-1.3*1 - 2.9*3)/2 = (-1.3 - 8.7)/2 = -5.0; gb1 = (-1.3 - 2.9)/2 = -2.1.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q138",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "With eta = 0.1 again from Step 1 (1.20, 0.50), compute Step 2 weights (w^(2), b^(2)):",
+    "options": [
+      "(1.70, 0.71) (getting steadily closer to exact (2.0, 1.0)!)",
+      "(2.20, 0.92)",
+      "(1.25, 0.55)",
+      "(0.70, 0.29)"
+    ],
+    "answerIndex": 0,
+    "explanation": "1.20 - 0.1(-5.0) = 1.70; 0.50 - 0.1(-2.1) = 0.71.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q139",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "What corrupted value of b^(1) appears if someone commits the sequential-update bug using w^(1)=1.20 inside dJ/db?",
+    "options": [
+      "Exact 0.50",
+      "0.26 (from corrupted stale errors [1.2 - 3, 3.6 - 7]/2 = -2.6 -> 0 - 0.1*(-2.6)!)",
+      "1.20",
+      "0.71"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mutating w before computing gb shrinks residual artificially before bias evaluates its slope.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q140",
+    "topic": "Worked Example 1: One gradient descent update",
+    "question": "In Worked Example 1, centering feature x=[1, 3] into x_c = [-1, +1] compresses condition number kappa to:",
+    "options": [
+      "33.9 -> 1.00 (solves exact parameters cleanly in 1 single step with eta = 1.0!)",
+      "Infinity",
+      "Still 33.9",
+      "0.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero-mean symmetric features orthogonalize slope and intercept Hessian diagonal identically to [1, 1].",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q141",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "In Worked Example 2 J(w) = (w - 1)^2, what is exact gradient grad J(w) and curvature L?",
+    "options": [
+      "grad = w - 1, L = 1",
+      "grad = 2*(w - 1), curvature L = 2!",
+      "grad = (w - 1)^2, L = 2",
+      "grad = 2*w, L = 4"
+    ],
+    "answerIndex": 1,
+    "explanation": "Chain rule gives 2*(w - 1), second derivative L = 2.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q142",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "Starting at w^(0) = 4.0 on J(w) = (w - 1)^2, which eta hits exact global optimum w*=1.0 in ONE step?",
+    "options": [
+      "eta = 1.0",
+      "eta = 0.50 (= 1/L -> 4.0 - 0.5*(2*3) = 1.0!)",
+      "eta = 0.10",
+      "eta = 2.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplier (1 - 2*0.5) = 0 jumps directly to w* = 1.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q143",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "Trace w^(1) and w^(2) cleanly for Worked Example 2 with eta = 0.1 starting at w^(0) = 4.0:",
+    "options": [
+      "w^(1) = 3.40, w^(2) = 2.92 (multiplier +0.8x toward 1!)",
+      "w^(1) = 3.70, w^(2) = 3.43",
+      "w^(1) = -1.40, w^(2) = +2.92",
+      "w^(1) = 4.60, w^(2) = 5.32"
+    ],
+    "answerIndex": 0,
+    "explanation": "d_t = +3.0 * 0.8^t -> d = +2.4, +1.92 -> w = 3.40, 2.92.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q144",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "Trace w^(1) and w^(2) cleanly for eta = 0.9 (overshoot ringing) from w^(0) = 4.0:",
+    "options": [
+      "w^(1) = 3.40, w^(2) = 2.92",
+      "w^(1) = -1.40, w^(2) = +2.92 (flips side across w*=1 every single step with multiplier -0.8!)",
+      "w^(1) = -2.60, w^(2) = +5.32",
+      "w^(1) = 1.00, w^(2) = 1.00"
+    ],
+    "answerIndex": 1,
+    "explanation": "g(4) = 6 -> 4 - 0.9*6 = -1.40; g(-1.4) = -4.8 -> -1.4 - 0.9(-4.8) = +2.92.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q145",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "Compare loss J^(4) on eta = 0.1 vs eta = 0.9 starting at w^(0) = 4.0 on J=(w-1)^2:",
+    "options": [
+      "eta=0.9 has lower loss",
+      "Identical J^(4) = 1.5099 (`(+0.8)^8 == (-0.8)^8`!) even though eta = 0.9 oscillates wildly!",
+      "eta=0.9 diverges to 38.7",
+      "eta=0.1 diverges"
+    ],
+    "answerIndex": 1,
+    "explanation": "Symmetric |1 - 2*eta| = 0.8 pairs produce identical squared error magnitude in pure 1D.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q146",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "Compute Step 1 and Step 2 at divergent eta = 1.1 from w^(0) = 4.0:",
+    "options": [
+      "w^(1) = -2.0, w^(2) = +4.0",
+      "w^(1) = -2.60 (J=12.96), w^(2) = +5.32 (J=18.66) — exploding every step!",
+      "w^(1) = 3.40, w^(2) = 2.92",
+      "w^(1) = 1.0, w^(2) = 1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplier (1 - 2*1.1) = -1.2 amplifies distance from 1.0 by 1.2x per iteration.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q147",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "At exact cutoff eta = 1.0 (= 2/L) starting from w^(0) = 4.0, w oscillates eternally between:",
+    "options": [
+      "+4.0 and -2.0 (symmetric +/-3.0 distance around w*=1!)",
+      "+1.0 and -1.0",
+      "+4.0 and 0.0",
+      "+5.0 and -5.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "4 - 1.0*6 = -2; -2 - 1.0*(-6) = +4 -> locked bounce.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q148",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "By what exact factor does loss J multiply per step at eta = 1.1 on J(w) = (w - 1)^2?",
+    "options": [
+      "1.1x",
+      "(-1.2)^2 = 1.44x (grows +44% every single iteration!)",
+      "0.64x",
+      "2.0x"
+    ],
+    "answerIndex": 1,
+    "explanation": "Loss squares parameter distance multiplier (-1.2)^2 = 1.44.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q149",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "If eta = 0.9 produces violent oscillation (+2.92 -> -0.536 -> +2.2288), halving eta -> 0.45 transforms multiplier into:",
+    "options": [
+      "+0.10 (drops 99% of loss in ONE step!)",
+      "-0.90",
+      "+0.90",
+      "-1.10"
+    ],
+    "answerIndex": 0,
+    "explanation": "1 - 2*0.45 = +0.10 cleanly lands right near 1-step optimum.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q150",
+    "topic": "Worked Example 2: Learning rate comparison",
+    "question": "Compute exact J^(4) at eta = 1.1 from w^(0) = 4.0 (`J^(0) = 9.00`):",
+    "options": [
+      "1.51",
+      "9.0 * (1.44)^4 = 38.6984!",
+      "9.0",
+      "12.96"
+    ],
+    "answerIndex": 1,
+    "explanation": "9 * 1.44^4 = 38.69835264 (>4x initial loss!).",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q151",
+    "topic": "Numerical Exercises",
+    "question": "Logistic Regression starts w=0, b=0 on (x=1, y=1) & (x=-2, y=0) with eta=0.4. Initial predicted probabilities p_0 equal:",
+    "options": [
+      "[1.0, 0.0]",
+      "[0.5, 0.5] (since z=0 => sigma(0) = 0.5!)",
+      "[0.25, 0.75]",
+      "[0.0, 0.0]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero logits evaluate sigmoid(0) = 0.5 identically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q152",
+    "topic": "Numerical Exercises",
+    "question": "Continuing that Logistic drill [(1,1), (-2,0)] at p=[0.5, 0.5], compute exact dJ/dw and updated w^(1) (eta=0.4):",
+    "options": [
+      "gw = +0.75, w1 = -0.30",
+      "gw = ((-0.5)*1 + (+0.5)*(-2))/2 = -0.75 => w^(1) = 0 - 0.4(-0.75) = +0.30!",
+      "gw = -1.50, w1 = +0.60",
+      "gw = 0.0, w1 = 0.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Negative residuals x positive inputs push weight smoothly positive (+0.30).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q153",
+    "topic": "Numerical Exercises",
+    "question": "Given w = 5.0, data gradient g = 2.0, L2 weight decay lambda = 0.5, eta = 0.1, compute updated w_new:",
+    "options": [
+      "4.80",
+      "4.55 (= (1 - 0.1*0.5)*5.0 - 0.1*2.0!)",
+      "4.25",
+      "5.05"
+    ],
+    "answerIndex": 1,
+    "explanation": "0.95*5.0 - 0.2 = 4.75 - 0.20 = 4.55.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q154",
+    "topic": "Numerical Exercises",
+    "question": "With X = [[1,2],[2,0]], y = [5,2], w = [1,1], compute error vector e = X@w - y and gradient (X^T e)/2:",
+    "options": [
+      "e = [-2, 0] => grad = [-1.0, -2.0]!",
+      "e = [2, 0] => grad = [1.0, 2.0]",
+      "e = [-2, 0] => grad = [-2.0, -4.0]",
+      "e = [-3, -2] => grad = [-1.5, -1.0]"
+    ],
+    "answerIndex": 0,
+    "explanation": "X^T @ [-2, 0] = [-2, -4], dividing by N=2 gives [-1.0, -2.0].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q155",
+    "topic": "Numerical Exercises",
+    "question": "Using eta = 0.2 from w = [1, 1] with gradient [-1.0, -2.0], what is w_new?",
+    "options": [
+      "[1.20, 1.40]!",
+      "[0.80, 0.60]",
+      "[2.00, 3.00]",
+      "[1.00, 1.20]"
+    ],
+    "answerIndex": 0,
+    "explanation": "[1.0, 1.0] - 0.2*[-1.0, -2.0] = [1.20, 1.40].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q156",
+    "topic": "Numerical Exercises",
+    "question": "For quadratic cost J(w) = 2*w0^2 + 8*w1^2, what are exact Hessian eigenvalues [mu, L] and critical bound 2 / L?",
+    "options": [
+      "[2, 8], eta_crit = 0.25",
+      "[4, 16] => eta_crit = 2 / 16 = 0.125!",
+      "[4, 8], eta_crit = 0.25",
+      "[1, 4], eta_crit = 0.50"
+    ],
+    "answerIndex": 1,
+    "explanation": "d^2/dw^2 of c*w^2 is 2*c -> H = diag([4, 16]), L = 16, 2/16 = 0.125.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q157",
+    "topic": "Numerical Exercises",
+    "question": "For N = 50,000 samples, mini-batch B = 64 (keep tail batch), trained for 20 epochs, total optimizer updates equal:",
+    "options": [
+      "782",
+      "15,620",
+      "15,640 (ceil(50000/64) = 782 per epoch x 20!)",
+      "1,000,000"
+    ],
+    "answerIndex": 2,
+    "explanation": "781*64 + 16 = 50,000 -> 782 batches/epoch x 20 epochs = 15,640 steps.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q158",
+    "topic": "Numerical Exercises",
+    "question": "Compute gradient clipping numeric step: g = [6.0, 8.0], clip threshold C = 5.0, w = [1.0, 1.0], eta = 0.1:",
+    "options": [
+      "||g|| = 10 -> g_clip = [3.0, 4.0] => w_new = [0.7, 0.6]!",
+      "g_clip = [5.0, 5.0] => w_new = [0.5, 0.5]",
+      "w_new = [0.4, 0.2]",
+      "g_clip = [0.6, 0.8]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Norm sqrt(36+64)=10 scales by 5/10 = 0.5 to [3, 4], then 1 - 0.1*[3,4] = [0.7, 0.6].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q159",
+    "topic": "Numerical Exercises",
+    "question": "Compute Warmup LR step: T=100, W=20, eta_max=0.05 at warmup step t = 8:",
+    "options": [
+      "0.050",
+      "0.020 (= 0.05 * 8 / 20!)",
+      "0.008",
+      "0.040"
+    ],
+    "answerIndex": 1,
+    "explanation": "Linear warmup scales eta_max * (t / W).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q160",
+    "topic": "Numerical Exercises",
+    "question": "Adding L2 lambda = 1.0 to degenerate Hessian H = diag([0, 10]) lowers condition number kappa from Infinity cleanly to:",
+    "options": [
+      "10",
+      "11 (= (10 + 1) / (0 + 1) = 11.0!)",
+      "1.0",
+      "Still Infinity"
+    ],
+    "answerIndex": 1,
+    "explanation": "All eigenvalues shift by +lambda -> [1, 11], ratio 11.0.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q161",
+    "topic": "Practice Problems",
+    "question": "You load Housing data (SqFt [500..4000], Rooms [1..5]) and GD immediately hits NaN at eta=0.01. Best immediate fix:",
+    "options": [
+      "Add 10 more layers",
+      "Standardize training features (StandardScaler fit on Train split only!) shrinking kappa violently!",
+      "Raise eta to 1.0",
+      "Delete Rooms column"
+    ],
+    "answerIndex": 1,
+    "explanation": "Extreme feature range mismatch inflates L_max millions of times; Z-score standardization fixes it immediately.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q162",
+    "topic": "Practice Problems",
+    "question": "In a Centered Finite-Difference Gradient Check (`eps=1e-6`), your custom loss gives rel_err = 2.4e-2. What does this signify?",
+    "options": [
+      "Clean normal FP64 rounding error",
+      "A definite derivative / scaling / transpose bug inside analytical gradient code (healthy FP64 rel_err sits < 1e-7)!",
+      "Learning rate is too small",
+      "Data needs more epochs"
+    ],
+    "answerIndex": 1,
+    "explanation": "10^-2 mismatch proves gradient formula disagrees meaningfully with true objective derivative.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q163",
+    "topic": "Practice Problems",
+    "question": "Why should you test Centered Finite-Diff Gradient Checking using eps ~ 1e-6 rather than ultra-tiny eps = 1e-16?",
+    "options": [
+      "eps = 1e-16 exceeds memory",
+      "In double precision, w + 1e-16 rounds identically back to w, causing catastrophic 0 / eps cancellation!",
+      "1e-6 is exact analytical derivative",
+      "Python forbids 1e-16"
+    ],
+    "answerIndex": 1,
+    "explanation": "Around 1e-6 balances O(eps^2) Taylor truncation against IEEE 64-bit roundoff noise.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q164",
+    "topic": "Practice Problems",
+    "question": "In NumPy Early Stopping code, storing best checkpoint as `best_w = w` WITHOUT `.copy()` breaks rollback because:",
+    "options": [
+      "NumPy sorts arrays automatically",
+      "In-place updates `w -= eta * g` mutate the shared array buffer pointed to by `best_w`!",
+      "Copy clears weights to zero",
+      "Python deletes `best_w` after 1 epoch"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always clone array storage via `w.copy()` when snapshotting checkpoints.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q165",
+    "topic": "Practice Problems",
+    "question": "What prevents `exp(-z)` overflow / `log(0)` NaN when coding Binary Cross-Entropy in pure NumPy?",
+    "options": [
+      "Clipping logits z cleanly (or logaddexp) and adding 1e-15 stability floor / logsumexp!",
+      "Rounding probabilities to 0 or 1",
+      "Multiplying loss by 1000",
+      "Using integer weights"
+    ],
+    "answerIndex": 0,
+    "explanation": "Guarding exponentials and log boundaries guarantees zero numeric crashes across confident predictions.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q166",
+    "topic": "Practice Problems",
+    "question": "Suppose training loss drops smoothly toward 0.001 while validation loss climbs sharply after Epoch 15. Root diagnosis?",
+    "options": [
+      "Optimizer gradient bug or LR too high",
+      "Optimization succeeded at fitting training noise (Overfitting) -> deploy Weight Decay, Dropout, or Early Stopping!",
+      "Learning rate equals 0",
+      "Saddle point trap"
+    ],
+    "answerIndex": 1,
+    "explanation": "Divergence between train and validation curves flags generalization overfitting, not optimizer failure.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q167",
+    "topic": "Practice Problems",
+    "question": "What quick 2-second test exposes gradient/shape/label pipeline bugs BEFORE running a 2-hour training job?",
+    "options": [
+      "Checking whether GD can overfit 16 tiny training examples cleanly toward ~0 loss!",
+      "Checking disk free space",
+      "Printing batch count",
+      "Training 1000 epochs on test data"
+    ],
+    "answerIndex": 0,
+    "explanation": "Failing to overfit a trivial tiny subset flags immediate code/gradient bugs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q168",
+    "topic": "Practice Problems",
+    "question": "Why must `StandardScaler` compute mean and standard deviation STRICTLY on the Training fold?",
+    "options": [
+      "Test set has no mean",
+      "Fitting scaler on combined Train+Test leaks test distribution info into preprocessing (`evaluation optimism leakage`)!",
+      "Validation arrays are read-only",
+      "Train sets always have std=1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Transform validation/test sets strictly using frozen `(mu_train, std_train)`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q169",
+    "topic": "Practice Problems",
+    "question": "When finite-diff gradient checking a ReLU MLP, why can occasional checks trip near z = 0 exactly?",
+    "options": [
+      "At exact z = 0 hinge kink, left and right derivatives differ (`0 vs 1`), so finite step w +/- eps crosses non-smooth corner!",
+      "ReLU has zero derivative everywhere",
+      "Finite difference fails on all linear layers",
+      "ReLU overflows exp()"
+    ],
+    "answerIndex": 0,
+    "explanation": "Test away from exact hinge zeros or verify smooth surrogate sanity.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q170",
+    "topic": "Practice Problems",
+    "question": "When implementing Mini-Batch Gradient Accumulation with K steps, remember to:",
+    "options": [
+      "Divide summed gradients (or per-microbatch loss) cleanly by K AND reset accumulators to 0 after updating weights!",
+      "Multiply weights by K",
+      "Skip validation evaluation",
+      "Freeze bias updates"
+    ],
+    "answerIndex": 0,
+    "explanation": "K-scaling normalization + buffer zeroing keeps effective step identical to single K*B_micro batch.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_005_gd_q171",
+    "topic": "Mixed Synthesis",
+    "question": "Rank true per-epoch weight update counts from FEWEST to MOST for N = 64,000 and Mini-Batch B = 64:",
+    "options": [
+      "SGD (64,000) < Mini-Batch (1,000) < Batch GD (1)",
+      "Batch GD (1) < Mini-Batch (1,000) < SGD (64,000)!",
+      "Mini-Batch < Batch GD < SGD",
+      "All execute 64,000"
+    ],
+    "answerIndex": 1,
+    "explanation": "1 full-batch step vs N/B = 1,000 mini-batch steps vs N = 64,000 single-sample steps.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q172",
+    "topic": "Mixed Synthesis",
+    "question": "Which unified gradient form describes Linear MSE, Binary Logistic BCE, AND Multi-Class Softmax Cross-Entropy simultaneously?",
+    "options": [
+      "(1/N) * X^T @ (prediction - target)!",
+      "(1/N) * y^T @ X",
+      "inv(X^T X) * gradient",
+      "(prediction + target) / X"
+    ],
+    "answerIndex": 0,
+    "explanation": "Canonical generalized linear family links residual `(y_hat - y)` times input transpose directly.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q173",
+    "topic": "Mixed Synthesis",
+    "question": "Suppose unscaled Regression drops kappa from 50,000 -> 1.5 after Standardization AND adds Momentum beta=0.9. Total speedup comes from:",
+    "options": [
+      "Standardizing rounds canyon geometry + Momentum cancels remaining bounce and compounds consistent valley speed!",
+      "Doubling learning rate past 2/L",
+      "Dropping half the training samples",
+      "Ignoring bias parameter b"
+    ],
+    "answerIndex": 0,
+    "explanation": "Preconditioning geometry + velocity smoothing multiply effectiveness together.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q174",
+    "topic": "Mixed Synthesis",
+    "question": "Your convex batch GD loss bounces violently up/down (`8.2 -> 14.1 -> 28.9 -> NaN`). Which theorem directly explains the cliff?",
+    "options": [
+      "L-Smooth Descent Lemma (current eta exceeded stability cutoff 2 / L!)",
+      "Robbins-Monro infinite sum",
+      "Chain Rule symmetry break",
+      "L1 diamond sparsity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Exceeding 2/L turns negative guaranteed drop into positive amplification factor > 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q175",
+    "topic": "Mixed Synthesis",
+    "question": "Why does constant-step B = 1 SGD beat Batch GD early in training on N = 5,000,000 rows, then lose precision near optimum?",
+    "options": [
+      "1st epoch takes 5M directional strides immediately (`fast start`), then sample noise keeps it hovering in O(eta) ball until LR decays!",
+      "B = 1 overflows VRAM early",
+      "Batch GD computes biased estimates",
+      "SGD uses exact Hessians early"
+    ],
+    "answerIndex": 0,
+    "explanation": "Mini-Batch + LR Decay combines fast early progress with clean late convergence.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q176",
+    "topic": "Mixed Synthesis",
+    "question": "In J(w) = 0.5*(w_0^2 + 100*w_1^2) (`mu=1, L=100`), what happens if you pick optimal single-axis step eta = 1.0 targeting flat axis w_0?",
+    "options": [
+      "Along w_1, factor 1 - 1.0*100 = -99 -> EXPLODES 99x per step into instant NaN!!",
+      "Converges in 1 step everywhere",
+      "w_1 stays frozen at 0",
+      "kappa shrinks to 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Global constant eta is ALWAYS bottlenecked strictly by the STEEPEST curvature eigenvalue L_max (`< 2 / 100 = 0.02`!).",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q177",
+    "topic": "Mixed Synthesis",
+    "question": "Which combination defines the undisputed modern default training recipe across deep networks?",
+    "options": [
+      "Full Batch GD + zero warmup + random guesses",
+      "Shuffled Mini-Batch (B=32..256) + Linear Warmup + Cosine Decay + Momentum/AdamW + Weight Decay (no bias decay)!",
+      "B = 1 + constant huge eta = 1.0 + L2 on biases",
+      "Zero initialization + Hinge Subgradient"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unites hardware throughput, noise stabilization, curvature adaptation, and generalization.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q178",
+    "topic": "Mixed Synthesis",
+    "question": "Compare 1 step of Worked Example 1 [(1,3),(3,7)] at eta=0.1 (`w1=1.20, b1=0.50`) vs adding L2 `lambda=1.0` from (0, 0):",
+    "options": [
+      "Zero change at step 0 (`(1-0.1*1)*0 = 0` so Step 1 stays `(1.20, 0.50)`, then Step 2 shrinks w1 by `0.9*1.20`!)",
+      "Step 1 immediately becomes 0",
+      "Bias shrinks by 0.9 on Step 0",
+      "Loss increases immediately"
+    ],
+    "answerIndex": 0,
+    "explanation": "Starting at w^(0) = 0 means L2 decay term lambda*w^(0) = 0 on Step 0, taking effect from Step 1 onward!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_005_gd_q179",
+    "topic": "Mixed Synthesis",
+    "question": "Why do Momentum + Adaptive optimizers still struggle slightly less vs pure GD near symmetric flat Saddles?",
+    "options": [
+      "Momentum carries nonzero incoming kinetic speed straight across zero-slope saddle plateaus instead of stalling dead!",
+      "Momentum inverts Hessians",
+      "Saddles have positive Hessian eigenvalues everywhere",
+      "Momentum removes all activations"
+    ],
+    "answerIndex": 0,
+    "explanation": "Accumulated velocity + stochastic batch perturbations push smoothly off unstable saddle ridges.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_005_gd_q180",
+    "topic": "Mixed Synthesis",
+    "question": "What single golden discipline guarantees optimization math in your ML codebase matches your whiteboard derivation?",
+    "options": [
+      "Verify Step 1 hand arithmetic AND Centered Finite-Diff Gradient Check (`rel_err < 1e-7`) cleanly before training!",
+      "Always hide loss values",
+      "Use only B = N on 10M images",
+      "Double learning rate on NaN"
+    ],
+    "answerIndex": 0,
+    "explanation": "Combining Step-1 trace and finite-difference assertions eliminates silent math bugs permanently.",
+    "level": "Beginner"
+  }
+]

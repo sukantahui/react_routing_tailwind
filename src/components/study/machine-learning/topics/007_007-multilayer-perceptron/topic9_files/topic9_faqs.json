@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp9_faq_1_p1_dom",
+    "question": "In Practice Problem 1 `[784, 512, 256, 10]`, why does Layer 1 dominate over 75% of all weights?",
+    "answer": "Bridging D=784 MNIST inputs to 512 neurons accounts for 401,920 of total 535,818 parameters!",
+    "hint": "Layer 1 mass."
+  },
+  {
+    "id": "mlp9_faq_2_adam_16b",
+    "question": "Why multiply parameter count by `16 bytes` (NOT `4 bytes`) when planning FP32 AdamW training memory?",
+    "answer": "Because GPU training stores Weights (`4B`) + Gradients (`4B`) + Adam Momentum `m` (`4B`) + Adam Variance `v` (`4B`) simultaneously!",
+    "hint": "16B/param."
+  },
+  {
+    "id": "mlp9_faq_3_gb_100m",
+    "question": "Calculate gigabytes needed just for `100,000,000` parameters under FP32 AdamW (`before batch activations`).",
+    "answer": "100M * 16 bytes = 1.6 billion bytes ~ 1.49 GiB (`vs 381 MiB for weights alone!`).",
+    "hint": "1.49 GiB."
+  },
+  {
+    "id": "mlp9_faq_4_p2_z1",
+    "question": "In Practice Problem 2 (`x=[2,1]` through `2-3-1`), verify hidden pre-activations `z1`.",
+    "answer": "Unit 1: 2 - 1 + 0 = +1.0; Unit 2: 0 + 2 - 1 = +1.0; Unit 3: -2 + 1 + 1 = 0.0 -> z1 = [1.0, 1.0, 0.0].",
+    "hint": "z1 = [1,1,0]."
+  },
+  {
+    "id": "mlp9_faq_5_p2_y",
+    "question": "Continuing P2: compute `z2` and Sigmoid prediction `y_hat`.",
+    "answer": "w2=[1,-1,2], b2=-1 -> 1(1) - 1(1) + 2(0) - 1 = -1.0 -> sigma(-1.0) = 0.2689 (`Class 0!`).",
+    "hint": "y_hat 0.2689."
+  },
+  {
+    "id": "mlp9_faq_6_p3_ce",
+    "question": "In Practice Problem 3 (`z = [1, 2, -1], y = 1`), compute shifted exponentials and Cross-Entropy.",
+    "answer": "Shift by max(z)=2 -> [-1, 0, -3] -> exp sums to 0.3679 + 1.0 + 0.0498 = 1.4177 -> CE = ln(1.4177) = 0.3490!",
+    "hint": "CE 0.3490."
+  },
+  {
+    "id": "mlp9_faq_7_p3_gap",
+    "question": "Notice why in P3 we didn't subtract `z[1] - z[1] = 0` separately once shifted max WAS `z[1]`!",
+    "answer": "Because max logit M == 2.0 == z[y_true], exact gap M - z[y_true] canceled cleanly leaving simply `ln sum exp(z - M)`!",
+    "hint": "Clean gap 0."
+  },
+  {
+    "id": "mlp9_faq_8_p3_tot",
+    "question": "Add P3's L2 weight decay term (`lambda=0.1, sum ||W||_F^2 = 20`) to CE `0.3490`.",
+    "answer": "0.5 * 0.1 * 20 = +1.0000 -> Total Regularized Objective J = 1.3490!",
+    "hint": "Total J 1.3490."
+  },
+  {
+    "id": "mlp9_faq_9_p4_bugs",
+    "question": "In Practice Problem 4, list all 3 silent ML bugs fixed in typical starter scripts.",
+    "answer": "1. Replacing np.zeros hidden init with He init; 2. Fitting StandardScaler strictly on Train only; 3. Fixing loss `reduction='sum'` -> `'mean'`!",
+    "hint": "3 bugs."
+  },
+  {
+    "id": "mlp9_faq_10_val_test",
+    "question": "In Practice Problem 5, why keep separate **Validation** vs **Holdout Test** sets (`instead of Early Stopping directly on Test!`)?",
+    "answer": "Using Test loss to trigger stopping checkpoint selection leaks Test performance into model selection; Test stays untouched until final reporting!",
+    "hint": "Val vs Test."
+  },
+  {
+    "id": "mlp9_faq_11_ckpt_copy",
+    "question": "Why did P5 save `W1.copy(), ...` explicitly inside `best_ckpt` instead of `(W1, b1, ...)` references?",
+    "answer": "Because subsequent in-place `-=` updates mutate original array memory buffers directly, corrupting uncopied tuples silently!",
+    "hint": "Alias protection."
+  },
+  {
+    "id": "mlp9_faq_12_l2_local",
+    "question": "In P5's backprop loop, why didn't `dW1` add `1e-4 * W1` BEFORE matrix multiply (`added only directly inside weight gradient`!)?",
+    "answer": "Because L2 weight decay penalty differentiates strictly wrt each individual weight matrix independently (`d/dW_l (0.5*lam*||W_l||^2) = lam * W_l`), never flowing backward downstream!",
+    "hint": "Direct L2 grad."
+  },
+  {
+    "id": "mlp9_faq_13_grad_chk",
+    "question": "How do you check whether `dW1, db1, dW2, db2` in P5 contain zero gradient bugs?",
+    "answer": "Compare analytical layer gradients cleanly against Centered Finite Differences `(J(w+eps) - J(w-eps))/(2*eps)` on a tiny fixed slice (`rel_err < 1e-8`).",
+    "hint": "Grad check."
+  },
+  {
+    "id": "mlp9_faq_14_bn_cnt",
+    "question": "What would change in P1's total params (`535,818`) if `BatchNorm` wrapped Hidden Layers 1 and 2 (`with bias=False` in Linear1, Linear2)?",
+    "answer": "Removes 512 + 256 = 768 biases while BN adds `2*(512 + 256) = 1,536` learned `(gamma, beta)` params (`net +768 params`).",
+    "hint": "BN accounting."
+  },
+  {
+    "id": "mlp9_faq_15_amp",
+    "question": "Why use mixed precision (`BF16 / FP16` forward/backward with `FP32` master weights) on large MLPs?",
+    "answer": "Halves activation memory footprint and runs Tensor Cores 2–8x faster cleanly while keeping optimizer precision crisp!",
+    "hint": "AMP speed."
+  },
+  {
+    "id": "mlp9_faq_16_rollback",
+    "question": "If P5's training Validation Loss improves at Epoch 400 then degrades steeply by Epoch 800, what did Early Stopping achieve?",
+    "answer": "Automatically rolled back parameters smoothly to the Epoch ~400 Validation peak before overfitting ruined Test generalization!",
+    "hint": "Rollback save."
+  },
+  {
+    "id": "mlp9_faq_17_coords",
+    "question": "Notice in P5 `X_tr_s, X_va_s, X_te_s` ALL subtracted the same scalar mean vector `mu` and divided by `sd`. Why MUST `mu, sd` stay frozen from `X_tr`?",
+    "answer": "Because validation/test inputs enter the trained network in the EXACT same coordinate frame learned by training weights!",
+    "hint": "Consistent coords."
+  },
+  {
+    "id": "mlp9_faq_18_p2_nonneg",
+    "question": "Suppose P2 changed activation at Layer 1 cleanly to Identity (`Linear`) instead of ReLU. Does `x=[2,1]` change answer here?",
+    "answer": "No for `[1.0, 1.0, 0.0]` (`all >= 0!`), yet would fail on negative entries where ReLU clamps cleanly!",
+    "hint": "Non-neg check."
+  },
+  {
+    "id": "mlp9_faq_19_p1_flops",
+    "question": "How many floating-point multiplications (`weights only`) execute per sample in P1 (`784-512-256-10`)?",
+    "answer": "Exact sum of weights `535,818 - 778 = 535,040` multiplies (plus equal additions ~ 1.07M FLOPs/sample).",
+    "hint": "1.07M FLOPs."
+  },
+  {
+    "id": "mlp9_faq_20_assert_eq",
+    "question": "What sanity assertion catches forgotten `y.reshape(-1, 1)` shape bugs inside P5?",
+    "answer": "Verify `assert P.shape == y_tr.shape` cleanly before subtracting `(P - y_tr)`!",
+    "hint": "Exact shape ==."
+  },
+  {
+    "id": "mlp9_faq_21_val_only",
+    "question": "When tuning Hyperparameters `(hidden_sizes, lr, L2, dropout)` on P5, which split evaluates every combo?",
+    "answer": "Validation split `X_va_s, y_va` cleanly (`never touch X_te_s until final locked winner!`).",
+    "hint": "Val tunes only."
+  },
+  {
+    "id": "mlp9_faq_22_drop_curve",
+    "question": "How does adding Dropout `0.2` change P5's training vs validation accuracy curves?",
+    "answer": "Training curve slows/drops slightly (`noise`), while Validation loss typically stays lower further without overfit climbing!",
+    "hint": "Val curve better."
+  },
+  {
+    "id": "mlp9_faq_23_int8",
+    "question": "Compute Exact Parameter Memory savings if deploying quantized **INT8 (`1 byte/param`)** weights of P1.",
+    "answer": "535,818 bytes ~ 523 KB (`4x smaller than FP32 weights, 16x smaller than AdamW states!`).",
+    "hint": "INT8 deploy."
+  },
+  {
+    "id": "mlp9_faq_24_next_mod",
+    "question": "Look ahead cleanly: inside P5, lines `dZ3 -> dW3 -> dZ2 -> dW2 -> dZ1 -> dW1` compute exact chain-rule gradients. What is that exact algorithm called?",
+    "answer": "**Backpropagation Learning** — deep-dived cleanly inside Module **`007_008`**!",
+    "hint": "Next module!"
+  },
+  {
+    "id": "mlp9_faq_25_summary",
+    "question": "Summarize the 5 Practice Problems milestone in 1 sentence.",
+    "answer": "Verified param/memory budgets, manual multi-layer forward/loss math, bug isolation, and full early-stopping pure-NumPy MLP training!",
+    "hint": "Capstone summary."
+  }
+]

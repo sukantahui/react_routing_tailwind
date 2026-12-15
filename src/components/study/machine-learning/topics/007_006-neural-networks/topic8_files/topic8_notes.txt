@@ -1,0 +1,4 @@
+TOPIC 8 REVISION NOTE - WEIGHTED SUM
+1. Weighted sum z = w^T x + b measures cosine template similarity plus bias margin.
+2. Variance grows linearly with input width: Var(sum w_i x_i) = D * Var(w) * Var(x) -> initialize std = 1/sqrt(D).
+3. Batch row form Z = X @ W_row + b equals transposed column form (W_col @ x + b)^T.

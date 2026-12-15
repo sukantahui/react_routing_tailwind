@@ -1,0 +1,4 @@
+TOPIC 0 REVISION NOTE - LINEAR CLASSIFIER CONCEPT
+1. Evaluates weighted dot product f(x) = w^T x + b in ultra-fast O(D) ops (VC dim = D+1).
+2. Always encode labels as y in {-1, +1} for margin/hinge math (`y_i * f(x_i) > 0` = correct!).
+3. Standardize tabular features before inspecting |w_j| importance or applying L2.

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn13_faq_1_p1_split",
+    "question": "In Practice Problem 1 `[32, 64, 16, 5]`, break down weight and bias counts per layer.",
+    "answer": "L1: 32*64+64=2112; L2: 64*16+16=1040; L3: 16*5+5=85 -> sum = 3,237 parameters.",
+    "hint": "Per-layer split."
+  },
+  {
+    "id": "nn13_faq_2_p1_trap",
+    "question": "Why does excluding `+85` biases cause an easy wrong answer (`3,152`) on MCQ tests?",
+    "answer": "Test authors routinely include `weights_only` (`3,152`) as a distractor alongside `weights + biases` (`3,237`).",
+    "hint": "Bias distractor."
+  },
+  {
+    "id": "nn13_faq_3_p2_match",
+    "question": "In Practice Problem 2, why did `X (16, 10)` crash against `W (20, 10)`?",
+    "answer": "Inner dimensions `10` vs `20` didn't match; transposing `W` to `(10, 20)` aligns cleanly to output `(16, 20)`!",
+    "hint": "Inner dim match."
+  },
+  {
+    "id": "nn13_faq_4_p3_exp",
+    "question": "In Practice Problem 3, explain why multiplying logits `[2, 1, 0]` by `10` (`[20, 10, 0]`) makes `p_0 > 0.9999`.",
+    "answer": "Exponent differences scale exponentially `e^20 / e^10 = e^10 ~ 22,026x` cleanly amplifying confident leads!",
+    "hint": "Exp scaling."
+  },
+  {
+    "id": "nn13_faq_5_p3_shift",
+    "question": "Check Practice Problem 3: does adding uniform constant `+100` to EVERY logit `[102, 101, 100]` change Softmax probabilities?",
+    "answer": "Zero change (`exact shift invariance: e^{100} factors out of numerator and denominator identically!` ).",
+    "hint": "Shift invariant."
+  },
+  {
+    "id": "nn13_faq_6_p4_sig",
+    "question": "Why is Sigmoid Regression wrong when target `y = 18.5`?",
+    "answer": "Sigmoid output caps strictly inside `(0, 1)`, guaranteeing residual error >= 17.5 permanently (`switch to Identity Linear head!`).",
+    "hint": "Range ceiling."
+  },
+  {
+    "id": "nn13_faq_7_p5_nonlin",
+    "question": "In Practice Problem 5 XOR, why use Tanh (`or ReLU`) hidden units instead of Identity hidden layers?",
+    "answer": "XOR needs non-linear folds; without hidden nonlinearities, 2-4-1 networks drop cleanly back to <= 75% linear accuracy.",
+    "hint": "XOR nonlin."
+  },
+  {
+    "id": "nn13_faq_8_p5_zero",
+    "question": "Why didn't zero-initialized weights `W1 = np.zeros((2, 4))` solve XOR cleanly?",
+    "answer": "Identical zero units compute identical zero gradients and cannot separate the 4 hidden corners.",
+    "hint": "Zero sym."
+  },
+  {
+    "id": "nn13_faq_9_dz2_shape",
+    "question": "What shape must `dZ2` carry to multiply `H.T (4, 4)` cleanly in NumPy?",
+    "answer": "Column vector `(4, 1)` (`via [:, None]` reshape) rather than ambiguous 1D `(4,)`!",
+    "hint": "Column shape."
+  },
+  {
+    "id": "nn13_faq_10_check_task",
+    "question": "If someone builds a classifier outputting `[0.1, 0.2, 0.7]`, check if those could be Sigmoid multi-label outputs OR Softmax.",
+    "answer": "Yes—though Softmax happens to sum to 1.0, check whether task tags are mutually exclusive or independent!",
+    "hint": "Task context."
+  },
+  {
+    "id": "nn13_faq_11_p1_nobias",
+    "question": "Compute exact parameter count if bias=False on `[32, 64, 16, 5]` (e.g., pre-Norm).",
+    "answer": "Weights only: 2048 + 1024 + 80 = 3,152 parameters.",
+    "hint": "No-bias total."
+  },
+  {
+    "id": "nn13_faq_12_div4",
+    "question": "Why did Practice Problem 5 subtract `np.mean` gradient by `/ 4.0`?",
+    "answer": "Dividing by batch size `N=4` normalizes Binary Cross-Entropy gradient cleanly independent of dataset row count.",
+    "hint": "1/N mean."
+  },
+  {
+    "id": "nn13_faq_13_sig_clip",
+    "question": "What happens if `np.exp(-z)` runs on huge negative logit `z = -1000` in pure NumPy Sigmoid without clipping?",
+    "answer": "OverflowWarning (`exp(+1000) -> Inf`), yielding `1 / Inf = 0` or NaN inside ratios (`always clip z cleanly or branch z >= 0!` ).",
+    "hint": "Sigmoid overflow."
+  },
+  {
+    "id": "nn13_faq_14_stable_sig",
+    "question": "How do you compute overflow-proof Sigmoid cleanly for ALL floats `z` without clipping approximation?",
+    "answer": "If `z >= 0`: `1 / (1 + exp(-z))`; if `z < 0`: `exp(z) / (1 + exp(z))` (`both exponents strictly <= 0!` ).",
+    "hint": "Exact stable sig."
+  },
+  {
+    "id": "nn13_faq_15_scale_h",
+    "question": "In a 1-hidden-layer network, if Width doubles (`4 -> 8`) while Depth stays `2`, roughly how do parameters scale?",
+    "answer": "Approximately doubles (`2x`: weights into and out of hidden layer both scale with `H`!).",
+    "hint": "Linear in H."
+  },
+  {
+    "id": "nn13_faq_16_log_eps",
+    "question": "Why add `1e-15` epsilon inside `-np.log(P + 1e-15)` during Cross-Entropy evaluation?",
+    "answer": "Prevents `log(0) = -Inf` or `NaN` when confident predictions round cleanly to exact `1.0` or `0.0`.",
+    "hint": "Log epsilon."
+  },
+  {
+    "id": "nn13_faq_17_tanh_cache",
+    "question": "How does `Tanh'(z)` equal `(1 - H^2)` in `Topic 13 Lab` cleanly without re-evaluating `tanh(z)`?",
+    "answer": "Since forward pass already cached `H = tanh(z)`, slope `(1 - H^2)` reuses cached activation directly (`0` extra `exp()` calls!).",
+    "hint": "Cache reuse!"
+  },
+  {
+    "id": "nn13_faq_18_one_n",
+    "question": "Why doesn't `Topic 13 Lab` divide `dW1` or `dW2` by `4` TWICE?",
+    "answer": "Because dividing `dZ2 = (P - y) / 4.0` once at the output propagates factor `1/N` cleanly backward through ALL upstream layer gradients!",
+    "hint": "Single 1/N."
+  },
+  {
+    "id": "nn13_faq_19_act_deriv",
+    "question": "What single bug occurs if someone forgets `(1.0 - H ** 2)` inside `dZ1 = dZ2 @ W2.T`?",
+    "answer": "Passes raw linear gradient back without hidden activation derivative, preventing XOR non-linear convergence!",
+    "hint": "Chain deriv."
+  },
+  {
+    "id": "nn13_faq_20_h4_help",
+    "question": "If training XOR hits only 75% accuracy occasionally under bad tiny init (`not Topic 13 Lab's 1.2 scale`), what happens?",
+    "answer": "Too-tiny init near saddle symmetry moves slowly; moderate He/Xavier scale `~0.8..1.2` + `H=4` hits `100%` reliably!",
+    "hint": "Init width helps."
+  },
+  {
+    "id": "nn13_faq_21_fp32_mb",
+    "question": "Verify parameter size in KB for `1,000,000` FP32 parameters.",
+    "answer": "4 bytes/param * 1,000,000 = 4,000,000 bytes ~ 3.81 MB.",
+    "hint": "Memory calc."
+  },
+  {
+    "id": "nn13_faq_22_shift_3",
+    "question": "Compare Softmax `[2, 1, 0]` against `[102, 101, 100]` and `[-100, -101, -102]`.",
+    "answer": "All three yield identically exact `[0.6652, 0.2447, 0.0900]`!",
+    "hint": "Shift invariance."
+  },
+  {
+    "id": "nn13_faq_23_next_mod",
+    "question": "After `007_006` Neural Networks foundations, what next module naturally generalizes architectures & backprop?",
+    "answer": "`007_007: Multilayer Perceptron` — covering deep MLP capacity, multi-layer backpropagation, and end-to-end training!",
+    "hint": "Roadmap link."
+  },
+  {
+    "id": "nn13_faq_24_habits",
+    "question": "Which two mental habits fix 90% of bugs when building neural networks in NumPy or PyTorch?",
+    "answer": "Explicitly verify tensor shapes `(B, in)@(in, out)` at each layer AND hand-trace 1 sample forward & Step-0 loss (`ln K`)!",
+    "hint": "Debug habits."
+  },
+  {
+    "id": "nn13_faq_25_summary",
+    "question": "Summarize the complete lifecycle of a single Neural Network Forward Prediction.",
+    "answer": "Normalized Input -> Stacked Affine Sums + Nonlinear Hidden Activations -> Task-Matched Output Head -> Calibrated Threshold/Argmax.",
+    "hint": "Full pipeline."
+  }
+]

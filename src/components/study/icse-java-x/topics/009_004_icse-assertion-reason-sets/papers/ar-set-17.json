@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-17",
+  "title": "ICSE Class X Assertion & Reason Question Set 17 — String Class I (Immutability, Pool, equals vs ==, compareTo, charAt, length)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: String Class I (Immutability, Pool, equals vs ==, compareTo, charAt, length). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** In `String s = \"Java\"; s.concat(\" 10\"); System.out.print(s);`, the output prints `\"Java\"`.\n**Reason (R):** Because `String` objects are immutable, `s.concat(\" 10\")` returns a new string that is discarded unless assigned back (`s = s.concat(\" 10\")`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `s` still prints `\"Java\"`.",
+          "hint": "Always check whether return value was saved back to `s`!"
+        },
+        {
+          "q": "2. **Assertion (A):** For comparing whether two user-entered strings contain identical text (`case-sensitive`), `.equals()` should be used instead of `==`.\n**Reason (R):** `==` checks whether two variables point to the same memory address, whereas `.equals()` compares character sequences inside the strings.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `.equals()` is mandatory for content comparison (`avoiding Scanner new-object == failures!`).",
+          "hint": "Never compare `Scanner` strings with `==`!"
+        },
+        {
+          "q": "3. **Assertion (A):** `\"apple\".compareTo(\"banana\")` returns a negative integer (`-1`).\n**Reason (R):** `compareTo` returns `0` for equal strings, negative when calling string precedes lexicographically (`'a' < 'b'`), and positive when it follows.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`'a' - 'b' = 97 - 98 = -1`) and R explains lexicographical `compareTo` contract.",
+          "hint": "Calculate ASCII difference `'a' - 'b'`."
+        },
+        {
+          "q": "4. **Assertion (A):** `\"Computer\".compareTo(\"ComputerScience\")` returns `-7` (`negated length difference`).\n**Reason (R):** When one string is an exact prefix of another, `compareTo` returns the difference `s1.length() - s2.length()` (`8 - 15 = -7`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`8 - 15 = -7`) and R states Java's exact prefix `compareTo` rule!",
+          "hint": "Check length difference when no characters mismatch before shorter string ends."
+        },
+        {
+          "q": "5. **Assertion (A):** `\"Java\".equalsIgnoreCase(\"JAVA\")` returns `true`.\n**Reason (R):** `compareToIgnoreCase` also ignores letter case while preserving lexicographical ordering.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurately true case-insensitive String methods without `compareToIgnoreCase` explaining `equalsIgnoreCase`.",
+          "hint": "Check `equalsIgnoreCase` vs `compareToIgnoreCase`."
+        },
+        {
+          "q": "6. **Assertion (A):** `\"ICSE\".charAt(4)` returns `'E'`.\n**Reason (R):** Characters in a `4`-letter string are indexed `0, 1, 2, 3`, so calling `charAt(4)` throws `StringIndexOutOfBoundsException`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`valid indices stop at length() - 1 = 3`). Reason (R) is true.",
+          "hint": "Count `I(0) C(1) S(2) E(3)`!"
+        },
+        {
+          "q": "7. **Assertion (A):** `\"BLUEJ\".length()` returns `5`, whereas `new String(\"\").length()` returns `0`.\n**Reason (R):** `String.length()` counts the total number of `char` code units stored (`including spaces and punctuation`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R clarifies what `.length()` counts.",
+          "hint": "Remember spaces count inside `String.length()` (`e.g. \"A B\".length() == 3`)."
+        },
+        {
+          "q": "8. **Assertion (A):** Two string literals `String a = \"Hi\"; String b = \"Hi\";` satisfy `a == b` (`true`).\n**Reason (R):** Java interns compile-time string literals inside the String Constant Pool so identical literals share one pooled instance.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and String Pool interning explains why literal `a == b` is `true` (`unlike new String(\"Hi\")`).",
+          "hint": "Contrast String Pool literals vs heap `new String(...)`."
+        },
+        {
+          "q": "9. **Assertion (A):** Using `compareTo` in Bubble Sort for Strings (`if (arr[j].compareTo(arr[j+1]) > 0)`) sorts names alphabetically (`A -> Z`).\n**Reason (R):** Because `A < Z` lexicographically (`65 < 90`), `\"Zebra\".compareTo(\"Apple\") > 0` triggers a swap putting `\"Apple\"` earlier!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `> 0` performs ascending alphabetical String sorting.",
+          "hint": "Check sign of `\"Zebra\".compareTo(\"Apple\")`."
+        },
+        {
+          "q": "10. **Assertion (A):** `\"HELLO\".compareTo(\"hello\")` returns exact value `0`.\n**Reason (R):** `compareTo` is strictly case-sensitive (`'H' = 72` minus `'h' = 104` equals `-32`!).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns -32, NOT 0!`). Reason (R) is true.",
+          "hint": "Check uppercase vs lowercase difference in `compareTo`."
+        },
+        {
+          "q": "11. **Assertion (A):** `StringBuilder` or `StringBuffer` is mutable unlike `String`.\n**Reason (R):** Constructing strings inside loops of `10,000` appends using `+` continuously creates thousands of temporary garbage objects (`O(N^2)` copying), whereas `StringBuilder` mutates cleanly!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `StringBuilder` outperforms repeated `String +` inside big loops.",
+          "hint": "Contrast immutable `String` vs mutable `StringBuilder`."
+        },
+        {
+          "q": "12. **Assertion (A):** `\"   Hi   \".length()` equals `2` because Java strips outer spaces automatically.\n**Reason (R):** Whitespace characters inside quotes occupy real indices cleanly (`so \"   Hi   \".length() == 8 until .trim() is called`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`length is 3 + 2 + 3 = 8`). Reason (R) is true.",
+          "hint": "Does Java trim spaces automatically without `.trim()`?"
+        },
+        {
+          "q": "13. **Assertion (A):** Appending an integer onto a String (`String s = \"Mark: \" + 95;`) compiles cleanly without `Integer.toString`.\n**Reason (R):** When either operand of `+` is a `String`, Java converts the other operand to String representation and concatenates.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and `+` string conversion explains `\"\" + 95 == \"95\"` cleanly!",
+          "hint": "Test `\"Mark: \" + 95`."
+        },
+        {
+          "q": "14. **Assertion (A):** `\"A\" + 5 + 3` yields `\"A53\"`, whereas `5 + 3 + \"A\"` yields `\"8A\"`.\n**Reason (R):** `+` binds left-to-right: once a `String` appears on the left, all subsequent `+` ops concatenate rather than add numerically!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`ICSE perennial favourite!`) and R explains `\"A53\"` vs `\"8A\"` accurately.",
+          "hint": "Evaluate strictly left-to-right!"
+        },
+        {
+          "q": "15. **Assertion (A):** `String s = \"TEST\";` creates a mutable character array directly exposed via `s[0] = 'B';`.\n**Reason (R):** Java Strings do not support bracket array indexing (`s[i]`), requiring `s.charAt(i)` for read-only character inspection.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`s[0]` fails compilation in Java). Reason (R) is true.",
+          "hint": "Can you write `s[0]` on a Java `String` like C/Python?"
+        },
+        {
+          "q": "16. **Assertion (A):** Adding a sentinel space `s = s + \" \";` at the end of a sentence simplifies ICSE word-extraction loops (`accumulating word until ' ' triggers processing`).\n**Reason (R):** Without a trailing space (`or final post-loop check`), the very last word of a sentence has no delimiter following it and gets skipped!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains this famous CISCE word-extraction pattern cleanly!",
+          "hint": "Think about ICSE Longest-Word / PigLatin / Title-Case sentence loops."
+        },
+        {
+          "q": "17. **Assertion (A):** Palindrome checking of word `w` compares `w` against reversed string `rev` via `w.equals(rev)` (or `equalsIgnoreCase`).\n**Reason (R):** Reversing a string in a `for` loop prepends or loops downward `for (int i = w.length() - 1; i >= 0; i--) rev += w.charAt(i);`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are independently true (`checking equality` vs `constructing reverse`), without construction explaining `.equals()` selection.",
+          "hint": "Check palindrome comparison + reversal loop."
+        },
+        {
+          "q": "18. **Assertion (A):** `String.valueOf(true)` returns `\"true\"`, and `String.valueOf(4.5)` returns `\"4.5\"`.\n**Reason (R):** `String.valueOf` is overloaded for primitives (`boolean`, `char`, `int`, `double`) to convert values into their string representation.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and overloading across primitives explains universal conversion cleanly.",
+          "hint": "Check `String.valueOf` overloads."
+        },
+        {
+          "q": "19. **Assertion (A):** `\"cat\".equals(null)` throws `NullPointerException` automatically.\n**Reason (R):** Invoking `\"cat\".equals(null)` safely returns `false` (`calling equals on a non-null literal avoids NPE even if the argument is null!`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`safe idiom: literal first prevents NullPointerException!`). Reason (R) is true.",
+          "hint": "Why do Java pros write `\"YES\".equals(input)` instead of `input.equals(\"YES\")`?"
+        },
+        {
+          "q": "20. **Assertion (A):** `\"EXAM\".toLowerCase().equals(\"exam\")` evaluates to `true`.\n**Reason (R):** Chaining `.toLowerCase()` returns a new lowercase `String` `exam` on which `.equals(\"exam\")` returns `true` cleanly.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and method chaining explains left-to-right String evaluation cleanly.",
+          "hint": "Trace method chaining left-to-right."
+        }
+      ]
+    }
+  ]
+}

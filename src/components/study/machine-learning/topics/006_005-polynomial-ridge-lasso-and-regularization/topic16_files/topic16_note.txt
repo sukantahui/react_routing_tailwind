@@ -1,0 +1,5 @@
+TOPIC 16 REVISION NOTE - WORKED EXAMPLE 2 (RIDGE)
+1. Pre-center y -> y_c = [2, -2, 3, -3] (b = mean(y) = 2.0). X^T X = [[10,6],[6,4]] (det=4 -> tight!).
+2. Add lambda=2 down diagonal: A = [[12,6],[6,6]] (det=36, 9x stabilized!).
+3. Solve A w = [16, 10] -> w_Ridge = [1.0, 0.6667], b = 2.0 (||w||^2 dropped 2.0 -> 1.444).
+4. Audit: KKT grad X^T(Xw - y_c) + lam*w == 0 AND sum(y - y_hat) == 0 (unpenalized intercept!).

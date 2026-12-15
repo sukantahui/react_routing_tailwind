@@ -1,0 +1,4 @@
+TOPIC 11 REVISION NOTE - PRACTICE PROBLEMS
+1. Bug Hunt: analytic/FD ratio == B means forgot /B; Tanh ratio off away from 0 means forgot (1-A^2).
+2. Skip fan-out sums F's gradient PLUS +dy directly.
+3. Deep Sigmoid L1 gradient collapses vs ReLU/Skip; 2-16-16-1 ReLU solves concentric rings >=98%.

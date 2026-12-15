@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - SPARSE BAYESIAN LEARNING (SBL)
+1. Assigns private precision alpha_i to every single weight w_i (Student-t effective marginal prior).
+2. Maximizing Log Evidence -0.5 [ N log(2pi) + log|C| + t^T C^-1 t ] balances fit against complexity log|C|.
+3. MacKay update alpha_i^new = gamma_i / mu_i^2 prunes redundant weights cleanly without bias on strong signals.
+4. Column pruning once alpha_i > 1e6 slashes inverse cost from O(N^3) down to active O(M^3).

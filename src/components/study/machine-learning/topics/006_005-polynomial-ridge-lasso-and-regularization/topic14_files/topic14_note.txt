@@ -1,0 +1,5 @@
+TOPIC 14 REVISION NOTE - REGULARIZATION AND OVERFITTING
+1. Overfitting = huge Train-Val gap + large unstable weights chasing noise.
+2. Regularization (Ridge, Lasso, Early Stopping, Data Augmentation, Dropout) caps capacity to slash Variance.
+3. Bishop (1995): adding Gaussian jitter N(0, sigma^2) to inputs X equals L2 Ridge lambda = N * sigma^2!
+4. Caution: Adding penalty to an already UNDERFITTING (High Bias) model increases BOTH Train & Val errors.

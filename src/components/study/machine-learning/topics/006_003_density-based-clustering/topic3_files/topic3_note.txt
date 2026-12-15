@@ -1,0 +1,5 @@
+TOPIC 3 REVISION NOTE - MINPTS (min_samples)
+1. Threshold counting minimum neighbors (inclusive of self!) needed to earn Core status.
+2. NEVER set MinPts = 1 (trivial singletons) or 2 (chaining across thin bridges like Single Linkage).
+3. Heuristic: MinPts >= d + 1 (use 2 * d on noisy data, keeping <= smallest valid real cluster).
+4. Pick MinPts BEFORE locating eps* on the sorted (MinPts - 1)-NN plot.

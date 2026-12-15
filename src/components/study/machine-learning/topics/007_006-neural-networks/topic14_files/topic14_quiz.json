@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "ml_007_006_nn_q1",
+    "topic": "Artificial neuron",
+    "question": "What are the two sequential operations executed inside ONE artificial neuron?",
+    "options": [
+      "Matrix inversion then argmax",
+      "Affine weighted sum z = w^T x + b, followed by nonlinear activation a = f(z)!",
+      "Sorting inputs then dropping bias",
+      "Gradient descent inside forward pass"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every unit computes z = w^T x + b and passes it through nonlinear gate f(z).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q2",
+    "topic": "Artificial neuron",
+    "question": "How many trainable parameters belong inside ONE artificial neuron with D = 9 inputs?",
+    "options": [
+      "9 parameters",
+      "10 parameters (9 input weights + 1 scalar bias b!)",
+      "18 parameters",
+      "81 parameters"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each neuron pairs D weights with 1 scalar bias: D + 1 = 10 total parameters.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q3",
+    "topic": "Artificial neuron",
+    "question": "Geometrically, ONE standalone neuron with monotonic activation (Sigmoid/ReLU) divides input space with:",
+    "options": [
+      "Curved circles",
+      "Strictly ONE flat hyperplane (straight line in 2D) w^T x + b = const!",
+      "Concentric rings",
+      "Arbitrary step clusters"
+    ],
+    "answerIndex": 1,
+    "explanation": "Monotonic f(z) maps threshold cuts straight onto single linear planes w^T x + b = c.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q4",
+    "topic": "Artificial neuron",
+    "question": "Why can ONE standalone Sigmoid neuron solve AND and OR truth tables cleanly, yet fails XOR?",
+    "options": [
+      "Because XOR requires non-linear / two-line separation impossible for 1 linear plane!",
+      "Because XOR labels aren't integers",
+      "Because Sigmoid rejects zeros",
+      "Because AND uses negative weights"
+    ],
+    "answerIndex": 0,
+    "explanation": "Diagonal XOR pattern ((0,0),(1,1) vs (0,1),(1,0)) is not linearly separable.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q5",
+    "topic": "Artificial neuron",
+    "question": "In biological neuron analogy, dendrites and synaptic strengths map most closely to:",
+    "options": [
+      "Loss functions",
+      "Inputs x_i and learnable Weights w_i!",
+      "Epochs",
+      "Learning rate decay"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dendrites gather incoming weighted evidence before cell body summation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q6",
+    "topic": "Artificial neuron",
+    "question": "An artificial neuron using Identity activation f(z) = z corresponds strictly to:",
+    "options": [
+      "Binary Logistic Regression",
+      "Ordinary / Multivariate Linear Regression!",
+      "Random Forest",
+      "Hierarchical Clustering"
+    ],
+    "answerIndex": 1,
+    "explanation": "y_hat = w^T x + b without nonlinear curve equals linear regression.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q7",
+    "topic": "Artificial neuron",
+    "question": "Inside a single neuron, a negative weight w_j < 0 acts:",
+    "options": [
+      "Excitatory (+z when x_j increases)",
+      "Inhibitory (suppresses net pre-activation z downward when x_j > 0 increases!)",
+      "As exact zero bias",
+      "As ReLU threshold"
+    ],
+    "answerIndex": 1,
+    "explanation": "Negative weights pull weighted score downward when their input activates.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q8",
+    "topic": "Artificial neuron",
+    "question": "Why did modern artificial neurons replace rigid Binary Step gates (1 if z >= 0 else 0) with Sigmoid or ReLU?",
+    "options": [
+      "Binary steps have derivative = 0 everywhere except undefined jump at 0, breaking gradient descent!",
+      "Step functions cost too much RAM",
+      "ReLU cannot run on CPUs",
+      "Step gates output floats"
+    ],
+    "answerIndex": 0,
+    "explanation": "Gradient-based learning requires non-zero slopes almost everywhere.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q9",
+    "topic": "Artificial neuron",
+    "question": "Distinguish pre-activation z from post-activation a cleanly:",
+    "options": [
+      "z is output label; a is weight",
+      "z = w^T x + b is the raw unbounded linear logit; a = f(z) is the transformed activation emitted forward!",
+      "Both mean bias",
+      "a precedes z"
+    ],
+    "answerIndex": 1,
+    "explanation": "z computes linear evidence before activation f produces output signal a.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q10",
+    "topic": "Artificial neuron",
+    "question": "Minimally, how many hidden ReLU/Sigmoid neurons must be composed to separate 2D XOR cleanly?",
+    "options": [
+      "0 hidden units",
+      "2 hidden neurons (e.g. combining OR + NAND gates into 1 output unit!)",
+      "At least 100 neurons",
+      "XOR is impossible even with layers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Two linear half-planes bend space cleanly around the diagonal XOR classes.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q11",
+    "topic": "Weights",
+    "question": "How many individual weights (excluding biases) bridge an input layer of 20 features directly into 15 neurons?",
+    "options": [
+      "35 weights",
+      "300 weights (20 * 15!)",
+      "315 weights",
+      "15 weights"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dense connection pairs every 20 inputs with every 15 units: 20 x 15 = 300 weights.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q12",
+    "topic": "Weights",
+    "question": "What catastrophic failure happens if ALL hidden layer weights are initialized identically to W = 0.0?",
+    "options": [
+      "Instant 100% convergence",
+      "Symmetry collapse: every sibling hidden unit emits identical activations and receives identical gradients forever!",
+      "Zero bias becomes negative",
+      "ReLU outputs 1 everywhere"
+    ],
+    "answerIndex": 1,
+    "explanation": "Without random initial asymmetries, an entire H-neuron layer updates identically like 1 single unit.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q13",
+    "topic": "Weights",
+    "question": "Is initializing W = 0.0 safe for a single-neuron Binary Logistic classifier?",
+    "options": [
+      "No, collapses immediately",
+      "Yes! With strictly 1 single output neuron, there are zero sibling hidden symmetry clones to break!",
+      "Only if N > 100,000",
+      "Never in any model"
+    ],
+    "answerIndex": 1,
+    "explanation": "Symmetry collapse strikes layers with >= 2 sibling units sharing upstream/downstream structure.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q14",
+    "topic": "Weights",
+    "question": "Which initializer sets Gaussian variance cleanly to 2 / n_in specifically calibrated for ReLU networks?",
+    "options": [
+      "Zero init",
+      "He / Kaiming Initialization!",
+      "Uniform N(0, 10)",
+      "Xavier 1 / (n_in^2)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Factor 2 in He variance compensates cleanly for ReLU clamping half of zero-centered outputs to 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q15",
+    "topic": "Weights",
+    "question": "When initializing a 10-layer width-256 ReLU network using naive W ~ N(0, 1.0) instead of He scale, forward activations:",
+    "options": [
+      "Stay around std ~ 1.0",
+      "Explode exponentially into massive magnitudes / Overflow NaN!",
+      "Collapse strictly to 0.5",
+      "Turn negative uniformly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unscaled sums multiply variance by ~(n_in/2)^L -> instant blowup across depth.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q16",
+    "topic": "Weights",
+    "question": "Inspecting learned weight magnitudes |w_1| > |w_2| accurately ranks feature importance ONLY IF:",
+    "options": [
+      "Biases equal 0",
+      "Input features were standardized to matching variance scales first (`StandardScaler`)!",
+      "Using ReLU only",
+      "Epoch count exceeds 1000"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unstandardized units (`km vs mm`) distort weight magnitudes merely to rescale feature measurements.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q17",
+    "topic": "Weights",
+    "question": "Between weights W and biases b in deep neural networks, which holds > 99% of parameter memory?",
+    "options": [
+      "Biases b",
+      "Weight matrices W (scaling N_in * N_out vs linear N_out biases)!",
+      "Input layer",
+      "Equal 50/50 split"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dense matrix products scale quadratically with width while biases scale strictly linearly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q18",
+    "topic": "Weights",
+    "question": "In batch row notation `Z = X @ W + b` (`X shape (B, D)`), what shape MUST dense weight matrix W hold for H outputs?",
+    "options": [
+      "(H, D)",
+      "(D, H) (multiplying (B, D) @ (D, H) -> (B, H)!)",
+      "(B, H)",
+      "(H, B)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Column vectors of W store each output neuron's D weights cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q19",
+    "topic": "Weights",
+    "question": "What is Weight Tying (`Sharing`) in neural architectures (`CNNs / LLMs`)?",
+    "options": [
+      "Setting all weights equal to 1",
+      "Reusing identical weight parameters across spatial filters or embedding/output projections to cut params & regularize!",
+      "Removing negative weights",
+      "Freezing learning rate"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sharing weights dramatically boosts parameter efficiency and translation invariance.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q20",
+    "topic": "Weights",
+    "question": "If weight w_k drops cleanly to exact 0.0 during training (L1 pruning), input feature x_k:",
+    "options": [
+      "Explodes downstream loss",
+      "Becomes disconnected with zero forward contribution on that neuron!",
+      "Reverses prediction sign",
+      "Turns bias into zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplying 0 * x_k nulls out that synapse completely.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q21",
+    "topic": "Bias",
+    "question": "Adding learnable Bias +b inside z = w^T x + b geometrically permits the dividing hyperplane to:",
+    "options": [
+      "Turn into a sphere",
+      "Shift freely away from coordinate origin [0, 0, ..., 0] across input space!",
+      "Rotate 90 degrees with zero weights",
+      "Ignore input dimension D"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero-bias hyperplanes w^T x = 0 remain pinned strictly through the coordinate origin.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q22",
+    "topic": "Bias",
+    "question": "How many scalar biases belong inside a layer of 64 neurons taking 512 inputs?",
+    "options": [
+      "512 biases",
+      "64 biases (1 scalar offset per output neuron, completely independent of input width 512!)",
+      "32,768 biases",
+      "576 biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each of the N_out = 64 output units holds exactly one bias offset.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q23",
+    "topic": "Bias",
+    "question": "Why does PyTorch/ResNet style set `bias=False` on Linear/Conv layers followed immediately by Batch Normalization?",
+    "options": [
+      "BatchNorm crashes if bias exists",
+      "BatchNorm subtracts batch mean mu_B, completely cancelling any constant layer shift +b (and provides its own beta!)",
+      "Biases cause exploding gradients in Conv layers",
+      "GPUs require odd parameter counts"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mean subtraction makes layer bias redundant before BN.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q24",
+    "topic": "Bias",
+    "question": "On severely imbalanced `1%` fraud detection (`p = 0.01`), setting output Sigmoid bias initially to `ln(0.01 / 0.99)`:",
+    "options": [
+      "Crashes log loss",
+      "Calibrates Step-0 baseline predictions straight near true 1% fraud prior, avoiding huge initial cross-entropy spikes!",
+      "Sets all weights to 0.99",
+      "Disables hidden layers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Eliminates wasted early epochs purely dragging output bias from 50% down to 1%.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q25",
+    "topic": "Bias",
+    "question": "Why should L2 Weight Decay skip Bias parameters cleanly?",
+    "options": [
+      "Because biases cannot multiply",
+      "Shrinking intercepts artificially forces baseline offsets toward 0, inducing systematic underprediction bias on shifted targets!",
+      "Because bias gradients are always 0",
+      "To make weights sparse"
+    ],
+    "answerIndex": 1,
+    "explanation": "Feature shrinkage prevents variance; intercept bias shifts baseline mean cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q26",
+    "topic": "Bias",
+    "question": "How does appending constant column `1.0` to inputs (`[x, 1]`) implement Bias without writing `+ b` separately?",
+    "options": [
+      "Weight w_0 * 1.0 equals exact +b directly inside single dot product w_aug^T x_aug!",
+      "It removes weights cleanly",
+      "It normalizes variance to 1",
+      "It changes Sigmoid into ReLU"
+    ],
+    "answerIndex": 0,
+    "explanation": "Homogeneous bias trick folds bias neatly as one extra weight coordinate.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q27",
+    "topic": "Bias",
+    "question": "What equals the exact partial derivative of loss wrt neuron bias b (`dL / db`) across a batch?",
+    "options": [
+      "Mean/Sum of upstream logit errors delta_i directly (`no x multiplication!`)",
+      "x * delta_i",
+      "w * delta_i",
+      "Always 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because d(w^T x + b)/db = 1 everywhere, dL/db copies upstream residual sum cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q28",
+    "topic": "Bias",
+    "question": "If you fit `y = 2x + 10` using a single linear unit with `bias=False` (`b = 0 forced`), what happens at `x = 0`?",
+    "options": [
+      "Predicts 10.0 smoothly",
+      "Always predicts 0.0 forever, locking huge unfixable error regardless of weight tuning!",
+      "Predicts 2.0",
+      "Explodes to Infinity"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero-bias linear models are constrained strictly through (0, 0).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q29",
+    "topic": "Bias",
+    "question": "Should hidden biases be initialized to random large Gaussian numbers to break symmetry?",
+    "options": [
+      "Yes, crucial!",
+      "No; initializing biases b = 0.0 is standard cleanly because random Weights already break sibling symmetry!",
+      "Only negative -100",
+      "Must equal 1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero initialization on biases works safely alongside randomly initialized weight matrices.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q30",
+    "topic": "Bias",
+    "question": "What happens if hidden ReLU bias accidentally initializes extremely negative (`b = -50.0`) on standardized inputs?",
+    "options": [
+      "Faster sparse convergence",
+      "All pre-activations start z << 0, clamping ReLU output & gradient strictly to 0.0 everywhere ('Dead ReLU paralysis')!",
+      "Outputs explode to +50",
+      "Tanh becomes linear"
+    ],
+    "answerIndex": 1,
+    "explanation": "Large negative bias silences active ReLUs permanently before updates begin.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q31",
+    "topic": "Input layer",
+    "question": "How many trainable weights and biases sit inside the Input Layer of a 784-128-10 network?",
+    "options": [
+      "784 weights",
+      "0 weights and 0 biases (Input nodes simply pass raw input features into Layer 1!)",
+      "100,480 parameters",
+      "794 parameters"
+    ],
+    "answerIndex": 1,
+    "explanation": "Input layer acts purely as an entry tensor port holding zero parameters.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q32",
+    "topic": "Input layer",
+    "question": "Why is Input(10) -> Hidden(32) -> Output(2) formally called a 2-Layer Neural Network?",
+    "options": [
+      "Because Hidden + Output count as 2 parameterized layers while Input is excluded!",
+      "Because Output has 2 units",
+      "Because Input has 10 features",
+      "Because Hidden is invisible"
+    ],
+    "answerIndex": 0,
+    "explanation": "Standard neural depth counts solely weighted transformation layers.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q33",
+    "topic": "Input layer",
+    "question": "Why is feeding unordered categorical labels (`Paris=1, London=2, Tokyo=3`) as scalar numbers into 1 input node broken?",
+    "options": [
+      "Linear weights treat numbers ordinally (`implying Tokyo = 3 x Paris!` — use One-Hot or Embedding vectors!)",
+      "GPUs don't accept strings",
+      "Floats overflow past 3",
+      "Bias ignores values > 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dense weighted products assume continuous metric magnitude.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q34",
+    "topic": "Input layer",
+    "question": "Why must numeric Input Standardization (`Z-score`) compute mean and std STRICTLY on Training split only?",
+    "options": [
+      "Test splits lack means",
+      "Using Test statistics leaks validation distribution info during preprocessing (`must freeze mu_tr, sd_tr for deployment!`)!",
+      "Test rows always sit at 0",
+      "Scaling makes ReLU zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Prevent evaluation leakage and mismatch on single production test queries.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q35",
+    "topic": "Input layer",
+    "question": "If ONE missing cell `NaN` passes uncleaned into an Input Layer vector, what happens forward?",
+    "options": [
+      "Ignored cleanly by ReLU",
+      "Infects every weighted sum, hidden activation, and weight gradient with NaN immediately!",
+      "Automatically replaced by bias",
+      "Converts to 0.5 in Sigmoid"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always impute/flag missing features and assert finite tensors before Entry.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q36",
+    "topic": "Input layer",
+    "question": "Grayscale 28 x 28 MNIST images (`uint8 0..255`) entering a Dense MLP cleanly convert into input width:",
+    "options": [
+      "D = 28, scaled [0..255]",
+      "D = 784 flattened float nodes scaled cleanly (/ 255.0 or Z-scored)!",
+      "D = 3",
+      "D = 2,352"
+    ],
+    "answerIndex": 1,
+    "explanation": "28 * 28 pixels flatten to width D = 784 continuous normalized floats.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q37",
+    "topic": "Input layer",
+    "question": "Why do CNNs preserve 2D `(C, H, W)` spatial grid inputs rather than flattening pixels at Entry?",
+    "options": [
+      "To preserve adjacent pixel neighborhood spatial structure exploited cleanly by 3x3 convolutions!",
+      "To double parameter count",
+      "Because 1D vectors cannot normalize",
+      "Because CNNs omit weights"
+    ],
+    "answerIndex": 0,
+    "explanation": "Flattening early throws away 2D local pixel geometry.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q38",
+    "topic": "Input layer",
+    "question": "Suppose a tabular table holds 3 numeric features, 1 missingness indicator flag, and 1 unordered color (`Red/Blue/Green/Yellow`). After clean encoding, Input Layer width D equals:",
+    "options": [
+      "5 nodes",
+      "8 nodes (3 numeric + 1 missing flag + 4 One-Hot color nodes!)",
+      "4 nodes",
+      "12 nodes"
+    ],
+    "answerIndex": 1,
+    "explanation": "3 + 1 + 4 One-Hot columns = 8 total input nodes.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q39",
+    "topic": "Input layer",
+    "question": "When feeding continuous inputs ranging across `[1..10^8]` (`Skewed Income`), applying what transform BEFORE Z-score tames outliers smoothly?",
+    "options": [
+      "Exponential exp(x)",
+      "Log transform `log1p(x)`!",
+      "Multiply by 100",
+      "Argmax"
+    ],
+    "answerIndex": 1,
+    "explanation": "Log compression shrinks massive multi-decade right tails smoothly before scaling.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q40",
+    "topic": "Input layer",
+    "question": "What happens at inference if incoming query vectors hold 14 features while trained Layer-1 `W^(1)` expects D = 12?",
+    "options": [
+      "Extra features trim safely",
+      "Matrix multiplication crashes immediately with shape ValueError!",
+      "Bias absorbs extra 2 features",
+      "Sigmoid ignores overflow columns"
+    ],
+    "answerIndex": 1,
+    "explanation": "Input schema width D is locked structurally by W^(1) shape.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q41",
+    "topic": "Hidden layer",
+    "question": "What happens mathematically if you stack 5 Dense Hidden Layers (`64-64-64-64-64`) WITHOUT any activation function?",
+    "options": [
+      "Curves space 5x deeper",
+      "Collapses cleanly to exact equivalence with ONE single linear matrix multiplication `W_eff x + b_eff` (Zero nonlinear power!)",
+      "Trains 5x faster on XOR",
+      "Vanishes to exact zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Matrix multiplication is associative; compositions of linear maps remain strictly linear.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q42",
+    "topic": "Hidden layer",
+    "question": "Why are intermediate network layers called 'Hidden' layers?",
+    "options": [
+      "Their weights stay invisible in code",
+      "Because training datasets supply explicit ground truth only at Input & Output—hidden abstractions emerge automatically via Backprop!",
+      "Because they output zero everywhere",
+      "Because they run offline only"
+    ],
+    "answerIndex": 1,
+    "explanation": "No direct target labels are handed to hidden neurons.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q43",
+    "topic": "Hidden layer",
+    "question": "According to the Universal Approximation Theorem, even ONE hidden layer can fit continuous curves if:",
+    "options": [
+      "Biases are omitted",
+      "It includes nonlinear activation and sufficient hidden width (`though deep layers prove exponentially more parameter-efficient!`)!",
+      "Learning rate > 2/L",
+      "Inputs stay unscaled"
+    ],
+    "answerIndex": 1,
+    "explanation": "Theory highlights nonlinearity's power while practical deep nets harness compositional depth.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q44",
+    "topic": "Hidden layer",
+    "question": "Which hidden layer activation is the primary fast default for standard MLPs and CNNs today?",
+    "options": [
+      "Binary Step",
+      "ReLU (`max(0, z)`) (or smooth GELU / SiLU in Transformers!)",
+      "Sigmoid",
+      "Softmax"
+    ],
+    "answerIndex": 1,
+    "explanation": "ReLU prevents active vanishing gradients and computes ultra-fast.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q45",
+    "topic": "Hidden layer",
+    "question": "Why did hidden layers turn tangled Concentric Circles into `> 96%` accuracy when 0-hidden linear classifiers got `~50%`?",
+    "options": [
+      "Hidden units multiplied labels",
+      "Hidden units folded space along ReLU hyperplanes so inner and outer rings became linearly separable in latent H-space!",
+      "Hidden layers used Sigmoid loss",
+      "Hidden layers doubled epochs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Latent projection bends non-linear topologies cleanly for final linear readout.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q46",
+    "topic": "Hidden layer",
+    "question": "Why aren't raw Sigmoid activations favored inside deep (>5) Hidden Layers today?",
+    "options": [
+      "Sigmoid outputs exact zeros",
+      "Sigmoid max slope <= 0.25 shrinks backpropagated derivatives exponentially toward 0 across deep chains!",
+      "Sigmoid has unbounded positive values",
+      "Sigmoid breaks binary classification"
+    ],
+    "answerIndex": 1,
+    "explanation": "0.25^10 < 1e-6 starves early layers of learning gradients.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q47",
+    "topic": "Hidden layer",
+    "question": "When fitting a clean 400-row tabular task with massive 5-layer width-1024 hidden networks unregularized:",
+    "options": [
+      "Always achieves highest test AUC",
+      "Extreme excess capacity (`P >> N`) typically memorizes training noise cleanly (`high variance overfitting`)!",
+      "Underfits linearly",
+      "Cannot move off initial loss"
+    ],
+    "answerIndex": 1,
+    "explanation": "Match hidden capacity carefully to dataset complexity + regularization.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q48",
+    "topic": "Hidden layer",
+    "question": "Inside an Autoencoder architecture (`784 -> 128 -> 16 -> 128 -> 784`), the tiny 16-unit center hidden layer forces:",
+    "options": [
+      "Classification logits",
+      "A compressed low-dimensional latent bottleneck capturing essential structure to reconstruct inputs!",
+      "Random Dropout noise",
+      "Higher VRAM consumption"
+    ],
+    "answerIndex": 1,
+    "explanation": "Intentional width constriction yields learned nonlinear dimensionality reduction.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q49",
+    "topic": "Hidden layer",
+    "question": "Which problem class generally beats deep MLPs out-of-the-box on clean small-to-medium `< 10k` tabular data?",
+    "options": [
+      "4K video pixels",
+      "Gradient Boosted Decision Trees (`XGBoost / LightGBM` axis splits)!",
+      "Raw English documents",
+      "Audio waveforms"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tabular splits thrive on trees unless tabular nets are carefully regularized/pre-trained.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q50",
+    "topic": "Hidden layer",
+    "question": "Should Hidden Layer units use Argmax inside forward steps during Backpropagation training?",
+    "options": [
+      "Yes, sharpens accuracy",
+      "No! Discrete Argmax has zero derivative everywhere (`halting gradient learning cleanly`).",
+      "Yes on Layer 1 only",
+      "Only with MSE loss"
+    ],
+    "answerIndex": 1,
+    "explanation": "Discrete operations block differentiable gradient flow.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q51",
+    "topic": "Output layer",
+    "question": "For predicting continuous unbounded house prices, configure the Output Layer with:",
+    "options": [
+      "1 unit + Linear Identity activation (`g(z) = z`) + MSE / Huber loss!",
+      "1 unit + Sigmoid",
+      "10 units + Softmax",
+      "ReLU clamped at 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Identity activation spans (-Inf, +Inf) smoothly for arbitrary real targets.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q52",
+    "topic": "Output layer",
+    "question": "For 10-way mutually exclusive handwritten digit recognition (`0..9`), Output Layer requires:",
+    "options": [
+      "1 Linear unit",
+      "10 output units paired with Softmax (`sum p_k = 1.0`) + Categorical Cross-Entropy!",
+      "1 Sigmoid unit",
+      "10 ReLU units + MSE"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mutually exclusive multi-class heads normalize cleanly across K logits via Softmax.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q53",
+    "topic": "Output layer",
+    "question": "When predicting non-exclusive tags on photos (`can contain BOTH [Beach] AND [Sunset] simultaneously!`), use:",
+    "options": [
+      "Softmax across K outputs",
+      "K independent Sigmoid outputs paired with Binary Cross-Entropy (`NEVER Softmax which forces sum = 1!`)",
+      "Identity regression",
+      "1 Binary node"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multi-label non-exclusive probabilities can independently sit high simultaneously.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q54",
+    "topic": "Output layer",
+    "question": "Why does placing Softmax INSIDE `model.forward()` and ALSO calling PyTorch `nn.CrossEntropyLoss` fail cleanly?",
+    "options": [
+      "`CrossEntropyLoss` internally calls `LogSoftmax` expecting raw logits `z`, so pre-applying Softmax compresses scores twice and hurts gradients!",
+      "Softmax deletes weights",
+      "CrossEntropyLoss only fits MSE",
+      "It doubles parameter counts"
+    ],
+    "answerIndex": 0,
+    "explanation": "Keep final Output linear raw logits during training when using fused CrossEntropy / BCEWithLogits.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q55",
+    "topic": "Output layer",
+    "question": "What unified residual gradient `dL / dz` holds identically across Identity+MSE, Sigmoid+BCE, and Softmax+CE?",
+    "options": [
+      "y_hat * y",
+      "(prediction y_hat - truth y) cleanly across all three canonical output pairs!",
+      "log(y_hat)",
+      "w * b"
+    ],
+    "answerIndex": 1,
+    "explanation": "Canonical exponential-family pairs cancel activation derivative shrinkage cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q56",
+    "topic": "Output layer",
+    "question": "Evaluating naive `exp(z) / sum(exp(z))` at logits `[1000, 1001, 999]` crashes to `NaN` unless stabilized via:",
+    "options": [
+      "Dividing z by 1000",
+      "Subtracting max(z) first: `exp(z - max(z))` (`shifted logsumexp safety!`)!",
+      "Setting weights to zero",
+      "Dropping class 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Subtracting max(z) bounds all exponents <= 0 without altering exact ratios.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q57",
+    "topic": "Output layer",
+    "question": "If you mistakenly use Sigmoid Output on regression data with targets `y = 2.5`, what happens?",
+    "options": [
+      "Learns 2.5 cleanly after 50 epochs",
+      "Predicts strictly < 1.0 forever (`impossible accuracy ceiling error >= 1.5!`).",
+      "ReLU turns outputs negative",
+      "Gradient updates automatically rescale to 2.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sigmoid strictly saturates inside (0, 1).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q58",
+    "topic": "Output layer",
+    "question": "How does Softmax Temperature `T` (`exp(z / T) / sum`) adjust output probability distributions?",
+    "options": [
+      "T < 1 sharpens distribution confidently toward 1-hot peaks; T > 1 softens overconfident probabilities cleanly toward uniform!",
+      "T swaps winning argmax class",
+      "T increases weight counts",
+      "T adds bias offset"
+    ],
+    "answerIndex": 0,
+    "explanation": "Post-training temperature calibration softens overconfident deep classifiers cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q59",
+    "topic": "Output layer",
+    "question": "For Binary classification (`Yes / No`), compare 1 Sigmoid Output unit vs 2 Softmax Output units:",
+    "options": [
+      "Softmax is 10x more accurate",
+      "Mathematically equivalent separating power cleanly, while 1 Sigmoid saves half the output layer parameters!",
+      "1 Sigmoid handles 10 classes",
+      "2 Softmax units fail binary tasks"
+    ],
+    "answerIndex": 1,
+    "explanation": "1 binary probability p automatically specifies (1 - p) without redundant 2nd logit.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q60",
+    "topic": "Output layer",
+    "question": "Which Output Activation guarantees strictly positive predicted uncertainty scales (`sigma > 0`) smoothly everywhere?",
+    "options": [
+      "Identity linear",
+      "Softplus `ln(1 + exp(z))` or `exp(z)` (`ReLU risks hitting exact dead 0 variance!`)!",
+      "Tanh (-1, +1)",
+      "Argmax"
+    ],
+    "answerIndex": 1,
+    "explanation": "Smooth positive transforms prevent division-by-zero sigma crashes.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q61",
+    "topic": "Neural network architecture",
+    "question": "Compute exact Network Depth and Total Trainable Parameters (weights + biases) for `10 -> 20 -> 10 -> 2`:",
+    "options": [
+      "Depth 4, 420 params",
+      "Depth 3 compute layers, 452 total params (`(10*20+20) + (20*10+10) + (10*2+2) = 220 + 210 + 22`)!",
+      "Depth 3, 420 params",
+      "Depth 2, 452 params"
+    ],
+    "answerIndex": 1,
+    "explanation": "Count Hidden + Output layers (3) and include every weight matrix + bias vector (452).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q62",
+    "topic": "Neural network architecture",
+    "question": "In a Feedforward Neural Network (`DAG`), data flows:",
+    "options": [
+      "Backward and cyclic inside every step",
+      "Strictly forward in one acyclic direction from Input -> Hidden -> Output without feedback loops!",
+      "From Output to Hidden only",
+      "Through recurrent time delays only"
+    ],
+    "answerIndex": 1,
+    "explanation": "Feedforward architectures avoid cyclic recurrent self-loops.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q63",
+    "topic": "Neural network architecture",
+    "question": "What mechanism allows 50–150+ layer Residual Networks (`ResNets`) to train smoothly without gradient collapse?",
+    "options": [
+      "Dropping all biases",
+      "Skip / Residual connections `y = x + F(x)` adding an unobstructed identity gradient highway across blocks!",
+      "Setting LR = 10.0",
+      "Removing nonlinearities everywhere"
+    ],
+    "answerIndex": 1,
+    "explanation": "d(x + F(x))/dx preserves additive identity paths across deep blocks.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q64",
+    "topic": "Neural network architecture",
+    "question": "In architecture `784 -> 256 -> 128 -> 10` (`total = 235,146 params`), which layer holds the lion's share (`~85%`) of weights?",
+    "options": [
+      "Final Layer `128 -> 10`",
+      "First Layer `784 -> 256` (`200,960 parameters`) bridging high-D input pixels!",
+      "Biases everywhere",
+      "Input Layer `784`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Large input dimensionalities D dominate first-layer dense parameter budgets.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q65",
+    "topic": "Neural network architecture",
+    "question": "Why do Convolutional (`CNN`) architectures smash flat Dense MLPs on 2D high-resolution images?",
+    "options": [
+      "CNNs enforce local spatial filters with shared weights across patches, slashing parameter count >1,000x and adding shift equivariance!",
+      "CNNs avoid nonlinear activations",
+      "Dense MLPs cannot classify >2 classes",
+      "CNNs hold zero biases"
+    ],
+    "answerIndex": 0,
+    "explanation": "Matching architecture inductive bias to domain structure cuts sample & compute needs dramatically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q66",
+    "topic": "Neural network architecture",
+    "question": "Both Training Loss AND Validation Loss stay terribly high (`plateau`) cleanly after careful LR tuning. Diagnosis:",
+    "options": [
+      "Massive overfitting variance",
+      "Underfitting (`Insufficient Architecture Capacity` — add hidden width/depth or better features!)",
+      "Too much Dropout removal",
+      "Need early stopping on Epoch 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "High error on training data itself flags under-capacity bias.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q67",
+    "topic": "Neural network architecture",
+    "question": "Training Loss approaches 0.01 cleanly while Validation Loss jumps high. Architectural/training cure:",
+    "options": [
+      "Double hidden width 4x immediately",
+      "Add regularization (**Dropout, Weight Decay, Early Stopping**) or trim excessive hidden parameters + add training data!",
+      "Remove validation split",
+      "Set weights to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Large train-val gap indicates overfitting variance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q68",
+    "topic": "Neural network architecture",
+    "question": "When must you avoid `Sequential([...])` and write custom DAG `forward()` branching instead?",
+    "options": [
+      "For plain 3-layer dense tables",
+      "When implementing Skip connections (`x + F(x)`), multi-head outputs, or multi-modal dual inputs!",
+      "Whenever batch size exceeds 32",
+      "For 1-class regression"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-linear branching topologies require explicit forward graph wiring.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q69",
+    "topic": "Neural network architecture",
+    "question": "Calculate exact parameters for `[50 -> 100 -> 1]` **assuming `bias=False` cleanly everywhere**:",
+    "options": [
+      "5,201",
+      "5,100 (`50*100 + 100*1 = 5,100` weights only!)",
+      "5,000",
+      "151"
+    ],
+    "answerIndex": 1,
+    "explanation": "Without biases, sum simply n_{l-1} * n_l across layers.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q70",
+    "topic": "Neural network architecture",
+    "question": "Why does shrinking an intermediate MLP bottleneck sharply down (`256 -> 2 -> 256 -> 20`) cripple a 20-class classifier?",
+    "options": [
+      "Increases parameters too much",
+      "Information Bottleneck squeezes 20 distinct class representations permanently through a cramped 2D plane!",
+      "Breaks ReLU derivatives",
+      "Forces Softmax sum > 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unintentional narrow middle layers destroy multi-class discriminative capacity.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q71",
+    "topic": "Forward propagation",
+    "question": "Forward Propagation computes layer transformations in exact order:",
+    "options": [
+      "Random layer shuffle",
+      "Input -> Layer 1 -> Layer 2 -> ... -> Output (`A^(l) = f^(l)(A^(l-1) W^(l) + b^(l))`!)",
+      "Output backward toward Input",
+      "Biases first then weights independently"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each layer feeds its activated output strictly forward into the next layer.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q72",
+    "topic": "Forward propagation",
+    "question": "Why does a Training Forward Pass consume dramatically more GPU RAM than an Inference Forward Pass at identical batch size?",
+    "options": [
+      "Inference deletes half the network weights",
+      "Training caches intermediate forward tensors (Z^(l), A^(l)) at every layer to run Backpropagation later!",
+      "Inference runs at double LR",
+      "Training stores 10 copies of dataset"
+    ],
+    "answerIndex": 1,
+    "explanation": "Forward activation caching O(B*L*W) dominates training memory; `no_grad()` disables it.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q73",
+    "topic": "Forward propagation",
+    "question": "Forgetting `model.eval()` during test Inference when a network contains Dropout & BatchNorm causes:",
+    "options": [
+      "Zero side effects",
+      "Random noisy predictions (`Dropout still silencing neurons!`) AND BatchNorm batch-coupling errors (`crashing if B=1!`)",
+      "Doubles parameter precision",
+      "Freezes weights forever"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always toggle `.eval()` cleanly before validation or test prediction.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q74",
+    "topic": "Forward propagation",
+    "question": "With Inverted Dropout `p = 0.25` during Training Forward Pass, surviving active outputs scale by:",
+    "options": [
+      "0.25",
+      "1 / (1 - 0.25) = 1.333... so expected magnitudes match Inference (`scale 1.0`) seamlessly!",
+      "0.75 at training, 1.33 at test",
+      "Unscaled 1.0 always"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dividing surviving training units by keep probability (1 - p) removes inference scaling.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q75",
+    "topic": "Forward propagation",
+    "question": "Right at Step 0 BEFORE training starts on balanced 5-Class Softmax (`near-zero final init`), expected initial Forward Cross-Entropy sits near:",
+    "options": [
+      "0.00",
+      "ln(5) = 1.6094 (`sanity check proving clean output & loss wiring!`)!",
+      "5.00",
+      "100.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Uniform p = 1/K yields -ln(1/K) = ln(K); wild divergence flags bugs instantly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q76",
+    "topic": "Forward propagation",
+    "question": "Do weights `W` and biases `b` get modified DURING Forward Propagation?",
+    "options": [
+      "Yes at every hidden layer",
+      "No! Forward pass only computes predictions and caches states; updates happen AFTER Loss + Backprop!",
+      "Only biases modify forward",
+      "Only during inference"
+    ],
+    "answerIndex": 1,
+    "explanation": "Forward evaluation holds model weights completely constant.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q77",
+    "topic": "Forward propagation",
+    "question": "How does Activation / Gradient Checkpointing reduce giant-model training memory cleanly?",
+    "options": [
+      "Drops 50% of weights",
+      "Discards most intermediate forward caches during Forward Pass, cheaply recomputing needed segment activations during Backprop!",
+      "Converts float32 to bool",
+      "Skips Input layer"
+    ],
+    "answerIndex": 1,
+    "explanation": "Trades ~30% extra forward compute to fit massive networks cleanly inside tight VRAM.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q78",
+    "topic": "Forward propagation",
+    "question": "In standard dense layer (`no BatchNorm`), does putting 64 unrelated test samples together in 1 forward batch alter Sample 0's prediction vs running Sample 0 alone?",
+    "options": [
+      "Yes, averages all 64 together",
+      "No! Batch rows flow completely independently in dense layers (`BatchNorm in train mode only couples batch stats`!).",
+      "Doubles Sample 0 probability",
+      "Reverses Sample 0 sign"
+    ],
+    "answerIndex": 1,
+    "explanation": "Matrix multiplication X @ W acts row-by-row cleanly without cross-row leakage.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q79",
+    "topic": "Forward propagation",
+    "question": "Batch `(64, 10)` passes cleanly through Layer 1 `(10, 32)` -> Layer 2 `(32, 3)`. Final output shape equals:",
+    "options": [
+      "(10, 3)",
+      "(64, 3) cleanly!",
+      "(32, 64)",
+      "(64, 1)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Batch leading dimension B=64 preserves through final K=3 output width.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q80",
+    "topic": "Forward propagation",
+    "question": "Why does caching `Z^(l)` alongside `A^(l)` during Forward Pass speed up ReLU Backpropagation?",
+    "options": [
+      "Checking `Z^(l) > 0` provides exact ReLU slope cleanly without recomputing `A_prev @ W`!",
+      "ReLU uses Z as bias",
+      "To compute Softmax sum later",
+      "To normalize batch size"
+    ],
+    "answerIndex": 0,
+    "explanation": "Local activation derivatives reuse forward-cached pre-activations immediately.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q81",
+    "topic": "Weighted sum",
+    "question": "If D = 400 zero-mean unit-variance inputs multiply i.i.d. weights from N(0, sigma_w^2), what sigma_w keeps Var(z) = 1.0 cleanly?",
+    "options": [
+      "sigma_w = 1.0",
+      "sigma_w = 1 / sqrt(400) = 0.05 (`Var(z) = 400 * (0.05)^2 = 1.0`!)!",
+      "sigma_w = 400.0",
+      "sigma_w = 1 / 400 = 0.0025"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sum variance scales as D * sigma_w^2, requiring std = 1/sqrt(D).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q82",
+    "topic": "Weighted sum",
+    "question": "Compute weighted sum cleanly: `x = [4.0, -1.0, 2.0]`, `w = [0.5, 3.0, -1.5]`, `b = +2.0`:",
+    "options": [
+      "+4.0",
+      "-2.0 (`2.0 - 3.0 - 3.0 + 2.0 = -2.0`)!",
+      "+2.0",
+      "-4.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "0.5(4) + 3(-1) + (-1.5)(2) + 2 = 2 - 3 - 3 + 2 = -2.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q83",
+    "topic": "Weighted sum",
+    "question": "Geometrically, dot product `w^T x = ||w|| ||x|| cos(theta)` peaks maximally when input vector `x` aligns:",
+    "options": [
+      "Perpendicular (90 deg) to template w",
+      "Strictly parallel (0 deg, same direction) with learned template w!",
+      "Opposite (-180 deg) to w",
+      "At origin [0, 0]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Cosine similarity peaks at +1.0 when input matches neuron's weight vector direction.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q84",
+    "topic": "Weighted sum",
+    "question": "Given column-convention textbook matrix `W_col (H, D)` computing `W_col @ x + b`, its equivalent batch-row matrix `W_row` in `X @ W_row + b` equals:",
+    "options": [
+      "Exact inverse W_col^-1",
+      "Matrix transpose W_col^T (`shape (D, H)`)!",
+      "Diagonal vector",
+      "Negative -W_col"
+    ],
+    "answerIndex": 1,
+    "explanation": "(W_col @ x)^T = x^T @ W_col^T matches row-major batch convention identically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q85",
+    "topic": "Weighted sum",
+    "question": "What geometric hyperplane separates positive weighted sums (`z > 0`) from negative (`z < 0`)?",
+    "options": [
+      "w^T x + b = 1",
+      "The flat dividing hyperplane `w^T x + b = 0` strictly perpendicular to w!",
+      "||w|| = 0",
+      "x = 0 always"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero-crossing contour defines the neuron's linear boundary.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q86",
+    "topic": "Weighted sum",
+    "question": "Partial derivative of weighted sum `z = sum(w_i x_i) + b` wrt weight `w_j` equals:",
+    "options": [
+      "w_j",
+      "Exact corresponding input feature x_j (`which is why oversized |x_j| inflates w_j gradients!`)",
+      "Always 1",
+      "b / x_j"
+    ],
+    "answerIndex": 1,
+    "explanation": "Linear differentiation dz/dw_j = x_j cleanly explains input scaling sensitivity.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q87",
+    "topic": "Weighted sum",
+    "question": "What happens when `z = +600` enters naive Softmax `exp(z)` without subtracting max?",
+    "options": [
+      "Exact 1.0 cleanly",
+      "Float overflow `exp(600) -> Inf` (`Inf / Inf -> NaN crash!`) unless shifted via `z - max(z)`!",
+      "Negative zero output",
+      "Automatic clipping to 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Large weighted sums explode naive exponentials cleanly prevented by logsumexp shifting.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q88",
+    "topic": "Weighted sum",
+    "question": "Can one single weighted sum `w^T x + b` compute multiplicative interaction `x_1 * x_2` directly?",
+    "options": [
+      "Yes, always",
+      "No—a weighted sum is purely additive linear; multiplicative interactions require nonlinear hidden compositions or explicit x_1*x_2 features!",
+      "Only with large bias",
+      "Only when w = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dot products combine coordinates additively without cross-products.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q89",
+    "topic": "Weighted sum",
+    "question": "Dense matrix multiplication `Z = X @ W + b` (`X shape (B, 10)`, `W shape (10, 64)`) computes how many total scalar weighted sums per forward call?",
+    "options": [
+      "10 sums",
+      "B * 64 individual neuron weighted sums concurrently!",
+      "640 sums fixed regardless of B",
+      "1 sum"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each of B samples computes 64 neuron weighted sums in parallel -> (B, 64).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q90",
+    "topic": "Weighted sum",
+    "question": "Signed perpendicular Euclidean distance from point `x` to hyperplane `w^T x + b = 0` equals:",
+    "options": [
+      "w^T x + b",
+      "(w^T x + b) / ||w||_2!",
+      "b / ||x||",
+      "||w|| * ||x||"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dividing pre-activation z by weight norm ||w|| normalizes distance into true Euclidean length.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q91",
+    "topic": "Activation",
+    "question": "What is Sigmoid's exact maximum possible derivative slope `sigma'(z)` across all `z`?",
+    "options": [
+      "1.0 at z = 0",
+      "0.25 at z = 0 (`meaning 10 chained Sigmoid hidden layers shrink gradients by <= 0.25^10 < 1e-6!`)",
+      "2.0 at z = 1",
+      "0.50 at z = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "sigma(0)*(1 - sigma(0)) = 0.5 * 0.5 = 0.25 upper bounds Sigmoid slope everywhere.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q92",
+    "topic": "Activation",
+    "question": "Evaluate `ReLU(-3.5)` AND `ReLU'(+3.5)` cleanly:",
+    "options": [
+      "0.0 and 0.0",
+      "ReLU(-3.5) = 0.0, and ReLU'(+3.5) = 1.0!",
+      "-3.5 and 1.0",
+      "1.0 and 0.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "ReLU zeroes negatives cleanly and passes positive slopes identically at 1.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q93",
+    "topic": "Activation",
+    "question": "How does `Leaky ReLU` (`max(0.01*z, z)`) cure the Dead ReLU failure state?",
+    "options": [
+      "Zeroes all positive outputs",
+      "Maintains tiny nonzero slope 0.01 for z < 0 so dead units keep receiving gradients and can recover!",
+      "Caps max output at 1.0",
+      "Removes all biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "Eliminates permanently frozen zero derivatives on negative inputs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q94",
+    "topic": "Activation",
+    "question": "Why do Transformer models (`BERT / GPT / LLaMA`) widely pick GELU or SiLU/Swish instead of classic ReLU?",
+    "options": [
+      "GELU/SiLU avoid hard z=0 kinks with smooth C^inf non-zero curvature around negative zero, easing deep Transformer optimization!",
+      "ReLU fails float32 completely",
+      "GELU adds Softmax probabilities",
+      "SiLU halves matrix sizes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Smooth subtle negative dip improves empirical gradient propagation across attention blocks.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q95",
+    "topic": "Activation",
+    "question": "Compare Tanh (`(-1, +1)`) against Sigmoid (`(0, +1)`) for bounded hidden activations:",
+    "options": [
+      "Sigmoid converges faster because strictly > 0",
+      "Tanh outputs zero-centered values (`max slope = 1.0 at z=0`), preventing strictly positive-signed weight gradient zig-zags!",
+      "Tanh clips positives at 0",
+      "Sigmoid runs without exp()"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero-centered activations yield better gradient conditioning than strictly positive sigmoids.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q96",
+    "topic": "Activation",
+    "question": "At `z = -12.0`, what happens cleanly inside a Sigmoid or Tanh hidden neuron?",
+    "options": [
+      "Slope equals 1.0",
+      "Activation saturates flat near tail asymptote (`0` / `-1`) with near-zero slope -> Vanishing Gradient!",
+      "Explodes to Infinity",
+      "Turns into ReLU"
+    ],
+    "answerIndex": 1,
+    "explanation": "Extreme logits push bounded activations onto completely flat regions.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q97",
+    "topic": "Activation",
+    "question": "If a layer applies `ReLU` twice consecutively `ReLU(ReLU(z))`, what changes vs single `ReLU(z)`?",
+    "options": [
+      "Squares positive numbers",
+      "Identical (`idempotent`), since ReLU outputs are already non-negative `>= 0`!",
+      "Halves activations",
+      "Zeroes positives"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-negative values pass untouched through the second max(0, .).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q98",
+    "topic": "Activation",
+    "question": "Even though hidden layers abandoned Sigmoid for ReLU, why do LSTMs / GRUs STILL rely heavily on Sigmoid?",
+    "options": [
+      "To make outputs negative",
+      "Recurrent memory gates (`forget, input, output`) explicitly require bounded `[0, 1]` probability valve masks!",
+      "Because RNNs forbid matrices",
+      "To compute Softmax"
+    ],
+    "answerIndex": 1,
+    "explanation": "0-to-1 gating smoothly scales how much hidden state memory passes or resets.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q99",
+    "topic": "Activation",
+    "question": "Why does ReLU (`max(0, z)`) naturally create sparse hidden codes?",
+    "options": [
+      "Clamping every negative z <= 0 identically to 0.0 zeroes roughly half of hidden activations per sample!",
+      "It drops 50% of weights permanently",
+      "It divides by batch size",
+      "It sorts coordinates"
+    ],
+    "answerIndex": 0,
+    "explanation": "Active sparsity activates only specialized feature detectors relevant to the sample.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q100",
+    "topic": "Activation",
+    "question": "For numeric safety without clipping approximation (`z = -1000`), overflow-proof Sigmoid branches on `z >= 0` vs `z < 0` using:",
+    "options": [
+      "1/(1+e^-z) everywhere",
+      "`1 / (1 + e^-z)` when `z >= 0`, and `e^z / (1 + e^z)` when `z < 0` (keeping every exp exponent <= 0!)",
+      "max(0, z) / z",
+      "1 - z"
+    ],
+    "answerIndex": 1,
+    "explanation": "Algebraically identical formula guarantees exp argument never goes positive to overflow Inf.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q101",
+    "topic": "Prediction",
+    "question": "Why can fast hard-label Multi-Class prediction safely evaluate `argmax(z)` directly without computing Softmax `exp()`?",
+    "options": [
+      "Softmax randomly changes winning class",
+      "Exponential mapping preserves strict ranking order (`argmax(softmax(z)) == argmax(z)` identically)!",
+      "Softmax outputs integers only",
+      "Argmax equals bias"
+    ],
+    "answerIndex": 1,
+    "explanation": "Skip Softmax when confidence probabilities aren't needed at low-latency inference.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q102",
+    "topic": "Prediction",
+    "question": "If False Negative cancer costs 19x worse than a False Positive scan (`C_FN = 19, C_FP = 1`), optimal Bayes threshold `tau*` equals:",
+    "options": [
+      "0.50 fixed",
+      "C_FP / (C_FP + C_FN) = 1 / 20 = 0.05 (`flag positive whenever calibrated p >= 5%`!)",
+      "0.95",
+      "0.19"
+    ],
+    "answerIndex": 1,
+    "explanation": "Cost-sensitive thresholding lowers cutoff dynamically without retraining weights.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q103",
+    "topic": "Prediction",
+    "question": "During Regression training, target `y` was standardized (`mu_y = 200, sd_y = 50`). When model predicts raw `y_norm = +1.5`, final prediction is:",
+    "options": [
+      "1.5",
+      "1.5 * 50 + 200 = 275.0 (`must invert target normalization scale!`)",
+      "200 / 1.5",
+      "150.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Restore original real-world scale via `y_norm * sd_y + mu_y`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q104",
+    "topic": "Prediction",
+    "question": "Binary Sigmoid classification prediction `p >= 0.50` tests identically on raw logit `z` as:",
+    "options": [
+      "z >= 1.0",
+      "z >= 0.0 (since sigma(0.0) == 0.50 strictly monotonically!)",
+      "z <= 0.0",
+      "z >= 0.50"
+    ],
+    "answerIndex": 1,
+    "explanation": "Positive logits predict > 50%; negative logits predict < 50%.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q105",
+    "topic": "Prediction",
+    "question": "Lowering decision threshold `tau` from `0.50 -> 0.20` on fixed calibrated probabilities typically:",
+    "options": [
+      "Increases Recall (fewer missed positives) while decreasing Precision (more false alarms)!",
+      "Increases Precision and drops Recall",
+      "Changes model weights internally",
+      "Breaks probability calibration"
+    ],
+    "answerIndex": 0,
+    "explanation": "Threshold tuning navigates Precision-Recall tradeoffs post-training.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q106",
+    "topic": "Prediction",
+    "question": "How does Temperature Scaling (`softmax(z / T)` with `T > 1`) improve deployed deep classifiers?",
+    "options": [
+      "Fixes overconfident 99.9% probabilities cleanly onto honest reliability calibration without touching Top-1 Argmax accuracy!",
+      "Eliminates need for preprocessing",
+      "Halves runtime parameters",
+      "Raises overfitting gap"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing all logits equally by positive T > 1 leaves argmax identical while softening extreme peaks.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q107",
+    "topic": "Prediction",
+    "question": "In NumPy batch prediction over logits `Z (B, K)` (`shape (32, 10)`), forgetting `axis=1` in `np.argmax(Z)` returns:",
+    "options": [
+      "32 labels cleanly",
+      "1 single flattened global integer index instead of 32 per-row class predictions!",
+      "10 column peaks",
+      "Softmax probabilities"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always specify `axis=1` (or `axis=-1`) when decoding batch outputs.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q108",
+    "topic": "Prediction",
+    "question": "How do high-stakes classifiers abstain/defer ambiguous samples cleanly to human reviewers?",
+    "options": [
+      "Check if `max(softmax(z)) < confidence_cutoff` (or high Entropy) before issuing automated decision!",
+      "Retrain on that 1 sample immediately",
+      "Set Dropout = 0.9",
+      "Raise threshold to 1.5"
+    ],
+    "answerIndex": 0,
+    "explanation": "Calibrated output probabilities enable selective uncertainty rejection.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q109",
+    "topic": "Prediction",
+    "question": "What verifies deterministic deployed inference cleanly in automated tests?",
+    "options": [
+      "Running model.eval() + no_grad() twice on identical inputs yields bit-identical outputs!",
+      "Checking random Dropout mask changes",
+      "Plotting training loss",
+      "Doubling learning rate"
+    ],
+    "answerIndex": 0,
+    "explanation": "Eliminates accidental active Dropout/BatchNorm training drift during serving.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q110",
+    "topic": "Prediction",
+    "question": "Which metric stays vastly more trustworthy than ROC-AUC on `99.9% Negative / 0.1% Positive` fraud predictions?",
+    "options": [
+      "Raw accuracy",
+      "Precision-Recall AUC (`PR-AUC`, which ignores massive true negatives cleanly and exposes false positives!)",
+      "MSE on raw logits",
+      "Epoch runtime"
+    ],
+    "answerIndex": 1,
+    "explanation": "ROC-AUC allows true-negative dilution whereas PR-AUC zeroes directly onto positive prediction quality.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q111",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "In Worked Example 1 (`x = [2.0, 3.0], w = [0.5, -0.4], b = +0.7`), what equals weighted dot product `w^T x` BEFORE bias?",
+    "options": [
+      "+2.20",
+      "-0.20 (`0.5*2.0 + (-0.4)*3.0 = 1.00 - 1.20`)!",
+      "+0.50",
+      "-1.20"
+    ],
+    "answerIndex": 1,
+    "explanation": "Excitatory +1.00 minus inhibitory 1.20 leaves -0.20 before threshold bias.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q112",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "Adding bias `b = +0.70` in Worked Example 1 yields exact pre-activation `z` equal to:",
+    "options": [
+      "-0.90",
+      "+0.50 (`-0.20 + 0.70`)!",
+      "-0.20",
+      "+1.70"
+    ],
+    "answerIndex": 1,
+    "explanation": "Positive threshold bias +0.70 lifts net score cleanly into +0.50.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q113",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "Evaluating `ReLU(z)` AND `Linear(z)` cleanly at Worked Example 1's `z = +0.50` produces:",
+    "options": [
+      "ReLU = 1.00, Linear = 0.50",
+      "ReLU = +0.50, Linear = +0.50 (`both pass positive z unchanged!`)!",
+      "ReLU = 0.00, Linear = -0.50",
+      "ReLU = 0.6225, Linear = 0.50"
+    ],
+    "answerIndex": 1,
+    "explanation": "Positive inputs pass through ReLU linearly unchanged (`NOT clamped to 1!`).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q114",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "Evaluate `Sigmoid(+0.50) = 1 / (1 + e^-0.50)` cleanly:",
+    "options": [
+      "0.3775",
+      "0.6225 (`> 0.50 -> Predict Class 1!`)!",
+      "0.7311",
+      "0.5000"
+    ],
+    "answerIndex": 1,
+    "explanation": "1 / (1 + 0.60653) = 0.622459.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q115",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "Without needing a calculator, using Sigmoid(+0.50) = 0.6225 gives `Sigmoid(-0.50)` equal to:",
+    "options": [
+      "-0.6225",
+      "0.3775 (`1 - 0.6225` symmetry around 0.5!)!",
+      "0.5000",
+      "0.2350"
+    ],
+    "answerIndex": 1,
+    "explanation": "sigma(-z) = 1 - sigma(z) holds identically everywhere.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q116",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "In Worked Example 1, if bias b drops cleanly to `0.0` (`z = -0.20`), what happens to ReLU output?",
+    "options": [
+      "Stays +0.50",
+      "Drops silently to `0.00` (with 0 local gradient)!",
+      "Turns -0.20",
+      "Turns +0.20"
+    ],
+    "answerIndex": 1,
+    "explanation": "Shows concretely how bias toggles ReLU gating on borderline negative dot products.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q117",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "Evaluate `Tanh(+0.50)` and local Sigmoid derivative `sigma'(0.50)` at `z = +0.50`:",
+    "options": [
+      "Tanh = 0.4621, Sigmoid' = 0.2350 (`0.6225 * 0.3775`)!",
+      "Tanh = 0.6225, Sigmoid' = 0.4621",
+      "Tanh = 0.5000, Sigmoid' = 0.5000",
+      "Tanh = 1.0000, Sigmoid' = 0.2500"
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified exact numerical values from Worked Example 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q118",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "Using exact weights `[0.5, -0.4], b = +0.7`, pass `x_new = [4.0, 5.0]`: what equals `z_new`?",
+    "options": [
+      "-0.70",
+      "+0.70 (`0.5*4.0 - 0.4*5.0 + 0.7 = 2.0 - 2.0 + 0.7`)!",
+      "+0.50",
+      "0.00"
+    ],
+    "answerIndex": 1,
+    "explanation": "Weighted terms cancel to 0.0 leaving bias +0.70 alone.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q119",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "At what exact critical bias `b*` does dot product `-0.20` hit exact Sigmoid midpoint `p = 0.50`?",
+    "options": [
+      "b* = -0.20",
+      "b* = +0.20 (`-0.20 + 0.20 = 0.00 -> sigma(0) = 0.50`)!",
+      "b* = 0.50",
+      "b* = 0.00"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero pre-activation lands precisely on the binary classification boundary.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q120",
+    "topic": "Worked Example 1: Forward pass through a neuron",
+    "question": "Suppose true target for `x = [2, 3]` under Sigmoid (`y_hat = 0.6225`) is `y = 1.0`. Initial output error gradient `dL / dz` equals:",
+    "options": [
+      "+0.6225",
+      "-0.3775 (`0.6225 - 1.0`, negative gradient raises weights upward on `-eta*g` step!)",
+      "+0.3775",
+      "-1.0000"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unified canonical residual y_hat - y = -0.3775.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q121",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "In Worked Example 2's 2-2-1 MLP (`W1`: `[1, -0.5], b=+0.5` and `[0.5, 1], b=-3.0`), hidden sums `z^(1)` at `x = [1.0, 2.0]` equal:",
+    "options": [
+      "[+1.50, +2.50]",
+      "[+0.50, -0.50] (`1 - 1 + 0.5 = +0.50`; `0.5 + 2 - 3 = -0.50`)!",
+      "[-0.50, +0.50]",
+      "[0.00, 0.00]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unit 1 excites positively while Unit 2 stays negative.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q122",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "Applying Hidden ReLU onto `z^(1) = [+0.50, -0.50]` outputs activation vector `a^(1)` equal to:",
+    "options": [
+      "[+0.50, -0.50]",
+      "[0.50, 0.00] (Unit 2 cleanly clamped to 0.00!)!",
+      "[1.00, 0.00]",
+      "[0.00, 0.50]"
+    ],
+    "answerIndex": 1,
+    "explanation": "ReLU zeroes Unit 2 cleanly while forwarding Unit 1 unchanged.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q123",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "Forwarding `a^(1) = [0.50, 0.00]` through Output weights `w^(2) = [2.0, -1.0], b^(2) = 0.0` yields logit `z^(2)` and `Sigmoid` probability:",
+    "options": [
+      "z^(2) = 0.50 -> y_hat = 0.6225",
+      "z^(2) = +1.00 -> y_hat = sigma(1.0) = 0.7311 (`Predict Class 1`)!",
+      "z^(2) = +1.50 -> y_hat = 0.8176",
+      "z^(2) = -1.00 -> y_hat = 0.2689"
+    ],
+    "answerIndex": 1,
+    "explanation": "2.0*(0.50) - 1.0*(0.00) = +1.00 -> sigma(1.0) = 0.731059.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q124",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "Why does forgetting Hidden ReLU in Worked Example 2 produce WRONG output `0.8176` instead of `0.7311`?",
+    "options": [
+      "Because raw negative `-0.50` multiplies negative output weight `-1.0`, spuriously adding `+0.50` -> `z^(2) = +1.50`!",
+      "Because Bias doubles automatically",
+      "Because Unit 1 changes to 1.50",
+      "Because Sigmoid overflows"
+    ],
+    "answerIndex": 0,
+    "explanation": "Highlights concretely how nonlinear hidden clamping prevents spurious negative cancellation.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q125",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "Verify sample `x_flip = [0.0, 4.0]` through exact same 2-2-1 weights (`a^(1)` -> `z^(2)` -> `y_hat`):",
+    "options": [
+      "a^(1) = [0.50, 0.00] -> Class 1",
+      "z^(1) = [-1.50, +1.00] -> a^(1) = [0.00, 1.00] -> z^(2) = -1.00 -> y_hat = 0.2689 (`Class 0`!)!",
+      "z^(1) = [0.00, 0.00] -> 0.5000",
+      "y_hat = 0.7311"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unit 2 switches ON (+1.0) while Unit 1 switches OFF (0.0), flipping prediction smoothly to Class 0!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q126",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "How many total weights AND biases exist in Worked Example 2's 2-2-1 architecture?",
+    "options": [
+      "6 parameters",
+      "9 parameters (`(2*2 + 2) + (2*1 + 1) = 6 + 3`)!",
+      "11 parameters",
+      "4 parameters"
+    ],
+    "answerIndex": 1,
+    "explanation": "Depth 2 layers totaling 6 hidden + 3 output = 9 parameters.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q127",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "In NumPy row-batch multiply `x @ W1_row + b1` matching Unit 1 `[1.0, -0.5]` & Unit 2 `[0.5, 1.0]`, what exact array is `W1_row`?",
+    "options": [
+      "[[1.0, -0.5], [0.5, 1.0]]",
+      "[[1.0, 0.5], [-0.5, 1.0]] (each hidden unit's weight vector stacks vertically as a COLUMN!)!",
+      "[1.0, -0.5, 0.5, 1.0]",
+      "[[0.5, -3.0], [1.0, 1.0]]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Row-batch multiply slices columns of W1_row per hidden unit.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q128",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "For sample `x=[1,2]` (`a^(1) = [0.50, 0.00]`), why does output weight `w^(2)_2 = -1.0` receive ZERO gradient update regardless of loss?",
+    "options": [
+      "Because gradient dL/dw^(2)_2 multiplies downstream delta * `a^(1)_2 == 0.00` identically zero!",
+      "Because w^(2)_2 is frozen",
+      "Because bias = 0",
+      "Because Sigmoid slope is 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero ReLU activations freeze incoming gradients on those specific upstream output synapses for that sample.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q129",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "What output probability emits cleanly if BOTH hidden units stay silent (`a^(1) = [0.00, 0.00]`)?",
+    "options": [
+      "0.00",
+      "sigma(b^(2)) = sigma(0.0) = 0.5000 (`pure bias default!`)!",
+      "1.00",
+      "NaN"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero hidden vector collapses output logit straight onto output bias b^(2).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q130",
+    "topic": "Worked Example 2: Simple neural network prediction",
+    "question": "What batch output shape emerges if `X` shape `(100, 2)` passes forward through Worked Example 2?",
+    "options": [
+      "(100, 2)",
+      "(100, 1) cleanly!",
+      "(2, 100)",
+      "(1, 100)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Input (100, 2) -> Hidden (100, 2) -> Output (100, 1).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q131",
+    "topic": "Practice Problems",
+    "question": "Calculate exact Depth and Total Parameters (weights + biases) for architecture `[32, 64, 16, 5]`:",
+    "options": [
+      "Depth 4, 3,152 params",
+      "Depth 3 compute layers, 3,237 parameters (`2,112 + 1,040 + 85`)!",
+      "Depth 3, 3,152 params",
+      "Depth 2, 3,237 params"
+    ],
+    "answerIndex": 1,
+    "explanation": "(32*64+64) + (64*16+16) + (16*5+5) = 2112 + 1040 + 85 = 3,237 total.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q132",
+    "topic": "Practice Problems",
+    "question": "Given batch `X (16, 10)` and PyTorch-style weight tensor `W (20, 10)` + bias `b (20,)`, correct forward expression equals:",
+    "options": [
+      "X @ W + b",
+      "X @ W.T + b (producing shape (16, 20) cleanly!)!",
+      "W @ X + b",
+      "X.T @ W + b"
+    ],
+    "answerIndex": 1,
+    "explanation": "Transposing W to (10, 20) aligns inner feature dimension 10 cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q133",
+    "topic": "Practice Problems",
+    "question": "Evaluate 3-class Softmax probabilities cleanly on logits `z = [2.0, 1.0, 0.0]` (`hint: e^-1~0.368, e^-2~0.135`):",
+    "options": [
+      "[0.5000, 0.3000, 0.2000]",
+      "[0.6652, 0.2447, 0.0900] (sums strictly to 1.0000!)!",
+      "[0.7311, 0.2689, 0.0000]",
+      "[0.8000, 0.1500, 0.0500]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Shift to [0, -1, -2] -> [1.0, 0.3679, 0.1353] / 1.5032 -> [0.6652, 0.2447, 0.0900].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q134",
+    "topic": "Practice Problems",
+    "question": "Adding constant `+100` to every logit in `[2.0, 1.0, 0.0]` -> `[102.0, 101.0, 100.0]` makes Softmax output probabilities:",
+    "options": [
+      "Explode to NaN without max-shift",
+      "Mathematically IDENTICAL `[0.6652, 0.2447, 0.0900]` (`shift invariance of Softmax!`)!",
+      "Converge cleanly to [0.33, 0.33, 0.33]",
+      "Invert winning class"
+    ],
+    "answerIndex": 1,
+    "explanation": "Adding uniform scalar constant c cancels identically inside ratio e^c / e^c = 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q135",
+    "topic": "Practice Problems",
+    "question": "Scaling logits cleanly by `10x` (`[20.0, 10.0, 0.0]`, lowering Temperature `T = 0.1`) turns Class 0 probability from `0.6652` into:",
+    "options": [
+      "Still 0.6652",
+      "> 0.9999 (`sharpened peak while keeping Class 0 winner!`)!",
+      "0.3333",
+      "0.0665"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplicative logit scaling amplifies gaps exponentially e^10 ~ 22,026x.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q136",
+    "topic": "Practice Problems",
+    "question": "Why does a Neural Net trained on continuous prices (`$50k..$500k`) stay permanently stuck predicting `< $1` if configured wrongly?",
+    "options": [
+      "Learning rate too low",
+      "Sigmoid activation mistakenly placed on the final Output regression node (`clamping outputs to (0, 1)!`)!",
+      "Missing hidden bias",
+      "Too many epochs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Regression requires Linear Identity g(z) = z (or unscaled output restoration).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q137",
+    "topic": "Practice Problems",
+    "question": "In custom pure-NumPy XOR `2-4-1` (`Tanh` hidden + `Sigmoid` out), forgetting `* (1.0 - H**2)` when propagating backward from Output to `dZ1` causes:",
+    "options": [
+      "Exact same 100% convergence",
+      "Corrupted hidden gradients lacking local Tanh derivative (`chain-rule omission fails XOR learning!`)!",
+      "Division by zero",
+      "Output turning negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hidden gradients MUST multiply element-wise by cached local activation derivative.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q138",
+    "topic": "Practice Problems",
+    "question": "What numeric safeguard prevents `-log(0)` -> `NaN` cleanly in pure NumPy Binary Cross-Entropy?",
+    "options": [
+      "Using float16",
+      "Adding tiny epsilon `1e-15` inside `log(p + 1e-15)` (or computing fused stable log-sigmoid)!",
+      "Multiplying loss by 0",
+      "Replacing log with ReLU"
+    ],
+    "answerIndex": 1,
+    "explanation": "Guarding log boundaries protects against overflow/underflow rounding to exact 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q139",
+    "topic": "Practice Problems",
+    "question": "How many bytes does `[32, 64, 16, 5]` (`3,237` parameters) occupy in standard FP32 (`4` bytes/scalar) memory?",
+    "options": [
+      "3,237 bytes",
+      "12,948 bytes (~12.6 KB)!",
+      "32,370 bytes",
+      "809 bytes"
+    ],
+    "answerIndex": 1,
+    "explanation": "3,237 * 4 bytes = 12,948 bytes (ultra-tiny compact footprint).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q140",
+    "topic": "Practice Problems",
+    "question": "On `Practice Problem 5`'s 4-sample XOR batch (`N = 4`), dividing `dZ2 = (P - y) / 4.0` once at the output propagates factor `1/N` cleanly through:",
+    "options": [
+      "W2 ONLY",
+      "ALL upstream weight and bias gradients (`dW2, db2, dW1, db1`) automatically without re-dividing!",
+      "Input X only",
+      "None unless divided again"
+    ],
+    "answerIndex": 1,
+    "explanation": "Chain rule carries scalar factor 1/N linearly backward across every upstream tensor.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q141",
+    "topic": "Mixed Synthesis",
+    "question": "Compare Classical Logistic Regression against a Neural Network cleanly:",
+    "options": [
+      "Completely unrelated math",
+      "Logistic Regression IS literally a 0-hidden-layer Neural Network (1 Sigmoid neuron trained with Binary Cross-Entropy)!",
+      "Neural Nets cannot solve linear classes",
+      "Logistic Regression uses ReLU"
+    ],
+    "answerIndex": 1,
+    "explanation": "Adding nonlinear hidden layers generalizes linear/logistic regression straight into deep learning.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q142",
+    "topic": "Mixed Synthesis",
+    "question": "In `[D=784 -> H1=128 -> H2=64 -> K=10]`, identify ALL parameterized vs unparameterized components cleanly:",
+    "options": [
+      "4 compute layers including 784",
+      "Input (784) has 0 params; Depth = 3 compute layers (`128, 64, 10`) totaling 109,386 weights+biases!",
+      "Depth = 2",
+      "Total 109,184 (biases exempt everywhere)"
+    ],
+    "answerIndex": 1,
+    "explanation": "(784*128+128) + (128*64+64) + (64*10+10) = 100480 + 8256 + 650 = 109,386.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q143",
+    "topic": "Mixed Synthesis",
+    "question": "Why do BOTH **He Initialization (`sqrt(2/n_in)`)**, **Input Standardization (`Z-score`)**, and **ReLU Hidden Gates (`slope=1`)** work together as a unified team?",
+    "options": [
+      "To double parameter count",
+      "Together they ensure weighted sums stay variance-stable (~1.0), gradients don't vanish across layers, and neurons break symmetry cleanly!",
+      "To force Sigmoid outputs",
+      "To replace bias parameters"
+    ],
+    "answerIndex": 1,
+    "explanation": "Balanced forward scale + broken symmetry + non-vanishing hidden slope make training fast and stable.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q144",
+    "topic": "Mixed Synthesis",
+    "question": "Trace sign flow: Input `x > 0` matches Weight `w > 0`, positive Bias `b > 0`, Hidden `ReLU`, Output Weight `w_out < 0`, Output `Sigmoid`:",
+    "options": [
+      "Always > 0.50 probability",
+      "z_hid > 0 -> a_hid > 0 -> w_out < 0 flips z_out < 0 (`assuming b_out=0`), yielding Output Sigmoid p < 0.50!",
+      "ReLU turns a_hid negative",
+      "Crash at Sigmoid"
+    ],
+    "answerIndex": 1,
+    "explanation": "Excitatory hidden neuron + inhibitory output weight lowers downstream output probability below 0.5.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q145",
+    "topic": "Mixed Synthesis",
+    "question": "Match every layer role correctly: **(1) Entry port**, **(2) Non-linear manifold folder**, **(3) Task probability decoder**:",
+    "options": [
+      "Hidden -> Output -> Input",
+      "1: Input Layer (D, 0 params) | 2: Hidden Layer (ReLU/GELU) | 3: Output Layer (Identity/Sigmoid/Softmax)!",
+      "Output -> Input -> Hidden",
+      "Bias -> Weight -> Activation"
+    ],
+    "answerIndex": 1,
+    "explanation": "Clear separation of structural responsibilities across network layers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q146",
+    "topic": "Mixed Synthesis",
+    "question": "You spot 3 bugs in a teammate's 3-layer classification net: (A) `W1 = np.zeros`, (B) `activation=None` on hidden layers, (C) `Softmax` inside `forward()` + PyTorch `CrossEntropyLoss`. Combined result:",
+    "options": [
+      "Runs fine at 95%",
+      "Symmetry collapse + linear plane collapse + double logit compression — completely crippled learning!",
+      "Overfits immediately to 100%",
+      "Faster GPU speed"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each bug independently cripples hidden representation or gradient calibration.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_006_nn_q147",
+    "topic": "Mixed Synthesis",
+    "question": "Which sequence accurately traces **Inference (`Prediction`)** cleanly on 1 new unseen production customer record `x_raw`?",
+    "options": [
+      "TrainScaler(x_raw) -> eval() + no_grad() -> Forward Pass -> Tuned Threshold / Argmax!",
+      "FitNewScaler([x_raw]) -> train() -> Drop bias -> Argmax",
+      "Zero weights -> Softmax twice",
+      "Forward pass first then impute NaNs later"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always apply frozen train scaler, disable Dropout/cache cleanly, and apply calibrated decision readout.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q148",
+    "topic": "Mixed Synthesis",
+    "question": "If you remove ALL nonlinear activations (`set Identity everywhere`) from a deep 10-layer MLP, what class of mathematical functions can it still express?",
+    "options": [
+      "Polynomial curves degree 10",
+      "Strictly Linear Hyperplanes (`y_hat = W_eff x + b_eff`) identical to 0-hidden linear regression!",
+      "Arbitrary continuous functions",
+      "XOR truth tables"
+    ],
+    "answerIndex": 1,
+    "explanation": "Without nonlinearity, depth provides zero expressive power.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_006_nn_q149",
+    "topic": "Mixed Synthesis",
+    "question": "Why does `Worked Example 2` highlight BOTH `z^(1)` AND `a^(1)` cleanly before Stage 3?",
+    "options": [
+      "Because seeing negative pre-activation `z_2 = -0.50` clamped to `a_2 = 0.00` reveals selective gating (`unlike linear -0.50`) AND prepares ReLU slope masking for Backprop!",
+      "Because Python deletes z^(1)",
+      "Because a^(1) ignores W^(1)",
+      "Only to double table height"
+    ],
+    "answerIndex": 0,
+    "explanation": "Explicit z -> a inspection isolates linear mixing vs nonlinear thresholding cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_006_nn_q150",
+    "topic": "Mixed Synthesis",
+    "question": "Which single next step builds directly upon Forward Propagation & Architectures covered in Module 007_006?",
+    "options": [
+      "Backpropagation & Multilayer Perceptron (`007_007`) training those Weights and Biases automatically end-to-end!",
+      "Unsupervised K-Means centroids",
+      "Manual zeroing of hidden layers",
+      "Removing all activation functions"
+    ],
+    "answerIndex": 0,
+    "explanation": "Module 007_006 establishes neuron/layer/forward mechanics directly powering 007_007 Multilayer Perceptrons.",
+    "level": "Beginner"
+  }
+]

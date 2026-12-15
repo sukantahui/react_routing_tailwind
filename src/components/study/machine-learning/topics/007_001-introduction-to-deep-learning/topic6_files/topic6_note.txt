@@ -1,0 +1,5 @@
+TOPIC 6 REVISION NOTE - ROLE OF DATA AND COMPUTATION
+1. Scaling Laws: test loss drops smoothly as a power law wrt Data (D), Params (N), & Compute (C ~ 6*N*D).
+2. Chinchilla Optimal: scale tokens D ~ 20 * N params (clean deduplicated data > noisy scraped bloat!).
+3. Hardware/Vectorization: contiguous batched W @ X beats Python loops 50x-500x+; GPUs pack 10,000+ tensor units.
+4. VRAM Planning: FP32 Adam takes ~16 bytes/param statically PLUS activations (mitigate via BF16 & checkpointing).

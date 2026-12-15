@@ -1,0 +1,5 @@
+TOPIC 19 REVISION NOTE - PRACTICE PROBLEMS
+1. Double-Scaling Rule: Scale -> Poly -> Scale -> Ridge/Lasso (since Var(Z^3)=15 even when Var(Z)=1!).
+2. ElasticNet / Ridge protect redundant twin sensors evenly (w_1 ~ w_2); plain Lasso risks single-sensor drop.
+3. Jointly tune discrete degree d alongside continuous penalty lambda inside one unified leak-free Pipeline.
+4. Lasso over polynomial terms automatically extracts decisive nonlinear monomial interactions (like x0*x1, x2^2) cleanly!

@@ -1,0 +1,5 @@
+TOPIC 1 REVISION NOTE - PROBABILISTIC LEARNING
+1. Models full posterior p(w | D) = N(mu, Sigma) instead of single deterministic w* points.
+2. Total predictive variance splits cleanly into Aleatoric (irreducible noise sigma^2) + Epistemic (phi^T Sigma phi).
+3. Integrating over Sigma produces calibrated class probabilities & honest OOD error bars.
+4. Type-II Marginal Likelihood p(t | alpha) enables hyperparameter pruning without manual CV grids.

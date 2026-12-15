@@ -1,279 +1,234 @@
 /**
  * Topic 8: Model training
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Mini Project Viva, Defense & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Model training: What is a critical conceptual principle of Model training (Concept #1)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "Why does unscaled features (`0.1 vs 2,000,000`) break Gradient Descent cleanly?",
+    "shortAnswer": "Gradient magnitudes along ₹2M axis dominate `10^12x` larger than DTI, forcing violent oscillation unless scaled.",
+    "explanation": "Gradient magnitudes along ₹2M axis dominate `10^12x` larger than DTI, forcing violent oscillation unless scaled.",
+    "hint": "Apply StandardScaler inside Pipeline.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"Z = (X - mu)/sd\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Model training: What is a critical conceptual principle of Model training (Concept #2)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "What does scikit-learn's `ConvergenceWarning: lbfgs failed to converge` usually mean?",
+    "shortAnswer": "Solver hit `max_iter` prematurely due to unscaled features or collinear columns (`scale + increase max_iter cleanly`).",
+    "explanation": "Solver hit `max_iter` prematurely due to unscaled features or collinear columns (`scale + increase max_iter cleanly`).",
+    "hint": "Scale X & bump max_iter.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"scale + max_iter\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Model training: What is a critical conceptual principle of Model training (Concept #3)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "What differentiates `Batch GD`, `Mini-Batch SGD`, & `Closed-Form OLS`?",
+    "shortAnswer": "Closed-form solves normal equations exact in 1 shot (`small p`); Batch checks full array; Mini-Batch updates per random slice cleanly for giant N.",
+    "explanation": "Closed-form solves normal equations exact in 1 shot (`small p`); Batch checks full array; Mini-Batch updates per random slice cleanly for giant N.",
+    "hint": "Match solver to N & p.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"lstsq_vs_sgd\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Model training: What is a critical conceptual principle of Model training (Concept #4)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "Why MUST Early Stopping check a Validation fold rather than `X_test`?",
+    "shortAnswer": "Using `X_test` loss to decide stopping iteration `t*` optimizes indirectly on `X_test` (`leaks test!`).",
+    "explanation": "Using `X_test` loss to decide stopping iteration `t*` optimizes indirectly on `X_test` (`leaks test!`).",
+    "hint": "Monitor separate validation slice.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"early_stop_on_val\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Model training: What is a critical conceptual principle of Model training (Concept #5)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "How do Learning Curves diagnose `'Should I collect more rows?'` vs `'Need better features?'`?",
+    "shortAnswer": "Widening `Train >> Val` gap (`High Variance`) benefits from more data; high flat converged errors (`High Bias`) demand richer features/capacity.",
+    "explanation": "Widening `Train >> Val` gap (`High Variance`) benefits from more data; high flat converged errors (`High Bias`) demand richer features/capacity.",
+    "hint": "Read convergence gap vs floor.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"learning_curve\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Model training: What is a critical conceptual principle of Model training (Concept #6)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "Why refit winning model on **100% `Train_Pool`** after completing 5-Fold CV model selection?",
+    "shortAnswer": "5-Fold fits used only 80% slices—final production refit leverages full 100% `Train_Pool` cleanly without overfitting Test.",
+    "explanation": "5-Fold fits used only 80% slices—final production refit leverages full 100% `Train_Pool` cleanly without overfitting Test.",
+    "hint": "Maximize training signal safely.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"champion.fit(X_pool, y_pool)\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Model training: What is a critical conceptual principle of Model training (Concept #7)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "Why MUST weights remain identical across runs (`Deterministic Seed Control`)?",
+    "shortAnswer": "Fixing `random_state` across data splits, K-Means, Trees, & initializers ensures reproducible CI/grading verification.",
+    "explanation": "Fixing `random_state` across data splits, K-Means, Trees, & initializers ensures reproducible CI/grading verification.",
+    "hint": "Seed every stochastic component.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"random_state=42\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Model training: What is a critical conceptual principle of Model training (Concept #8)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
+    "question": "How does `warm_start=True` or Mini-Batch differ from refitting from scratch cleanly?",
+    "shortAnswer": "Resumes iterative optimization; useful for learning-curve diagnostics—for final clean release, always fit fresh from clean start!",
+    "explanation": "Resumes iterative optimization; useful for learning-curve diagnostics—for final clean release, always fit fresh from clean start!",
+    "hint": "Clean deterministic final fit.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"fresh_final_fit\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Model training: What is a critical conceptual principle of Model training (Concept #9)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What causes exploding gradients / `NaN` weights during manual gradient descent?",
+    "shortAnswer": "Excessively large learning rate `eta`, unclipped extreme float inputs, or `log(0)` unclipped probabilities.",
+    "explanation": "Excessively large learning rate `eta`, unclipped extreme float inputs, or `log(0)` unclipped probabilities.",
+    "hint": "Clip probabilities (`1e-12`), scale X, cut eta.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"clip_prob + scale\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Model training: What is a critical conceptual principle of Model training (Concept #10)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model training (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect **Training Time (`fit_seconds`)** beside validation score?",
+    "shortAnswer": "A candidate requiring 40 minutes to gain `+0.001` slows automated weekly retraining and tuning pipelines needlessly.",
+    "explanation": "A candidate requiring 40 minutes to gain `+0.001` slows automated weekly retraining and tuning pipelines needlessly.",
+    "hint": "Track fit duration cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"log_fit_sec\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Model training: What is a critical conceptual principle of Model training (Concept #11)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does `class_weight='balanced'` adjust optimization loss on 5% rare fraud?",
+    "shortAnswer": "Upweights minority samples cleanly by `N / (2 * N_c)` inside training gradients (`note: shifts raw predicted probabilities upward -> recalibrate if using PD*!`).",
+    "explanation": "Upweights minority samples cleanly by `N / (2 * N_c)` inside training gradients (`note: shifts raw predicted probabilities upward -> recalibrate if using PD*!`).",
+    "hint": "Remember calibration shift!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"class_weight_recalibrate\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Model training: What is a critical conceptual principle of Model training (Concept #12)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why NEVER pass `y_test` during Pipeline fitting (`pipe.fit(X_pool, y_pool)` only)?",
+    "shortAnswer": "Any visibility of test rows into transformers or estimators invalidates benchmark honesty completely.",
+    "explanation": "Any visibility of test rows into transformers or estimators invalidates benchmark honesty completely.",
+    "hint": "Strict argument separation.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"fit(X_pool, y_pool)\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Model training: What is a critical conceptual principle of Model training (Concept #13)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What numerical trick prevents `exp(-z)` float overflow inside manual `sigmoid(z)`?",
+    "shortAnswer": "Clip `z` cleanly to `[-500, 500]` (or branch numerically for `z < 0`) prior to exponentiation.",
+    "explanation": "Clip `z` cleanly to `[-500, 500]` (or branch numerically for `z < 0`) prior to exponentiation.",
+    "hint": "Guard float exponentials cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"np.clip(z, -500, 500)\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Model training: What is a critical conceptual principle of Model training (Concept #14)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When does **Gradient Clipping (`||g|| <= M`)** protect non-linear/deep training?",
+    "shortAnswer": "Caps rare huge outlier error steps (`extreme noisy row`) from kicking weights into divergence.",
+    "explanation": "Caps rare huge outlier error steps (`extreme noisy row`) from kicking weights into divergence.",
+    "hint": "Stabilizes stochastic training.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"clip_grad_norm\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Model training: What is a critical conceptual principle of Model training (Concept #15)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why audit trained weight magnitudes (`||w||`) under Ridge vs unregularized OLS?",
+    "shortAnswer": "Huge opposing `+10,400 / -10,398` weights expose runaway collinearity instability (`Ridge shrinks cleanly to +1.8 / +1.6`).",
+    "explanation": "Huge opposing `+10,400 / -10,398` weights expose runaway collinearity instability (`Ridge shrinks cleanly to +1.8 / +1.6`).",
+    "hint": "Inspect extreme coefficient explosions.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"check_coef_norms\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Model training: What is a critical conceptual principle of Model training (Concept #16)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can categorical rare classes unseen in Fold #1 cause crashes during `refit`?",
+    "shortAnswer": "`OneHotEncoder(handle_unknown='ignore')` absorbs rare categories gracefully without failing array shapes.",
+    "explanation": "`OneHotEncoder(handle_unknown='ignore')` absorbs rare categories gracefully without failing array shapes.",
+    "hint": "Protect category encodings cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"handle_unknown='ignore'\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Model training: What is a critical conceptual principle of Model training (Concept #17)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why store exact fitted library versions (`numpy, pandas, sklearn`) alongside trained artifacts?",
+    "shortAnswer": "Cross-version pickle breaks (`sklearn 1.2 -> 1.6`) crash inference servers silently if unpinned!",
+    "explanation": "Cross-version pickle breaks (`sklearn 1.2 -> 1.6`) crash inference servers silently if unpinned!",
+    "hint": "Pin `requirements.txt` / ONNX.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"pin_versions\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Model training: What is a critical conceptual principle of Model training (Concept #18)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What checks validate a finished Final Refit immediately post-training?",
+    "shortAnswer": "Check finite non-NaN weights, monotonic domain coefficient polarity, single-row dry-run speed, & exact Train score match.",
+    "explanation": "Check finite non-NaN weights, monotonic domain coefficient polarity, single-row dry-run speed, & exact Train score match.",
+    "hint": "Automated post-fit sanity tests.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"post_fit_assertions\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Model training: What is a critical conceptual principle of Model training (Concept #19)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does `warmth / L2 decay` help linear models handle noisy rare dummy columns cleanly?",
+    "shortAnswer": "Shrinks rare category coefficients containing 3 samples smoothly toward zero instead of memorizing noise.",
+    "explanation": "Shrinks rare category coefficients containing 3 samples smoothly toward zero instead of memorizing noise.",
+    "hint": "L2 shrinks sparse OHE tails.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"ridge_for_sparse_ohe\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Model training: What is a critical conceptual principle of Model training (Concept #20)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid oversampling `100x` blindly inside small training splits?",
+    "shortAnswer": "Repeating minority anomalies creates overconfident duplicated splits; use modest class weights or clean threshold tuning (`tau*`).",
+    "explanation": "Repeating minority anomalies creates overconfident duplicated splits; use modest class weights or clean threshold tuning (`tau*`).",
+    "hint": "Adjust threshold before blind cloning.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"tau_star_or_weights\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Model training: What is a critical conceptual principle of Model training (Concept #21)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Should `Target Scaler` (`StandardScaler(y)` or `log1p(y)`) stay wrapped INSIDE the serialized estimator too?",
+    "shortAnswer": "YES—else production predictions arrive on `log-scale` (`13.8` instead of `₹9,85,000`) cleanly crashing dashboards!",
+    "explanation": "YES—else production predictions arrive on `log-scale` (`13.8` instead of `₹9,85,000`) cleanly crashing dashboards!",
+    "hint": "Wrap `TransformedTargetRegressor`.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"atomic_target_wrapper\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Model training: What is a critical conceptual principle of Model training (Concept #22)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model training (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check `Loss Curve Plateau` rather than picking fixed `epochs=10` arbitrarily?",
+    "shortAnswer": "Early plateau stopping ensures weights actually converged near optimal parameters without wasting epochs cleanly.",
+    "explanation": "Early plateau stopping ensures weights actually converged near optimal parameters without wasting epochs cleanly.",
+    "hint": "Confirm plateau convergence.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"check_loss_plateau\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Model training: What is a critical conceptual principle of Model training (Concept #23)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do tree ensembles (`max_depth=4, min_samples_leaf=20`) control training variance structurally?",
+    "shortAnswer": "Guarantees every decision leaf summarizes at least 20 training examples (`impossible to memorize 1 noisy point!`).",
+    "explanation": "Guarantees every decision leaf summarizes at least 20 training examples (`impossible to memorize 1 noisy point!`).",
+    "hint": "Leaf size constraints cure noise.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"min_samples_leaf=20\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Model training: What is a critical conceptual principle of Model training (Concept #24)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What confirms training didn't silently ignore regularization (`e.g. passing wrong C=1e9`)?",
+    "shortAnswer": "Monitor Training vs CV curve across `C = 0.01 .. 100` cleanly showing smooth U/rise-then-plateau validation behavior.",
+    "explanation": "Monitor Training vs CV curve across `C = 0.01 .. 100` cleanly showing smooth U/rise-then-plateau validation behavior.",
+    "hint": "Check regularization sweep sensitivity.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"sweep_C_alpha\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Model training: What is a critical conceptual principle of Model training (Concept #25)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Model training: What is a critical conceptual principle of Model training (Concept #26)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Model training: What is a critical conceptual principle of Model training (Concept #27)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Model training: What is a critical conceptual principle of Model training (Concept #28)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Model training: What is a critical conceptual principle of Model training (Concept #29)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Model training: What is a critical conceptual principle of Model training (Concept #30)?",
-    "shortAnswer": "Essential principle of Model training covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model training (Machine Learning Mini Project), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model training operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model training (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Stage 9 Model Training best practice:",
+    "shortAnswer": "Standardize inside Pipeline -> Verify Smooth Loss Convergence -> Avoid X_test Early Stop -> Refit 100% Train_Pool & Bundle!",
+    "explanation": "Standardize inside Pipeline -> Verify Smooth Loss Convergence -> Avoid X_test Early Stop -> Refit 100% Train_Pool & Bundle!",
+    "hint": "Clean reproducible convergence.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: Model training\n# Key Takeaway Check\nrule_check = \"scale_converge_refit_bundle\""
   }
 ];
 

@@ -1,77 +1,40 @@
-"""
-=============================================================================
-TOPIC 6: TRAIN-TEST SPLIT
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Train-test split.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 6 Lab: Proving Group-Overlap Split Leakage vs Honest Group-Isolated Validation!
+rng = np.random.default_rng(606)
+n_students = 80
+visits_per = 5
+student_ids = np.repeat(np.arange(n_students), visits_per)
+# Each student has a hidden personal baseline ability + weak true feature x!
+personal_offset = np.repeat(rng.normal(0, 2.5, n_students), visits_per)
+x_feat = rng.normal(0, 1, n_students * visits_per)
+# Memorizing Student ID vs true x_feat cleanly!
+y_score = 0.8 * x_feat + personal_offset + rng.normal(0, 0.3, len(x_feat))
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Model memorizes average target per Student_ID when seen in train, else falls back cleanly to linear x slope!
+def eval_split(group_isolated=False):
+    n_tot = len(x_feat)
+    if not group_isolated:
+        # BROKEN Random Row Split: same students sit inside BOTH Train and Test!
+        perm = rng.permutation(n_tot)
+        tr_idx, te_idx = perm[:300], perm[300:]
+    else:
+        # HONEST Group Split: zero Student_ID overlap!
+        tr_students = set(range(60))
+        tr_idx = np.array([i for i in range(n_tot) if student_ids[i] in tr_students])
+        te_idx = np.array([i for i in range(n_tot) if student_ids[i] not in tr_students])
 
-class Topic6LabEngine:
-    """
-    Simulation engine for Train-test split in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+    overlap = len(set(student_ids[tr_idx]) & set(student_ids[te_idx]))
+    # Lookup table + slope predictor (simulates tree memorizing ID-correlated clues!)
+    id_means = {sid: float(np.mean(y_score[tr_idx][student_ids[tr_idx] == sid])) for sid in set(student_ids[tr_idx])}
+    preds = np.array([id_means.get(student_ids[i], 0.8 * x_feat[i]) for i in te_idx])
+    rmse = float(np.sqrt(np.mean((y_score[te_idx] - preds) ** 2)))
+    return overlap, rmse
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Train-test split",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+ov_bad, rmse_bad = eval_split(group_isolated=False)
+ov_ok, rmse_ok = eval_split(group_isolated=True)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("TRAIN-TEST SPLIT")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+assert ov_bad > 0 and ov_ok == 0 and rmse_bad < rmse_ok - 0.8
+print(f"BROKEN Random Split: Overlapping Students={ov_bad:2d}/80 -> Fake Memorized RMSE = {rmse_bad:.2f}!")
+print(f"HONEST Group Split : Overlapping Students={ov_ok:2d}/80 -> Honest Unseen RMSE   = {rmse_ok:.2f} | PASS")
 
-if __name__ == "__main__":
-    run_laboratory()

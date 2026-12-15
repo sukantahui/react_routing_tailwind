@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn9_faq_1_why_act",
+    "question": "Why are Activation Functions mandatory inside Hidden Layers of a Neural Network?",
+    "answer": "They break linear associativity, allowing stacked layers to carve complex nonlinear boundaries instead of collapsing to 1 flat matrix.",
+    "hint": "Break linearity."
+  },
+  {
+    "id": "nn9_faq_2_elemwise",
+    "question": "Why do frameworks execute Activation Functions element-wise without changing tensor shape?",
+    "answer": "Applying scalar f(z_ij) independently preserves (B, H) shape (`exception: Softmax couples across K class logits on axis=-1!`).",
+    "hint": "Element-wise."
+  },
+  {
+    "id": "nn9_faq_3_relu_fast",
+    "question": "What is ReLU's exact equation and why is it blazingly fast on CPUs/GPUs?",
+    "answer": "max(0, z) — requires only one simple sign comparison rather than costly Taylor/exponential calculations.",
+    "hint": "max(0, z)."
+  },
+  {
+    "id": "nn9_faq_4_sig_max",
+    "question": "What equals Sigmoid's maximum possible derivative slope and at what z?",
+    "answer": "Exact maximum derivative is 0.25 occurring at z = 0 (falling rapidly toward 0 as |z| grows!).",
+    "hint": "0.25 cap."
+  },
+  {
+    "id": "nn9_faq_5_tanh_sig",
+    "question": "Compare Tanh vs Sigmoid cleanly for bounded hidden values.",
+    "answer": "Tanh outputs zero-centered (-1, +1) with peak derivative 1.0 at z=0, converging faster than positive-biased (0, 1) Sigmoid.",
+    "hint": "Zero-centered Tanh."
+  },
+  {
+    "id": "nn9_faq_6_dead_relu",
+    "question": "What is the Dead ReLU failure state?",
+    "answer": "When a neuron enters z <= 0 for ALL training inputs, both activation (0) and derivative (0) freeze so weights stop updating forever.",
+    "hint": "Frozen 0."
+  },
+  {
+    "id": "nn9_faq_7_leaky",
+    "question": "How does Leaky ReLU (slope a = 0.01 for z < 0) fix Dead ReLU?",
+    "answer": "Keeps small nonzero derivative a = 0.01 when z < 0, letting backpropagation push broken units back toward positive territory.",
+    "hint": "0.01 leak."
+  },
+  {
+    "id": "nn9_faq_8_gelu_silu",
+    "question": "Why do modern LLMs (`BERT, GPT, LLaMA`) prefer GELU or SiLU/Swish over standard ReLU?",
+    "answer": "Smooth C^inf curves gently around z = 0 avoid sharp non-differentiable corners and retain slight negative flow improving deep Transformer optimization.",
+    "hint": "LLM smooth."
+  },
+  {
+    "id": "nn9_faq_9_relu_vanish",
+    "question": "In a 20-layer network, why does ReLU mitigate Vanishing Gradients better than Tanh?",
+    "answer": "Because active ReLU units carry exact derivative 1.0 (`1^20 = 1`), whereas Tanh averages < 1 (`0.5^20 < 1e-6`).",
+    "hint": "Slope 1.0."
+  },
+  {
+    "id": "nn9_faq_10_softmax_where",
+    "question": "Is Softmax considered a hidden activation function?",
+    "answer": "Almost never in dense MLPs (`though internally Softmax normalizes Self-Attention weights cleanly!`); it belongs at mutually exclusive Output heads.",
+    "hint": "Output / Attn."
+  },
+  {
+    "id": "nn9_faq_11_reg_id",
+    "question": "What activation fits a continuous Regression Output layer?",
+    "answer": "Linear Identity f(z) = z allowing positive, negative, and arbitrarily large target predictions.",
+    "hint": "Identity head."
+  },
+  {
+    "id": "nn9_faq_12_zero_center",
+    "question": "What happens if a hidden activation function isn't zero-centered (`like Sigmoid [0, 1]`) during gradient updates?",
+    "answer": "All positive inputs into next layer force gradients on next layer weights W to share identical +/- signs together (`zig-zag weight updates!`).",
+    "hint": "All-positive zig-zag."
+  },
+  {
+    "id": "nn9_faq_13_step_bad",
+    "question": "What activation derivative property characterizes Binary Step function `1 if z >= 0 else 0`?",
+    "answer": "Derivative is 0 everywhere except undefined infinite Dirac spike at 0—impossible to optimize with standard gradient descent!",
+    "hint": "Step non-diff."
+  },
+  {
+    "id": "nn9_faq_14_relu_top",
+    "question": "Does ReLU bound output magnitude from above (`ceiling`)?",
+    "answer": "No! ReLU(10,000) = 10,000 cleanly (`[0, +Inf)`), requiring weight decay or Normalization layers to keep deep activations bounded.",
+    "hint": "Unbounded top."
+  },
+  {
+    "id": "nn9_faq_15_sat",
+    "question": "What is Activation Saturation in plain English?",
+    "answer": "Hitting the flat horizontal asymptote of Sigmoid (`~0 or ~1`) or Tanh (`~-1 or ~+1`) where changing inputs stops changing outputs.",
+    "hint": "Flat tails."
+  },
+  {
+    "id": "nn9_faq_16_prelu",
+    "question": "How does Parametric ReLU (PReLU) refine Leaky ReLU?",
+    "answer": "Turns the negative leak slope alpha into a learnable parameter updated cleanly by backpropagation!",
+    "hint": "Learnable leak."
+  },
+  {
+    "id": "nn9_faq_17_elu",
+    "question": "What is ELU (`Exponential Linear Unit`)?",
+    "answer": "Linear z for z > 0 and smooth alpha*(e^z - 1) approaching -alpha for z < 0 (`pushes mean activation closer to zero!`).",
+    "hint": "ELU smooth."
+  },
+  {
+    "id": "nn9_faq_18_bn_relu",
+    "question": "Why don't BatchNorm/LayerNorm layers break when placed before ReLU?",
+    "answer": "They rescale weighted sums cleanly around mean 0 unit variance so roughly ~50% of inputs enter z > 0 actively on Step 1!",
+    "hint": "50% alive."
+  },
+  {
+    "id": "nn9_faq_19_swiglu",
+    "question": "Can you mix different activations in different hidden blocks of one network?",
+    "answer": "Yes, though unnecessary complexity unless specialized (e.g. Gate mechanisms `SwiGLU` multiplying Sigmoid/SiLU * Linear!).",
+    "hint": "Gated linear units."
+  },
+  {
+    "id": "nn9_faq_20_relu_zero",
+    "question": "At exact z = 0 in ReLU `max(0, z)`, what subgradient convention do frameworks return?",
+    "answer": "Exact 0.0 (by standard convention `1 if z > 0 else 0`), avoiding hinge ambiguity safely.",
+    "hint": "ReLU at 0."
+  },
+  {
+    "id": "nn9_faq_21_lstm_gate",
+    "question": "Why is Sigmoid STILL essential inside LSTM & GRU memory gates (`forget, input, output`)?",
+    "answer": "Gates explicitly require bounded `[0, 1]` probability masks (`0 = forget completely, 1 = keep 100%`)!",
+    "hint": "Memory gates."
+  },
+  {
+    "id": "nn9_faq_22_sparsity",
+    "question": "What percentage of hidden ReLU activations typically output `0.0` on a healthy hidden layer?",
+    "answer": "Roughly 40%–65% sparse zeros per individual input (`meaning different inputs activate different specialized subsets!` ).",
+    "hint": "Healthy sparsity."
+  },
+  {
+    "id": "nn9_faq_23_idemp",
+    "question": "What happens if a layer accidentally runs `ReLU` twice back-to-back `ReLU(ReLU(z))`?",
+    "answer": "Idempotent (`no change!`), since ReLU outputs are already >= 0!",
+    "hint": "Idempotent."
+  },
+  {
+    "id": "nn9_faq_24_act_check",
+    "question": "What single check confirms your hidden activation isn't killing signals right after initialization?",
+    "answer": "Pass 1 batch and verify mean active fraction (> 25% > 0 for ReLU) and non-zero gradients at Layer 1!",
+    "hint": "Init health."
+  },
+  {
+    "id": "nn9_faq_25_summary",
+    "question": "Summarize Activation Functions in 1 sentence.",
+    "answer": "Non-linear element-wise gates (`ReLU / GELU` hidden, `Identity / Sigmoid / Softmax` output) unlocking curved functions and gradient flow.",
+    "hint": "Clean summary."
+  }
+]

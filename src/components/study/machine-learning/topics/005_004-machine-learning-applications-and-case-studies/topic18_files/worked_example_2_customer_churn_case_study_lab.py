@@ -1,77 +1,49 @@
-"""
-=============================================================================
-TOPIC 18: WORKED EXAMPLE 2: CUSTOMER CHURN CASE STUDY
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 2: Customer churn case study.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 18 Lab (Worked Example 2): End-to-End Churn Velocity, Lift@20% & LTV ROI Cutoff vs 0.50
+rng = np.random.default_rng(182)
+n = 480
+usage_slope = rng.uniform(0.20, 1.35, n)   # Recent/Baseline ratio
+tickets = rng.integers(0, 5, n)
+tenure_mo = rng.uniform(2, 48, n)
+ltv = rng.uniform(1200.0, 11000.0, n)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+logit = -2.6 * usage_slope + 0.62 * tickets - 0.03 * tenure_mo + 1.1
+y = (rng.uniform(0, 1, n) < (1.0 / (1.0 + np.exp(-logit)))).astype(int)
 
-class Topic18LabEngine:
-    """
-    Simulation engine for Worked Example 2: Customer churn case study in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Split strictly into Past Pool (320) -> Sealed Future Month Holdout (160)
+X = np.column_stack([usage_slope, tickets, tenure_mo])
+X_tr, X_te = X[:320], X[320:]
+y_tr, y_te, ltv_te = y[:320], y[320:], ltv[320:]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 2: Customer churn case study",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mu, sd = X_tr.mean(0), X_tr.std(0)
+Z_tr, Z_te = (X_tr - mu) / sd, (X_te - mu) / sd
+w, b = np.zeros(3), 0.0
+for _ in range(600):
+    p = 1.0 / (1.0 + np.exp(-(Z_tr @ w + b)))
+    w -= 0.18 * ((Z_tr.T @ (p - y_tr)) / len(y_tr) + 0.02 * w)
+    b -= 0.18 * np.mean(p - y_tr)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 18)")
-    print("WORKED EXAMPLE 2: CUSTOMER CHURN CASE STUDY")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic18LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+p_te = 1.0 / (1.0 + np.exp(-(Z_te @ w + b)))
+save_rate, offer_cost = 0.40, 450.0
 
-if __name__ == "__main__":
-    run_laboratory()
+# Compare Realized Net Retained Profit: Blanket All vs Flat 0.50 vs LTV-ROI Rule!
+def sim_profit(call_mask):
+    # Realized net gain on actually churning called users (save_rate * LTV saved) minus offer cost on ALL called!
+    saved_rev = y_te[call_mask] * save_rate * ltv_te[call_mask]
+    costs = np.full(np.sum(call_mask), offer_cost)
+    return int(np.sum(call_mask)), float(np.sum(saved_rev - costs))
+
+n_all, prof_all = sim_profit(np.ones(len(y_te), dtype=bool))
+n_50, prof_50 = sim_profit(p_te >= 0.50)
+n_roi, prof_roi = sim_profit((p_te * save_rate * ltv_te - offer_cost) > 0.0)
+
+top20 = np.argsort(-p_te)[:max(1, int(0.20 * len(y_te)))]
+lift_20 = float(np.mean(y_te[top20]) / max(1e-6, np.mean(y_te)))
+
+assert lift_20 > 1.5 and prof_roi >= prof_50 and prof_roi > prof_all
+print(f"Future Month Churn Base={np.mean(y_te):.1%} | Top-20% Lift = {lift_20:.2f}x")
+print(f"Policy 1 Blanket ({n_all:3d} calls): Net Retained = Rs {prof_all:,.0f}")
+print(f"Policy 2 Flat 0.50 ({n_50:3d} calls): Net Retained = Rs {prof_50:,.0f}")
+print(f"Policy 3 LTV-ROI   ({n_roi:3d} calls): Net Retained = Rs {prof_roi:,.0f} | PASS")
+

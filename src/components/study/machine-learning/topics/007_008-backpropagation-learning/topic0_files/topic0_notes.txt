@@ -1,0 +1,4 @@
+TOPIC 0 REVISION NOTE - BACKPROPAGATION CONCEPT
+1. Reverse-mode AD computes ALL P parameter gradients in O(1) (~2.5x forward) instead of 2*P finite-diff passes.
+2. Reuses cached forward activations (A, Z); optimizer (SGD/Adam) runs AFTER backprop to update weights.
+3. Fan-out skip branches SUM incoming reverse gradients cleanly.

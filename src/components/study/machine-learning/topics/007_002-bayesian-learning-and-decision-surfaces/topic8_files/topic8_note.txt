@@ -1,0 +1,5 @@
+TOPIC 8 REVISION NOTE - CLASSIFICATION BOUNDARIES
+1. Multi-class argmax_k g_k(x) tiles R^D into exhaustive disjoint Voronoi regions.
+2. Every linear K-class region R_k is mathematically guaranteed strictly convex.
+3. Continuous argmax eliminates OvR unclassified dead pockets & OvO voting tie triangles.
+4. Temperature scaling (T>1) softens cliff confidences without altering argmax boundaries.

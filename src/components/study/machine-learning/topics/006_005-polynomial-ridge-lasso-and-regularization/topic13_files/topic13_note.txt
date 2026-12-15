@@ -1,0 +1,5 @@
+TOPIC 13 REVISION NOTE - RIDGE VS LASSO
+1. Ridge (L2): smooth sphere, closed-form, shrinks densely, splits twins evenly, NEVER hits 0.0 -> wins on dense/collinear.
+2. Lasso (L1): sharp diamond, Coord Descent, hits exact 0.0 (feature selection), max <= n active -> wins on sparse truth.
+3. ElasticNet (rho*L1 + (1-rho)*L2) preserves L1 exact zeroing while restoring L2 twin grouping & P>n freedom!
+4. No universal winner: benchmark RidgeCV, LassoCV & ElasticNetCV inside identical standardized CV folds!

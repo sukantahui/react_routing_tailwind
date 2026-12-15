@@ -1,0 +1,5 @@
+TOPIC 10 REVISION NOTE - DBSCAN VS K-MEANS
+1. Shapes: DBSCAN = Arbitrary curved islands; K-Means = Convex Voronoi balls.
+2. Params: DBSCAN needs (eps, MinPts) -> auto K; K-Means needs K -> manual Elbow/Sil.
+3. Outliers: DBSCAN isolates cleanly at -1; K-Means absorbs outliers pulling centroids.
+4. Varying Density / High-D / Live predict(): K-Means (or HDBSCAN) wins cleanly; beware Silhouette bias on non-convex shapes!

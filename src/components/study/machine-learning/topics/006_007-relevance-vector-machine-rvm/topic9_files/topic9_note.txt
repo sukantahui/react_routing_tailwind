@@ -1,0 +1,5 @@
+TOPIC 9 REVISION NOTE - RVM VS SVM
+1. Identical kernel form f(x) = sum w_i K(x, x_i) + w_0; contrasting convex QP vs Bayesian ARD.
+2. SVM wins training speed (O(N..N^2)), massive scale (LinearSVC), and guaranteed global convexity.
+3. RVM wins sparsity (~2-10% RVs vs ~15-45% SVs), test inference speed, calibrated P(y|x), error bars, & non-Mercer freedom.
+4. Selection Rule: Huge N / Linear / Deterministic -> SVM; Small-Med Edge / Probs / Non-Mercer -> RVM.

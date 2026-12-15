@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn8_faq_1_def",
+    "question": "What is the Weighted Sum z inside an artificial neuron?",
+    "answer": "Affine scalar score z = sum(w_i * x_i) + b accumulating weighted feature contributions plus offset before activation.",
+    "hint": "Linear mix."
+  },
+  {
+    "id": "nn8_faq_2_no_act",
+    "question": "Why isn't the Weighted Sum alone sufficient for Deep Neural Networks?",
+    "answer": "Sums of weighted sums remain purely linear hyperplanes forever without nonlinear activation functions.",
+    "hint": "Linear trap."
+  },
+  {
+    "id": "nn8_faq_3_cos_geom",
+    "question": "How does dot product w^T x relate geometrically to Cosine Similarity?",
+    "answer": "w^T x = ||w|| ||x|| cos(theta), peaking positively when input aligns parallel with learned template w.",
+    "hint": "Template match."
+  },
+  {
+    "id": "nn8_faq_4_shapes",
+    "question": "What shape does batch matrix multiplication `Z = X @ W + b` expect?",
+    "answer": "X: (B, D_in), W: (D_in, H_out), b: (H_out,) broadcasting across all B rows cleanly -> Z: (B, H_out).",
+    "hint": "Shape law."
+  },
+  {
+    "id": "nn8_faq_5_row_col",
+    "question": "Compare `W_col @ x + b` (`W_col shape H x D`) vs `X @ W_row + b` (`W_row shape D x H`).",
+    "answer": "W_col is exact matrix transpose W_row^T! Frameworks pick row-batch layout (B, D) so each data sample occupies one contiguous memory row.",
+    "hint": "Row vs Col."
+  },
+  {
+    "id": "nn8_faq_6_fanin",
+    "question": "What happens to variance of weighted sum `z = w^T x` when input dimension `D` jumps 100x from 10 -> 1,000?",
+    "answer": "Without rescaling weights, variance jumps 100x (`std jumps 10x`) — exploding/saturating activations immediately!",
+    "hint": "Fan-in variance."
+  },
+  {
+    "id": "nn8_faq_7_xavier_var",
+    "question": "How do Xavier/He initializations fix fan-in weighted sum variance scaling?",
+    "answer": "Divide initial weight variance cleanly by fan-in `D` (`1/D` or `2/D`), keeping Var(z) strictly order ~1 independent of D!",
+    "hint": "Invariant scale."
+  },
+  {
+    "id": "nn8_faq_8_hand_sum",
+    "question": "Compute weighted sum cleanly: `x = [4, -1, 2]`, `w = [0.5, 3.0, -1.5]`, `b = 2.0`.",
+    "answer": "4(0.5) + (-1)(3.0) + 2(-1.5) + 2.0 = 2.0 - 3.0 - 3.0 + 2.0 = -2.0!",
+    "hint": "Hand check."
+  },
+  {
+    "id": "nn8_faq_9_zero_plane",
+    "question": "What line/plane satisfies `w^T x + b = 0` geometrically?",
+    "answer": "The exact zero-threshold separating hyperplane perpendicular to vector `w`!",
+    "hint": "Zero plane."
+  },
+  {
+    "id": "nn8_faq_10_dist",
+    "question": "What measures exact Euclidean perpendicular distance from sample `x` to hyperplane `w^T x + b = 0`?",
+    "answer": "`(w^T x + b) / ||w||_2` (`signed geometric margin!`).",
+    "hint": "Signed distance."
+  },
+  {
+    "id": "nn8_faq_11_partials",
+    "question": "Why is the Weighted Sum easily differentiable wrt weights `w` and inputs `x`?",
+    "answer": "Partial derivatives stay completely clean constants: `dz/dw_i = x_i`, `dz/dx_i = w_i`, `dz/db = 1`!",
+    "hint": "Simple partials."
+  },
+  {
+    "id": "nn8_faq_12_zero_x",
+    "question": "If an input column `x_k` is uniformly zero across an entire batch, what does weight `w_k` contribute to z?",
+    "answer": "Strictly zero (`w_k * 0 = 0`), acting as an inactive feature on that sample.",
+    "hint": "Zero input."
+  },
+  {
+    "id": "nn8_faq_13_blas_intensity",
+    "question": "Why do BLAS GPUs process `X @ W` (`matrix-matrix`) vastly faster than `for row in X: W @ row`?",
+    "answer": "Tiled hardware caches weights inside SRAM registers once while multiplying 64+ samples concurrently (`high arithmetic intensity`!).",
+    "hint": "Arithmetic intensity."
+  },
+  {
+    "id": "nn8_faq_14_num_sums",
+    "question": "In a Dense layer bridging 20 inputs to 50 outputs, how many distinct weighted sums occur per single sample?",
+    "answer": "50 independent weighted sums (one per output neuron, reusing the same 20 inputs with 50 weight vectors!).",
+    "hint": "50 sums."
+  },
+  {
+    "id": "nn8_faq_15_z_500",
+    "question": "What happens if weighted sums produce values around `+500` right before `exp(z)` Softmax?",
+    "answer": "Raw `exp(500)` overflows float64 (`> 1.8e308 -> Inf`!), requiring `z - max(z)` stabilization!",
+    "hint": "Exp overflow."
+  },
+  {
+    "id": "nn8_faq_16_pos_relu",
+    "question": "Does ReLU change ANY value of a strictly positive weighted sum `z > 0`?",
+    "answer": "No (`ReLU(z) == z` cleanly for `z > 0`), only clamping strictly negative weighted sums `z <= 0` to 0!",
+    "hint": "ReLU identity >0."
+  },
+  {
+    "id": "nn8_faq_17_poly_no",
+    "question": "Can weighted sums include multiplicative terms like `x_1 * x_2` directly inside `w^T x + b`?",
+    "answer": "No—a weighted sum adds linear components only (`explicit Polynomial features or hidden nonlinear composition builds x_1*x_2`!).",
+    "hint": "No direct mult."
+  },
+  {
+    "id": "nn8_faq_18_attn",
+    "question": "Why does Self-Attention in Transformers still rely deeply on weighted sums?",
+    "answer": "Every Attention head outputs a dynamically weighted sum `sum_j alpha_{ij} V_j` over contextual token Values!",
+    "hint": "Attention sum."
+  },
+  {
+    "id": "nn8_faq_19_py_np",
+    "question": "How do you compute weighted sum `z` cleanly in pure Python without NumPy vs with NumPy?",
+    "answer": "Pure Python: `sum(wi * xi for wi, xi in zip(w, x)) + b`; NumPy: `float(x @ w + b)`!",
+    "hint": "Python vs NP."
+  },
+  {
+    "id": "nn8_faq_20_scale_2",
+    "question": "What happens when doubling weights AND bias simultaneously (`w -> 2w, b -> 2b`) on weighted sum?",
+    "answer": "z scales identically `2*z`, leaving Sigmoid steeper yet leaving zero crossing `w^T x + b = 0` untouched.",
+    "hint": "Margin scale."
+  },
+  {
+    "id": "nn8_faq_21_bn_preact",
+    "question": "Why does Batch Normalization sit right AFTER the weighted sum (`X @ W`) and BEFORE nonlinear activation (`ReLU`) in classical ResNets?",
+    "answer": "Re-centers pre-activations `z` cleanly around mean 0, variance 1 right inside the non-saturated sweet spot of activation curves!",
+    "hint": "Pre-act BN."
+  },
+  {
+    "id": "nn8_faq_22_range_prod",
+    "question": "If `w_1 = +100` on unscaled feature `x_1 in [0, 0.01]` and `w_2 = +0.01` on `x_2 in [0, 100]`, which input truly swings `z` more?",
+    "answer": "Identical `max contribution = 1.0` each! Never judge weighted-sum impact from `w` without checking `x` range!",
+    "hint": "Range * w."
+  },
+  {
+    "id": "nn8_faq_23_val_err",
+    "question": "What error prints in NumPy when `X` has shape `(32, 8)` and `W` was accidentally created as `(10, 4)`?",
+    "answer": "`ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0 (size 10 != 8)`!",
+    "hint": "Dimension check."
+  },
+  {
+    "id": "nn8_faq_24_bias_once",
+    "question": "Does Bias multiplication vary per feature inside weighted sum?",
+    "answer": "No—bias adds once cleanly as an unmultiplied constant `+ b` at the end of the dot product.",
+    "hint": "Unmultiplied b."
+  },
+  {
+    "id": "nn8_faq_25_recap",
+    "question": "Summarize the Weighted Sum concisely in 1 sentence.",
+    "answer": "Matrix affine stage Z = X @ W + b measuring input-template geometric alignment before nonlinear activation.",
+    "hint": "Sharp recap."
+  }
+]

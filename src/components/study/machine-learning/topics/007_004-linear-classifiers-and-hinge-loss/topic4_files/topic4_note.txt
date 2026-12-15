@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - HINGE LOSS
+1. L_hinge = max(0, 1 - y*f(x)): tight convex upper bound on discrete 0-1 step loss.
+2. Exact 0.0 loss & 0.0 gradient once y*f >= +1.0 (ignores safe points -> sparse SVs!).
+3. Never use MSE for classification (MSE punishes super-safe m=+24 points!).
+4. Squared Hinge smooths m=1 elbow while Linear Hinge resists extreme wrong outliers linearly.

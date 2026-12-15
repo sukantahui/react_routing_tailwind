@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd5_faq_1_def",
+    "question": "What role does the Learning Rate eta perform in Gradient Descent?",
+    "answer": "Multiplies opposite gradient -grad J(theta) to dictate exact scalar step length per update.",
+    "hint": "Step multiplier."
+  },
+  {
+    "id": "gd5_faq_2_tiny",
+    "question": "What happens if Learning Rate eta is way too small (`eta << 1/L`)?",
+    "answer": "Optimization crawls agonizingly slowly, wasting compute budgets and potentially stalling early on noisy flats.",
+    "hint": "Slow crawl."
+  },
+  {
+    "id": "gd5_faq_3_big",
+    "question": "What happens when Learning Rate exceeds critical ceiling `eta >= 2 / L`?",
+    "answer": "Every update overshoots symmetrically farther up opposite canyon walls, exploding loss rapidly toward NaN.",
+    "hint": "Divergent explosion."
+  },
+  {
+    "id": "gd5_faq_4_osc",
+    "question": "Describe the behavior inside `1/L < eta < 2/L` (`e.g. 1.65` on `L=1`).",
+    "answer": "Alternating damped oscillation hopping back and forth across minimum while still decaying toward convergence.",
+    "hint": "Damped bounce."
+  },
+  {
+    "id": "gd5_faq_5_warm",
+    "question": "Why use Learning Rate Warmup at the start of Transformer / AdamW training?",
+    "answer": "Ramping 0 -> eta_max smoothly prevents giant unstable random initial gradients from corrupting early variance buffers.",
+    "hint": "Early stability."
+  },
+  {
+    "id": "gd5_faq_6_decay",
+    "question": "Why use Learning Rate Decay (`Cosine / Step`) near the end of training?",
+    "answer": "Shrinks SGD's asymptotic noise floor `O(eta * sigma^2 / B)` so weights settle tightly inside the optimum valley.",
+    "hint": "Precision settling."
+  },
+  {
+    "id": "gd5_faq_7_finder",
+    "question": "How does Leslie Smith's LR Range Test pick `eta_max` quickly?",
+    "answer": "Sweeps LR exponentially over 1 short epoch, picking eta slightly below where training loss spikes wildly downward -> upward.",
+    "hint": "LR finder."
+  },
+  {
+    "id": "gd5_faq_8_adam_lr",
+    "question": "Why does Adam typically use much smaller LRs (`1e-3 .. 1e-4`) than SGD (`0.01 .. 0.1`)?",
+    "answer": "Adam normalizes gradient steps cleanly by running gradient RMS magnitude `v_t` (`turning step sizes roughly ~ +-eta per coord!`).",
+    "hint": "Adaptive scale gap."
+  },
+  {
+    "id": "gd5_faq_9_plat",
+    "question": "What is `ReduceLROnPlateau`?",
+    "answer": "Validation-triggered callback automatically cutting learning rate (e.g. `* 0.2`) whenever validation progress plateaus.",
+    "hint": "Adaptive callback."
+  },
+  {
+    "id": "gd5_faq_10_bs_lr",
+    "question": "When you double Mini-Batch Size `B` (`32 -> 64`) in SGD, how should Learning Rate adapt?",
+    "answer": "Halving gradient variance permits roughly linear LR scaling (`* 2` for SGD, `* sqrt(2)` often for Adam) to keep training progress per epoch similar!",
+    "hint": "Batch-LR scaling."
+  },
+  {
+    "id": "gd5_faq_11_onecycle",
+    "question": "What is Cyclical / One-Cycle Learning Rate?",
+    "answer": "Ramping LR smoothly up toward peak then cooling aggressively past initial low baseline to act as implicit regularizer + fast convergence.",
+    "hint": "Super-convergence."
+  },
+  {
+    "id": "gd5_faq_12_order",
+    "question": "Wait: if `optimizer.step()` runs AFTER `scheduler.step()`, what warning occurs in PyTorch?",
+    "answer": "Skipping the very first initial LR step cleanly—always step `optimizer.step()` BEFORE `scheduler.step()` per update!",
+    "hint": "Call ordering."
+  },
+  {
+    "id": "gd5_faq_13_jit_plat",
+    "question": "What symptom on a loss plot points cleanly to Learning Rate being slightly too high (yet not NaN)?",
+    "answer": "Violent zig-zag jitter bouncing around a high plateau well above achievable clean fit.",
+    "hint": "Jitter plateau."
+  },
+  {
+    "id": "gd5_faq_14_diff_lr",
+    "question": "Why can different layers (`pretrained ResNet backbone` vs `fresh linear classification head`) use Discriminative Learning Rates?",
+    "answer": "Pretrained filters need tiny `1e-5` fine-tuning tweaks while random new heads need bold `1e-3` learning!",
+    "hint": "Differential LRs."
+  },
+  {
+    "id": "gd5_faq_15_w_indep",
+    "question": "Does Learning Rate directly alter the mathematical position of a Convex Global Minimum `w*`?",
+    "answer": "No—`w*` depends purely on `J(w)`, never on `eta` (unless high `eta` fails to converge cleanly!).",
+    "hint": "Optimum invariance."
+  },
+  {
+    "id": "gd5_faq_16_cos_vs_st",
+    "question": "Why does Cosine Annealing outperform discrete Step-Decay slightly at identical epoch budget?",
+    "answer": "Eliminates sudden shock cliffs (`*0.1` every 30 epochs) cleanly with smooth progressive fine-grain precision.",
+    "hint": "Smooth cooling."
+  },
+  {
+    "id": "gd5_faq_17_ov_c",
+    "question": "Check quick arithmetic: on J(w) = 0.5*(w-1)^2 (`L = 1`), starting w_0 = 5 with eta = 1.65, compute w_1.",
+    "answer": "5.0 - 1.65*(5.0 - 1.0) = 5.0 - 6.6 = -1.60 (crossed straight over w*=1.0 onto -1.60!).",
+    "hint": "Overshoot calc."
+  },
+  {
+    "id": "gd5_faq_18_ov_c2",
+    "question": "Continuing that trace at w_1 = -1.60 (`eta=1.65`), compute w_2 cleanly.",
+    "answer": "-1.60 - 1.65*(-2.60) = -1.60 + 4.29 = +2.69 (`notice amplitude shrank 4.0 -> 2.6 -> 1.69!`).",
+    "hint": "Damped proof."
+  },
+  {
+    "id": "gd5_faq_19_exp_c",
+    "question": "Verify exploding trace at eta = 2.20 (`w_0 = 5.0` -> `w_1` -> `w_2`).",
+    "answer": "w_1 = 5 - 2.2(4) = -3.80 -> w_2 = -3.8 - 2.2(-4.8) = +6.76 (amplitude GREW 4.0 -> 4.8 -> 5.76 -> Exploding!).",
+    "hint": "Explosion proof."
+  },
+  {
+    "id": "gd5_faq_20_wd_lr",
+    "question": "Does L2 Regularization strength interact with Learning Rate in decoupled AdamW?",
+    "answer": "Wait—classic `SGD` shrinkage factor is `(1 - lr * lambda)` per step, coupling both; `AdamW` keeps effective shrinkage proportional cleanly to `lr * lambda`.",
+    "hint": "Shrinkage coupling."
+  },
+  {
+    "id": "gd5_faq_21_emin",
+    "question": "How small should `eta_min` reach at the tail end of Cosine Annealing?",
+    "answer": "Typically `1e-5` to `0.01 * eta_max` (cleanly cooling jitter without completely stopping gentle refinement).",
+    "hint": "Tail floor."
+  },
+  {
+    "id": "gd5_faq_22_gen_lr",
+    "question": "Can too tiny an LR actually WORSE generalization on non-convex deep nets slightly vs moderate LR?",
+    "answer": "Yes! Tiny LR loses initial stochastic exploration noise, getting trapped lazily inside sharp brittle local valleys instead of broad flat ones.",
+    "hint": "Sharp vs flat valley."
+  },
+  {
+    "id": "gd5_faq_23_w_budg",
+    "question": "Why keep Warmup short (`~500..2000` steps) rather than half of training?",
+    "answer": "Warmup solely stabilizes early cold-start variance; spending 50% warming wastes high-progress steps!",
+    "hint": "Warmup budget."
+  },
+  {
+    "id": "gd5_faq_24_t6_prev",
+    "question": "Topic 6 zooms directly into Weight Update algebra across vectors, matrices, Weight Decay & Momentum—ready for `Weight update`?",
+    "answer": "Vectorized `W <- W - eta * dW` updates preserve matrix shapes cleanly and fuse seamlessly with L2 shrinkage!",
+    "hint": "Weight update preview."
+  },
+  {
+    "id": "gd5_faq_25_lab_chk",
+    "question": "Verify Topic 5 Lab noisy SGD win: why did Cosine Decay beat fixed `0.30` and `0.015` cleanly by >2.5x?",
+    "answer": "Rapid early descent from 0.30 PLUS smooth zero-variance settling down to 0.005 captured both worlds!",
+    "hint": "Lab takeaway."
+  }
+]

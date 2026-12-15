@@ -1,0 +1,4 @@
+TOPIC 12 REVISION NOTE - WORKED EXAMPLE 2 (2-2-1 MLP)
+1. x=[1,2] -> z1 = [1(1)-0.5(2)+0.5, 0.5(1)+1(2)-3.0] = [+0.50, -0.50].
+2. ReLU: a1 = [0.50, 0.00] (Unit 2 zeroed!).
+3. Output: z2 = 2.0(0.50) - 1.0(0.00) + 0 = +1.00 -> Sigmoid(1.0) = 0.7311 (Class 1!).

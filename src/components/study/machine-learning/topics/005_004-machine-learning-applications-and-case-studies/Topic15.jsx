@@ -1,299 +1,224 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ApplicationsTopicShell from "../../applications/ApplicationsTopicShell";
 import labCode from "./topic15_files/model_bias_lab.py?raw";
 import noteText from "./topic15_files/topic15_note.txt?raw";
-import questions from "./topic15_files/topic15_questions.js";
+import { questions } from "./topic15_files/topic15_questions.js";
 
-const Topic15 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Applications and Case Studies • Topic 15
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Model bias
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Model bias within the comprehensive framework of Machine Learning Applications and Case Studies. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Model bias
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Applications and Case Studies, model bias establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Model bias Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented model bias models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed model bias pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied model bias algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered model bias classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Model bias
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Model bias
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="model_bias_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Model bias — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Model bias"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 15 Note"
-          downloadFileName="topic15_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Model bias in Machine Learning Applications and Case Studies is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 15,
+  "title": "Model bias",
+  "badgeCategory": "Algorithmic Amplification • Inductive Bias, Majority Dominance, Optimization Skew & Mitigation",
+  "heroSummary": "Even trained on clean balanced datasets, **Model Bias** arises from **Inductive & Optimization Choices**: unweighted loss minimizing global error cleanly ignores 5% minorities, unscaled distances favor loud columns, regularization shrinks small-group effects toward global means, and rigid single cutoffs penalize uncalibrated subgroup tails!",
+  "kpis": [
+    {
+      "label": "Mechanism #1",
+      "value": "Majority Loss Sweep",
+      "sub": "90% majority steers gradient"
+    },
+    {
+      "label": "Mechanism #2",
+      "value": "Shrinkage / Depth Cap",
+      "sub": "Regularization ignores rare traits"
+    },
+    {
+      "label": "Mechanism #3",
+      "value": "Global Cutoff Tau",
+      "sub": "Single threshold hurts shifts"
+    },
+    {
+      "label": "Mitigation Trio",
+      "value": "Pre / In / Post-Proc",
+      "sub": "Reweight, Constrain, Calibrate"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Separates Model Bias From Upstream Dataset Bias?",
+      "body": "Even with balanced data, algorithms inject distinct bias cleanly: **Loss Function Dominance** (`global accuracy rewards favoring the 90% group`), **Regularization Shrinkage** (`L2 / shallow max_depth drops small-group specific rules`), **Amplification** (`converting 60/40 historical preference into 100/0 confident stereotype`), and **Single Global Thresholds**.",
+      "bulletPoints": [
+        "Pre-Processing: sample weights, drop verified proxies, balanced sampling",
+        "In-Processing: fairness-constrained optimization & group regularization balance",
+        "Post-Processing: group-calibrated probability cutoffs matching Equal Opportunity"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why Optimizers Amplify Subtle Skew (`60/40 -> 98/2 Stereotyping`)",
+      "body": "Suppose women historically comprised 58% of kitchen-item photos and men 58% of sports photos. A greedy classifier maximizing likelihood discovers using scene background pushes confidence sharply (`outputting 92% stereotype`), exaggerating reality (`Bias Amplification`)!",
+      "bulletPoints": [
+        "Shallow trees (`max_depth=3`) only fit the dominant majority population curve",
+        "Uncalibrated minority probability compression makes fixed `0.50` miss real positives",
+        "L2 penalty shrinks rare group indicators vastly more than abundant ones"
+      ]
+    },
+    {
+      "tag": "HOW",
+      "heading": "How Pre-, In-, and Post-Processing Mitigate Model Bias Safely",
+      "body": "Compare candidate models cleanly on **Accuracy + Subgroup Disparity Pareto Curve**: adjust `sample_weight` / drop correlated proxies (`Pre`), tune decoupled or fairness-penalized objectives (`In`), or solve Equal Opportunity subgroup thresholds (`Post`)."
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When Decoupled Models or Human Tiers Outperform Forced Global Fits",
+      "body": "If different populations follow fundamentally distinct physiological/behavioral relationships (`e.g. pediatric vs geriatric dosing`), fitting separate domain-appropriate models avoids crushing minority signals under majority parameters."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Tailor Making One Average Size Suit for a 90% Giants + 10% Children Team",
+      "text": "Minimizing total fabric mismatch fits giants beautifully while tailoring hopelessly baggy outfits for every child (`Majority Loss Dominance`)—even though both groups were cleanly labeled!"
+    },
+    {
+      "title": "Amplifying 55/45 Whisper Into 100/0 Megaphone",
+      "text": "Greedy classification turns slight dataset preferences into rigid deterministic stereotypes unless checked."
+    }
+  ],
+  "comparisonTable": {
+    "title": "Three Intervention Stages for Mitigating Model Bias",
+    "headers": [
+      "Stage",
+      "Techniques",
+      "Trade-Offs"
+    ],
+    "rows": [
+      [
+        "Pre-Processing",
+        "Reweighting (`w_g`), Drop Verified Proxy Columns, Balanced Mini-batches",
+        "Model-agnostic; keeps standard sklearn/XGBoost pipelines intact"
+      ],
+      [
+        "In-Processing",
+        "Fairness Regularization Penalty (`+ λ * |ΔTPR|`), Exponentiated Gradient",
+        "Directly optimizes Fairness-Accuracy Pareto frontier cleanly"
+      ],
+      [
+        "Post-Processing",
+        "Subgroup Threshold Tuning (`tau_A, tau_B`), Subgroup Platt Calibration",
+        "Fast repair on existing scores; verify policy permits group-aware cutoffs"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Bias Amplification",
+      "definition": "Model predicting subgroup correlations significantly more strongly than their genuine empirical base frequency.",
+      "relevance": "Detects stereotype hardening."
+    },
+    {
+      "term": "Majority Loss Dominance",
+      "definition": "Standard unweighted loss `sum(L_i)/N` sacrificing error on 5% minorities cleanly to shave 1% off 95% majority.",
+      "relevance": "Calls for subgroup loss tracking."
+    },
+    {
+      "term": "Algorithmic Inductive Bias",
+      "definition": "Structural assumptions of a model family (`linear hyperplanes, shallow orthogonal splits`) shaping generalization.",
+      "relevance": "Must match minority non-linearities too."
+    },
+    {
+      "term": "Fairness-Accuracy Pareto Curve",
+      "definition": "Frontier showing minimum possible utility trade-off needed to satisfy given Equal Opportunity/DI limits.",
+      "relevance": "Often costs `<0.5%` global AUC!"
+    }
+  ],
+  "studioMode": "bias",
+  "formulas": [
+    {
+      "name": "Fairness-Constrained Objective (In-Processing)",
+      "equation": "min_w  Empirical_Loss(y, f_w(X))  +  lambda * Disparity(Group A, Group B)",
+      "note": "Directly trades tiny accuracy margins for large subgroup TPR/FPR parity gains."
+    },
+    {
+      "name": "Subgroup Reweighted Empirical Risk",
+      "equation": "Loss_fair = sum_i  (N / (2 * N_{group(i)})) * L(y_i, yhat_i)",
+      "note": "Gives minority cohort gradients equal mathematical voice during training updates!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "Multi-Region Fraud Gateway",
+      "title": "Unweighted Gradient Boosting Over-Declined Small Rural Bank Cards",
+      "detail": "Metro transactions composed 91% of training rows, so shared velocity rules treated legitimate rural travel bursts as fraud anomalies.",
+      "outcome": "Subgroup sample weighting + region calibration cut rural false declines 48% at `< 0.2%` overall recall shift."
+    },
+    {
+      "domain": "Medical Vision Triage",
+      "title": "Shallow Depth Constraint Hurt Rare Atypical Presentation",
+      "detail": "Increasing capacity slightly + minority-weighted cross-entropy recovered atypical subtype sensitivity (`0.58 -> 0.81`).",
+      "outcome": "Balanced Equal Opportunity TPR cleanly across clinical subtypes."
+    }
+  ],
+  "pitfalls": [
+    "Assuming 'Balanced dataset + Standard Logistic Regression' automatically yields equal FPR/TPR.",
+    "Applying extreme regularization / shallow max_depth without checking minority slice drops.",
+    "Focusing strictly on Statistical Variance vs Bias (`classic bias-variance error`) while forgetting Social/Subgroup Model Bias!"
+  ],
+  "bestPractices": [
+    "Inspect BOTH **Statistical Estimation Bias (`Underfitting`)** AND **Subgroup Fairness Disparity (`ΔTPR, ΔFPR`)**.",
+    "Plot the **Fairness vs Accuracy Pareto Frontier**—frequently parity improves dramatically for < 1% AUC change (`Rashomon multiplicity set!`).",
+    "Validate mitigated pipelines on sealed external test cohorts cleanly."
+  ],
+  "hintPrompt": "Notice in Topic 15's Fairness Studio below (`3. Fair Group Thresholds`) how threshold & weight balancing resolves Disparate Impact cleanly while retaining global predictive power!",
+  "diagnosticQuestions": [
+    {
+      "id": "t15_d1",
+      "scenario": "With Group A (90% of rows) and Group B (10% of rows) following slightly different optimal slopes, why does an unweighted linear/shallow-tree model fit Group A beautifully while failing Group B?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Unweighted gradient descent & split criteria optimize 90% over Group A rows (`Majority Loss Dominance`)"
+        },
+        {
+          "label": "B",
+          "text": "Trees delete minority groups automatically"
+        },
+        {
+          "label": "C",
+          "text": "StandardScaler converts Group B to zeros"
+        },
+        {
+          "label": "D",
+          "text": "Cross-validation drops rows under 10%"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Minimizing average empirical error across 10x unbalanced cohorts tailors boundaries strictly for the majority distribution."
+    },
+    {
+      "id": "t15_d2",
+      "scenario": "When a balanced model outputs 95% `'Group A'` on ambiguous cases that occurred 58/42 in raw clean training data, what phenomenon occurred?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Model Bias Amplification (`hardening slight empirical asymmetry into near-deterministic stereotyping`)"
+        },
+        {
+          "label": "B",
+          "text": "K-Fold leakage"
+        },
+        {
+          "label": "C",
+          "text": "Missing value inflation"
+        },
+        {
+          "label": "D",
+          "text": "Negative Variance overflow"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Greedy discriminative margins amplify noisy majority correlation ratios into extreme binary confidence."
+    }
+  ],
+  "labFileName": "model_bias_lab.py",
+  "teacherNote": "Distinguish cleanly between Dataset Bias (`skewed collection/labels`) and Model Bias (`optimizers favoring majority loss curves & amplifying proxies`), then evaluate Pre/In/Post-processing Pareto remedies cleanly!"
 };
 
-export default Topic15;
+export default function Topic15() {
+  return (
+    <ApplicationsTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

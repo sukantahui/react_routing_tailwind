@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn6_faq_1_depth",
+    "question": "How is Neural Network Depth formally calculated?",
+    "answer": "Total number of parameterized weight layers (Hidden Layers + Output Layer), excluding the Input Layer.",
+    "hint": "Exclude Input."
+  },
+  {
+    "id": "nn6_faq_2_param_form",
+    "question": "Write the exact total parameter formula for an L-layer dense architecture `[n_0, n_1, ..., n_L]`.",
+    "answer": "sum_{l=1}^L (n_{l-1} * n_l + n_l) — summing both weights and biases across all parameterized layers.",
+    "hint": "Exact formula."
+  },
+  {
+    "id": "nn6_faq_3_count_rule",
+    "question": "Why isn't `Input(10) -> Hidden(32) -> Output(2)` called a 3-layer neural network?",
+    "answer": "Because the Input layer holds 0 weights and does 0 computation; only 2 transformation layers exist!",
+    "hint": "2-layer."
+  },
+  {
+    "id": "nn6_faq_4_dag",
+    "question": "What defines a Feedforward Neural Network (`DAG`)?",
+    "answer": "Information moves strictly in one forward direction from Input through Hidden toward Output with zero backward cycles.",
+    "hint": "Acyclic flow."
+  },
+  {
+    "id": "nn6_faq_5_rnn_diff",
+    "question": "How do Recurrent / Feedback architectures (`RNN / LSTM`) differ from Feedforward networks?",
+    "answer": "They introduce directed cyclic self-loops feeding hidden states forward across sequential time steps.",
+    "hint": "Cycles over time."
+  },
+  {
+    "id": "nn6_faq_6_res_skip",
+    "question": "Why do Residual Skip Connections (`y = x + F(x)`) revolutionize deep architectures?",
+    "answer": "Identity addition preserves unobstructed derivative paths backward through 100+ layers without gradient decay!",
+    "hint": "ResNet highway."
+  },
+  {
+    "id": "nn6_faq_7_cnn_bias",
+    "question": "Why do Convolutional CNNs outperform huge dense MLPs on raw images?",
+    "answer": "Local 3x3 shared weights reduce parameters by >1,000x and exploit translation equivariance naturally.",
+    "hint": "Spatial bias."
+  },
+  {
+    "id": "nn6_faq_8_shape_err",
+    "question": "What happens if adjacent layer dimensions disagree (`Layer 1 emits 64, Layer 2 weight expects 32`)?",
+    "answer": "Matrix multiplication fails cleanly with immediate shape mismatch error (`mat1 and mat2 shapes cannot be multiplied`).",
+    "hint": "Shape contract."
+  },
+  {
+    "id": "nn6_faq_9_flops",
+    "question": "Does increasing Architecture Width (`neurons`) or Depth (`layers`) increase computational cost per sample?",
+    "answer": "Both! Compute FLOPs grow proportional to total weight count sum(n_{l-1} * n_l).",
+    "hint": "FLOPs = weights."
+  },
+  {
+    "id": "nn6_faq_10_l1_heavy",
+    "question": "In a multi-layer MLP, which layer usually holds the BIGGEST share of parameters?",
+    "answer": "Typically Layer 1 (`D * H_1`) when input dimension D (`e.g. 784 pixels`) is very large!",
+    "hint": "First layer heavy."
+  },
+  {
+    "id": "nn6_faq_11_tally_ex",
+    "question": "Compute exact params for `[50 -> 100 -> 10 -> 1]`.",
+    "answer": "(50*100 + 100) + (100*10 + 10) + (10*1 + 1) = 5,100 + 1,010 + 11 = 6,121 total parameters.",
+    "hint": "Worked tally."
+  },
+  {
+    "id": "nn6_faq_12_dropout_when",
+    "question": "When should you add Dropout or L2 Regularization inside an architecture?",
+    "answer": "Whenever training error drops much lower than validation error (`Variance / Overfitting gap`).",
+    "hint": "Overfit cure."
+  },
+  {
+    "id": "nn6_faq_13_squeeze",
+    "question": "What happens if a middle layer squeezes down to `width = 1` accidentally (`256 -> 1 -> 256 -> 10`)?",
+    "answer": "Severe information bottleneck destroys multi-dimensional features—you cannot push a 10-class representation through 1 scalar cleanly!",
+    "hint": "Bottleneck fail."
+  },
+  {
+    "id": "nn6_faq_14_trf_block",
+    "question": "How do modern LLM Transformer blocks combine Attention and MLP architecture?",
+    "answer": "Each layer pairs Multi-Head Self-Attention (token mixing) with a 2-layer position-wise MLP + Residual skips & LayerNorm.",
+    "hint": "Transformer pair."
+  },
+  {
+    "id": "nn6_faq_15_right_size",
+    "question": "Is Depth strictly better than Width on every single task?",
+    "answer": "No; simple low-dimensional problems fit fast cleanly with 1–2 medium layers, where excessive depth slows inference without benefit.",
+    "hint": "Task-matched."
+  },
+  {
+    "id": "nn6_faq_16_underfit",
+    "question": "What diagnostic tells you your current neural architecture lacks enough representational capacity?",
+    "answer": "Both Training Loss AND Validation Loss plateau high (`High Bias / Underfitting`), even after tuning LR well.",
+    "hint": "Underfit sign."
+  },
+  {
+    "id": "nn6_faq_17_gpu_lat",
+    "question": "Can architecture choices impact GPU inference latency dramatically even at equal parameter counts?",
+    "answer": "Yes! Sequential thin deep stacks create many kernel launches and memory reads vs slightly wider shallower parallel layers.",
+    "hint": "Depth vs GPU speed."
+  },
+  {
+    "id": "nn6_faq_18_seq_api",
+    "question": "What does `Sequential` model container represent cleanly in Keras/PyTorch?",
+    "answer": "A strictly linear pipeline executing Layer 1 -> Layer 2 -> ... -> Layer L sequentially without branches.",
+    "hint": "Linear chain."
+  },
+  {
+    "id": "nn6_faq_19_branch_api",
+    "question": "When do you switch from `Sequential` cleanly to Functional / Subclassing (`nn.Module` forward)?",
+    "answer": "Whenever designing skip connections (`x + F(x)`), multi-head outputs, or multi-input branches (image + text fusion!).",
+    "hint": "DAG branching."
+  },
+  {
+    "id": "nn6_faq_20_nas",
+    "question": "What is Neural Architecture Search (NAS)?",
+    "answer": "Automating discovery of optimal layer widths, kernel sizes, and skip topologies via reinforcement/evolution/differentiable search.",
+    "hint": "AutoML topology."
+  },
+  {
+    "id": "nn6_faq_21_hourglass",
+    "question": "Why are Autoencoder architectures typically symmetric hour-glass shapes (`784 -> 128 -> 16 -> 128 -> 784`)?",
+    "answer": "Encoder compresses down into compact latent code `16` while symmetric Decoder reconstructs inputs cleanly!",
+    "hint": "Hourglass AE."
+  },
+  {
+    "id": "nn6_faq_22_norm_arch",
+    "question": "What role do Normalization layers (`BatchNorm / LayerNorm`) play inside modern architectures?",
+    "answer": "Re-center and scale intermediate activations between dense/conv blocks, enabling far higher stable learning rates.",
+    "hint": "Activation norm."
+  },
+  {
+    "id": "nn6_faq_23_multihead",
+    "question": "Could a neural network contain multiple parallel output branches (`predicting Box Coords + Object Class simultaneously`)?",
+    "answer": "Yes! Multi-task architectures share common Input/Hidden backbones before branching into specialized task Output Heads.",
+    "hint": "Multi-head DAG."
+  },
+  {
+    "id": "nn6_faq_24_nobias_ex",
+    "question": "Calculate parameters cleanly if bias is disabled everywhere in `[10, 20, 5]`.",
+    "answer": "Weights only: 10*20 + 20*5 = 200 + 100 = 300 parameters.",
+    "hint": "Weights-only."
+  },
+  {
+    "id": "nn6_faq_25_steps_3",
+    "question": "Summarize solid Architecture engineering in 3 steps.",
+    "answer": "1. Match inductive bias & shapes cleanly. 2. Start compact & verify overfit check. 3. Scale width/depth/skips driven by Train vs Val curves.",
+    "hint": "3-step discipline."
+  }
+]

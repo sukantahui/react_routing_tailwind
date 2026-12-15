@@ -1,0 +1,4 @@
+TOPIC 7 REVISION NOTE - ACTIVATION SELECTION
+1. Hidden Defaults: CNN/MLP -> ReLU (+He Init); LLM/ViT -> GELU/SwiGLU; RNN -> Tanh+Sigmoid.
+2. Outputs: Binary -> Sigmoid + BCE; Multi-Label -> K Sigmoids; Exclusive K-Class -> Softmax + CE; Regression -> Linear.
+3. NEVER apply Sigmoid/Softmax twice before BCEWithLogits / CrossEntropyLoss!

@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MiniProjectTopicShell from "../../miniproject/MiniProjectTopicShell";
 import labCode from "./topic8_files/model_training_lab.py?raw";
 import noteText from "./topic8_files/topic8_note.txt?raw";
-import questions from "./topic8_files/topic8_questions.js";
+import { questions } from "./topic8_files/topic8_questions.js";
 
-const Topic8 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Mini Project • Topic 8
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Model training
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Model training within the comprehensive framework of Machine Learning Mini Project. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Model training
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Mini Project, model training establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Model training Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented model training models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed model training pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied model training algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered model training classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Model training
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Model training
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="model_training_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Model training — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Model training"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 8 Note"
-          downloadFileName="topic8_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Model training in Machine Learning Mini Project is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 8,
+  "title": "Model training",
+  "badgeCategory": "Stage 9 • Optimization Convergence, Learning Rate Stability, Regularization & Pipeline Fit",
+  "heroSummary": "Model Training converts the winning Pipeline blueprint into reproducible learned parameters—requiring **feature standardization for gradient descent**, **convergence & early-stopping checks**, **fixed random seeds**, and a clean **100% `Train_Pool` Refit** prior to Test & Serialization!",
+  "kpis": [
+    {
+      "label": "Speed + Stability",
+      "value": "Standardize X",
+      "sub": "Smooth circular GD contours"
+    },
+    {
+      "label": "Stop Guard",
+      "value": "Loss Curve + Early Stop",
+      "sub": "Never under-iterate or blow up"
+    },
+    {
+      "label": "Final Step",
+      "value": "100% Pool Refit",
+      "sub": "Recover final CV fold slice"
+    },
+    {
+      "label": "Artifact",
+      "value": "Atomic Pipeline",
+      "sub": "Save Scaler + Weights + Tau*"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Actually Happens During Gradient & Analytical Model Training?",
+      "body": "Linear/Logistic optimizes convex cross-entropy/MSE smoothly (`either exact linear algebra OR scaled Gradient Descent / L-BFGS`); Trees greedily maximize purity reductions down bounded depths; K-Means alternates nearest-centroid assignment and mean re-centering across multiple starts.",
+      "bulletPoints": [
+        "Gradient Descent requires step size `eta` small enough not to overshoot/diverge",
+        "L2/L1 constraints (`alpha, C`) prevent weight explosion during collinearity",
+        "Reproducibility demands fixed `random_state` & deterministic thread settings"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why Unscaled Inputs, Bad Learning Rates & Skipping Final Pool Refit Break Training",
+      "body": "Without `StandardScaler`, steep elongated loss valleys make Gradient Descent bounce wildly (`ConvergenceWarning!`). Meanwhile, stopping training before loss plateaus underfits severely (`High Bias`), and deploying Fold #1 weights directly wastes 20% of your hard-won `Train_Pool`!",
+      "bulletPoints": [
+        "Always verify monotonic loss drop (`no NaN/oscillating divergence`)",
+        "Use Validation Early Stopping on iterative ensembles/nets rather than guessing epochs",
+        "Refit final locked Pipeline across 100% of `Train_Pool` before Testing ONCE"
+      ]
+    },
+    {
+      "tag": "HOW",
+      "heading": "How the Final Production Refit & Atomic Bundle Serialization Executes",
+      "body": "Verify training loss convergence & iteration ceiling (`max_iter=1000` cleanly converged) -> Inspect Training vs Validation Learning Curve (`diagnose High Bias vs High Variance`) -> Execute `champion_pipe.fit(Train_Pool, y_pool)` -> Bundle `(champion_pipe, threshold_tau*, train_psi_bins)` cleanly!"
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When Training Should Use Closed-Form Solvers vs Mini-Batch Stochastic Gradients",
+      "body": "For `p < 10,000` Ridge/OLS fits in milliseconds via exact Cholesky/QR factorization (`zero learning rate needed!`). Once `N > 100,000` or deep architectures enter, mini-batch Adam/SGD + validation early stopping scales linearly."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Hiking Down a Circular Bowl vs an Unscaled Canyon Ravine",
+      "text": "`StandardScaler` turns a razor-thin steep canyon (`Age 20..70 vs Income 10k..500k`) into a smooth round bowl—so gradient steps drop straight toward the minimum cleanly without bouncing!"
+    },
+    {
+      "title": "Assembling All Practice Players Into Full Squad Before Game Day",
+      "text": "During 5-Fold tuning each model trained on 80% slices; after crowning the best recipe, refit across 100% `Train_Pool` before facing Sealed Test!"
+    }
+  ],
+  "comparisonTable": {
+    "title": "Model Training Diagnostics & Remedies",
+    "headers": [
+      "Training Symptom",
+      "Root Cause",
+      "Clean Fix"
+    ],
+    "rows": [
+      [
+        "Loss explodes to `NaN / Inf`",
+        "Learning rate `eta` too big or unscaled huge `X`",
+        "Wrap `StandardScaler`, clip outliers, drop `eta` 5x"
+      ],
+      [
+        "`ConvergenceWarning` hits `max_iter`",
+        "Features unscaled or tight tolerance under-iterated",
+        "Standardize `X` inside Pipeline & raise `max_iter` cleanly"
+      ],
+      [
+        "Train Loss high & Validation Loss identically high",
+        "`High Bias` (underfitting / excessive `L2` / shallow tree)",
+        "Lower `L2`, unlock relevant domain ratios, raise tree depth"
+      ],
+      [
+        "Train Loss `0.01`, Validation Loss `0.48`",
+        "`High Variance` (overfitting training noise)",
+        "Raise `L2`, prune depth/leaves, prune noisy columns"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Condition Number (Ill-Conditioning)",
+      "definition": "Ratio of steepest vs flattest Hessian curvature (`inflated vastly when scales differ 10,000x`), slowing gradient solvers.",
+      "relevance": "Cured instantaneously by StandardScaler."
+    },
+    {
+      "term": "Early Stopping",
+      "definition": "Halting iterative gradient boosting or gradient descent cleanly once validation loss stops improving across `patience` rounds.",
+      "relevance": "Automatic optimal iteration regularization."
+    },
+    {
+      "term": "Learning Curve (`Train vs Val vs N`)",
+      "definition": "Diagnostic plot comparing training vs validation errors as training sample count increases.",
+      "relevance": "Tells whether adding more rows actually helps (`High Variance`) or fails (`High Bias`)."
+    },
+    {
+      "term": "Final Pool Refit",
+      "definition": "Re-training ONLY the winning Pipeline & fixed hyperparameters across 100% of `Train_Pool` (`not X_test!`).",
+      "relevance": "Captures full training signal prior to deployment."
+    }
+  ],
+  "studioMode": "modeling",
+  "formulas": [
+    {
+      "name": "Regularized Gradient Descent Update",
+      "equation": "w <- w - eta * [ (1/N) * X^T (yhat - y) + lambda * w ]   (after Z-scaling X!)",
+      "note": "Smooth uniform scaling guarantees steady exponential loss decay."
+    },
+    {
+      "name": "Learning Rate Divergence Guard",
+      "equation": "Monitor Loss_t <= Loss_{t-1} (smoothly) & Check non-NaN weights post-fit",
+      "note": "Assertions catch silent exploding updates cleanly inside scripts."
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "Logistic Training Stability Fix",
+      "title": "Fixing Unscaled Income Crash Reduced Iterations 20x & Lowered Log-Loss",
+      "detail": "Raw `[Age, Annual_Income_INR]` Logistic GD bounced violently (`eta=0.1` hit `NaN`) until Z-scoring settled convergence smoothly in 120 steps.",
+      "outcome": "Deterministic convergence + reproducible weights across runs."
+    },
+    {
+      "domain": "XGBoost Early Stopping Saver",
+      "title": "Validation Patience Stopped Training cleanly at Tree #92 (`Before 500-Tree Overfit`)",
+      "detail": "Monitoring OOF validation Log-Loss stopped boosting at iteration #92 while Training kept dropping toward 0.00.",
+      "outcome": "4x faster inference + tighter test generalization."
+    }
+  ],
+  "pitfalls": [
+    "Training iterative GD/Logistic on wildly unscaled columns (`Rupees + Booleans`).",
+    "Running Early Stopping directly against **`X_test`** instead of a dedicated Validation carve-out (`test leakage!`).",
+    "Re-using Fold #1's 80%-trained weights permanently instead of refitting final champion cleanly on 100% `Train_Pool`."
+  ],
+  "bestPractices": [
+    "Verify optimization loss decreases smoothly and weights stay finite (`no NaNs`).",
+    "Check Train vs Validation Learning Curves to diagnose High Bias vs High Variance cleanly.",
+    "Serialize the complete **Refitted Pipeline + Cutoff + Baseline Stats** atomically."
+  ],
+  "hintPrompt": "Run Topic 8's pure-NumPy Training Convergence Lab below comparing bouncing divergent GD (`Unscaled X`) against crisp exponential convergence (`Standardized X`)!",
+  "diagnosticQuestions": [
+    {
+      "id": "mp8_d1",
+      "scenario": "Running Gradient Descent on unscaled `[Debt_Ratio (0..1), Annual_Income (100000..5000000)]` prints `NaN` weights within 4 steps (`even at eta=0.01`). Why & how do you fix cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Huge feature magnitude causes massive `5,000,000 * residual` gradient steps (`ill-conditioned curvature`); wrap **`StandardScaler`** inside Pipeline!"
+        },
+        {
+          "label": "B",
+          "text": "Because Annual_Income requires clustering first"
+        },
+        {
+          "label": "C",
+          "text": "Increase learning rate `eta` to 10.0"
+        },
+        {
+          "label": "D",
+          "text": "Delete Debt_Ratio column completely"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Standardizing `X` puts every coordinate on variance=1, smoothing gradient curvature immediately."
+    },
+    {
+      "id": "mp8_d2",
+      "scenario": "Learning Curves show `Train Accuracy = 71%` and `Validation Accuracy = 70%` flattened tightly together even at `N = 5,000`. Will collecting `20,000` more identical rows fix this cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**NO (`High Bias / Underfitting`)**: converged ceiling shows adding more rows won't raise accuracy; add richer domain features or relax heavy regularization!"
+        },
+        {
+          "label": "B",
+          "text": "YES — 20k rows fixes flat High Bias automatically"
+        },
+        {
+          "label": "C",
+          "text": "Increase `L2` penalty 10x stronger"
+        },
+        {
+          "label": "D",
+          "text": "Lower `max_iter` to 10"
+        }
+      ],
+      "correct": "A",
+      "explanation": "When Train and Val converge tightly at poor accuracy, the model lacks expressive signal (`High Bias`), not data volume."
+    }
+  ],
+  "labFileName": "model_training_lab.py",
+  "teacherNote": "Smooth optimization starts with scaling: wrap `StandardScaler` ahead of every gradient/linear learner, inspect loss convergence curves cleanly, keep early stopping inside Validation (`never X_test!`), and refit final champions cleanly on 100% `Train_Pool`."
 };
 
-export default Topic8;
+export default function Topic8() {
+  return (
+    <MiniProjectTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

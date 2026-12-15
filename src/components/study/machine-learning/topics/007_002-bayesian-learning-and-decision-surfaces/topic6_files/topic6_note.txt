@@ -1,0 +1,5 @@
+TOPIC 6 REVISION NOTE - LINEAR DECISION SURFACES
+1. Flat hyperplane w^T x + b = 0: normal vector w sets orientation, b shifts intercept.
+2. Signed distance of x from hyperplane = (w^T x + b) / ||w||_2.
+3. Bayes Gaussians with Sigma_1 == Sigma_2 cancel quadratic terms -> exact LDA linear wall.
+4. LDA w = Sigma^-1 (mu_1 - mu_0) outperforms raw centroids under correlated variables.

@@ -1,0 +1,4 @@
+TOPIC 2 REVISION NOTE - OBJECTIVE FUNCTION
+1. Loss = 1 sample; Empirical Risk = data average; Objective J = Risk + Regularization + Constraints.
+2. Structural Risk J = Avg Loss + (lambda/2)||w||^2 guarantees Hessian eig >= lambda > 0 (unique min!).
+3. Minimizers negate maximization goals (minimize Negative Log-Likelihood; maximize ELBO/Reward).

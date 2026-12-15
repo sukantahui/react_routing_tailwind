@@ -1,77 +1,31 @@
-"""
-=============================================================================
-TOPIC 13: ETHICAL CONSIDERATIONS IN MACHINE LEARNING
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Ethical considerations in Machine Learning.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 13 Lab: Fairness Audit — Disparate Impact, Equal Opportunity & Quasi-Identifier Risk
+# Group A (Privileged, n=200) vs Group B (Unprivileged, n=200), identical true qualifications!
+y_A = np.array([1]*100 + [0]*100)
+y_B = np.array([1]*100 + [0]*100)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Proxy-compromised model scores B systematically lower due to neighborhood/school proxy!
+rng = np.random.default_rng(91)
+s_A = np.concatenate([rng.normal(0.72, 0.14, 100), rng.normal(0.30, 0.15, 100)])
+s_B = np.concatenate([rng.normal(0.54, 0.14, 100), rng.normal(0.22, 0.14, 100)])
 
-class Topic13LabEngine:
-    """
-    Simulation engine for Ethical considerations in Machine Learning in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def fairness_report(tau_A, tau_B):
+    pA = (s_A >= tau_A).astype(int)
+    pB = (s_B >= tau_B).astype(int)
+    sel_A, sel_B = float(np.mean(pA)), float(np.mean(pB))
+    tpr_A = float(np.mean(pA[y_A == 1]))
+    tpr_B = float(np.mean(pB[y_B == 1]))
+    di = sel_B / max(1e-9, sel_A)
+    eo_gap = abs(tpr_A - tpr_B)
+    return sel_A, sel_B, di, tpr_A, tpr_B, eo_gap
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Ethical considerations in Machine Learning",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+r_single = fairness_report(0.55, 0.55)
+r_cal = fairness_report(0.55, 0.41)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 13)")
-    print("ETHICAL CONSIDERATIONS IN MACHINE LEARNING")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic13LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+assert r_single[2] < 0.80  # Fails Four-Fifths under blind single cutoff!
+assert r_cal[2] >= 0.80 and r_cal[5] < 0.08
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Blind Cutoff (0.55): Sel_A={r_single[0]:.2f}, Sel_B={r_single[1]:.2f}, DI={r_single[2]:.2f} (FAILS <0.80) | TPR Gap={r_single[5]:.2f}")
+print(f"Audit-Calibrated   : Sel_A={r_cal[0]:.2f}, Sel_B={r_cal[1]:.2f}, DI={r_cal[2]:.2f} (PASS >=0.80) | TPR Gap={r_cal[5]:.2f} | PASS")
+

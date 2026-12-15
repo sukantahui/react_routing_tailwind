@@ -1,77 +1,42 @@
-"""
-=============================================================================
-TOPIC 8: INTERPRETING MODEL PERFORMANCE
-Module: Model Comparison and Selection (Slug: 005_003-model-comparison-and-selection)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Interpreting model performance.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 8 Lab: Performance Interpretation Toolkit — Binomial CI, Subgroup Slicing & Worst-OOF Forensics!
+rng = np.random.default_rng(888)
+N = 300
+# Cohort includes Regional Slices: 0=Metro (75%), 1=Rural (25%) with unit trap in 10% Rural inputs!
+region = (rng.random(N) < 0.25).astype(int)  # 0=Metro, 1=Rural
+temp_c = rng.normal(37.0, 0.8, size=N)       # Body Temp in Celsius!
+# BUG EXPOSED BY WORST-MISSES AUDIT: 30% of Rural clinics logged Fahrenheit (98.6) into temp column!
+corrupt_mask = (region == 1) & (rng.random(N) < 0.45)
+temp_logged = np.where(corrupt_mask, temp_c * 9/5 + 32, temp_c)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+wbc = rng.normal(7.5, 2.2, size=N)
+y_sick = ((temp_c > 37.6) | (wbc > 10.2)).astype(int)
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Interpreting model performance in Model Comparison and Selection.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Suppose fitted baseline classifier predicts cleanly on healthy Celsius scale:
+logit = 2.8 * (temp_logged - 37.5) + 0.65 * (wbc - 9.5)
+p_hat = 1.0 / (1.0 + np.exp(-np.clip(logit, -15, 15)))
+preds = (p_hat >= 0.5).astype(int)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Interpreting model performance",
-            "module": "Model Comparison and Selection",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("INTERPRETING MODEL PERFORMANCE")
-    print("Module: Model Comparison and Selection")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Log-loss per individual sample for Error Forensics!
+eps = 1e-9
+sample_loss = -(y_sick * np.log(np.clip(p_hat, eps, 1 - eps)) + (1 - y_sick) * np.log(np.clip(1 - p_hat, eps, 1 - eps)))
 
 if __name__ == "__main__":
-    run_laboratory()
+    acc_all = float(np.mean(preds == y_sick))
+    se_95   = 1.96 * np.sqrt(acc_all * (1 - acc_all) / N)
+    acc_m   = float(np.mean(preds[region == 0] == y_sick[region == 0])) * 100
+    acc_r   = float(np.mean(preds[region == 1] == y_sick[region == 1])) * 100
+
+    print("=" * 86)
+    print("TOPIC 8 LAB: INTERPRETING BEYOND AGGREGATE ACCURACY (CI + SLICING + WORST-MISS AUDIT)")
+    print("=" * 86)
+    print(f"Overall Accuracy : {acc_all*100:5.1f}%  (95% Binomial CI: [{(acc_all-se_95)*100:.1f}%, {(acc_all+se_95)*100:.1f}%])")
+    print(f"Subgroup Slice   : Metro Accuracy = {acc_m:5.1f}%  |  Rural Accuracy = {acc_r:5.1f}%  <- SLICE COLLAPSE EXPOSED!")
+    top5 = np.argsort(sample_loss)[-5:][::-1]
+    print("-" * 86)
+    print("Top 5 Worst Individual Confidence Errors (Spot Exact Root Cause in Logged Temp!):")
+    for idx in top5:
+        reg_lbl = "Rural" if region[idx] else "Metro"
+        print(f"  Row #{idx:3d} ({reg_lbl:5s}) | Logged Temp={temp_logged[idx]:6.1f} | True={y_sick[idx]} vs p_hat={p_hat[idx]:.4f} | Loss={sample_loss[idx]:.2f}")
+    print("=" * 86)

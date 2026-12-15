@@ -1,0 +1,4 @@
+TOPIC 3 REVISION NOTE - MULTIPLE HIDDEN NEURONS
+1. Stacking H hidden ReLU units builds up to O(2^H) linear polytope regions, acting like adaptive hinge splines.
+2. Increasing width H smooths complex curved approximations (sin(x), rings) dramatically.
+3. Random He/Xavier init + Dropout prevents sibling neurons copying identical redundant roles.

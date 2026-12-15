@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-12",
+  "title": "ICSE Class X Assertion & Reason Question Set 12 — User-Defined Methods II (Method Overloading & Call Semantics)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: User-Defined Methods II (Method Overloading & Call Semantics). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** Method Overloading allows multiple methods in the same class to share one name with different parameter lists.\n**Reason (R):** Overloading lets callers use one intuitive operation name (`e.g., area(side)`, `area(l, b)`, `area(r)`) cleanly for varied shapes.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains the clean design motivation behind Method Overloading (`common Section B question!`).",
+          "hint": "Think about overloading `volume(...)` or `area(...)`."
+        },
+        {
+          "q": "2. **Assertion (A):** Overloading works ONLY by changing parameter data types (`int` vs `double`), never by changing the number of parameters.\n**Reason (R):** Overloaded methods can differ in parameter count, parameter data types, or order of different parameter types.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`changing parameter count is one of the primary ways to overload!`). Reason (R) is true.",
+          "hint": "Recall all 3 valid ways parameter lists can differ."
+        },
+        {
+          "q": "3. **Assertion (A):** Passing an `int[] arr` array to a method allows that method to permanently swap elements (`arr[0] <-> arr[1]`) inside the caller's array.\n**Reason (R):** Although Java passes the array reference by value, caller and callee both point to the exact same heap array memory.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and shared heap array targeting explains why in-place sorting (`BubbleSort(int a[])`) persists back to caller!",
+          "hint": "Think about why `void sort(int a[])` mutates caller array without returning anything."
+        },
+        {
+          "q": "4. **Assertion (A):** Inside `void change(int a[]) { a = new int[]{9, 9}; }`, reassigning `a` replaces the caller's original array reference too.\n**Reason (R):** Because Java passes object/array references strictly by value, rebinding parameter variable `a` inside the callee affects only the local copy of the reference.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`caller keeps pointing to old array!`). Reason (R) accurately explains reference-by-value semantics.",
+          "hint": "Distinguish `a[0] = 9` (mutates shared object) vs `a = new int[]{9}` (reassigns local copy)."
+        },
+        {
+          "q": "5. **Assertion (A):** If `class Series` defines `void test(int a, float b)` and `void test(float a, int b)`, calling `test(5, 10)` causes a compile-time `reference to test is ambiguous` error.\n**Reason (R):** Both overloaded definitions require widening one `int` argument into `float`, leaving neither match strictly more specific.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and symmetric implicit widening makes `test(5, 10)` ambiguous!",
+          "hint": "Check `int -> float` match distance on both overloads."
+        },
+        {
+          "q": "6. **Assertion (A):** Java permits overloading the `main` method (`e.g. adding main(int x)` alongside `main(String[] args)`).\n**Reason (R):** However, when launching a program, the JVM strictly invokes `public static void main(String[] args)` as its entry point.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are true independently (`JVM ignores overloaded mains at startup; normal code can still call them`).",
+          "hint": "Can you write `public static void main(int a)` cleanly?"
+        },
+        {
+          "q": "7. **Assertion (A):** Static and non-static methods in the same class can have identical parameter signatures (`e.g., static void f(int a)` and `void f(int a)`).\n**Reason (R):** `static` modifiers are ignored when Java determines method signature uniqueness.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`method f(int) is already defined in class`). Reason (R) is true.",
+          "hint": "Does adding `static` make an identical signature valid as an overload?"
+        },
+        {
+          "q": "8. **Assertion (A):** If a class defines `void show(double d)` ONLY (`no int overload`), calling `show(7)` compiles successfully.\n**Reason (R):** Widening conversion automatically promotes argument `7` (`int`) into `7.0` (`double`) during method resolution.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and automatic widening resolves `show(7)` cleanly.",
+          "hint": "Check `int -> double` widening on method call."
+        },
+        {
+          "q": "9. **Assertion (A):** If a class defines BOTH `void show(int x)` AND `void show(double x)`, calling `show(7)` prefers `show(double x)` automatically.\n**Reason (R):** Method overload resolution always selects the exact type match (`int`) ahead of widening conversions (`double`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`exact match show(int) always wins over widened match`). Reason (R) is true.",
+          "hint": "Exact match vs widened match priority."
+        },
+        {
+          "q": "10. **Assertion (A):** Method overriding (`Subclass redefining Superclass method with identical signature`) happens within a single isolated class with zero inheritance.\n**Reason (R):** Method overloading happens within the same class (`or across parent/child with differing parameters`), whereas overriding requires inheritance and identical parameter signatures.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`overriding requires inheritance hierarchy`). Reason (R) cleanly distinguishes the two concepts.",
+          "hint": "Contrast Overloading vs Overriding."
+        },
+        {
+          "q": "11. **Assertion (A):** Swapping two primitive `int` variables inside `void swap(int x, int y)` leaves the caller's variables unswapped.\n**Reason (R):** Pass-by-value isolates local swaps inside `swap()`'s own parameter copies.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains the famous `swap(a, b)` failure on primitives in Java.",
+          "hint": "Trace `swap(a, b)` in Java."
+        },
+        {
+          "q": "12. **Assertion (A):** Passing a `String` object to a method allows the method to rewrite characters inside the caller's `String` directly without returning it.\n**Reason (R):** `String` objects are immutable, and reassigning the `String` parameter inside the callee does not alter the caller's reference.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`neither content mutation nor reference rebinding happens`). Reason (R) is true.",
+          "hint": "Remember `String` immutability + Pass-by-Value."
+        },
+        {
+          "q": "13. **Assertion (A):** `int sum(int a, int b)` and `double sum(int a, int b, int c)` demonstrate valid overloading even though their return types also differ.\n**Reason (R):** Different parameter counts (`2` vs `3`) make their signatures distinct regardless of return types.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`differing signatures are mandatory; differing return types are permitted whenever signatures differ!`).",
+          "hint": "Can overloaded methods have different return types if parameters already differ?"
+        },
+        {
+          "q": "14. **Assertion (A):** `char` arguments widen automatically into `int`, not into `short` or `byte`, during method lookup.\n**Reason (R):** `short` (`16-bit signed: -32768..32767`) cannot cover the upper unsigned range of `char` (`0..65535`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and non-overlapping ranges explain why `char` widens strictly to `int`, never `short`!",
+          "hint": "Check signed `short` max `32767` vs unsigned `char` max `65535`."
+        },
+        {
+          "q": "15. **Assertion (A):** A pure `int` method like `int fact(int n)` must never contain `System.out.println` if strictly designed for numeric computation reuse.\n**Reason (R):** Returning computed results decouples logic cleanly from console presentation (`allowing callers to print, test, or sum factorials in Peterson/Strong checks!`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why Peterson/Special-number checks work cleanly via pure return functions (`sum += fact(d)`).",
+          "hint": "Think about ICSE Strong/Special Number (`145 = 1! + 4! + 5!`)."
+        },
+        {
+          "q": "16. **Assertion (A):** `Call by Reference` in the strict C++ pointer/reference sense (`updating caller's primitive variable cleanly via &`) does not exist in Java.\n**Reason (R):** Passing a `boolean[]` or mutable wrapper object (`or array`) passes the heap reference by value, achieving similar caller-visible mutation indirectly.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurately true without R explaining Java's language design choice against `&` parameters.",
+          "hint": "Contrast C++ `swap(int &a, int &b)` with Java references."
+        },
+        {
+          "q": "17. **Assertion (A):** If `display()` calls `helper()` inside the same class cleanly, `display()` must instantiate `new Self()` even when both are non-static methods of the same object.\n**Reason (R):** An instance method invokes sibling instance methods directly using the implicit `this` target.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`non-static methods call sibling instance methods cleanly without new`). Reason (R) is true.",
+          "hint": "Inside instance method `display()`, can you directly write `helper();`?"
+        },
+        {
+          "q": "18. **Assertion (A):** Overloading resolves target method binding at runtime just before execution.\n**Reason (R):** Method overloading resolution occurs statically at compile time (`Static / Early Binding`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`compile time, not runtime`). Reason (R) is true.",
+          "hint": "When does the compiler pick the overloaded match?"
+        },
+        {
+          "q": "19. **Assertion (A):** An overloaded method may change `throws` exception declarations independently when parameter lists differ.\n**Reason (R):** Compiler verifies parameter list uniqueness before examining return type, visibility, or throws lists.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and parameter-first resolution grants full freedom on other header attributes.",
+          "hint": "What strictly defines signature uniqueness?"
+        },
+        {
+          "q": "20. **Assertion (A):** Designing `void check(String str, char ch)` and `void check(String s1)` (`ICSE Pattern Program Overloading!`) lets students solve multiple board sub-problems cleanly inside one class.\n**Reason (R):** ICSE Section B Q8/Q9 frequently asks students to overload two or three methods sharing a name like `check`, `display`, or `number`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are true independently (`clean modularity` vs `CISCE Section B syllabus exam convention`).",
+          "hint": "Recall ICSE Section B Method Overloading specifications."
+        }
+      ]
+    }
+  ]
+}

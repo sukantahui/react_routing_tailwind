@@ -1,0 +1,4 @@
+TOPIC 0 REVISION NOTE - NEED FOR ACTIVATION FUNCTIONS
+1. Without non-linear f(z), L stacked linear matrices collapse identically to single matrix W_eq.
+2. Universal Approximation Theorem: non-linear hidden activations fit any continuous curve.
+3. Hidden activations need bend + nonzero gradient flow; Regression heads stay linear.

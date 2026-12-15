@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-19",
+  "title": "ICSE Class X Assertion & Reason Question Set 19 — 1D Arrays, Linear/Binary Search & Bubble/Selection Sort",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: 1D Arrays, Linear/Binary Search & Bubble/Selection Sort. Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** An array in Java is a homogeneous reference structure storing fixed-size elements of the exact same data type.\n**Reason (R):** Memory for array elements is allocated contiguously upon `new type[size]`, enabling `O(1)` direct index lookup `arr[i]`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and contiguous uniform-stride memory explains `O(1)` random access.",
+          "hint": "Recall why arrays cannot mix `int` and `String` in one `int[]`."
+        },
+        {
+          "q": "2. **Assertion (A):** In `int marks[] = new int[6];`, without explicit assignments every element automatically starts at `0`.\n**Reason (R):** Java allocates and default-initializes newly constructed heap arrays automatically (`0`, `0.0`, `false`, `null`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains automatic heap array initialization.",
+          "hint": "Check initial contents of `new int[6]` vs local primitive `int x;`."
+        },
+        {
+          "q": "3. **Assertion (A):** Once `int a[] = new int[10];` is created, assigning `a.length = 20;` later expands its capacity cleanly.\n**Reason (R):** An array's `length` is a `final` read-only property fixed permanently at creation time.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`cannot assign a value to final variable length`). Reason (R) is true.",
+          "hint": "Is `arr.length` fixed or resizable?"
+        },
+        {
+          "q": "4. **Assertion (A):** Linear Search inspects array elements sequentially one by one from index `0` until finding the key or reaching `length - 1`.\n**Reason (R):** Linear Search requires the array to be sorted in ascending order beforehand.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because Linear Search works identically on unsorted arrays.",
+          "hint": "Compare prerequisites of Linear vs Binary Search."
+        },
+        {
+          "q": "5. **Assertion (A):** Binary Search computes `mid = (low + high) / 2` and eliminates half the remaining search range after each comparison.\n**Reason (R):** If key `target > arr[mid]` in an ascending sorted array, the search continues cleanly in the upper right half (`low = mid + 1`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains how descending/ascending ordering lets Binary Search halve the active window.",
+          "hint": "Trace `low = mid + 1` vs `high = mid - 1` on ascending arrays."
+        },
+        {
+          "q": "6. **Assertion (A):** Binary Search on a descending-sorted array (`90, 80, 70, 60`) fails even if you adjust comparisons, so only ascending arrays work.\n**Reason (R):** Binary Search adapts cleanly to descending arrays simply by reversing branch updates (`low = mid + 1` when `key < arr[mid]`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`descending arrays work cleanly once inequality signs flip`). Reason (R) is true.",
+          "hint": "Check descending Binary Search condition."
+        },
+        {
+          "q": "7. **Assertion (A):** In Bubble Sort (`ascending`) on an array of `N` elements, the outer pass loop runs `N - 1` passes.\n**Reason (R):** Once `N - 1` elements have settled into their sorted rear positions, the remaining `1`st element is automatically in its correct place.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `i < N - 1` (`not N`) passes suffice!",
+          "hint": "Think about sorting `5` elements: after `4` settle, where is the `5th`?"
+        },
+        {
+          "q": "8. **Assertion (A):** In Bubble Sort on `N = 5` elements (`standard unoptimized`), total adjacent comparisons equal `4 + 3 + 2 + 1 = 10` (`N*(N-1)/2`).\n**Reason (R):** Inner loop limit shrinks each pass (`for (int j = 0; j < N - 1 - i; j++)`) because the rightmost `i` items are already sorted.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and decreasing inner bound `N - 1 - i` explains `4 + 3 + 2 + 1 = 10` comparisons.",
+          "hint": "Trace `j < n - 1 - i`."
+        },
+        {
+          "q": "9. **Assertion (A):** Selection Sort performs fewer swaps in the worst case (`at most N - 1 swaps`) compared to Bubble Sort (`up to N*(N-1)/2 swaps`).\n**Reason (R):** Selection Sort identifies the index `minIdx` of the smallest remaining element during each pass and swaps only ONCE after the inner scan completes.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains Selection Sort's swap advantage cleanly!",
+          "hint": "Compare `N - 1` swaps vs inner-loop adjacent swaps."
+        },
+        {
+          "q": "10. **Assertion (A):** Bubble Sort and Selection Sort both require extra `O(N)` auxiliary array memory to sort elements.\n**Reason (R):** Both Bubble Sort and Selection Sort sort elements in-place using only a single temporary swap variable (`O(1)` extra space).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`in-place sorting needs only temp variable`). Reason (R) is true.",
+          "hint": "Check memory space used by `temp` swap."
+        },
+        {
+          "q": "11. **Assertion (A):** Using `int size = -5; int a[] = new int[size];` throws a compile-time error.\n**Reason (R):** `size` is a runtime `int` variable, so compilation succeeds and `NegativeArraySizeException` triggers at runtime.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`fails at runtime with NegativeArraySizeException`). Reason (R) is true.",
+          "hint": "Check compile vs runtime checks on array size."
+        },
+        {
+          "q": "12. **Assertion (A):** Parallel arrays (`String names[]` and `int marks[]`) store related attributes of item `i` cleanly at matching index `i`.\n**Reason (R):** When sorting parallel arrays by `marks` ascending in ICSE programs, swapping `marks[j] <-> marks[j+1]` MUST be accompanied by swapping `names[j] <-> names[j+1]` simultaneously!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains keeping synchronized rows aligned (`famous ICSE Section B Student/Country-Capital sort!`).",
+          "hint": "What happens if you sort `marks[]` without also swapping `names[]`?"
+        },
+        {
+          "q": "13. **Assertion (A):** For `int x[] = {10, 20, 30}; int y[] = x; y[0] = 99;`, printing `x[0]` outputs `10`.\n**Reason (R):** Array assignment `y = x` copies the reference pointer so both `x` and `y` share the exact same array (`making x[0] == 99`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`prints 99`). Reason (R) is true.",
+          "hint": "Contrast reference copy `y = x` vs manual element-by-element loop copy."
+        },
+        {
+          "q": "14. **Assertion (A):** Searching an array of `String` names (`e.g. Linear Search for targetName`) requires `.equals()` or `.equalsIgnoreCase()`, NOT `==`.\n**Reason (R):** `==` on Strings compares object references (`frequently false on Scanner inputs`), whereas `.equals()` compares text.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `names[i].equals(target)` is mandatory.",
+          "hint": "Recall String comparison in String Array searches."
+        },
+        {
+          "q": "15. **Assertion (A):** Binary Search on a `64`-element sorted array inspects at most `~7` elements (`O(log2 N)`), whereas Linear Search inspects up to `64`.\n**Reason (R):** Bubble Sort inspects elements sequentially only on even indices.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true (`log2(64) + 1 = 7`), whereas Reason (R) is false (`Bubble Sort checks all adjacent pairs`).",
+          "hint": "Compare `log2(N)` vs `N` worst-case probes."
+        },
+        {
+          "q": "16. **Assertion (A):** Finding the second largest element inside an array strictly requires sorting the entire array first.\n**Reason (R):** Maintaining `max1` and `max2` inside a single `O(N)` pass finds the second largest element directly without sorting.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`single scan suffices cleanly`). Reason (R) is true.",
+          "hint": "Can you track `firstMax` and `secondMax` in one loop?"
+        },
+        {
+          "q": "17. **Assertion (A):** Merging two arrays `A` (`size m`) and `B` (`size n`) sequentially into array `C` allocates `new int[m + n]`.\n**Reason (R):** Elements of `B` occupy indices `m` through `m + n - 1` cleanly right after `A`'s `0..m-1`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains target placement indexing cleanly (`C[m + j] = B[j]`).",
+          "hint": "Recall ICSE array merge program indexing."
+        },
+        {
+          "q": "18. **Assertion (A):** A `0`-length array `int empty[] = new int[0];` is illegal syntax in Java.\n**Reason (R):** `new int[0]` compiles and runs validly in Java (`empty.length == 0`, with zero valid element indices).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`0-length arrays are legal`). Reason (R) is true.",
+          "hint": "Remember negative sizes fail, whereas `0` is legal."
+        },
+        {
+          "q": "19. **Assertion (A):** In `for (int val : arr)` (enhanced for-each loop), `val` holds a copy of each element rather than allowing in-place mutation of `arr[i]` via `val = 0;`.\n**Reason (R):** Standard indexed loops (`for (int i = 0; i < arr.length; i++)`) are required when updating array slots (`arr[i] = ...`) or needing element indices.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains when indexed `for` replaces enhanced `for-each`.",
+          "hint": "Can `for (int x : arr)` modify `arr` entries via `x = 10;`?"
+        },
+        {
+          "q": "20. **Assertion (A):** Calculating the average of `int marks[]` into `double avg` requires writing `(double) sum / marks.length` rather than `sum / marks.length`.\n**Reason (R):** Dividing integer `sum` by integer `marks.length` performs integer division and loses fractional decimal digits before assigning to `double avg`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains preventing premature integer truncation!",
+          "hint": "Check `int sum / int length`."
+        }
+      ]
+    }
+  ]
+}

@@ -1,279 +1,234 @@
 /**
  * Topic 12: Visualisation of results
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Mini Project Viva, Defense & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #1)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "Why put an **Action / Takeaway Headline** as a chart title instead of `'Figure 3: PR Curve'`?",
+    "shortAnswer": "Tells busy readers the central finding cleanly in 2 seconds before they decode axes.",
+    "explanation": "Tells busy readers the central finding cleanly in 2 seconds before they decode axes.",
+    "hint": "Headline states exact insight.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"action_chart_title\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #2)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "Why do truncated solid bar charts (`Y-axis 92.0% to 93.5%`) distort ML results visually?",
+    "shortAnswer": "Exaggerates trivial 0.5% differences into huge visual towers; prefer full-zero bars or horizontal Dot-and-SE interval plots!",
+    "explanation": "Exaggerates trivial 0.5% differences into huge visual towers; prefer full-zero bars or horizontal Dot-and-SE interval plots!",
+    "hint": "Honest visual geometry.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"dot_se_no_crop\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #3)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "When should **Precision-Recall Curves** replace or sit beside **ROC Curves**?",
+    "shortAnswer": "Whenever minority positives fall `<15%`, because massive negatives keep ROC falsely sunny even when Precision collapses!",
+    "explanation": "Whenever minority positives fall `<15%`, because massive negatives keep ROC falsely sunny even when Precision collapses!",
+    "hint": "Match visual to class skew.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"pr_for_imbalance\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #4)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "What visual check validates Probability Calibration directly?",
+    "shortAnswer": "**Reliability Diagram** plotting mean predicted probability per bin against empirical positive rate vs `y = x` diagonal.",
+    "explanation": "**Reliability Diagram** plotting mean predicted probability per bin against empirical positive rate vs `y = x` diagonal.",
+    "hint": "Shows exact confidence accuracy.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"reliability_diagram\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #5)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "What does a **Residuals vs Fitted Values** plot detect visually in regression?",
+    "shortAnswer": "Fan/trumpet spread (`heteroscedasticity -> log1p needed!`) or curved U-trends (`missing non-linearity`).",
+    "explanation": "Fan/trumpet spread (`heteroscedasticity -> log1p needed!`) or curved U-trends (`missing non-linearity`).",
+    "hint": "Diagnoses error patterns cleanly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"residuals_vs_fitted\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #6)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "Why mark the exact chosen **Bayes Threshold `tau*`** with a star/marker directly onto PR and Profit curves?",
+    "shortAnswer": "Connects abstract curve geometry directly to the real deployed operating point and alert rate!",
+    "explanation": "Connects abstract curve geometry directly to the real deployed operating point and alert rate!",
+    "hint": "Anchor operating decision visually.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"plot_tau_star_marker\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #7)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "What is a **Cumulative Gain / Lift Chart** used for visually in marketing & triage?",
+    "shortAnswer": "Shows share of positives captured (`Y`) across top `K%` ranked candidates (`X`) compared directly against random diagonal line.",
+    "explanation": "Shows share of positives captured (`Y`) across top `K%` ranked candidates (`X`) compared directly against random diagonal line.",
+    "hint": "Explains Top-K ROI visually cleanly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"cumulative_gain\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #8)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
+    "question": "Why draw **Uncertainty Error Bars (`± 1 SE` or `95% CI`)** on model comparison charts?",
+    "shortAnswer": "Exposes statistically tied overlapping models honestly instead of hyping 0.3% random split luck.",
+    "explanation": "Exposes statistically tied overlapping models honestly instead of hyping 0.3% random split luck.",
+    "hint": "Communicate error uncertainty cleanly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"error_bars_se\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #9)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should charts stay accessible to ~8% colorblind viewers?",
+    "shortAnswer": "Use colorblind-safe Okabe-Ito/Viridis hues (`blue/orange` NOT pure red/green) + distinct line styles/shapes + direct bar labels!",
+    "explanation": "Use colorblind-safe Okabe-Ito/Viridis hues (`blue/orange` NOT pure red/green) + distinct line styles/shapes + direct bar labels!",
+    "hint": "Dual-encode color with style.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"colorblind_safe\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #10)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When does a **Crisp Table** outperform a chart cleanly?",
+    "shortAnswer": "When exact numeric comparisons across 4 models (`CV ± SE, Profit INR, ms, DI`) need rapid scanning without guessing pixel heights.",
+    "explanation": "When exact numeric comparisons across 4 models (`CV ± SE, Profit INR, ms, DI`) need rapid scanning without guessing pixel heights.",
+    "hint": "Table for exact multi-metric lookup.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"precision_table_wins\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #11)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why drop unnecessary `'3D effects, gridlines clutter, & tiny 7pt fonts'`?",
+    "shortAnswer": "Maximizes data-ink clarity (`Tufte principle`) so key patterns jump out cleanly even on projector slides.",
+    "explanation": "Maximizes data-ink clarity (`Tufte principle`) so key patterns jump out cleanly even on projector slides.",
+    "hint": "High data-to-ink ratio.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"high_data_ink\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #12)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What visual proves **K-Means RFM Personas** cleanly to CRM leadership?",
+    "shortAnswer": "Normalized Snake/Heatmap profile paired directly alongside **Median Rupee & Days data labels**!",
+    "explanation": "Normalized Snake/Heatmap profile paired directly alongside **Median Rupee & Days data labels**!",
+    "hint": "Readable persona contrast visual.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"rfm_heatmap_with_inr\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #13)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do **Training vs Validation Learning Curves (`Score vs Sample Size N`)** help stakeholders?",
+    "shortAnswer": "Visualizes visually whether collecting more labeled data narrows Variance or hits a flat High-Bias wall!",
+    "explanation": "Visualizes visually whether collecting more labeled data narrows Variance or hits a flat High-Bias wall!",
+    "hint": "Guides data budget investment.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"learning_curve_plot\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #14)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why include a histogram of **Predicted Probabilities** right underneath Calibration Diagrams?",
+    "shortAnswer": "Shows whether bins contain 500 scores vs merely 3 sparse points (`calibration weights matter!`).",
+    "explanation": "Shows whether bins contain 500 scores vs merely 3 sparse points (`calibration weights matter!`).",
+    "hint": "Shows sample support per bin.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"cal_hist_support\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #15)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What makes **SHAP Waterfall / Local Bar Plots** ideal for loan & student explanations?",
+    "shortAnswer": "Positive red & protective green bars show exact push-pull sum cleanly from baseline to final applicant decision!",
+    "explanation": "Positive red & protective green bars show exact push-pull sum cleanly from baseline to final applicant decision!",
+    "hint": "Clear intuitive case breakdown.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"shap_waterfall\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #16)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid overlapping `50` jagged lines on one spaghetti graph?",
+    "shortAnswer": "Creates unreadable visual soup (`plot Champion vs Baseline highlights cleanly, keeping extras faded grey`).",
+    "explanation": "Creates unreadable visual soup (`plot Champion vs Baseline highlights cleanly, keeping extras faded grey`).",
+    "hint": "Use grey background + 1–2 highlights.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"highlight_vs_muted_grey\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #17)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why put physical units (`₹ Lakhs`, `%`, `ms`, `Days`) cleanly inside axis labels & tick formatting?",
+    "shortAnswer": "Prevents readers confusing `0.22 log RMSE` for `₹0.22L` (`explicit units prevent costly misreads!`).",
+    "explanation": "Prevents readers confusing `0.22 log RMSE` for `₹0.22L` (`explicit units prevent costly misreads!`).",
+    "hint": "Explicit units everywhere.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"explicit_axis_units\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #18)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do **Confusion Matrix Heatmaps** improve with BOTH counts AND row-normalized percentages?",
+    "shortAnswer": "Counts show real alert workload (`e.g. 42 calls`) while row % displays true Recall/Precision balance regardless of skew.",
+    "explanation": "Counts show real alert workload (`e.g. 42 calls`) while row % displays true Recall/Precision balance regardless of skew.",
+    "hint": "Show counts + % together.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"cm_counts_and_pct\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #19)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why save report/slide figures reproducibly at high vector (`SVG/PDF`) or `300 DPI PNG`?",
+    "shortAnswer": "Prevents blurry pixelated axis text inside printed PDF reports and projector presentations.",
+    "explanation": "Prevents blurry pixelated axis text inside printed PDF reports and projector presentations.",
+    "hint": "Export 300 DPI / Vector cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"dpi_300_vector\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #20)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can **Scatter + `y=x` Diagonal (`Pred vs Actual`)** spot ceiling clipping or bias instantly?",
+    "shortAnswer": "Clusters dropping systematically below `y=x` on high luxury tiers expose under-prediction shrinkage clearly.",
+    "explanation": "Clusters dropping systematically below `y=x` on high luxury tiers expose under-prediction shrinkage clearly.",
+    "hint": "Inspect high-end alignment.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"pred_vs_actual_yx\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #21)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid plotting raw `Train Accuracy` beside `Test Accuracy` as proof `'Only 2% gap'` without CV baselines?",
+    "shortAnswer": "Training fit depends heavily on regularization; always show **CV Fold Mean ± SE** vs **Baseline Floor** cleanly!",
+    "explanation": "Training fit depends heavily on regularization; always show **CV Fold Mean ± SE** vs **Baseline Floor** cleanly!",
+    "hint": "Anchor vs Naive Baseline + CV.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"anchor_cv_and_base\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #22)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What visual warns **Covariate Shift Drift** cleanly across months (`Month 1 vs Month 6`)?",
+    "shortAnswer": "Overlaid density curves (`Train Histogram vs Live Score Histogram`) paired with printed **PSI badge**!",
+    "explanation": "Overlaid density curves (`Train Histogram vs Live Score Histogram`) paired with printed **PSI badge**!",
+    "hint": "Overlaid distribution shift visual.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"overlay_psi_hist\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #23)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why use **Logarithmic X/Y Axes** carefully when plotting raw housing prices or income histograms?",
+    "shortAnswer": "Linear histogram bins cram 95% of homes into 1 tiny left spike; log-scaled axis reveals inner multimodal tiers clearly (`state Log-Scale explicitly!`).",
+    "explanation": "Linear histogram bins cram 95% of homes into 1 tiny left spike; log-scaled axis reveals inner multimodal tiers clearly (`state Log-Scale explicitly!`).",
+    "hint": "Label log axes boldly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"log_axis_clearly_marked\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #24)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does Direct Annotation (`labeling peaks directly on lines`) speed up slide comprehension?",
+    "shortAnswer": "Eliminates back-and-forth legend hunting cleanly (`readers grasp threshold peak immediately`).",
+    "explanation": "Eliminates back-and-forth legend hunting cleanly (`readers grasp threshold peak immediately`).",
+    "hint": "Direct line/bar labeling.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"direct_annotations\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #25)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #26)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #27)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #28)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #29)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Visualisation of results: What is a critical conceptual principle of Visualisation of results (Concept #30)?",
-    "shortAnswer": "Essential principle of Visualisation of results covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Visualisation of results (Machine Learning Mini Project), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Visualisation of results operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Visualisation of results (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Stage 13 Visualization Excellence:",
+    "shortAnswer": "1 Chart = 1 Action Title + Right Curve for Skew (`PR/Profit/Reliability`) + Honest Axes + Uncertainty Bars.",
+    "explanation": "1 Chart = 1 Action Title + Right Curve for Skew (`PR/Profit/Reliability`) + Honest Axes + Uncertainty Bars.",
+    "hint": "Clear visual truth.",
+    "level": "Advanced",
+    "codeExample": "# Topic 12: Visualisation of results\n# Key Takeaway Check\nrule_check = \"clear_honest_visuals\""
   }
 ];
 

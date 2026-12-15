@@ -1,0 +1,4 @@
+TOPIC 4 REVISION NOTE - ACTIVATION FUNCTIONS IN MLP
+1. Hidden layers use ReLU (fast, He init) or smooth GELU/SiLU/Tanh (needed when 2nd derivs matter!).
+2. Deep Sigmoid hidden stacks suffer <= 0.25^(L-1) gradient collapse freezing early layers.
+3. Output Head strictly uses Identity (Reg), Sigmoid (Bin), or Softmax (Multi-Class).

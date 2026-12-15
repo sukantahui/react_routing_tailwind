@@ -1,0 +1,5 @@
+TOPIC 0 REVISION NOTE - SUPPORT VECTOR MACHINE CONCEPT
+1. Maximizes empty separating street width (2 / ||w||) via strictly convex QP.
+2. Solution anchored exclusively on borderline points called Support Vectors (alpha_i > 0).
+3. Primal hinge loss: min 0.5 ||w||^2 + C sum max(0, 1 - y_i(w^T x_i + b)), y_i in {-1, +1}.
+4. Always standardize numeric features BEFORE fitting SVM!

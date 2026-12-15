@@ -1,0 +1,4 @@
+TOPIC 9 REVISION NOTE - PRACTICE PROBLEMS
+1. FP32 AdamW training allocates 16 bytes/param (Weights+Grads+m+v = 4x weight RAM).
+2. Hand checks: 2-3-1 trace z2=-1 -> 0.2689; Regularized CE = LogSumExp - z_y + 0.5*lam*sum||W||^2.
+3. Combine Train-only Z-score + Early Stopping .copy() across Train/Val/Test splits for robust unseen accuracy.

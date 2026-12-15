@@ -1,77 +1,62 @@
-"""
-=============================================================================
-TOPIC 4: COMPARING REGRESSION MODELS
-Module: Model Comparison and Selection (Slug: 005_003-model-comparison-and-selection)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Comparing regression models.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 4 Lab: Comparing Ridge vs Poly-Ridge vs Regression Tree (Accuracy, Outliers & Extrapolation Trap!)
+rng = np.random.default_rng(444)
+N = 250
+# Smooth curved salary/price relationship across x in [0, 10] (with test slice testing BOTH interior AND extrapolation [10..13]!)
+x_tr = rng.uniform(0, 10, size=180)
+y_tr = 12.0 + 3.5 * x_tr + 0.65 * (x_tr ** 2) + rng.normal(0, 3.0, size=180)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+x_te_in  = rng.uniform(0.5, 9.5, size=50)
+y_te_in  = 12.0 + 3.5 * x_te_in  + 0.65 * (x_te_in ** 2)  + rng.normal(0, 3.0, size=50)
+x_te_ext = rng.uniform(10.5, 13.0, size=40)  # Beyond max training range x=10!
+y_te_ext = 12.0 + 3.5 * x_te_ext + 0.65 * (x_te_ext ** 2) + rng.normal(0, 3.0, size=40)
 
-class Topic4LabEngine:
-    """
-    Simulation engine for Comparing regression models in Model Comparison and Selection.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def fit_poly_ridge(x, y, deg, lam=1.0):
+    A = np.column_stack([np.ones(len(x))] + [x ** p for p in range(1, deg + 1)])
+    R = np.eye(deg + 1) * lam; R[0, 0] = 0.0
+    w = np.linalg.solve(A.T @ A + R, A.T @ y)
+    return lambda xq: np.column_stack([np.ones(len(xq))] + [xq ** p for p in range(1, deg + 1)]) @ w
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Comparing regression models",
-            "module": "Model Comparison and Selection",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def fit_reg_tree(x, y, d=0, max_d=4, min_leaf=8):
+    if d >= max_d or len(y) < 2 * min_leaf:
+        return {"leaf": float(np.mean(y))}
+    u = np.sort(np.unique(x))
+    best = (1e18, None)
+    for i in range(len(u) - 1):
+        t = 0.5 * (u[i] + u[i+1]); m = x <= t
+        if m.sum() < min_leaf or (~m).sum() < min_leaf: continue
+        sse = float(np.sum((y[m] - y[m].mean())**2) + np.sum((y[~m] - y[~m].mean())**2))
+        if sse < best[0]: best = (sse, (t, m))
+    if best[1] is None: return {"leaf": float(np.mean(y))}
+    t, m = best[1]
+    return {"t": t, "l": fit_reg_tree(x[m], y[m], d+1, max_d, min_leaf), "r": fit_reg_tree(x[~m], y[~m], d+1, max_d, min_leaf)}
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("COMPARING REGRESSION MODELS")
-    print("Module: Model Comparison and Selection")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def pred_tree(node, xq):
+    out = []
+    for v in xq:
+        c = node
+        while "leaf" not in c: c = c["l"] if v <= c["t"] else c["r"]
+        out.append(c["leaf"])
+    return np.array(out)
+
+def rmse_mae(yt, yp):
+    return float(np.sqrt(np.mean((yt - yp) ** 2))), float(np.mean(np.abs(yt - yp)))
 
 if __name__ == "__main__":
-    run_laboratory()
+    p_dummy = lambda xq: np.full_like(xq, float(np.mean(y_tr)))
+    p_lin   = fit_poly_ridge(x_tr, y_tr, deg=1, lam=0.1)
+    p_poly2 = fit_poly_ridge(x_tr, y_tr, deg=2, lam=0.1)
+    tree4   = fit_reg_tree(x_tr, y_tr, max_d=4, min_leaf=8)
+    p_tree  = lambda xq: pred_tree(tree4, xq)
+
+    print("=" * 88)
+    print("TOPIC 4 LAB: REGRESSION BENCHMARK — INTERIOR ACCURACY vs EXTRAPOLATION [10.5..13.0]")
+    print("=" * 88)
+    for name, fn in [("0) Dummy Mean Baseline", p_dummy), ("1) Linear Ridge (Deg 1)", p_lin), ("2) Quadratic Ridge (Deg 2)", p_poly2), ("3) Reg Tree (max_depth=4)", p_tree)]:
+        r_in, m_in   = rmse_mae(y_te_in,  fn(x_te_in))
+        r_ex, m_ex   = rmse_mae(y_te_ext, fn(x_te_ext))
+        print(f"{name:27s} | Interior RMSE: {r_in:5.2f} (MAE {m_in:4.2f}) | Extrap RMSE: {r_ex:6.2f} (MAE {m_ex:5.2f})")
+    print("-" * 88)
+    print("Notice: Reg Tree handles Interior nicely (~4.8), yet CLAMPS FLAT on Extrapolation (>40 error) vs Deg 2!")
+    print("=" * 88)

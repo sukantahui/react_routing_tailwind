@@ -1,0 +1,5 @@
+WORKED EXAMPLE 1 REVISION NOTE - CORE, BORDER & NOISE IDENTIFICATION
+1. Use Squared-Distance Grid: dx^2 + dy^2 <= eps^2 (keep diagonal = 1 for self!).
+2. Sum each row: Count >= MinPts -> CORE.
+3. Non-Cores: Look strictly under CORE columns -> >=1 hit = BORDER; zero hits = NOISE (-1).
+4. Trap Check: A point touching ONLY a Border point (`P6 -> P5`) remains NOISE (-1)!

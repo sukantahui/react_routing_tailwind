@@ -1,0 +1,5 @@
+TOPIC 12 REVISION NOTE - FEATURE SELECTION USING LASSO
+1. Embedded selection learns weights AND prunes w_j = 0.0 simultaneously (faster & multivariate vs Filters).
+2. NEVER run Lasso selection BEFORE train/test split (Pipeline SelectFromModel inside CV prevents target leakage!).
+3. Caution 1: Correlated twin variables drop arbitrarily -> check Bootstrap Stability Selection or ElasticNet.
+4. Caution 2: Linear Lasso misses symmetric curved relations (e.g. y = x^2) unless quadratic terms are generated first!

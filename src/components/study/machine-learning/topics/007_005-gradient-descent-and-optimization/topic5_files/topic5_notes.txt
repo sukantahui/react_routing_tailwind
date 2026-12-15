@@ -1,0 +1,4 @@
+TOPIC 5 REVISION NOTE - LEARNING RATE
+1. Controls displacement scale along -grad: <1/L fast, (1/L..2/L) bounce, >=2/L explodes.
+2. Fixed high LR gets trapped inside noisy SGD variance ball O(eta*sigma^2/B).
+3. Warmup (first 5% steps) + Cosine Decay achieves fast launch & crisp floor precision.

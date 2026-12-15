@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd14_faq_1_grad",
+    "question": "In Worked Example 2 J(w) = (w - 1)^2, what is the derivative grad J(w)?",
+    "answer": "2 * (w - 1), yielding second derivative curvature L = 2.",
+    "hint": "Exact derivative."
+  },
+  {
+    "id": "gd14_faq_2_crit",
+    "question": "Why does exact critical divergence sit at eta = 1.0 here instead of 2.0?",
+    "answer": "Because L = d^2J/dw^2 = 2 (no 1/2 factor!), so 2 / L = 2 / 2 = 1.0!",
+    "hint": "Critical 2/L."
+  },
+  {
+    "id": "gd14_faq_3_half",
+    "question": "What happens on Step 1 if you pick exact eta = 0.5?",
+    "answer": "w1 = 4.0 - 0.5*(2*(4 - 1)) = 4.0 - 3.0 = 1.0 -> exact global minimum in 1 jump!",
+    "hint": "1-step solve."
+  },
+  {
+    "id": "gd14_faq_4_step1_01",
+    "question": "Verify Step 1 at eta = 0.1 from w0 = 4.0.",
+    "answer": "g = 2*(3) = 6 -> w1 = 4.0 - 0.1*6 = 3.40; J1 = (3.4 - 1)^2 = 2.4^2 = 5.76.",
+    "hint": "Step 1 at 0.1."
+  },
+  {
+    "id": "gd14_faq_5_step1_09",
+    "question": "Verify Step 1 at eta = 0.9 from w0 = 4.0.",
+    "answer": "g = 6 -> w1 = 4.0 - 0.9*6 = 4.0 - 5.4 = -1.40; J1 = (-1.4 - 1)^2 = (-2.4)^2 = 5.76!",
+    "hint": "Step 1 at 0.9."
+  },
+  {
+    "id": "gd14_faq_6_same_loss",
+    "question": "How can eta = 0.1 and eta = 0.9 share the exact same loss J = 5.76 -> 3.686 -> 2.359 -> 1.510?",
+    "answer": "Because |1 - 2*0.1| = |+0.8| and |1 - 2*0.9| = |-0.8| identically square to 0.64 each step!",
+    "hint": "Mirrored decay."
+  },
+  {
+    "id": "gd14_faq_7_multi_d",
+    "question": "Why is eta = 0.1 still usually safer in real multi-dimensional neural nets than symmetric eta = 0.9?",
+    "answer": "In coupled multi-dimensional landscapes, flipping signs across axes violates non-quadratic assumptions and risks slamming into steeper axes!",
+    "hint": "Multi-D safety."
+  },
+  {
+    "id": "gd14_faq_8_step2_09",
+    "question": "Verify Step 2 at eta = 0.9 starting from w1 = -1.40.",
+    "answer": "g = 2*(-1.4 - 1) = -4.8 -> w2 = -1.4 - 0.9*(-4.8) = -1.4 + 4.32 = +2.92!",
+    "hint": "Step 2 at 0.9."
+  },
+  {
+    "id": "gd14_faq_9_lock_10",
+    "question": "What happens at exact boundary eta = 1.0 from w0 = 4.0?",
+    "answer": "g = 6 -> w1 = 4 - 6 = -2.0; then g = -6 -> w2 = -2 + 6 = +4.0 forever (J stays locked at 9.00!).",
+    "hint": "Boundary bounce."
+  },
+  {
+    "id": "gd14_faq_10_blow_12",
+    "question": "Verify Step 1 and Step 2 at divergent eta = 1.1 from w0 = 4.0.",
+    "answer": "w1 = 4.0 - 1.1*6 = -2.60 (J=12.96); w2 = -2.60 - 1.1*(-7.2) = +5.32 (J=18.66)!",
+    "hint": "Blowup steps."
+  },
+  {
+    "id": "gd14_faq_11_growth_144",
+    "question": "By what exact constant factor does loss J multiply EVERY iteration when eta = 1.1?",
+    "answer": "(1 - 2*1.1)^2 = (-1.2)^2 = 1.44x (44% growth per single step!).",
+    "hint": "1.44x per step."
+  },
+  {
+    "id": "gd14_faq_12_blow_32",
+    "question": "If J multiplies by 1.44x every step starting at 9.0, roughly how many steps to exceed 1,000,000?",
+    "answer": "log(10^6 / 9) / log(1.44) ~ 32 iterations to cross 1 million!",
+    "hint": "Fast blowup."
+  },
+  {
+    "id": "gd14_faq_13_halve_09",
+    "question": "How do you quickly cut Case B oscillation (eta = 0.9 -> -1.4 -> +2.92) without guessing?",
+    "answer": "Halve eta cleanly to 0.45 (`|1 - 2*0.45| = 0.1`), turning 5-step decay into 1-step smooth landing!",
+    "hint": "Halve eta."
+  },
+  {
+    "id": "gd14_faq_14_start_opt",
+    "question": "Starting from w0 = 1.0 (exact minimum), what happens at divergent eta = 1.1?",
+    "answer": "g = 2*(1 - 1) = 0 -> w remains at exact 1.0 (until floating point perturbation hits!).",
+    "hint": "Stationary start."
+  },
+  {
+    "id": "gd14_faq_15_step20",
+    "question": "What happens to Case A (`eta = 0.1`) at Step 20?",
+    "answer": "w^(20) = 1 + 3*(0.8)^20 = 1 + 3*0.01153 = 1.0346 (J ~ 0.0012).",
+    "hint": "Step 20 0.1."
+  },
+  {
+    "id": "gd14_faq_16_half_obj",
+    "question": "Suppose objective changed to J(w) = 0.5 * (w - 1)^2. How would all critical numbers shift?",
+    "answer": "Curvature halves to L = 1, so exact optimum doubles to eta* = 1.0 and critical threshold doubles to 2.0!",
+    "hint": "Curvature halving."
+  },
+  {
+    "id": "gd14_faq_17_mom_bound",
+    "question": "Does Momentum change the optimal critical eta range?",
+    "answer": "Heavy-ball Momentum beta enlarges effective step scale along consistent curves while narrowing static critical boundary slightly unless damped properly.",
+    "hint": "Momentum bound."
+  },
+  {
+    "id": "gd14_faq_18_plot_both",
+    "question": "Why is plotting w_t alongside J_t pedagogically useful on 1D problems?",
+    "answer": "Viewing w_t exposes wild sign-flip oscillations invisible in symmetric 1D loss plot J_t!",
+    "hint": "Plot both!"
+  },
+  {
+    "id": "gd14_faq_19_dot_neg",
+    "question": "If you notice consecutive updates have dot product g^(t) . g^(t+1) < 0 (opposite directions!), what does that reveal?",
+    "answer": "You are overshooting back and forth across a minimum or ravine (`1/L < eta` — shrink `eta` or increase Momentum!).",
+    "hint": "Dot product test."
+  },
+  {
+    "id": "gd14_faq_20_dot_pos",
+    "question": "If consecutive gradients satisfy g^(t) . g^(t+1) > 0 (aligned directions!), what does that mean?",
+    "answer": "You are crawling slowly down one slope (`eta << 1/L` — safe to increase `eta`!).",
+    "hint": "Dot product +."
+  },
+  {
+    "id": "gd14_faq_21_adam_step",
+    "question": "What would Adam do on J = (w - 1)^2 starting from w = 4.0 with huge initial gradient 6?",
+    "answer": "Adam normalizes grad by sqrt(v) ~ 6 -> initial step size ~ +eta regardless of curvature scaling (`takes fixed-length ~eta steps!`).",
+    "hint": "Adam normalization."
+  },
+  {
+    "id": "gd14_faq_22_eta045",
+    "question": "In Worked Example 2, how many steps does eta = 0.45 take to reduce loss by > 99%?",
+    "answer": "After just 1 step (`0.1^2 = 0.01`), loss plunges 99% (`9.00 -> 0.09`!)!",
+    "hint": "99% in 1 step!"
+  },
+  {
+    "id": "gd14_faq_23_no_wait",
+    "question": "What lesson about early training loss spikes comes directly from Case C?",
+    "answer": "Rising loss right at start is never cured by 'training longer'—you MUST lower learning rate!",
+    "hint": "Never wait blowup."
+  },
+  {
+    "id": "gd14_faq_24_step34_11",
+    "question": "Verify Step 3 and Step 4 exact decimals at eta = 1.1.",
+    "answer": "w3 = -4.1840 (J=26.8739); w4 = +7.2208 (J=38.6984).",
+    "hint": "Exact values."
+  },
+  {
+    "id": "gd14_faq_25_summary",
+    "question": "Write one takeaway sentence from Worked Example 2.",
+    "answer": "Every fixed step size reduces strictly to (1 - eta*L)^t: inspect sign flips and step growth immediately.",
+    "hint": "Core summary."
+  }
+]

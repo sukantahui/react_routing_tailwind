@@ -1,0 +1,5 @@
+TOPIC 14 REVISION NOTE - RBF KERNEL
+1. K(x, z) = exp(-gamma ||x - z||^2) with gamma = 1 / (2 sigma^2), strictly in (0, 1].
+2. Maps implicitly into infinite-D RKHS containing all polynomial Taylor degrees cleanly.
+3. Large gamma -> tiny skinny spikes, Gram -> Identity I, high % SVs, Island Overfit!
+4. Small gamma -> broad flat bells (nears Linear limit). Tune (C, gamma) together after scaling!

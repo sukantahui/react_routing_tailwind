@@ -1,0 +1,5 @@
+TOPIC 1 REVISION NOTE - DBSCAN
+1. Stands for Density-Based Spatial Clustering of Applications with Noise (Ester et al. 1996).
+2. Vertices: Core (|N_eps| >= MinPts incl self), Border (in eps of Core, < MinPts), Noise (-1).
+3. Temp Noise flagged during initial scan can flip to Border when reached later by a Core's BFS!
+4. Border points absorb cleanly into clusters yet NEVER expand further.

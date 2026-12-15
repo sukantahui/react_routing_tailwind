@@ -1,0 +1,5 @@
+TOPIC 10 REVISION NOTE - PRACTICE PROBLEMS
+1. ReLU kills BOTH forward activation AND backward weight gradients on inactive columns (z<=0).
+2. Outer-product gradient dW1 = x * dz1^T: only active neurons AND non-zero inputs update.
+3. Kaiming He std = sqrt(2 / n_in): n_in=512 -> 1/16 = 0.0625.
+4. Shift large Softmax vectors by max(z) first -> exact gradient sum = 0.000.

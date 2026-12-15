@@ -1,0 +1,5 @@
+TOPIC 8 REVISION NOTE - TRAINING PROCESS
+1. Lifecycle: Standardize X_train -> Init w=0, b=0 -> Shuffle each epoch -> Update mistakes -> Stop at errs=0 or max_iter.
+2. Row shuffling prevents violent cyclic oscillations on sorted [0..0, 1..1] datasets.
+3. Novikoff Guarantee: finite convergence in <= (R / gamma)^2 mistakes on separable sets.
+4. Non-separable data NEVER hits 0 mistakes: enforce max_iter + Pocket / Averaged weights!

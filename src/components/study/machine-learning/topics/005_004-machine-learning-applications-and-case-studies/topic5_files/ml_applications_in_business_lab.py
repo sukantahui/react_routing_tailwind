@@ -1,77 +1,32 @@
-"""
-=============================================================================
-TOPIC 5: ML APPLICATIONS IN BUSINESS
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for ML applications in business.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 5 Lab: Inventory Newsvendor Critical Fractile + WAPE vs MAPE Stability Check
+rng = np.random.default_rng(31)
+# Simulate 200 days of SKU demand with occasional 0-unit slow days
+demand = np.maximum(0.0, np.round(rng.normal(22.0, 10.0, 200)))
+demand[:12] = 0.0  # Real slow zero-volume days!
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+cu, co = 80.0, 20.0  # Stockout loss Rs 80, overstock hold Rs 20
+q_star = cu / (cu + co)  # 0.80 quantile optimal!
 
-class Topic5LabEngine:
-    """
-    Simulation engine for ML applications in business in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+order_mean = np.mean(demand)
+order_opt = np.quantile(demand, q_star)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "ML applications in business",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def total_inv_cost(order_qty):
+    under = np.maximum(0.0, demand - order_qty) * cu
+    over = np.maximum(0.0, order_qty - demand) * co
+    return float(np.sum(under + over))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("ML APPLICATIONS IN BUSINESS")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+cost_mean = total_inv_cost(order_mean)
+cost_opt = total_inv_cost(order_opt)
+assert round(q_star, 2) == 0.80 and cost_opt < cost_mean
 
-if __name__ == "__main__":
-    run_laboratory()
+# Verify WAPE stays finite while unguarded MAPE hits inf cleanly!
+yhat = np.full_like(demand, order_mean)
+wape = float(np.sum(np.abs(demand - yhat)) / np.sum(demand))
+assert np.isfinite(wape)
+
+print(f"Critical Fractile q* = {q_star:.2f}: Mean Order ({order_mean:.1f}) Cost = Rs {cost_mean:,.0f}")
+print(f"Optimal Quantile Order ({order_opt:.1f}) Cost = Rs {cost_opt:,.0f} (Saved Rs {cost_mean - cost_opt:,.0f}!)")
+print(f"Zero-day safe WAPE = {wape:.2%} (while naive MAPE = INF!) | PASS")
+

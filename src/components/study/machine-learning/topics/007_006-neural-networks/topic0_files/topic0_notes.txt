@@ -1,0 +1,4 @@
+TOPIC 0 REVISION NOTE - ARTIFICIAL NEURON
+1. Atomic unit computes affine sum z = w^T x + b then nonlinear activation a = f(z) (D + 1 params).
+2. Excitatory weights (w > 0) raise z; inhibitory weights (w < 0) suppress z.
+3. One neuron slices input space with ONLY 1 linear hyperplane (solves AND/OR, fails XOR without hidden layers!).

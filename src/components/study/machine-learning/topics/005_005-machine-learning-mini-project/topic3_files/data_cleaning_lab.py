@@ -1,77 +1,30 @@
-"""
-=============================================================================
-TOPIC 3: DATA CLEANING
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Data cleaning.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 3 Lab: Train-Only Winsorizer + Indicator-Preserving Median Imputer (Zero Test Leak!)
+rng = np.random.default_rng(33)
+# 100 Train rows + 40 Test rows with one corrupted sensor glitch (-5.0) & legitimate high outlier + informative NaNs
+x_tr = np.concatenate([rng.normal(50, 8, 92), [np.nan]*6, [-5.0, 260.0]])
+x_te = np.concatenate([rng.normal(50, 8, 36), [np.nan]*3, [310.0]])
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Step 1 (Stateless Domain Repair): Impossible negative value (-5.0) -> NaN
+x_tr_stateless = np.where(x_tr < 0, np.nan, x_tr)
+x_te_stateless = np.where(x_te < 0, np.nan, x_te)
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Data cleaning in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Step 2 (Stateful Fit strictly on Train!): Compute missingness flags, Train Median & 95th Cap
+miss_tr = np.isnan(x_tr_stateless).astype(float)
+miss_te = np.isnan(x_te_stateless).astype(float)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Data cleaning",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+train_valid = x_tr_stateless[~np.isnan(x_tr_stateless)]
+med_tr = float(np.median(train_valid))
+lo_tr, hi_tr = float(np.quantile(train_valid, 0.02)), float(np.quantile(train_valid, 0.98))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("DATA CLEANING")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+x_tr_clean = np.clip(np.where(np.isnan(x_tr_stateless), med_tr, x_tr_stateless), lo_tr, hi_tr)
+x_te_clean = np.clip(np.where(np.isnan(x_te_stateless), med_tr, x_te_stateless), lo_tr, hi_tr)
 
-if __name__ == "__main__":
-    run_laboratory()
+assert not np.any(np.isnan(x_tr_clean)) and not np.any(np.isnan(x_te_clean))
+assert x_te_clean.max() <= hi_tr + 1e-9  # Legitimate Test outlier capped cleanly using Train boundary only!
+assert int(miss_tr.sum()) == 7  # 6 NaNs + 1 impossible (-5.0) captured!
+
+print(f"Train Imputed Median={med_tr:.2f} | Train Clip=[{lo_tr:.1f}, {hi_tr:.1f}]")
+print(f"Test Max Original=310.0 -> Capped Safely to {x_te_clean.max():.1f} | Test Missing Flags Preserved={int(miss_te.sum())} | PASS")
+

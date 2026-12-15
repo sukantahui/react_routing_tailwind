@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn1_faq_1_def",
+    "question": "What do weights represent intuitively inside a neural network?",
+    "answer": "Trainable numerical strengths scaling how positively (+w) or negatively (-w) each input signal influences a downstream neuron.",
+    "hint": "Synaptic strength."
+  },
+  {
+    "id": "nn1_faq_2_count_256",
+    "question": "How many weights connect a layer of 256 neurons to the next layer of 64 neurons?",
+    "answer": "256 * 64 = 16,384 weights (plus 64 biases = 16,448 parameters).",
+    "hint": "Dense product."
+  },
+  {
+    "id": "nn1_faq_3_zero_trap",
+    "question": "Why is initializing ALL hidden weights identically to zero catastrophic in deep nets?",
+    "answer": "Every hidden unit outputs identical signals and updates with identical gradients forever, wasting hidden capacity completely.",
+    "hint": "Symmetry trap."
+  },
+  {
+    "id": "nn1_faq_4_single_safe",
+    "question": "Is zero initialization safe for a single-neuron Logistic Regression model?",
+    "answer": "Yes! Because 1 single output unit has no sibling hidden symmetry clones to differentiate.",
+    "hint": "1-unit safe."
+  },
+  {
+    "id": "nn1_faq_5_equal_bad",
+    "question": "Can you initialize ALL hidden weights to 0.5 instead of 0.0 cleanly?",
+    "answer": "No! Equal non-zero values STILL keep all sibling neurons identical—random variance breaks symmetry!",
+    "hint": "Any equal bad."
+  },
+  {
+    "id": "nn1_faq_6_he_2",
+    "question": "Why does He Initialization use variance 2 / n_in rather than 1 / n_in?",
+    "answer": "ReLU zeroes half of symmetric inputs cleanly, cutting energy by 2x—factor 2 preserves exact forward signal variance!",
+    "hint": "ReLU factor 2."
+  },
+  {
+    "id": "nn1_faq_7_naive_exp",
+    "question": "What happens when initializing a 10-layer network with naive N(0, 1) weights of width 512?",
+    "answer": "Each sum multiplies variance by ~256 per layer -> outputs explode exponentially toward NaN!",
+    "hint": "Naive explosion."
+  },
+  {
+    "id": "nn1_faq_8_tiny_init",
+    "question": "What happens if initial weights start way too small (`N(0, 0.0001)`) across deep layers?",
+    "answer": "Signals multiply toward 0 exponentially per layer (`Vanishing Activations & Gradients`!).",
+    "hint": "Too tiny."
+  },
+  {
+    "id": "nn1_faq_9_ram_share",
+    "question": "Which accounts for more memory in deep LLMs/CNNs: weights W or biases b?",
+    "answer": "Weights W overwhelmingly (`99.9%+`), since W scales quadratically N_in * N_out while biases grow linearly N_out!",
+    "hint": "Matrix cost."
+  },
+  {
+    "id": "nn1_faq_10_scale_imp",
+    "question": "When is |w_1| > |w_2| unreliable as feature importance proof?",
+    "answer": "Whenever input features have different numeric units/scales (e.g., meters vs kilometers) without standardization!",
+    "hint": "Scale trap."
+  },
+  {
+    "id": "nn1_faq_11_normal_vec",
+    "question": "How do positive vs negative weights alter decision hyperplanes?",
+    "answer": "Weight vector w defines exact orthogonal direction to boundary w^T x + b = 0, flipping which half evaluates positive vs negative.",
+    "hint": "Plane normal."
+  },
+  {
+    "id": "nn1_faq_12_shape_mat",
+    "question": "What shape is dense matrix W in NumPy batch notation `X @ W + b`?",
+    "answer": "(N_in, N_out), multiplying (B, N_in) @ (N_in, N_out) -> (B, N_out) cleanly!",
+    "hint": "Row-batch shape."
+  },
+  {
+    "id": "nn1_faq_13_pytorch_t",
+    "question": "What shape is dense weight matrix W inside PyTorch `nn.Linear(N_in, N_out)` internally?",
+    "answer": "PyTorch stores transposed `(N_out, N_in)` internally and executes `x @ W.T + b` cleanly.",
+    "hint": "PyTorch convention."
+  },
+  {
+    "id": "nn1_faq_14_l2_shrink",
+    "question": "What does L2 Regularization (Weight Decay) push network weights toward?",
+    "answer": "Smaller smooth norms closer to zero without forcing exact sparsity.",
+    "hint": "L2 smooth shrink."
+  },
+  {
+    "id": "nn1_faq_15_l1_sparse",
+    "question": "What does L1 Regularization push weights toward?",
+    "answer": "Exact zero coordinates (`sparse pruned connections`).",
+    "hint": "L1 sparsity."
+  },
+  {
+    "id": "nn1_faq_16_tying",
+    "question": "What is Weight Tying (Sharing)?",
+    "answer": "Reusing the identical weight matrix in two architectural places (e.g., sharing input token embeddings and output softmax weights in LLMs) to cut parameters cleanly.",
+    "hint": "Weight tying."
+  },
+  {
+    "id": "nn1_faq_17_cnn_wt",
+    "question": "What are Convolutional kernels in CNNs fundamentally?",
+    "answer": "Small spatial local weight matrices (`e.g. 3x3`) slid (`shared!`) identically across every image patch.",
+    "hint": "Shared filters."
+  },
+  {
+    "id": "nn1_faq_18_neg_w",
+    "question": "Can weights ever take negative values cleanly during training?",
+    "answer": "Yes! Roughly half of useful learned weights are negative inhibitory detectors (`edge off transitions, contrast differences`).",
+    "hint": "Negative normal."
+  },
+  {
+    "id": "nn1_faq_19_dead_in",
+    "question": "What happens to neuron output if weight vector w == 0 everywhere (while b != 0)?",
+    "answer": "Output stays fixed constant f(b) completely invariant to input x!",
+    "hint": "Constant ignore."
+  },
+  {
+    "id": "nn1_faq_20_lecun",
+    "question": "How does LeCun Initialization (`1 / n_in`) pair best?",
+    "answer": "SELU / linear / normalized self-normalizing architectures.",
+    "hint": "LeCun 1/n."
+  },
+  {
+    "id": "nn1_faq_21_unif_norm",
+    "question": "Why use uniform [-limit, +limit] vs normal N(0, std) in Xavier/He?",
+    "answer": "Both target identical second-moment variance; truncated normals / uniform bounds prevent rare giant outlier draws.",
+    "hint": "Normal vs uniform."
+  },
+  {
+    "id": "nn1_faq_22_in_grad",
+    "question": "If a feature input x_5 increases sensitivity dramatically, what gradient hits w_5?",
+    "answer": "Large |x_5| generates proportionately huge gradient dL/dw_5 = delta * x_5 (`which is why input standardization balances weight updates!` ).",
+    "hint": "Input grad scale."
+  },
+  {
+    "id": "nn1_faq_23_pruning",
+    "question": "What does 'Dead Weights' or Pruning remove after training?",
+    "answer": "Near-zero weights |w_ij| < threshold trimmed cleanly to compress model disk/RAM size.",
+    "hint": "Model pruning."
+  },
+  {
+    "id": "nn1_faq_24_mirror",
+    "question": "In a binary classifier, if swapping ALL weights w -> -w and b -> -b, what changes?",
+    "answer": "The hyperplane boundary stays identical while predicted Class 0 and Class 1 probabilities mirror (`1 - p`)!",
+    "hint": "Sign flip."
+  },
+  {
+    "id": "nn1_faq_25_summary",
+    "question": "Summarize Weights in one sentence.",
+    "answer": "Learnable multiplicative gains in shape (N_in x N_out) initialized randomly (He/Xavier) so symmetry breaks cleanly without signal explosion.",
+    "hint": "Clean summary."
+  }
+]

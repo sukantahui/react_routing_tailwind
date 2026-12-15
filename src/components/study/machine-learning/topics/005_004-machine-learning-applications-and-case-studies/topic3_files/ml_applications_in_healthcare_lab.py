@@ -1,77 +1,31 @@
-"""
-=============================================================================
-TOPIC 3: ML APPLICATIONS IN HEALTHCARE
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for ML applications in healthcare.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 3 Lab: Healthcare Net Clinical Benefit, F2 Triage & Alert Fatigue Check
+N = 1000
+y_true = np.array([1]*60 + [0]*940)  # 6% ICU critical event prevalence
+# Simulated predicted risks separating positives cleanly yet showing FP trade-off
+rng = np.random.default_rng(11)
+probs = np.concatenate([rng.beta(4.5, 2.2, 60), rng.beta(1.0, 12.0, 940)])
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def net_benefit(pt):
+    pred = (probs >= pt).astype(int)
+    tp = np.sum((pred == 1) & (y_true == 1))
+    fp = np.sum((pred == 1) & (y_true == 0))
+    fn = np.sum((pred == 0) & (y_true == 1))
+    nb = (tp / N) - (fp / N) * (pt / (1.0 - pt))
+    prec = tp / max(1, tp + fp)
+    rec = tp / max(1, tp + fn)
+    f2 = (5 * prec * rec) / max(1e-9, 4 * prec + rec)
+    return float(nb), float(prec), float(rec), float(f2), int(tp + fp)
 
-class Topic3LabEngine:
-    """
-    Simulation engine for ML applications in healthcare in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+nb_treat_all = (60 / N) - (940 / N) * (0.25 / 0.75)
+nb25, p25, r25, f2_25, alerts25 = net_benefit(0.25)
+nb60, p60, r60, f2_60, alerts60 = net_benefit(0.60)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "ML applications in healthcare",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+assert nb25 > nb_treat_all and nb25 > 0.0
+assert r25 > r60
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("ML APPLICATIONS IN HEALTHCARE")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+print(f"Prevalence = 6.0% (60/1000) | Treat-All NetBenefit @ pt=0.25 = {nb_treat_all:.4f}")
+print(f"Cutoff pt=0.25 -> Alerts={alerts25}, Prec={p25:.2f}, Rec={r25:.2f}, F2={f2_25:.3f}, NetBenefit=+{nb25:.4f}")
+print(f"Cutoff pt=0.60 -> Alerts={alerts60}, Prec={p60:.2f}, Rec={r60:.2f}, F2={f2_60:.3f}, NetBenefit=+{nb60:.4f} | PASS")
 
-if __name__ == "__main__":
-    run_laboratory()

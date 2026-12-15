@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - NEURAL NETWORKS
+1. Neurons compute a = phi(w^T x + b), arranged sequentially into Input -> Hidden -> Output layers.
+2. Total layer parameters = (D_in * D_out) + D_out; random He/Xavier initialization prevents symmetry traps.
+3. Backpropagation executes exact chain-rule derivatives backward in O(edges) time via transposed weights.
+4. Always test custom gradients with central finite differences ((L(w+e) - L(w-e)) / 2e) -> rel_err < 1e-7!

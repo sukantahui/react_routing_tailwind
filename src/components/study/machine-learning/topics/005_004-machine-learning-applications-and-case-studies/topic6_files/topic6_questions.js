@@ -1,279 +1,234 @@
 /**
  * Topic 6: Customer churn prediction
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #1)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "What is an Observation vs Prediction Window in churn?",
+    "shortAnswer": "Observation collects past activity (`t-90..t`); Prediction checks cancellation in `t+7..t+37`.",
+    "explanation": "Observation collects past activity (`t-90..t`); Prediction checks cancellation in `t+7..t+37`.",
+    "hint": "Strict temporal boundary prevents leakage.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"obs <= t < label\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #2)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "Why is usage drop slope stronger than raw cumulative usage?",
+    "shortAnswer": "Long-time loyal customers still hold high lifetime totals even after vanishing over the last 2 weeks.",
+    "explanation": "Long-time loyal customers still hold high lifetime totals even after vanishing over the last 2 weeks.",
+    "hint": "Use ratio recent / prior baseline.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"use_14d / use_60d\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #3)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "What defines Involuntary Churn?",
+    "shortAnswer": "Account termination caused by expired cards or failed UPI mandates rather than unhappiness.",
+    "explanation": "Account termination caused by expired cards or failed UPI mandates rather than unhappiness.",
+    "hint": "Fix via billing retries, not discounts.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"payment_fail_churn\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #4)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "Why must multi-month customer snapshots split via GroupKFold or Cutoff Time?",
+    "shortAnswer": "Same subscriber appearing in Jan Train and Feb Validation leaks static contract metadata.",
+    "explanation": "Same subscriber appearing in Jan Train and Feb Validation leaks static contract metadata.",
+    "hint": "Group by Customer_ID + Future Test.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"GroupKFold\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #5)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "What does Top-Decile Lift@10% tell CRM leads?",
+    "shortAnswer": "Ratio of churn prevalence in highest-risk 10% vs global churn base rate.",
+    "explanation": "Ratio of churn prevalence in highest-risk 10% vs global churn base rate.",
+    "hint": "Measures triage ranking concentration.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"rate_top10 / base_rate\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #6)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "Why multiply P(Churn) by Customer LTV before offering discounts?",
+    "shortAnswer": "Paying ₹500 to retain a ₹300 LTV bargain-hunter loses net money.",
+    "explanation": "Paying ₹500 to retain a ₹300 LTV bargain-hunter loses net money.",
+    "hint": "Rank calls by expected net value.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"P*Uplift*LTV - Cost\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #7)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "Why include an Action Buffer Gap (e.g., 7 days)?",
+    "shortAnswer": "Alerts must fire before user already clicked Cancel so agents can call proactively.",
+    "explanation": "Alerts must fire before user already clicked Cancel so agents can call proactively.",
+    "hint": "Verify operational lead time.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"t_buffer = 7d\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #8)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
+    "question": "What happens if `account_closed_reason` enters features?",
+    "shortAnswer": "100% target leakage: reason strings populate strictly at/after cancel.",
+    "explanation": "100% target leakage: reason strings populate strictly at/after cancel.",
+    "hint": "Audit snapshot column timestamps.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"no_post_cancel_cols\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #9)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid sending discounts automatically to borderline repeat threateners?",
+    "shortAnswer": "Moral hazard trains savvy users to simulate cancel behavior for recurring promos.",
+    "explanation": "Moral hazard trains savvy users to simulate cancel behavior for recurring promos.",
+    "hint": "Rotate non-price value perks.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"feature_support\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #10)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How is Non-Contractual (`e-commerce/retail`) churn framed differently?",
+    "shortAnswer": "Buyers never formally 'cancel'; frame risk via hazard/probability of zero repeat purchase within 90 days.",
+    "explanation": "Buyers never formally 'cancel'; frame risk via hazard/probability of zero repeat purchase within 90 days.",
+    "hint": "Define explicit inactivity threshold.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"no_order_90d\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #11)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why log both voluntary churn F1 and probability calibration?",
+    "shortAnswer": "Decision cutoffs shift dynamically with promo budgets, requiring honest probabilities.",
+    "explanation": "Decision cutoffs shift dynamically with promo budgets, requiring honest probabilities.",
+    "hint": "Audit Brier Score alongside PR-AUC.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"brier + pr_auc\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #12)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What causes Seasonal Churn spikes in education/fitness apps?",
+    "shortAnswer": "New-Year resolution signups drop together each February regardless of app changes.",
+    "explanation": "New-Year resolution signups drop together each February regardless of app changes.",
+    "hint": "Include tenure & calendar month features.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"calendar_month\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #13)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect top churn drivers (`contract, support lag`) for product fixes?",
+    "shortAnswer": "Churn ML isn't solely triage—fixing top friction features (`billing UX`) cures root causes!",
+    "explanation": "Churn ML isn't solely triage—fixing top friction features (`billing UX`) cures root causes!",
+    "hint": "Share feature attribution with Product.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"shap_product_review\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #14)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why should Dummy Majority (`92% stay`) never fool teams?",
+    "shortAnswer": "8% minority churn requires PR-AUC, F2/F1, or Decile Lift rather than overall accuracy.",
+    "explanation": "8% minority churn requires PR-AUC, F2/F1, or Decile Lift rather than overall accuracy.",
+    "hint": "Check PR-AUC & Lift cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"pr_auc + lift\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #15)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should churn pipelines treat Missing Tenure on brand-new day-1 users?",
+    "shortAnswer": "New users carry different early-onboarding failure risks (`Day-7 activation`).",
+    "explanation": "New users carry different early-onboarding failure risks (`Day-7 activation`).",
+    "hint": "Include tenure buckets or onboarding flags.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"is_new_30d\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #16)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid global Mean Imputation on `days_since_last_login` if `NaN = never logged in`?",
+    "shortAnswer": "Never-logged-in users are HIGHEST risk (`set large sentinel + missing indicator`).",
+    "explanation": "Never-logged-in users are HIGHEST risk (`set large sentinel + missing indicator`).",
+    "hint": "Domain-aware sentinel + MissingIndicator.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"missing_login_flag\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #17)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do Random Forests / GBDT capture churn interactions better than basic Logistic?",
+    "shortAnswer": "E.g., `Price Hike` hurts specifically `Month-to-Month` users, not locked annual tiers.",
+    "explanation": "E.g., `Price Hike` hurts specifically `Month-to-Month` users, not locked annual tiers.",
+    "hint": "Test Logistic vs Pipeline GBDT cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"interaction_capture\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #18)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep a randomized Holdout Control on retention campaigns?",
+    "shortAnswer": "Verifies callers actually prevent cancels rather than contacting users who planned to stay anyway.",
+    "explanation": "Verifies callers actually prevent cancels rather than contacting users who planned to stay anyway.",
+    "hint": "Measure saved vs uncontacted cohorts.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"net_save_lift\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #19)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What causes Churn Model Concept Drift?",
+    "shortAnswer": "Competitor launches half-price unlimited plans overnight, invalidating last year's thresholds.",
+    "explanation": "Competitor launches half-price unlimited plans overnight, invalidating last year's thresholds.",
+    "hint": "Track PSI & monthly churn residual shift.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"psi + rolling_auc\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #20)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why encode `Contract Type` carefully with `handle_unknown='ignore'`?",
+    "shortAnswer": "Marketing launches new tier bundles (`Student Quarterly`) after model training.",
+    "explanation": "Marketing launches new tier bundles (`Student Quarterly`) after model training.",
+    "hint": "Protects production API stability.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"OHE_handle_unknown\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #21)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do Survival / Cox models extend binary churn classification?",
+    "shortAnswer": "Predict time-until-churn curves smoothly handling active subscribers whose future quit date hasn't arrived (`right-censoring`).",
+    "explanation": "Predict time-until-churn curves smoothly handling active subscribers whose future quit date hasn't arrived (`right-censoring`).",
+    "hint": "Handles varying tenures cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"time_to_event\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #22)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why benchmark against Simple Heuristic (`zero logins 14d OR 3 open tickets`)?",
+    "shortAnswer": "Complex pipelines must clearly surpass easy CRM database triggers to justify maintenance.",
+    "explanation": "Complex pipelines must clearly surpass easy CRM database triggers to justify maintenance.",
+    "hint": "Report Lift above CRM rule.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"delta_over_rule\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #23)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What latency does batch daily vs live support-page churn scoring require?",
+    "shortAnswer": "Nightly CRM scoring handles 5ms tree ensembles cleanly; live cancel-page intervention wants `<20ms` API.",
+    "explanation": "Nightly CRM scoring handles 5ms tree ensembles cleanly; live cancel-page intervention wants `<20ms` API.",
+    "hint": "Match candidate speed to route.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"sla_match\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #24)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid optimizing AUC alone on imbalanced churn without business cost checks?",
+    "shortAnswer": "AUC ignores threshold calibration and unequal customer LTV values completely.",
+    "explanation": "AUC ignores threshold calibration and unequal customer LTV values completely.",
+    "hint": "Optimize Expected Net Retention Value.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"net_saved_rupees\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #25)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #26)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #27)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #28)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #29)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Customer churn prediction: What is a critical conceptual principle of Customer churn prediction (Concept #30)?",
-    "shortAnswer": "Essential principle of Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Customer churn prediction (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Customer churn prediction (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Churn ML best practice:",
+    "shortAnswer": "Leak-free observation windows + Usage velocity slopes + Decile Lift + LTV-aware Uplift outreach.",
+    "explanation": "Leak-free observation windows + Usage velocity slopes + Decile Lift + LTV-aware Uplift outreach.",
+    "hint": "Prevent profitable exits early.",
+    "level": "Advanced",
+    "codeExample": "# Topic 6: Customer churn prediction\n# Key Takeaway Check\nrule_check = \"velocity + LTV + uplift\""
   }
 ];
 

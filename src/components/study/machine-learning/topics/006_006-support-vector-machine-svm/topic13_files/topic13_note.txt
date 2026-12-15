@@ -1,0 +1,5 @@
+TOPIC 13 REVISION NOTE - POLYNOMIAL KERNEL
+1. K(x, z) = (gamma x^T z + r)^d computes all monomial interactions up to degree d in O(P) time.
+2. r = coef0 = 0 (homogeneous) retains ONLY pure degree-d terms; r > 0 adds vital linear + lower terms!
+3. Implicit feature count is C(P + d, d) — always StandardScale inputs first to prevent huge powers.
+4. Sweet spot: degree 2 or 3 with coef0=1; above degree 4 switch cleanly to RBF for numerical stability.

@@ -1,0 +1,5 @@
+TOPIC 0 REVISION NOTE - DENSITY-BASED CLUSTERING CONCEPT
+1. Clusters = high-density continuous neighborhoods separated by low-density sparse valleys.
+2. Solves non-convex shapes (rings, moons, ribbons) without needing K ahead of time.
+3. Rejects far anomalies naturally as explicit Noise (-1) rather than pulling centroids.
+4. Standardize features cleanly before distance checks; struggles if cluster densities vary 10x.

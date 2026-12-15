@@ -1,0 +1,4 @@
+TOPIC 8 REVISION NOTE - STOCHASTIC GRADIENT DESCENT
+1. SGD (B = 1) performs N fast updates per epoch using noisy but unbiased E[g_i] = grad J.
+2. Always shuffle indices each epoch to avoid ordered-data oscillations.
+3. Fixed eta keeps SGD bouncing in a noise ball around w*; LR decay eta_t -> 0 shrinks error!

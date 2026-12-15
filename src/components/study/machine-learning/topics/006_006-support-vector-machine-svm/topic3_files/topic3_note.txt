@@ -1,0 +1,5 @@
+TOPIC 3 REVISION NOTE - MARGIN
+1. Functional margin: y_i(w^T x_i + b) [changes when weights scale].
+2. Geometric margin: y_i(w^T x_i + b) / ||w||_2 [true Euclidean clearance, scale-invariant].
+3. Street width between +1 and -1 curbs: M = 2 / ||w||_2 (half-margin = 1 / ||w||_2).
+4. Maximizing 2 / ||w|| is mathematically equivalent to minimizing convex (1/2)||w||^2.

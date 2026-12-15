@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - BORDER POINT
+1. Defined by |N_eps(b)| < MinPts YET dist(b, Core c) <= eps.
+2. Terminal Leaf: joins cluster cleanly yet NEVER expands BFS or chains onward.
+3. NEVER bridges/merges two separate Core clusters sitting <= eps on opposite sides!
+4. SOLE source of row-order sensitivity in standard DBSCAN (resolved cleanly via closest Core or DBSCAN*).

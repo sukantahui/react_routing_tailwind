@@ -1,0 +1,5 @@
+TOPIC 10 REVISION NOTE - LINEARLY SEPARABLE DATA
+1. Definition: Exists (w, b) with y_i(w.x_i + b) > 0 everywhere <==> Disjoint Convex Hulls.
+2. Rubber-Band Test: If CH(C0) overlaps CH(C1) (e.g. XOR both hit (0.5, 0.5)), 1 Perceptron CANNOT solve it.
+3. VC-Dimension in R^d is (d + 1): all 8 labelings of 3 2D points shatter; 4th XOR breaks!
+4. Caution (Cover's Theorem): High dimensions (d ~ n) separate noise linearly easily -> validate test split!

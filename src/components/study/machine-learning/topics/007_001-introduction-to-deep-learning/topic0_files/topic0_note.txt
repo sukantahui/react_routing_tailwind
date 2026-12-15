@@ -1,0 +1,5 @@
+TOPIC 0 REVISION NOTE - INTRODUCTION TO DEEP LEARNING
+1. Nested taxonomy: AI > Machine Learning > Deep Learning (multi-layer neural representations).
+2. Modern explosion driven by: massive datasets, parallel GPU matrix FLOPs, ReLU & skip architectures.
+3. Non-linear activation between layers is MANDATORY (otherwise L stacked matrices collapse to 1 linear plane!).
+4. Dominates perceptual modalities (images/text/audio), while GBDTs/SVM often beat DL on small tabular CSVs.

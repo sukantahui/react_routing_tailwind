@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp4_faq_1_split",
+    "question": "How do Hidden and Output layer activation jobs differ inside one MLP?",
+    "answer": "Hidden layers inject non-linear curves and pass gradients strongly backward (`ReLU/GELU`); Output layers strictly constrain output ranges/probabilities (`Identity/Sigmoid/Softmax`).",
+    "hint": "Job split."
+  },
+  {
+    "id": "mlp4_faq_2_sig_stall",
+    "question": "Why did 5-layer Sigmoid stall at chance in `Topic 4 Lab` while 5-layer ReLU shot past 95%?",
+    "answer": "Four Sigmoid derivatives in series cap early gradients below `0.25^4 = 0.0039`, whereas ReLU preserves `~1.0` slopes to Layer 1!",
+    "hint": "0.25^4 collapse."
+  },
+  {
+    "id": "mlp4_faq_3_pinn",
+    "question": "Why can't Physics-Informed Neural Nets (`PINNs`) minimizing 2nd-order PDEs use ReLU hidden units?",
+    "answer": "ReLU is piecewise straight lines whose second derivative `f''(z)` is identically 0 everywhere except undefined spikes at 0!",
+    "hint": "ReLU'' = 0."
+  },
+  {
+    "id": "mlp4_faq_4_smooth_pinn",
+    "question": "Which activations solve smooth 2nd-order PDE physics cleanly?",
+    "answer": "Infinitely differentiable (`C^inf`) activations: `Tanh`, `GELU`, `SiLU/Swish`, or periodic `Sine (SIREN)`.",
+    "hint": "Smooth C^inf."
+  },
+  {
+    "id": "mlp4_faq_5_init_pair",
+    "question": "Match Initializer strictly to Activation: ReLU -> ?  |  Tanh -> ?",
+    "answer": "ReLU -> He (`var = 2/n_in`); Tanh/Sigmoid -> Xavier/Glorot (`var = 1/n_in` or `2/(n_in+n_out)`).",
+    "hint": "Init pairing."
+  },
+  {
+    "id": "mlp4_faq_6_leaky",
+    "question": "What problem does Leaky ReLU solve vs standard ReLU?",
+    "answer": "Leaky ReLU gives negative inputs a small non-zero slope (`0.01`) instead of 0, preventing Dead ReLU freezing.",
+    "hint": "Dead cure."
+  },
+  {
+    "id": "mlp4_faq_7_swiglu",
+    "question": "What characterizes SwiGLU / GEGLU used in modern Llama/Mistral MLP blocks?",
+    "answer": "Element-wise gated product multiplying `SiLU(x W1) * (x V)` before output projection, giving smooth dynamic gating!",
+    "hint": "SwiGLU FFN."
+  },
+  {
+    "id": "mlp4_faq_8_norm_relu",
+    "question": "Why is placing BatchNorm/LayerNorm right BEFORE ReLU cleaner than after ReLU?",
+    "answer": "Normalization centers raw pre-activations around 0 before ReLU cleanly clamps the negative half to 50% sparse zeros!",
+    "hint": "Pre-ReLU norm."
+  },
+  {
+    "id": "mlp4_faq_9_tanh_reg",
+    "question": "If someone puts `Tanh` cleanly on Regression outputs predicting temperatures `-20C..+45C`, what breaks?",
+    "answer": "Tanh caps outputs inside `(-1, +1)`, failing every reading outside `[-1, +1]` unless targets were rescaled to `[-1, +1]` beforehand!",
+    "hint": "Tanh bound."
+  },
+  {
+    "id": "mlp4_faq_10_sig_mse",
+    "question": "Can you mix `Sigmoid` output + `MSE Loss` inside classification MLPs?",
+    "answer": "Avoid it! Confident misclassifications hit Sigmoid's flat tail derivative `~0`, training agonizingly slowly compared to `BCE`!",
+    "hint": "No Sig+MSE."
+  },
+  {
+    "id": "mlp4_faq_11_relu_speed",
+    "question": "How fast does ReLU compute vs Tanh / Sigmoid on large layers?",
+    "answer": "Significantly faster (`max(0, z)` uses 1 conditional compare rather than multi-cycle `exp()` evaluations!).",
+    "hint": "Compute edge."
+  },
+  {
+    "id": "mlp4_faq_12_gelu_neg",
+    "question": "Does GELU ever return slight negative outputs (`< 0`)?",
+    "answer": "Yes! Just below `z = 0` (`near z ~ -0.75`), GELU dips smoothly down near `-0.17` before approaching 0 cleanly as `z -> -Inf`.",
+    "hint": "Negative dip."
+  },
+  {
+    "id": "mlp4_faq_13_sig_out_ok",
+    "question": "Why is Sigmoid still kept in Output heads even though banished from deep Hidden stacks?",
+    "answer": "Because at the terminal Output Head paired with Binary Cross-Entropy, `p*(1-p)` cancels identically (`dL/dz = p - y`) with zero vanishing!",
+    "hint": "BCE cancels!"
+  },
+  {
+    "id": "mlp4_faq_14_peak_0",
+    "question": "At what exact pre-activation `z` does Sigmoid slope peak (`0.25`), and Tanh slope peak (`1.0`)?",
+    "answer": "Both peak right at zero origin `z = 0`.",
+    "hint": "Peak at 0."
+  },
+  {
+    "id": "mlp4_faq_15_tanh_sat",
+    "question": "What happens if all pre-activations inside a Tanh layer start around `z = +/- 8.0`?",
+    "answer": "Outputs saturate tightly at +/- 0.9999998 with derivative ~0.0000004 (`Vanishing Gradient Saturation!`).",
+    "hint": "Tanh sat."
+  },
+  {
+    "id": "mlp4_faq_16_elu_mean",
+    "question": "How does ELU help learning speed vs pure ReLU on some tabular tasks?",
+    "answer": "Negative exponential tail `alpha*(e^z - 1)` pushes average hidden activations closer to zero (`reducing bias-shift zig-zagging`!).",
+    "hint": "Mean ~0."
+  },
+  {
+    "id": "mlp4_faq_17_fix_dead",
+    "question": "If you inspect hidden activations and find 80% dead zeros (`Dead ReLU`), what two parameters fix it?",
+    "answer": "Lower Learning Rate eta immediately (`oversized step pushed biases negative`) OR switch hidden layers cleanly to LeakyReLU/GELU.",
+    "hint": "Fix dead 80%."
+  },
+  {
+    "id": "mlp4_faq_18_sm_sig",
+    "question": "Compare Softmax Output vs Multiple Independent Sigmoids carefully.",
+    "answer": "Softmax outputs sum mutually exclusively to 1.0 (`1 of K`); Independent Sigmoids score independent binary yes/no tags simultaneously.",
+    "hint": "Exclusive vs tags."
+  },
+  {
+    "id": "mlp4_faq_19_id_safe",
+    "question": "In a 2-layer MLP solving regression with strictly positive targets like Home Prices (`> 0`), why still prefer Identity Linear Output over ReLU?",
+    "answer": "Identity never dies permanently with 0 gradient when weights initialize randomly slightly negative (`plus targets rarely want hard zero predictions!`).",
+    "hint": "Safe Identity."
+  },
+  {
+    "id": "mlp4_faq_20_grad_diag",
+    "question": "Check gradient flow test: `||grad W1|| = 1e-6` while `||grad W_last|| = 1.0`. Which hidden activation caused this?",
+    "answer": "Classic signature of deeply chained Sigmoid / saturated Tanh without skips or He/Xavier scaling!",
+    "hint": "Diagnosis."
+  },
+  {
+    "id": "mlp4_faq_21_selu",
+    "question": "Why do SELU networks (`Self-Normalizing Neural Nets`) require special AlphaDropout + LeCun Init?",
+    "answer": "Precisely calibrated fixed-point slopes push mean/variance dynamically toward `(0, 1)` only when strict SELU constraints hold!",
+    "hint": "SELU rules."
+  },
+  {
+    "id": "mlp4_faq_22_relu_half",
+    "question": "Does ReLU preserve variance strictly as 1.0 when weights use `std = 1/sqrt(n_in)`?",
+    "answer": "No—ReLU halves output energy, shrinking variance by 2x per layer unless `std = sqrt(2 / n_in)` (`He Init!`) compensates cleanly!",
+    "hint": "Needs 2x."
+  },
+  {
+    "id": "mlp4_faq_23_relu_kink",
+    "question": "When checking gradient accuracy on an MLP via finite differences, what edge point must you avoid with ReLU?",
+    "answer": "Avoid inputs landing literally AT exact `z = 0.0` where left (`0`) and right (`1`) derivatives kink asymmetrically.",
+    "hint": "Avoid z=0 kink."
+  },
+  {
+    "id": "mlp4_faq_24_sm_coupled",
+    "question": "Is Softmax ever differentiated element-wise ignoring sibling output logits?",
+    "answer": "Never! Raising one logit `z_1` changes the shared denominator `sum exp(z_j)`, lowering ALL other Softmax outputs cleanly.",
+    "hint": "Coupled Jacobian."
+  },
+  {
+    "id": "mlp4_faq_25_summary",
+    "question": "Summarize MLP activation strategy cleanly.",
+    "answer": "Use ReLU / GELU / SiLU in Hidden Layers (`Tanh` when smooth 2nd derivs matter), paired strictly with Identity / Sigmoid / Softmax Output.",
+    "hint": "Summary rule."
+  }
+]

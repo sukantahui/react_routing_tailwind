@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - CORE POINT
+1. Defined cleanly by |N_eps(p)| >= MinPts (including p itself!).
+2. Only Core points seed new clusters and expand BFS waves onward.
+3. The Core Graph Connected Components stay 100% deterministic under any input row permutation.
+4. Out-of-sample inference maps new points to closest stored Core inside eps (else -1 Noise).

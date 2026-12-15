@@ -1,0 +1,4 @@
+TOPIC 2 REVISION NOTE - BIAS
+1. Bias b adds free threshold offset independent of input x (N_out biases per layer).
+2. Without b, hyperplanes stay pinned through origin [0, 0] and fail shifted targets/gates.
+3. Keep b exempt from L2 decay, and disable layer bias directly before BatchNorm (mean subtraction cancels +b).

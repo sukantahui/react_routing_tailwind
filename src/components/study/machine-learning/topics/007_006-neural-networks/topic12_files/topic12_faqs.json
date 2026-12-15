@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn12_faq_1_arch_9",
+    "question": "How many layers and total parameters exist in Worked Example 2's 2-2-1 MLP?",
+    "answer": "Depth = 2 parameterized layers; 6 Hidden parameters (2*2 + 2) + 3 Output parameters (2*1 + 1) = 9 total.",
+    "hint": "9 params, 2 layers."
+  },
+  {
+    "id": "nn12_faq_2_no_in_layer",
+    "question": "Why isn't the 2-node Input vector counted as a 3rd layer?",
+    "answer": "Input nodes perform zero weighted multiplications and hold zero learnable weights or biases.",
+    "hint": "Input excluded."
+  },
+  {
+    "id": "nn12_faq_3_u1",
+    "question": "Trace Hidden Unit 1 (`w=[1.0, -0.5], b=+0.5`) on `x = [1.0, 2.0]`.",
+    "answer": "1.0*(1.0) + (-0.5)*(2.0) + 0.5 = 1.0 - 1.0 + 0.5 = +0.50.",
+    "hint": "Unit 1 calc."
+  },
+  {
+    "id": "nn12_faq_4_u2",
+    "question": "Trace Hidden Unit 2 (`w=[0.5, 1.0], b=-3.0`) on `x = [1.0, 2.0]`.",
+    "answer": "0.5*(1.0) + 1.0*(2.0) - 3.0 = 0.5 + 2.0 - 3.0 = -0.50.",
+    "hint": "Unit 2 calc."
+  },
+  {
+    "id": "nn12_faq_5_w_row",
+    "question": "How did we construct `W1_row` for NumPy `X @ W1_row + b1` cleanly?",
+    "answer": "Each hidden neuron's weight vector stacks vertically as a COLUMN (`[[1.0, 0.5], [-0.5, 1.0]]`)!",
+    "hint": "Column stack."
+  },
+  {
+    "id": "nn12_faq_6_relu_step",
+    "question": "What happened to `[+0.50, -0.50]` after passing through Hidden ReLU?",
+    "answer": "Unit 1 remained +0.50 while negative Unit 2 clamped strictly to 0.00 -> a^(1) = [0.50, 0.00].",
+    "hint": "ReLU clamp."
+  },
+  {
+    "id": "nn12_faq_7_bug_0817",
+    "question": "Why did forgetting ReLU raise prediction artificially from 0.7311 to 0.8176?",
+    "answer": "Because negative z_2 = -0.50 times negative w^(2)_2 = -1.0 added spurious +0.50 (`total z=1.50 -> 0.8176`) instead of 0.0!",
+    "hint": "No-ReLU bug."
+  },
+  {
+    "id": "nn12_faq_8_z2_1",
+    "question": "Verify final Output logit z^(2) using a^(1) = [0.50, 0.00], w^(2) = [2.0, -1.0], b^(2) = 0.",
+    "answer": "2.0*(0.50) + (-1.0)*(0.00) + 0.0 = +1.00.",
+    "hint": "Final logit."
+  },
+  {
+    "id": "nn12_faq_9_sig_1",
+    "question": "Verify Sigmoid(+1.00) = 0.7311 numerically.",
+    "answer": "1 / (1 + e^-1.0) = 1 / (1 + 0.367879) = 0.731059 (~73.1% Class 1!).",
+    "hint": "Sig(+1)."
+  },
+  {
+    "id": "nn12_faq_10_x_flip",
+    "question": "Verify Hint sample `x_flip = [0.0, 4.0]` through exact same network.",
+    "answer": "z^(1) = [-1.50, +1.00] -> ReLU a^(1) = [0.00, 1.00] -> z^(2) = -1.00 -> Sigmoid(-1.0) = 0.2689 (Predict Class 0!).",
+    "hint": "Class flip."
+  },
+  {
+    "id": "nn12_faq_11_special",
+    "question": "Notice how `x=[1,2]` activates Unit 1 ONLY while `x=[0,4]` activates Unit 2 ONLY! What concept does this demonstrate?",
+    "answer": "Specialization / Distributed Representation: distinct hidden neurons carve specialized sub-regions of input space!",
+    "hint": "Specialization."
+  },
+  {
+    "id": "nn12_faq_12_x_10_0",
+    "question": "What happens if input `x = [10.0, 0.0]` passes through Unit 1 and Unit 2?",
+    "answer": "Unit 1 fires strongly (`10 + 0.5 = 10.5`), Unit 2 fires (`5 - 3 = 2.0`), giving z^(2) = 2(10.5) - 1(2.0) = +19.0 (`p ~ 0.99999999`!).",
+    "hint": "Boundary far."
+  },
+  {
+    "id": "nn12_faq_13_all_off",
+    "question": "Check what happens if BOTH hidden units evaluate negative simultaneously (e.g. `x = [-1.0, 0.0]`).",
+    "answer": "a^(1) = [0.0, 0.0] -> z^(2) = b^(2) = 0.0 -> output defaults strictly to 0.50 (pure bias baseline!).",
+    "hint": "All silent."
+  },
+  {
+    "id": "nn12_faq_14_bce_131",
+    "question": "If ground-truth label for `x=[1,2]` was `y = 0` (`model predicted 0.7311!`), what is Binary Cross-Entropy loss?",
+    "answer": "-ln(1 - 0.7311) = -ln(0.2689) = 1.3133 (`high error pushing output down`!).",
+    "hint": "BCE calc."
+  },
+  {
+    "id": "nn12_faq_15_delta_2",
+    "question": "And what initial output gradient `dL/dz^(2)` hits `z^(2)` on `y = 0`?",
+    "answer": "y_hat - y = 0.7311 - 0.0 = +0.7311 (`positive slope pushes w^(2)_1 down on gradient descent!`).",
+    "hint": "Backprop delta."
+  },
+  {
+    "id": "nn12_faq_16_zero_upd",
+    "question": "Does Gradient Descent update Output Weight `w^(2)_2` (`-1.0`) for Sample `x = [1, 2]`?",
+    "answer": "Zero weight update on `w^(2)_2` for `x = [1,2]`! Because `a^(1)_2 == 0.00`, multiplying `delta * a^(1)_2 = 0`!",
+    "hint": "Sparse backprop!"
+  },
+  {
+    "id": "nn12_faq_17_freeze_fwd",
+    "question": "Why is updating weights sequentially inside a single batch wrong during Forward + Backward?",
+    "answer": "All weights stay frozen throughout the entire Forward batch sweep before simultaneous parameter updates run.",
+    "hint": "Freeze forward."
+  },
+  {
+    "id": "nn12_faq_18_k3_shape",
+    "question": "If you want 3-Class Softmax Output instead of 1 Sigmoid here, how does `W^(2)` change shape?",
+    "answer": "From (2, 1) cleanly up to (2, 3), plus `b^(2)` becomes shape `(3,)` — total params grow from 9 to 15!",
+    "hint": "3-class expand."
+  },
+  {
+    "id": "nn12_faq_19_lin_1cut",
+    "question": "If you replace ReLU with Identity Linear hidden activation in a 2-2-1 network, how many linear decision cuts can it make overall?",
+    "answer": "Strictly ONE straight hyperplane overall (`cannot solve XOR or concentric rings!`).",
+    "hint": "1-cut collapse."
+  },
+  {
+    "id": "nn12_faq_20_b64_shape",
+    "question": "Verify batch shape of output when passing `X` shape `(64, 2)` through Worked Example 2.",
+    "answer": "(64, 2) @ (2, 2) -> (64, 2) -> (64, 2) @ (2, 1) -> (64, 1) cleanly!",
+    "hint": "Batch trace."
+  },
+  {
+    "id": "nn12_faq_21_double_l2",
+    "question": "Suppose you double EVERY weight and bias of Layer 2 (`W2 *= 2, b2 *= 2`). What happens to output probability?",
+    "answer": "Logit z^(2) doubles (`+1.0 -> +2.0`), sharpening confidence cleanly (`0.7311 -> 0.8808`) without moving Unit 1/2 features!",
+    "hint": "Sharper logit."
+  },
+  {
+    "id": "nn12_faq_22_xor_221",
+    "question": "Could this tiny 2-2-1 ReLU network already solve the XOR dataset cleanly?",
+    "answer": "YES! Any 2-hidden-unit ReLU network (`depth=2, width >= 2`) has sufficient piecewise hinges to separate all 4 XOR corners 100%!",
+    "hint": "XOR ready!"
+  },
+  {
+    "id": "nn12_faq_23_outer_trap",
+    "question": "What common NumPy bug produces `shape (2, 2)` instead of scalar `+1.0` at Step 3?",
+    "answer": "Forgetting to keep `w2` as column `(2, 1)` vs broadcasting mismatched 1D shapes across outer products.",
+    "hint": "Shape caution."
+  },
+  {
+    "id": "nn12_faq_24_sign_50",
+    "question": "Verify `z^(2) = +1.00` without exponent lookup: is prediction above or below 50%?",
+    "answer": "Strictly ABOVE 50% (`0.7311 > 0.50`) because ANY positive logit `z > 0` maps strictly above 0.5 in Sigmoid!",
+    "hint": "Sign shortcut."
+  },
+  {
+    "id": "nn12_faq_25_recap",
+    "question": "Recap the 4-line execution flow of Worked Example 2.",
+    "answer": "Input [1,2] -> Hidden Sum [+0.5, -0.5] -> ReLU [0.5, 0.0] -> Output Sig(+1.0) = 0.7311 (Class 1).",
+    "hint": "Clean 4-step."
+  }
+]

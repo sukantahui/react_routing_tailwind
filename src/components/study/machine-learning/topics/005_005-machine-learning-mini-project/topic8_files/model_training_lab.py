@@ -1,77 +1,31 @@
-"""
-=============================================================================
-TOPIC 8: MODEL TRAINING
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Model training.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 8 Lab: Training Convergence — Unscaled Divergence Trap vs Standardized Smooth Convergence
+rng = np.random.default_rng(808)
+n = 200
+dti = rng.uniform(0.1, 0.7, n)                 # Scale ~0.4
+income_inr = rng.uniform(250000.0, 2500000.0, n)  # Scale ~1,000,000x larger!!
+y = (3.0 * dti - 0.000001 * income_inr + rng.normal(0, 0.4, n) > -0.2).astype(float)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_unscaled = np.column_stack([dti, income_inr])
+Z_scaled = (X_unscaled - X_unscaled.mean(0)) / X_unscaled.std(0)
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Model training in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def run_gd(Xm, eta=0.25, steps=300):
+    w, b = np.zeros(2), 0.0
+    losses = []
+    for _ in range(steps):
+        z = np.clip(Xm @ w + b, -500, 500)
+        p = 1.0 / (1.0 + np.exp(-z))
+        loss = -float(np.mean(y * np.log(np.clip(p, 1e-12, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-12, 1))))
+        losses.append(loss)
+        w -= eta * ((Xm.T @ (p - y)) / len(y))
+        b -= eta * float(np.mean(p - y))
+    return losses, w
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Model training",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+loss_raw, w_raw = run_gd(X_unscaled, eta=0.25, steps=120)
+loss_z, w_z = run_gd(Z_scaled, eta=0.25, steps=300)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("MODEL TRAINING")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+assert loss_z[-1] < loss_z[0] and loss_z[-1] < loss_raw[-1]
+print(f"Unscaled GD [scale 10^6 gap] -> Oscillating Poor Final LogLoss = {loss_raw[-1]:.4f}")
+print(f"Standardized GD (inside Pipe) -> Smooth Monotonic LogLoss Drop: {loss_z[0]:.4f} -> {loss_z[-1]:.4f} | PASS")
 
-if __name__ == "__main__":
-    run_laboratory()

@@ -1,279 +1,234 @@
 /**
  * Topic 1: ML applications in education
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #1)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "Why do Week-12 scores invalidate Week-4 dropout warnings?",
+    "shortAnswer": "Week-12 exams occur after intervention windows close (`target time leak`).",
+    "explanation": "Week-12 exams occur after intervention windows close (`target time leak`).",
+    "hint": "Enforce feature timestamp cutoff.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"feat_date <= week_4\""
   },
   {
     "id": 2,
-    "question": "Question 2 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #2)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "Why is Recall@K preferred over Accuracy in tutoring?",
+    "shortAnswer": "Faculty can only counsel K students weekly, so ranking at-risk students at the top governs impact.",
+    "explanation": "Faculty can only counsel K students weekly, so ranking at-risk students at the top governs impact.",
+    "hint": "Evaluate top K captured risks.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"TP_topK / Total_Pos\""
   },
   {
     "id": 3,
-    "question": "Question 3 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #3)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "What prevents duplicate student leakage across semesters?",
+    "shortAnswer": "Group splitting ensuring all rows of one Student_ID stay in either Train or Validation.",
+    "explanation": "Group splitting ensuring all rows of one Student_ID stay in either Train or Validation.",
+    "hint": "Use GroupKFold on Student_ID.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"groups=df['student_id']\""
   },
   {
     "id": 4,
-    "question": "Question 4 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #4)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "How can educational models amplify inequality unfairly?",
+    "shortAnswer": "Using parental income, zip code, or category proxies reduces expectations on marginalized students.",
+    "explanation": "Using parental income, zip code, or category proxies reduces expectations on marginalized students.",
+    "hint": "Drop demographic/geo proxies.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"behavioral_signals_only\""
   },
   {
     "id": 5,
-    "question": "Question 5 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #5)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "What is Knowledge Tracing?",
+    "shortAnswer": "Predicting whether a learner masters concept C given sequential attempt history.",
+    "explanation": "Predicting whether a learner masters concept C given sequential attempt history.",
+    "hint": "Adapts next practice item difficulty.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"P(Mastered_t)\""
   },
   {
     "id": 6,
-    "question": "Question 6 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #6)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "Why prefer interpretable rules/Logistic models for school boards?",
+    "shortAnswer": "Teachers trust concrete triggers (`3 missed labs`) vastly more than black-box probabilities.",
+    "explanation": "Teachers trust concrete triggers (`3 missed labs`) vastly more than black-box probabilities.",
+    "hint": "Expose top negative contributors.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"feature_attribution\""
   },
   {
     "id": 7,
-    "question": "Question 7 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #7)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "What is a Self-Fulfilling Prophecy risk in EdTech?",
+    "shortAnswer": "Labeling learners as 'probable dropouts' lowers instructor expectations and reduces support.",
+    "explanation": "Labeling learners as 'probable dropouts' lowers instructor expectations and reduces support.",
+    "hint": "Present risk solely as actionable mentor outreach.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"support_tier\""
   },
   {
     "id": 8,
-    "question": "Question 8 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #8)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
+    "question": "Why evaluate cohort-over-cohort (2024 -> 2025)?",
+    "shortAnswer": "Syllabi, remote tools, and grading curves change annually between incoming batches.",
+    "explanation": "Syllabi, remote tools, and grading curves change annually between incoming batches.",
+    "hint": "Test on latest chronological batch.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"train<2025, test==2025\""
   },
   {
     "id": 9,
-    "question": "Question 9 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #9)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What makes attendance streaks stronger than cumulative averages?",
+    "shortAnswer": "Recent consecutive absences detect sudden life/motivation drops faster.",
+    "explanation": "Recent consecutive absences detect sudden life/motivation drops faster.",
+    "hint": "Engineer rolling 14-day windows.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"absences_last_14d\""
   },
   {
     "id": 10,
-    "question": "Question 10 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #10)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What baseline should any EdTech risk model beat?",
+    "shortAnswer": "Simple rule: Attendance < 75% OR Assignment Avg < 40%.",
+    "explanation": "Simple rule: Attendance < 75% OR Assignment Avg < 40%.",
+    "hint": "Must justify ML added complexity.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"rule_baseline_recall@k\""
   },
   {
     "id": 11,
-    "question": "Question 11 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #11)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why normalize marks across different instructors?",
+    "shortAnswer": "One professor's 65% equals another's 82% (`grader leniency variance`).",
+    "explanation": "One professor's 65% equals another's 82% (`grader leniency variance`).",
+    "hint": "Standardize within course section (`z-score`).",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"z_course_marks\""
   },
   {
     "id": 12,
-    "question": "Question 12 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #12)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do EdTech chatbots misuse generative AI vs classic ML?",
+    "shortAnswer": "Classic ML outputs reproducible calibrated risk triage; open chat hallucination can mislead students.",
+    "explanation": "Classic ML outputs reproducible calibrated risk triage; open chat hallucination can mislead students.",
+    "hint": "Separate triage scoring from tutoring text.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"calibrated_pd\""
   },
   {
     "id": 13,
-    "question": "Question 13 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #13)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why track post-intervention recovery instead of static accuracy?",
+    "shortAnswer": "Goal is changing predicted outcomes (`preventing fails`), not watching true positives fail!",
+    "explanation": "Goal is changing predicted outcomes (`preventing fails`), not watching true positives fail!",
+    "hint": "Track treated cohort pass lift.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"pass_rate_after_mentor\""
   },
   {
     "id": 14,
-    "question": "Question 14 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #14)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is cold-start in Day-1 admissions models?",
+    "shortAnswer": "Absence of LMS engagement history forces over-reliance on past board exam scores.",
+    "explanation": "Absence of LMS engagement history forces over-reliance on past board exam scores.",
+    "hint": "Wait until Week-3 engagement telemetry.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"wait_for_behavioral_signals\""
   },
   {
     "id": 15,
-    "question": "Question 15 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #15)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why calibrate dropout probabilities?",
+    "shortAnswer": "Allows prioritization tiers (`High >0.60`, `Medium 0.30..0.60`) accurately.",
+    "explanation": "Allows prioritization tiers (`High >0.60`, `Medium 0.30..0.60`) accurately.",
+    "hint": "Verify low Brier/Log-Loss.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"CalibratedClassifierCV\""
   },
   {
     "id": 16,
-    "question": "Question 16 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #16)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What privacy law protects student datasets?",
+    "shortAnswer": "Strict anonymization, role access controls, & FERPA/DPDP consent policies.",
+    "explanation": "Strict anonymization, role access controls, & FERPA/DPDP consent policies.",
+    "hint": "Strip names/roll numbers cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"hash(student_id)\""
   },
   {
     "id": 17,
-    "question": "Question 17 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #17)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why shouldn't unsupervised K-Means automatically assign student grades?",
+    "shortAnswer": "Clusters reflect arbitrary feature scale patterns rather than transparent mastery rubrics.",
+    "explanation": "Clusters reflect arbitrary feature scale patterns rather than transparent mastery rubrics.",
+    "hint": "Grades require explicit rubric criteria.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"human_rubric\""
   },
   {
     "id": 18,
-    "question": "Question 18 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #18)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What triggers model drift in EdTech?",
+    "shortAnswer": "Shift from offline to online exams, AI coding aid adoption, or new LMS grading weights.",
+    "explanation": "Shift from offline to online exams, AI coding aid adoption, or new LMS grading weights.",
+    "hint": "Check annual PSI & calibration.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"psi_yearly_audit\""
   },
   {
     "id": 19,
-    "question": "Question 19 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #19)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do early-warning alerts balance False Positives?",
+    "shortAnswer": "Extra mentor emails are cheap compared to losing a semester (`C_FN >> C_FP`).",
+    "explanation": "Extra mentor emails are cheap compared to losing a semester (`C_FN >> C_FP`).",
+    "hint": "Tune low cutoff tau* cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"tau* = C_fp/(C_fp+C_fn)\""
   },
   {
     "id": 20,
-    "question": "Question 20 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #20)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why exclude final drop-course administrative flags?",
+    "shortAnswer": "Administrative drop status IS the outcome or follows the student's decision.",
+    "explanation": "Administrative drop status IS the outcome or follows the student's decision.",
+    "hint": "Audit timestamp strictly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"drop_flag != feature\""
   },
   {
     "id": 21,
-    "question": "Question 21 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #21)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What KPI proves adaptive homework helps?",
+    "shortAnswer": "Randomized A/B comparison of topic mastery gain over equal study hours.",
+    "explanation": "Randomized A/B comparison of topic mastery gain over equal study hours.",
+    "hint": "Measure learning efficiency gain.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"delta_post_minus_pre\""
   },
   {
     "id": 22,
-    "question": "Question 22 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #22)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why separate Engagement metrics from Ability metrics?",
+    "shortAnswer": "Strong students occasionally skip optional forums; missing graded labs warns louder.",
+    "explanation": "Strong students occasionally skip optional forums; missing graded labs warns louder.",
+    "hint": "Inspect feature splits separately.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"graded_miss_vs_clicks\""
   },
   {
     "id": 23,
-    "question": "Question 23 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #23)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When should automated plagiarism detectors NOT auto-fail students?",
+    "shortAnswer": "Statistical bursts have high False Positives on non-native English writing (`C_FP severe`).",
+    "explanation": "Statistical bursts have high False Positives on non-native English writing (`C_FP severe`).",
+    "hint": "Human faculty review mandatory.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"advisory_only\""
   },
   {
     "id": 24,
-    "question": "Question 24 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #24)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why audit gender & regional parity in placement scores?",
+    "shortAnswer": "Prevent historical placement gaps from filtering capable diverse graduates.",
+    "explanation": "Prevent historical placement gaps from filtering capable diverse graduates.",
+    "hint": "Check Disparate Impact >= 0.80.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"DI = P_B / P_A\""
   },
   {
     "id": 25,
-    "question": "Question 25 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #25)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #26)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #27)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #28)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #29)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on ML applications in education: What is a critical conceptual principle of ML applications in education (Concept #30)?",
-    "shortAnswer": "Essential principle of ML applications in education covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in education (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in education operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in education (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize an ethical EdTech ML pledge:",
+    "shortAnswer": "Predict strictly early modifiable behaviors to empower mentorship cleanly—never stereotype permanently.",
+    "explanation": "Predict strictly early modifiable behaviors to empower mentorship cleanly—never stereotype permanently.",
+    "hint": "Human agency + transparency first.",
+    "level": "Advanced",
+    "codeExample": "# Topic 1: ML applications in education\n# Key Takeaway Check\nrule_check = \"intervene_to_help\""
   }
 ];
 

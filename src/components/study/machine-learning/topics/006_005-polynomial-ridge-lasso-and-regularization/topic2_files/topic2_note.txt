@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - POLYNOMIAL DEGREE
+1. Controls bending freedom (max bends = d - 1 in 1D; feature count grows as C(n + d, d)).
+2. Low d (e.g. d=1 on curve) -> High Train & High Val Error (High Bias / Underfitting).
+3. Excessive d (d -> n - 1) -> ~0.000 Train Error yet massive Test Explosion (High Variance / Overfitting).
+4. Choose d* strictly via Cross-Validation MSE (never Train R^2!) + 1-SE Parsimony Rule.

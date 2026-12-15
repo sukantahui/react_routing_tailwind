@@ -1,0 +1,4 @@
+TOPIC 1 REVISION NOTE - TRAINING ERROR
+1. Scalar Loss scores total fit; directional terminal delta^(L) = (y_hat - y)/B initiates backprop.
+2. Canonical pairs (Identity+MSE, Sigmoid+BCE, Softmax+CE) avoid flat-tail gradient vanishings.
+3. Huber bounds outlier error deltas cleanly within +/-threshold; apply 1/B normalization once at delta^(L).

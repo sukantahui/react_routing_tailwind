@@ -1,0 +1,4 @@
+TOPIC 3 REVISION NOTE - MARGIN-BASED CLASSIFICATION
+1. Functional Margin y*(w^T x+b) scales with w; Geometric Margin divides by ||w||_2 for true meters.
+2. Canonical anchor y_i f_i >= 1 sets street width cleanly to 2 / ||w||_2.
+3. Larger geometric margin dramatically boosts robustness to jittered unseen test noise.

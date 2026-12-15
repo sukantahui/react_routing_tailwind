@@ -1,0 +1,5 @@
+TOPIC 3 REVISION NOTE - RELEVANCE VECTORS
+1. Surviving bases with finite alpha_i and non-zero w_i in Sparse Bayesian Learning.
+2. Sit prototypically inside data cores rather than crowding the decision boundary.
+3. Remain nearly constant in count as N increases (unlike SVM SVs, lower-bounded by 2*Bayes_Error*N).
+4. Keeping only ~2-10% prototypes makes edge test-time inference 5x-15x faster.

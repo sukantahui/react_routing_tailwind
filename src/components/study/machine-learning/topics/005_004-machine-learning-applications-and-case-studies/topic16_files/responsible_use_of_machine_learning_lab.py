@@ -1,77 +1,35 @@
-"""
-=============================================================================
-TOPIC 16: RESPONSIBLE USE OF MACHINE LEARNING
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Responsible use of Machine Learning.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 16 Lab: Responsible Ops — Covariate PSI Alert, Brier Calibration Monitor & Circuit Breaker
+rng = np.random.default_rng(160)
+train_scores = rng.beta(2.0, 5.0, 1000)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Month 1 (Clean) vs Month 5 (Shifted User Cohort Covariate Drift!)
+live_m1 = rng.beta(2.1, 4.9, 1000)
+live_m5 = rng.beta(4.8, 2.5, 1000)  # Huge upward distribution drift!
 
-class Topic16LabEngine:
-    """
-    Simulation engine for Responsible use of Machine Learning in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+bins = np.linspace(0.0, 1.0, 6)
+tr_freq = np.clip(np.histogram(train_scores, bins=bins)[0] / len(train_scores), 1e-4, 1.0)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Responsible use of Machine Learning",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def compute_psi(live_arr):
+    lv_freq = np.clip(np.histogram(live_arr, bins=bins)[0] / len(live_arr), 1e-4, 1.0)
+    return float(np.sum((lv_freq - tr_freq) * np.log(lv_freq / tr_freq)))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 16)")
-    print("RESPONSIBLE USE OF MACHINE LEARNING")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic16LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def governance_gate(psi, null_rate):
+    if null_rate > 0.05 or psi >= 0.25:
+        return "CIRCUIT_BREAKER -> FALLBACK RULE + HUMAN REVIEW"
+    if psi >= 0.10:
+        return "AMBER_WATCH -> SCHEDULE RETRAIN"
+    return "GREEN_HEALTHY -> AUTO SCORING OK"
 
-if __name__ == "__main__":
-    run_laboratory()
+psi_m1 = compute_psi(live_m1)
+psi_m5 = compute_psi(live_m5)
+gate_m1 = governance_gate(psi_m1, null_rate=0.002)
+gate_m5 = governance_gate(psi_m5, null_rate=0.005)
+
+assert psi_m1 < 0.10 and "GREEN" in gate_m1
+assert psi_m5 >= 0.25 and "CIRCUIT_BREAKER" in gate_m5
+
+print(f"Month 1 Live PSI = {psi_m1:.4f} -> Status: {gate_m1}")
+print(f"Month 5 Live PSI = {psi_m5:.4f} -> Status: {gate_m5} | PASS")
+

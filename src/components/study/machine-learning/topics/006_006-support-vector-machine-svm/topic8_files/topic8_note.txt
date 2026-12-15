@@ -1,0 +1,5 @@
+TOPIC 8 REVISION NOTE - C PARAMETER
+1. Controls margin vs slack balance inside 0.5 ||w||^2 + C sum(xi_i).
+2. Acts strictly INVERSELY to Ridge/Lasso lambda: C = 1 / lambda!
+3. Large C -> tight narrow street, overfits outliers; Small C -> wide forgiving street, risks underfitting.
+4. Always search C on logarithmic grids (e.g. 0.01, 0.1, 1, 10, 100) using scaled features.

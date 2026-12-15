@@ -1,279 +1,234 @@
 /**
  * Topic 4: ML applications in marketing
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #1)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "What is the #1 flaw of Propensity-only targeting?",
+    "shortAnswer": "Pays coupons to Sure Things who would purchase at full price organically.",
+    "explanation": "Pays coupons to Sure Things who would purchase at full price organically.",
+    "hint": "Use Uplift modeling instead.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"P_T - P_C\""
   },
   {
     "id": 2,
-    "question": "Question 2 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #2)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "Define 'Sleeping Dogs' in campaign uplift.",
+    "shortAnswer": "Users who respond negatively to contact (higher churn/unsubscribe if messaged).",
+    "explanation": "Users who respond negatively to contact (higher churn/unsubscribe if messaged).",
+    "hint": "Suppress completely from blasts.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"uplift < 0\""
   },
   {
     "id": 3,
-    "question": "Question 3 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #3)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "Why is a Control holdout group mandatory?",
+    "shortAnswer": "Separates genuine ad incrementality from natural seasonal demand.",
+    "explanation": "Separates genuine ad incrementality from natural seasonal demand.",
+    "hint": "Keep 10% randomized control.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"lift = T - C\""
   },
   {
     "id": 4,
-    "question": "Question 4 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #4)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "How does Two-Model T-Learner estimate uplift?",
+    "shortAnswer": "Trains model_T on treated cohort and model_C on control cohort, subtracting `p_T(x) - p_C(x)`.",
+    "explanation": "Trains model_T on treated cohort and model_C on control cohort, subtracting `p_T(x) - p_C(x)`.",
+    "hint": "Baseline causal estimator.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"m_T(x) - m_C(x)\""
   },
   {
     "id": 5,
-    "question": "Question 5 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #5)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "What is Qini Coefficient / AUUC?",
+    "shortAnswer": "Area under cumulative incremental gain curve ranking customers from highest uplift downward.",
+    "explanation": "Area under cumulative incremental gain curve ranking customers from highest uplift downward.",
+    "hint": "Benchmark ranking metric for uplift.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"auuc\""
   },
   {
     "id": 6,
-    "question": "Question 6 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #6)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "How should Customer Lifetime Value (`CLV`) guide ad bidding?",
+    "shortAnswer": "Never pay Customer Acquisition Cost (`CAC`) higher than risk-adjusted CLV (`CLV >= 3*CAC`).",
+    "explanation": "Never pay Customer Acquisition Cost (`CAC`) higher than risk-adjusted CLV (`CLV >= 3*CAC`).",
+    "hint": "Connect CLV regression to bid caps.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"CAC <= CLV/3\""
   },
   {
     "id": 7,
-    "question": "Question 7 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #7)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "Why does Last-Touch Attribution mislead budgets?",
+    "shortAnswer": "Credits solely the final branded Google search click while ignoring awareness video touchpoints.",
+    "explanation": "Credits solely the final branded Google search click while ignoring awareness video touchpoints.",
+    "hint": "Compare fractional multi-touch attribution.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"incremental_test\""
   },
   {
     "id": 8,
-    "question": "Question 8 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #8)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
+    "question": "What is Marketing Mix Modeling (`MMM`)?",
+    "shortAnswer": "Aggregate time-series regression measuring channel ROI across TV, digital, & promos without cookies.",
+    "explanation": "Aggregate time-series regression measuring channel ROI across TV, digital, & promos without cookies.",
+    "hint": "Privacy-resilient spend allocation.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"sales ~ f(tv, search, promo)\""
   },
   {
     "id": 9,
-    "question": "Question 9 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #9)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why test frequency capping cleanly?",
+    "shortAnswer": "Sending 5 emails daily flips Persuadables straight into Sleeping Dogs.",
+    "explanation": "Sending 5 emails daily flips Persuadables straight into Sleeping Dogs.",
+    "hint": "Enforce weekly contact limit.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"max_msgs_week = 2\""
   },
   {
     "id": 10,
-    "question": "Question 10 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #10)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do RFM clusters support marketing teams without A/B logs?",
+    "shortAnswer": "Groups buyers cleanly into Champions, At-Risk VIPs, & Hibernating via Recency-Frequency-Monetary.",
+    "explanation": "Groups buyers cleanly into Champions, At-Risk VIPs, & Hibernating via Recency-Frequency-Monetary.",
+    "hint": "Actionable interpretable personas.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"kmeans_rfm\""
   },
   {
     "id": 11,
-    "question": "Question 11 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #11)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What leakage invalidates e-commerce conversion classifiers?",
+    "shortAnswer": "Using checkout-page load time or payment method inside pre-visit click predictors.",
+    "explanation": "Using checkout-page load time or payment method inside pre-visit click predictors.",
+    "hint": "Snap strictly at landing moment.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"pre_cart_features\""
   },
   {
     "id": 12,
-    "question": "Question 12 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #12)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why prefer WAPE over MAPE for SKU promo demand?",
+    "shortAnswer": "Avoids infinite division explosion on zero-sale days.",
+    "explanation": "Avoids infinite division explosion on zero-sale days.",
+    "hint": "Sum error divided by total sales.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"sum|e|/sum(y)\""
   },
   {
     "id": 13,
-    "question": "Question 13 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #13)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does Lookalike Modeling work?",
+    "shortAnswer": "Trains classifier distinguishing seed high-LTV buyers from random population backgrounds.",
+    "explanation": "Trains classifier distinguishing seed high-LTV buyers from random population backgrounds.",
+    "hint": "Scales paid prospecting.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"seed_vs_background\""
   },
   {
     "id": 14,
-    "question": "Question 14 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #14)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why track post-campaign 30-day Net Margin instead of Click-Through Rate?",
+    "shortAnswer": "High CTR clickbait rarely converts to profitable non-returned orders (`vanity metric trap`).",
+    "explanation": "High CTR clickbait rarely converts to profitable non-returned orders (`vanity metric trap`).",
+    "hint": "Optimize downstream gross profit.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"net_profit_30d\""
   },
   {
     "id": 15,
-    "question": "Question 15 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #15)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why normalize CLV targets or model Churn + Spend separately?",
+    "shortAnswer": "Zero-inflated heavy-tailed spend fits cleaner using hurdle (`P(repeat) * E[Spend|repeat]`).",
+    "explanation": "Zero-inflated heavy-tailed spend fits cleaner using hurdle (`P(repeat) * E[Spend|repeat]`).",
+    "hint": "Two-stage BG/NBD + Gamma.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"P_alive * E_spend\""
   },
   {
     "id": 16,
-    "question": "Question 16 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #16)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do recommender systems fail via popularity bias?",
+    "shortAnswer": "Recommending only top-10 bestsellers creates feedback loops starving long-tail catalog discovery.",
+    "explanation": "Recommending only top-10 bestsellers creates feedback loops starving long-tail catalog discovery.",
+    "hint": "Add diversity / exploration bonus.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"diversity_rerank\""
   },
   {
     "id": 17,
-    "question": "Question 17 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #17)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What breaks digital attribution during festival sales?",
+    "shortAnswer": "Seasonal shopping spikes occur independently of ad impression frequency (`confounding`).",
+    "explanation": "Seasonal shopping spikes occur independently of ad impression frequency (`confounding`).",
+    "hint": "Verify via geo/holdout experiments.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"geo_lift_test\""
   },
   {
     "id": 18,
-    "question": "Question 18 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #18)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why audit gender/age ad targeting algorithms?",
+    "shortAnswer": "Automated click optimizers can steer job or housing ads discriminatorily across groups.",
+    "explanation": "Automated click optimizers can steer job or housing ads discriminatorily across groups.",
+    "hint": "Enforce fairness parity constraints.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"equal_reach_policy\""
   },
   {
     "id": 19,
-    "question": "Question 19 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #19)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does Dynamic Pricing trigger customer backlash?",
+    "shortAnswer": "Frequent abrupt personalized price hikes erode brand trust.",
+    "explanation": "Frequent abrupt personalized price hikes erode brand trust.",
+    "hint": "Use transparent loyalty tiers + guardrails.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"price_corridor\""
   },
   {
     "id": 20,
-    "question": "Question 20 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #20)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Churn-Uplift Synergy?",
+    "shortAnswer": "Only spend costly retention offers on customers with BOTH high churn risk AND positive retention uplift.",
+    "explanation": "Only spend costly retention offers on customers with BOTH high churn risk AND positive retention uplift.",
+    "hint": "Avoids bribing churning lost causes.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"high_churn & pos_uplift\""
   },
   {
     "id": 21,
-    "question": "Question 21 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #21)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why validate promotional lift on untouched weeks?",
+    "shortAnswer": "Sequential weeks share inventory and promo carry-over effects.",
+    "explanation": "Sequential weeks share inventory and promo carry-over effects.",
+    "hint": "Use temporal split + geo clusters.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"time_geo_split\""
   },
   {
     "id": 22,
-    "question": "Question 22 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #22)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What KPI proves recommender model upgrade?",
+    "shortAnswer": "A/B add-to-cart / net margin per session over incumbent baseline.",
+    "explanation": "A/B add-to-cart / net margin per session over incumbent baseline.",
+    "hint": "Offline NDCG must prove live profit.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"ab_margin_per_user\""
   },
   {
     "id": 23,
-    "question": "Question 23 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #23)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why cap discount budgets inside optimization?",
+    "shortAnswer": "Real campaigns operate under fixed finance caps (`knapsack selection across top net-gain users`).",
+    "explanation": "Real campaigns operate under fixed finance caps (`knapsack selection across top net-gain users`).",
+    "hint": "Rank by marginal ROI per rupee.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"roi_per_rupee\""
   },
   {
     "id": 24,
-    "question": "Question 24 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #24)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do cold-start new shoppers get recommendations?",
+    "shortAnswer": "Fallback seamlessly to category popular items & session-level clicks until history grows.",
+    "explanation": "Fallback seamlessly to category popular items & session-level clicks until history grows.",
+    "hint": "Hybrid session + content rules.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"cold_start_fallback\""
   },
   {
     "id": 25,
-    "question": "Question 25 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #25)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #26)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #27)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #28)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #29)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on ML applications in marketing: What is a critical conceptual principle of ML applications in marketing (Concept #30)?",
-    "shortAnswer": "Essential principle of ML applications in marketing covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of ML applications in marketing (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how ML applications in marketing operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for ML applications in marketing (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Profitable Marketing ML:",
+    "shortAnswer": "Randomized Controls + Causal Uplift (`Persuadables only`) + Net Margin evaluation.",
+    "explanation": "Randomized Controls + Causal Uplift (`Persuadables only`) + Net Margin evaluation.",
+    "hint": "Measure causal profit, not clicks.",
+    "level": "Advanced",
+    "codeExample": "# Topic 4: ML applications in marketing\n# Key Takeaway Check\nrule_check = \"uplift * margin - cost\""
   }
 ];
 

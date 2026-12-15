@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp2_faq_1_summary",
+    "question": "Summarize the single distinct responsibility of Input, Hidden, and Output layers.",
+    "answer": "Input presents clean normalized data; Hidden transforms/bends geometry into separable latent features; Output decodes those features into task predictions.",
+    "hint": "Tripartite split."
+  },
+  {
+    "id": "mlp2_faq_2_input_0",
+    "question": "Which layers carry NO trainable weights?",
+    "answer": "Strictly the Input Layer (`0 weights, 0 biases`); every Hidden and Output layer holds dense weights and biases.",
+    "hint": "Input = 0."
+  },
+  {
+    "id": "mlp2_faq_3_locked",
+    "question": "Which layer widths stay locked by problem definition vs tunable?",
+    "answer": "Input width D and Output width K are strictly fixed by dataset features and target labels; Hidden layer count & widths are tunable.",
+    "hint": "Locked vs tunable."
+  },
+  {
+    "id": "mlp2_faq_4_linear_head",
+    "question": "Why is the Output Layer fundamentally just a Linear/Logistic classifier sitting on top of the final Hidden Layer?",
+    "answer": "Because Output computes `g(W_out h + b_out)` with zero extra curved intermediate transformations beforehand!",
+    "hint": "Final linear head."
+  },
+  {
+    "id": "mlp2_faq_5_hidden_goal",
+    "question": "What must Hidden Layers therefore guarantee about their final output vector `h`?",
+    "answer": "They must warp tangled inputs cleanly so target classes/outputs become linearly expressible from `h`!",
+    "hint": "Make separable."
+  },
+  {
+    "id": "mlp2_faq_6_probe",
+    "question": "How does `Linear Probing` verify Hidden Layer feature quality?",
+    "answer": "Freeze trained Hidden Backbone, attach a simple Linear/Logistic Output Head onto hidden embeddings `h`, and measure test separability.",
+    "hint": "Linear probe."
+  },
+  {
+    "id": "mlp2_faq_7_no_hid_sm",
+    "question": "Why should Softmax NOT sit inside intermediate Hidden Layers?",
+    "answer": "Softmax forces hidden coordinates cleanly to compete summing to 1.0, strangling multi-feature representation power!",
+    "hint": "No hidden SM."
+  },
+  {
+    "id": "mlp2_faq_8_transfer",
+    "question": "In Transfer Learning, which layers typically freeze/fine-tune gently vs initialize completely fresh?",
+    "answer": "Backbone Hidden layers freeze or train cleanly at low LR, while old Output Head swaps cleanly for a fresh task-specific Output Layer.",
+    "hint": "Transfer swap."
+  },
+  {
+    "id": "mlp2_faq_9_depth_3",
+    "question": "Why does an `Input(12) -> H1(64) -> H2(32) -> Output(4)` network report Depth = 3?",
+    "answer": "Count strictly parameterized compute transformations (`H1, H2, Output`), excluding zero-weight Input entry.",
+    "hint": "Depth = 3."
+  },
+  {
+    "id": "mlp2_faq_10_shapes_50",
+    "question": "Trace batch `(B=50, D=12)` shapes cleanly through `[12, 64, 32, 4]`.",
+    "answer": "Input (50, 12) -> H1 (50, 64) -> H2 (50, 32) -> Output (50, 4).",
+    "hint": "Shape flow."
+  },
+  {
+    "id": "mlp2_faq_11_scaler_bug",
+    "question": "What breaks if test inference skips the exact training `StandardScaler` at the Input zone?",
+    "answer": "Hidden ReLU layers trained on zero-mean `[-3, +3]` features suddenly receive massive mis-scaled inputs (`+2000`), crashing predictions completely!",
+    "hint": "Scale shift."
+  },
+  {
+    "id": "mlp2_faq_12_dual_head",
+    "question": "Can an Output Layer emit multiple simultaneous output heads (`e.g. Price + Category`)?",
+    "answer": "Yes—branch separate task Output Layers from one shared Hidden Backbone (`Multi-Task Learning`).",
+    "hint": "Dual heads."
+  },
+  {
+    "id": "mlp2_faq_13_reg_relu",
+    "question": "Why is ReLU rarely appropriate directly on general Regression Output Layers?",
+    "answer": "Continuous targets may go negative or initialize negative cleanly, causing Dead ReLU outputs stuck permanently at 0!",
+    "hint": "Reg ReLU hazard."
+  },
+  {
+    "id": "mlp2_faq_14_out_wt",
+    "question": "If a Hidden Layer contains 128 neurons and Output contains 10, how many weights link them?",
+    "answer": "128 * 10 = 1,280 weights (+ 10 output biases).",
+    "hint": "128x10."
+  },
+  {
+    "id": "mlp2_faq_15_hier",
+    "question": "What distinguishes `Hidden Layer 1` from `Hidden Layer 3` semantically in deep nets?",
+    "answer": "Early hidden layers extract simple local cuts/patterns, whereas deeper hidden layers compose earlier cuts into global abstract concepts.",
+    "hint": "Hierarchy."
+  },
+  {
+    "id": "mlp2_faq_16_decoupled",
+    "question": "Does increasing Hidden Layer width force changing Input Layer data shapes?",
+    "answer": "Never (`Hidden widths stay decoupled internally from external dataset schema D and K!`).",
+    "hint": "Schema decoupled."
+  },
+  {
+    "id": "mlp2_faq_17_pytorch_in",
+    "question": "In PyTorch `nn.Sequential(nn.Linear(12, 64), nn.ReLU(), nn.Linear(64, 4))`, where is the Input Layer object?",
+    "answer": "There is NO `Input` module in PyTorch—`X` passes directly as a tensor into the first `nn.Linear` layer (`reinforcing Input has 0 params`!).",
+    "hint": "No Input module."
+  },
+  {
+    "id": "mlp2_faq_18_keras_in",
+    "question": "In Keras `tf.keras.Input(shape=(12,))`, does `model.summary()` count any params for `InputLayer`?",
+    "answer": "Zero (`Param # = 0`), acting strictly as a shape contract!",
+    "hint": "Keras Param 0."
+  },
+  {
+    "id": "mlp2_faq_19_no_bn_out",
+    "question": "Why does BatchNorm placed right before Output Head sometimes hurt if NOT tuned carefully?",
+    "answer": "Scaling/shifting directly on final logits constrains final logit scale unless learnable affine `gamma/beta` expands flexibly (`standard practice skips BN on Output!` ).",
+    "hint": "Skip BN at Output."
+  },
+  {
+    "id": "mlp2_faq_20_no_drop_out",
+    "question": "Should Dropout ever sit directly ON the Output Layer logits?",
+    "answer": "Never (`silencing output class logits drops random target predictions!`)—place Dropout strictly inside Hidden Layers!",
+    "hint": "No Dropout Output!"
+  },
+  {
+    "id": "mlp2_faq_21_in_drop",
+    "question": "Should Dropout ever drop features directly AT the raw Input Layer (`e.g. p = 0.1–0.2`)?",
+    "answer": "Occasionally useful on dense noisy inputs (`Input Dropout`) with modest p <= 0.2, though heavily drops signal if too high.",
+    "hint": "Mild input drop."
+  },
+  {
+    "id": "mlp2_faq_22_range_chk",
+    "question": "How do you check if final Output Layer matches target range before training?",
+    "answer": "Verify Regression uses Identity (`(-Inf, +Inf)`), Binary uses Sigmoid `(0, 1)`, Multi-Class uses Softmax `sum = 1`.",
+    "hint": "Range check."
+  },
+  {
+    "id": "mlp2_faq_23_lab_exp",
+    "question": "In `Topic 2 Lab`, why did Logistic score `~58%` on Raw Ring X yet `100%` inside Hidden H?",
+    "answer": "Concentric rings are radially symmetric (`unseparable linearly in 2D (x1, x2)`), yet unfolded into distinct radial positive combinations inside 12D ReLU coordinates `h`!",
+    "hint": "Geometric unfold."
+  },
+  {
+    "id": "mlp2_faq_24_k4_k5",
+    "question": "When adding a new target class (`K: 4 -> 5`), which weights change shape cleanly?",
+    "answer": "ONLY the final Output Layer `(H_last, 4) -> (H_last, 5)`; Input and Hidden matrices stay exact same shape!",
+    "hint": "Head swap."
+  },
+  {
+    "id": "mlp2_faq_25_line",
+    "question": "Summarize the structural boundary across Input, Hidden, and Output cleanly.",
+    "answer": "Schema-fixed zero-weight Input -> Tunable nonlinear Hidden feature extractor -> Schema-fixed task-aligned Output readout.",
+    "hint": "Crisp line."
+  }
+]

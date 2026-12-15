@@ -1,0 +1,5 @@
+TOPIC 0 REVISION NOTE - RELEVANCE VECTOR MACHINE (RVM)
+1. Bayesian kernel framework sharing SVM's functional sum y(x) = sum w_i K(x, x_i) + w_0.
+2. Uses independent Gaussian ARD priors alpha_i per weight, driven to infinity by Type-II Marginal Likelihood.
+3. Retains very few prototypical Relevance Vectors (far fewer than SVM Support Vectors).
+4. Native calibrated probabilities & regression variance; zero Mercer constraint or C grid search needed (non-convex EM cost).

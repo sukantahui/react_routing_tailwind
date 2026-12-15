@@ -1,0 +1,5 @@
+TOPIC 0 REVISION NOTE - POLYNOMIAL REGRESSION
+1. Still a LINEAR model in weights w (globally convex MSE), even though curved in inputs x!
+2. Degree 1 misses U-curves (underfit); balanced Degree 2-3 captures physics cleanly.
+3. NEVER feed raw uncentered high-offset columns (like Year=2024^5) into Vandermonde powers — center/scale first!
+4. Use SVD (lstsq) and avoid high-degree boundary extrapolation outside training intervals.

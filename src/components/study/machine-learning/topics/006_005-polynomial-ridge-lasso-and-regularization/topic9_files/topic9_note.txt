@@ -1,0 +1,5 @@
+TOPIC 9 REVISION NOTE - L1 REGULARIZATION
+1. Minimizes Loss + lambda * ||w||_1 (L1 Diamond / Cross-Polytope with pointy vertices on axes!).
+2. Tightest convex relaxation of NP-hard L0 subset selection (solvable globally in poly time).
+3. Subdifferential [-lambda, +lambda] traps weak gradient features |g_j| <= lambda strictly at w_j = 0.0 (KKT condition).
+4. Naive sign(w) subgradient chatters around zero — use Coordinate Descent or Proximal Soft-Thresholding (ISTA)!

@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MiniProjectTopicShell from "../../miniproject/MiniProjectTopicShell";
 import labCode from "./topic1_files/dataset_selection_lab.py?raw";
 import noteText from "./topic1_files/topic1_note.txt?raw";
-import questions from "./topic1_files/topic1_questions.js";
+import { questions } from "./topic1_files/topic1_questions.js";
 
-const Topic1 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Mini Project • Topic 1
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Dataset selection
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Dataset selection within the comprehensive framework of Machine Learning Mini Project. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Dataset selection
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Mini Project, dataset selection establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Dataset selection Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented dataset selection models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed dataset selection pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied dataset selection algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered dataset selection classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Dataset selection
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Dataset selection
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="dataset_selection_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Dataset selection — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Dataset selection"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 1 Note"
-          downloadFileName="topic1_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Dataset selection in Machine Learning Mini Project is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 1,
+  "title": "Dataset selection",
+  "badgeCategory": "Stage 2 • Provenance, Target Validity, Sample Size, Temporal Span & Bias Screen",
+  "heroSummary": "Selecting the right dataset determines whether your Mini Project solves a genuine problem or recycles toy artifacts: check **Outcome Authenticity (`not deterministic synthetic rules`)**, **Temporal & Subgroup Coverage**, **Signal Columns Available Pre-Cutoff**, and **Ethical Provenance**.",
+  "kpis": [
+    {
+      "label": "Check 1",
+      "value": "Row Depth & Grain",
+      "sub": "Verify N >> features p"
+    },
+    {
+      "label": "Check 2",
+      "value": "Time & Group Keys",
+      "sub": "Enable real splits!"
+    },
+    {
+      "label": "Check 3",
+      "value": "Pre-Cutoff Columns",
+      "sub": "True predictors exist?"
+    },
+    {
+      "label": "Check 4",
+      "value": "Provenance Audit",
+      "sub": "Zero synthetic rule traps"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Separates High-Value Project Datasets From Dead-End CSVs?",
+      "body": "Great benchmark or institutional datasets retain rich pre-cutoff behavioral/measurement columns (`e.g. transaction history, property specs, lab schedules`), clear timestamps or entity IDs for Group/Time splits, authentic noise (`not 100% trivial rule generated`), and documented license/privacy safety.",
+      "bulletPoints": [
+        "Avoid toy CSVs with purely 4 leaked IDs or synthetic 100% linearly separable rules",
+        "Confirm enough positive minority events (`>= 100 positives` for stable CV folds)",
+        "Verify whether key predictors genuinely pre-date outcome events"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why Bad Dataset Choice Dooms Even Perfect ML Code",
+      "body": "Picking a dataset missing timestamps (`cannot validate future drift`), lacking real signal-to-noise (`random target stocks`), or hiding biased historical labels ensures either zero learning OR untrustworthy 99% illusion!",
+      "bulletPoints": [
+        "`N < 50` tiny tables explode fold Standard Error (`can't prove model superiority`)",
+        "Datasets containing purely aggregated annual ratios mask monthly shocks",
+        "Scraped unconsented PII violates institutional data governance"
+      ]
+    },
+    {
+      "tag": "HOW",
+      "heading": "How the 5-Point Dataset Vetting Scorecard Works",
+      "body": "Score candidate datasets 1–5 on: 1) **Relevance to Charter (`features pre-event?`)**; 2) **Sample Power (`N >= 500`, `minority >= 80`)**; 3) **Split Integrity (`Date / Group_ID column present?`)**; 4) **Demographic Coverage**; 5) **Clean License/Privacy (`no leaked raw PII`)**."
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When Synthetic Augmentation Cannot Substitute Missing Real Data",
+      "body": "Synthetic generators help test Python software mechanics cleanly, yet final capstone claims must distinguish verified statistical behavior on real empirical collections from pure toy simulations."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Selecting Fresh Ingredients Before Firing the Stove",
+      "text": "Michelin technique cannot rescue spoiled vegetables (`biased historical labels`) or cardboard cutouts (`trivial deterministic toy rules`)."
+    },
+    {
+      "title": "Counting Events, Not Just Total Megabytes",
+      "text": "A 100,000-row table containing only `40` positive fraud cases behaves statistically like a **tiny 40-positive sample** (`huge F1 fold variance!`)."
+    }
+  ],
+  "comparisonTable": {
+    "title": "Toy / Broken Dataset Red Flags vs Strong Mini Project Dataset",
+    "headers": [
+      "Criterion",
+      "Weak CSV Choice (Avoid)",
+      "Strong Capstone Dataset"
+    ],
+    "rows": [
+      [
+        "Split Structure",
+        "Omitted time & entity IDs (`only shuffled rows`)",
+        "Includes `Transaction_Date` or `Student_ID / Household_ID`"
+      ],
+      [
+        "Target Realism",
+        "Deterministic rule (`Pass iff Marks>=50` with Marks in X!)",
+        "Noisy real outcome measured post-observation cutoff"
+      ],
+      [
+        "Minority Sample Count",
+        "`12` total positives (`1.2 CV SE chaos!`)",
+        "`150+` genuine minority events across folds"
+      ],
+      [
+        "Provenance",
+        "Anonymous unlabeled scraper dump lacking metadata",
+        "Documented collection origin, year, column units & ethics note"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Effective Sample Size",
+      "definition": "Governed by rare minority class count `N_minority` rather than giant majority background count.",
+      "relevance": "Sets real CV variance limits."
+    },
+    {
+      "term": "Synthetic Determinism Trap",
+      "definition": "Toy CSVs where `y` was computed from simple Excel arithmetic over `X` (`giving fake 100% accuracy`).",
+      "relevance": "Invalidates real ML comparison."
+    },
+    {
+      "term": "Column Unit Ambiguity",
+      "definition": "Undocumented headers (`'income'`, `'dur'`) lacking INR/USD or Months/Years scale clarity.",
+      "relevance": "Must inspect schema metadata first."
+    },
+    {
+      "term": "Data Provenance",
+      "definition": "Verified origin trail specifying who collected rows, when, why, and who was left out.",
+      "relevance": "Required for Section 2 of reports."
+    }
+  ],
+  "studioMode": "scoping",
+  "formulas": [
+    {
+      "name": "Effective Fold Minority Rule-of-Thumb",
+      "equation": "N_minority_per_fold = N_positives / K >= 20  (i.e. N_pos >= 100 for 5-Fold CV)",
+      "note": "Fewer than 15 positives per validation fold causes wild AUC/F1 swing across splits!"
+    },
+    {
+      "name": "Feature-to-Row Overfit Risk Ratio",
+      "equation": "Ratio = p_features / N_train  (aim < 0.05 before strong Regularization/Selection)",
+      "note": "Wide tiny tables (`p = 200, N = 150`) overfit severely without strict regularization."
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "University Capstone Screening",
+      "title": "Rejecting a Synthetic 100%-Linear Toy CSV Ahead of Time",
+      "detail": "Student found a small CSV where `'Eligible'` equaled `(Income > 50k AND Score > 70)` identically (`all algorithms hit 100.0%`).",
+      "outcome": "Switched to real messy housing/credit benchmarks containing authentic noise (`showing genuine Ridge vs RF trade-offs`)."
+    },
+    {
+      "domain": "Medical Data Vetting",
+      "title": "Spotting Undocumented Cohort Merge Bias (`2 Distinct Clinics Concatenated`)",
+      "detail": "EDA before selection spotted Clinic A coded negative test `-1` while Clinic B coded missing `-1` (`conflicting semantics!`).",
+      "outcome": "Harmonized codes cleanly or documented clinic separation in Dataset Selection report."
+    }
+  ],
+  "pitfalls": [
+    "Choosing a dataset with `100,000` rows but only `18` minority positives (`huge test instability`).",
+    "Selecting time-dependent stock/weather datasets lacking date timestamps completely.",
+    "Blindly downloading unverified CSVs with mystery abbreviations (`col_v1..col_v12`) impossible to explain in presentation."
+  ],
+  "bestPractices": [
+    "Audit minority count (`N_pos >= 100`), temporal/group keys, column units, and provenance upfront.",
+    "Document target formulation, time window, and known sampling exclusions inside your Dataset Card.",
+    "Run a 30-second `Constant Dummy + 1-Rule Check` to confirm the task isn't pure white noise or deterministic Excel."
+  ],
+  "hintPrompt": "Check the Dataset Selection criteria inside Studio Mode (`scoping`)—note how every valid domain dataset retains pre-cutoff predictors plus an explicit time/group key!",
+  "diagnosticQuestions": [
+    {
+      "id": "mp1_d1",
+      "scenario": "You compare Dataset Alpha (`50,000 rows, 15 fraud positives`) vs Dataset Beta (`4,000 rows, 420 fraud positives`). Which yields FAR tighter, more reliable 5-Fold CV PR-AUC uncertainty?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Dataset Beta (`420 positives -> ~84 per fold vs merely 3 positives per fold in Alpha!`)"
+        },
+        {
+          "label": "B",
+          "text": "Dataset Alpha unconditionally because 50k > 4k"
+        },
+        {
+          "label": "C",
+          "text": "Both share identical Standard Error"
+        },
+        {
+          "label": "D",
+          "text": "Dataset Alpha if StandardScaler runs"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Classification precision-recall variance tracks minority positive counts per fold, not background majority volume."
+    },
+    {
+      "id": "mp1_d2",
+      "scenario": "Why avoid a toy CSV where `Approved = (Salary >= 40000 and Score >= 650)` deterministically with zero real-world noise?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Trivial 2-line deterministic IF-ELSE rules leave zero meaningful ML trade-offs, calibration nuance, or generalization comparison"
+        },
+        {
+          "label": "B",
+          "text": "Trees crash on exact linear rules"
+        },
+        {
+          "label": "C",
+          "text": "Python rejects integer salaries"
+        },
+        {
+          "label": "D",
+          "text": "Stratified CV loops forever"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Deterministic spreadsheet formulas are solved by 1 line of code—real ML problems contain genuine uncertainty."
+    }
+  ],
+  "labFileName": "dataset_selection_lab.py",
+  "teacherNote": "Choosing a real, noise-bearing dataset with valid pre-cutoff signals, clear unit names, time/group split columns, and `100+` minority samples saves weeks of wasted debugging."
 };
 
-export default Topic1;
+export default function Topic1() {
+  return (
+    <MiniProjectTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

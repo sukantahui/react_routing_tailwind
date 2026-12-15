@@ -1,279 +1,234 @@
 /**
  * Topic 7: Model selection
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Mini Project Viva, Defense & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Model selection: What is a critical conceptual principle of Model selection (Concept #1)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "Why always evaluate candidates across exact identical CV fold splits?",
+    "shortAnswer": "Paired validation eliminates random split difficulty fluctuations (`Split Lottery`) cleanly.",
+    "explanation": "Paired validation eliminates random split difficulty fluctuations (`Split Lottery`) cleanly.",
+    "hint": "Compare paired fold differences.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"shared_cv_folds\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Model selection: What is a critical conceptual principle of Model selection (Concept #2)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "Apply the `1-SE` Rule carefully to F1-Score (`higher better`) vs RMSE (`lower better`).",
+    "shortAnswer": "Higher-better: pick simplest `Score >= Best - SE`; Lower-better error: pick simplest `Err <= Best + SE`.",
+    "explanation": "Higher-better: pick simplest `Score >= Best - SE`; Lower-better error: pick simplest `Err <= Best + SE`.",
+    "hint": "Mind polarity direction!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"best-SE vs best+SE\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Model selection: What is a critical conceptual principle of Model selection (Concept #3)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "Why should Dummy & Rule Baselines ALWAYS sit on Row #1 of comparison tables?",
+    "shortAnswer": "Proves ML outperforms trivial constant/threshold heuristics cleanly enough to merit complexity.",
+    "explanation": "Proves ML outperforms trivial constant/threshold heuristics cleanly enough to merit complexity.",
+    "hint": "Zero-dependency benchmark floor.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"dummy_baseline_row1\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Model selection: What is a critical conceptual principle of Model selection (Concept #4)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "When does Scaled Logistic/Ridge tie or beat GBDT on tabular Mini Projects?",
+    "shortAnswer": "On small/moderate data (`N < 1,500`) driven by smooth monotonic additive signals (`saves tuning variance cleanly`).",
+    "explanation": "On small/moderate data (`N < 1,500`) driven by smooth monotonic additive signals (`saves tuning variance cleanly`).",
+    "hint": "Small smooth additive tasks.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"smooth_additive_win\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Model selection: What is a critical conceptual principle of Model selection (Concept #5)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "When does GBDT / Random Forest clearly earn selection over Logistic Regression?",
+    "shortAnswer": "On sharp non-linear interactions (`High Tickets * Short Tenure`) pushing CV cleanly past `> 1–2 SE` inside SLA.",
+    "explanation": "On sharp non-linear interactions (`High Tickets * Short Tenure`) pushing CV cleanly past `> 1–2 SE` inside SLA.",
+    "hint": "Complex non-linear threshold cliffs.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"interaction_cliffs\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Model selection: What is a critical conceptual principle of Model selection (Concept #6)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "Why MUST `StandardScaler` wrap Logistic/Ridge/KNN yet NOT affect single Decision Trees cleanly?",
+    "shortAnswer": "Magnitude units skew dot-product/L2/distances hugely, whereas threshold inequalities (`x > 5`) depend purely on rank order.",
+    "explanation": "Magnitude units skew dot-product/L2/distances hugely, whereas threshold inequalities (`x > 5`) depend purely on rank order.",
+    "hint": "Algorithm-appropriate Pipeline per model.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"pipe_per_family\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Model selection: What is a critical conceptual principle of Model selection (Concept #7)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "How should API Latency limits eliminate disqualified candidates upfront?",
+    "shortAnswer": "Any model breaching real-time request timeouts (`e.g. unindexed 100ms KNN on a 10ms ad router`) loses regardless of +0.01 AUC.",
+    "explanation": "Any model breaching real-time request timeouts (`e.g. unindexed 100ms KNN on a 10ms ad router`) loses regardless of +0.01 AUC.",
+    "hint": "Filter SLA violations early.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"latency < sla_ms\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Model selection: What is a critical conceptual principle of Model selection (Concept #8)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
+    "question": "Why compare `Fold Std` alongside `Mean CV` across candidates?",
+    "shortAnswer": "A model scoring `0.85 ± 0.08` swings dangerously unpredictably compared to a steady `0.84 ± 0.01`.",
+    "explanation": "A model scoring `0.85 ± 0.08` swings dangerously unpredictably compared to a steady `0.84 ± 0.01`.",
+    "hint": "Prefer tight fold variance.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"mean_plus_minus_std\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Model selection: What is a critical conceptual principle of Model selection (Concept #9)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What breaks fair model selection if you tune 100 configs for XGBoost vs 1 default config for Logistic?",
+    "shortAnswer": "Unequal tuning budgets bias leaderboards falsely toward whichever family got heavy tuning—tune key knobs cleanly per family!",
+    "explanation": "Unequal tuning budgets bias leaderboards falsely toward whichever family got heavy tuning—tune key knobs cleanly per family!",
+    "hint": "Balanced fair tuning budgets.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"fair_tuning_budget\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Model selection: What is a critical conceptual principle of Model selection (Concept #10)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model selection (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can **Target Transform Consistency** prevent apples-vs-logs bugs during Model Selection?",
+    "shortAnswer": "If Ridge predicts `log1p(y)`, wrap via `TransformedTargetRegressor` so ALL candidates score identical raw INR MAE/RMSE!",
+    "explanation": "If Ridge predicts `log1p(y)`, wrap via `TransformedTargetRegressor` so ALL candidates score identical raw INR MAE/RMSE!",
+    "hint": "Score unified raw units.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"TransformedTargetRegressor\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Model selection: What is a critical conceptual principle of Model selection (Concept #11)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect `Train Score vs CV Score` gap during Model Selection (`not just CV alone`)?",
+    "shortAnswer": "Huge `Train=0.99 vs CV=0.74` exposes severe overfitting instability (`needs tighter regularization / pruning`).",
+    "explanation": "Huge `Train=0.99 vs CV=0.74` exposes severe overfitting instability (`needs tighter regularization / pruning`).",
+    "hint": "Diagnose bias vs variance fit.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"train_minus_cv\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Model selection: What is a critical conceptual principle of Model selection (Concept #12)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When is `XGBoost / Random Forest` unsafe even with higher ROC-AUC?",
+    "shortAnswer": "High-stakes lending/clinical portals banning black-box adverse denials without verified explanations & monotonic guarantees.",
+    "explanation": "High-stakes lending/clinical portals banning black-box adverse denials without verified explanations & monotonic guarantees.",
+    "hint": "Compliance & auditability constraints.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"explainability_gate\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Model selection: What is a critical conceptual principle of Model selection (Concept #13)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do Random Search (`60 trials`) vs Grid Search compare when selecting models with 3+ knobs?",
+    "shortAnswer": "Random Search avoids wasting trials on dead orthogonal grid columns (`~95% chance hitting top-5% space in 60 random samples!`).",
+    "explanation": "Random Search avoids wasting trials on dead orthogonal grid columns (`~95% chance hitting top-5% space in 60 random samples!`).",
+    "hint": "Use Log-Random Search on 3+ knobs.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"RandomizedSearchCV_60\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Model selection: What is a critical conceptual principle of Model selection (Concept #14)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Nested Cross-Validation (`outer CV` around `inner search`) used for?",
+    "shortAnswer": "Prevents hyperparameter search optimism from inflating estimated accuracy when comparing heavily tuned model families on tight N.",
+    "explanation": "Prevents hyperparameter search optimism from inflating estimated accuracy when comparing heavily tuned model families on tight N.",
+    "hint": "Unbiased comparison estimate.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"nested_cv\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Model selection: What is a critical conceptual principle of Model selection (Concept #15)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid selecting champions based on `Voting/Stacking 6 Models` inside a first Mini Project?",
+    "shortAnswer": "6x inference latency, complex dependency debugging, and tiny `+0.002` noisy lift almost never clear `1-SE` parsimony cleanly!",
+    "explanation": "6x inference latency, complex dependency debugging, and tiny `+0.002` noisy lift almost never clear `1-SE` parsimony cleanly!",
+    "hint": "Avoid premature stacking bloat.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"avoid_stack_bloat\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Model selection: What is a critical conceptual principle of Model selection (Concept #16)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does `Multinomial NB` compare vs `TF-IDF + Logistic` in text Mini Projects?",
+    "shortAnswer": "Multinomial NB serves as instant blazing sparse text baseline; L2 Logistic frequently wins probability calibration (`lower Log-Loss`).",
+    "explanation": "Multinomial NB serves as instant blazing sparse text baseline; L2 Logistic frequently wins probability calibration (`lower Log-Loss`).",
+    "hint": "Compare calibration beside AUC.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"nb_vs_tfidf_logreg\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Model selection: What is a critical conceptual principle of Model selection (Concept #17)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check Probability Calibration (`Brier Score`) during binary classification Model Selection?",
+    "shortAnswer": "Required whenever downstream cutoffs multiply probabilities by Rupee costs (`EL = PD*LGD`) or use `tau* = C_FP/(C_FP+C_FN)`.",
+    "explanation": "Required whenever downstream cutoffs multiply probabilities by Rupee costs (`EL = PD*LGD`) or use `tau* = C_FP/(C_FP+C_FN)`.",
+    "hint": "Brier checks true probability honesty.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"brier_compare\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Model selection: What is a critical conceptual principle of Model selection (Concept #18)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can Subgroup Parity (`Disparate Impact DI`) act as a Model Selection tie-breaker (`Rashomon Set`)?",
+    "shortAnswer": "Yes! Among models tied inside `1 SE` accuracy, select the candidate with highest Subgroup Parity (`lowest disparity`)!",
+    "explanation": "Yes! Among models tied inside `1 SE` accuracy, select the candidate with highest Subgroup Parity (`lowest disparity`)!",
+    "hint": "Fairness tie-break in Rashomon band.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"rashomon_di_pick\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Model selection: What is a critical conceptual principle of Model selection (Concept #19)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why finalize winning Model Family + Hyperparameters BEFORE touching Sealed `X_test`?",
+    "shortAnswer": "Prevents human/automated leaderboard cherry-picking directly on final certification rows.",
+    "explanation": "Prevents human/automated leaderboard cherry-picking directly on final certification rows.",
+    "hint": "Zero test snooping.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"lock_before_test\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Model selection: What is a critical conceptual principle of Model selection (Concept #20)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid using unpruned deep Decision Trees as baseline winners?",
+    "shortAnswer": "Infinite leaves shatter training noise cleanly (`High Variance`)—always compare pruned `min_samples_leaf / max_depth`.",
+    "explanation": "Infinite leaves shatter training noise cleanly (`High Variance`)—always compare pruned `min_samples_leaf / max_depth`.",
+    "hint": "Tune tree complexity limits.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"max_depth_pruned\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Model selection: What is a critical conceptual principle of Model selection (Concept #21)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do `SVM (RBF)` scale requirements compare to `Trees`?",
+    "shortAnswer": "RBF SVM depends critically on both `StandardScaler` AND `C/gamma` log-grid tuning AND grows slowly `O(N^2)` past `N > 20k`.",
+    "explanation": "RBF SVM depends critically on both `StandardScaler` AND `C/gamma` log-grid tuning AND grows slowly `O(N^2)` past `N > 20k`.",
+    "hint": "Respect quadratic fit scaling.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"svm_scaling_and_n\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Model selection: What is a critical conceptual principle of Model selection (Concept #22)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model selection (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why report **Relative % Improvement over Dummy/Rule Baseline** alongside absolute CV score?",
+    "shortAnswer": "Makes clear whether ML moved accuracy `85% -> 86%` (`tiny lift`) vs `50% -> 88%` (`huge real gain`).",
+    "explanation": "Makes clear whether ML moved accuracy `85% -> 86%` (`tiny lift`) vs `50% -> 88%` (`huge real gain`).",
+    "hint": "Contextualizes real progress.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"lift_over_baseline\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Model selection: What is a critical conceptual principle of Model selection (Concept #23)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What confirms a single final Champion Model is ready for Stage 9 Refit & Stage 10 Certification?",
+    "shortAnswer": "Clean CV win / `1-SE` tie-break, low Fold Std, SLA latency met, monotonic/domain weight sanity verified.",
+    "explanation": "Clean CV win / `1-SE` tie-break, low Fold Std, SLA latency met, monotonic/domain weight sanity verified.",
+    "hint": "Multi-criteria sign-off.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"champion_checklist\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Model selection: What is a critical conceptual principle of Model selection (Concept #24)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Should you include `Train/Predict Time (ms)` column inside your Mini Project Model Comparison table?",
+    "shortAnswer": "Absolutely—engineering reviewers value compute/latency trade-offs right beside F1/RMSE!",
+    "explanation": "Absolutely—engineering reviewers value compute/latency trade-offs right beside F1/RMSE!",
+    "hint": "Track time alongside accuracy.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"log_fit_infer_ms\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Model selection: What is a critical conceptual principle of Model selection (Concept #25)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Model selection: What is a critical conceptual principle of Model selection (Concept #26)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Model selection: What is a critical conceptual principle of Model selection (Concept #27)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Model selection: What is a critical conceptual principle of Model selection (Concept #28)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Model selection: What is a critical conceptual principle of Model selection (Concept #29)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Model selection: What is a critical conceptual principle of Model selection (Concept #30)?",
-    "shortAnswer": "Essential principle of Model selection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model selection (Machine Learning Mini Project), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model selection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model selection (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Stage 8 Model Selection discipline:",
+    "shortAnswer": "Same Folds + Tailored Pipelines -> Baseline -> Linear -> Tree -> Score Raw Units -> Break Ties cleanly via 1-SE & SLAs.",
+    "explanation": "Same Folds + Tailored Pipelines -> Baseline -> Linear -> Tree -> Score Raw Units -> Break Ties cleanly via 1-SE & SLAs.",
+    "hint": "Principled scientific comparison.",
+    "level": "Advanced",
+    "codeExample": "# Topic 7: Model selection\n# Key Takeaway Check\nrule_check = \"paired_ladder_1se\""
   }
 ];
 

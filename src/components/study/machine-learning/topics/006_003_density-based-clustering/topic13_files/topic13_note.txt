@@ -1,0 +1,5 @@
+WORKED EXAMPLE 2 REVISION NOTE - SIMPLE DBSCAN CLUSTERING
+1. Border-at-Index-0 (`A`) flips cleanly from provisional -1 -> Cluster 0 when reached later by Core `B` BFS!
+2. Cluster ID increments strictly once each time a complete Core BFS drains (`0, 1`).
+3. Isolated point `F` never touches Cluster ID increments and remains `-1`.
+4. Assert zero remaining `-2 UNVISITED` and exact partition consistency under reverse scan.

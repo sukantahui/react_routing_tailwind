@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - SUPPORT VECTORS
+1. Active subset with dual weight alpha_i > 0 (primal w* = sum alpha_i y_i x_i).
+2. KKT complementary slackness forces alpha_i = 0 for every safe interior sample y_i f(x_i) > 1.
+3. Free SVs (0 < alpha_i < C) satisfy |f(x)| = 1 exactly and determine bias b*.
+4. Bounded SVs (alpha_i == C) sit inside or across the margin (soft-margin slackers).

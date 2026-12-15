@@ -1,0 +1,2942 @@
+[
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q1",
+    "topic": "Polynomial regression",
+    "question": "Why is `y_hat = w_0 + w_1 x + w_2 x^2` still mathematically a **Linear Model** in ML optimization?",
+    "options": [
+      "Because `x^2` turns straight whenever plotted cleanly",
+      "Predicted output is strictly affine-linear in unknown weights `w`, yielding a globally convex MSE bowl",
+      "Because it uses Step threshold activations",
+      "Because gradient descent cannot run on polynomials"
+    ],
+    "answerIndex": 1,
+    "explanation": "Linearity refers to how unknown parameters w enter y_hat = Phi w, guaranteeing convex least squares.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q2",
+    "topic": "Polynomial regression",
+    "question": "Which clear diagnostic pattern on a linear `d=1` residual plot (`y - y_hat` vs `x`) indicates you should add quadratic (`d=2`) terms?",
+    "options": [
+      "A distinct parabolic U-shaped or inverted-arch trend in the residuals",
+      "Mean-zero uniform scatter centered symmetrically everywhere",
+      "Every residual equaling exact `0.000`",
+      "Strictly negative integer labels `{-1}`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Curved residual trends directly expose unmodeled nonlinear structure in x.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q3",
+    "topic": "Polynomial regression",
+    "question": "What numerical crisis occurs when fitting Degree-5 Polynomial Regression directly on raw `Calendar Year = [2010..2025]` without centering?",
+    "options": [
+      "All predicted targets turn strictly negative",
+      "Years sort themselves backward inside NumPy",
+      "Intercept drops automatically to zero",
+      "Columns span from `1` up to `2025^5 ~ 3.4e16`, blowing up matrix condition numbers past float64 precision limits"
+    ],
+    "answerIndex": 3,
+    "explanation": "Subtracting mean year (`year - 2017`) drops condition numbers by >10 orders of magnitude.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q4",
+    "topic": "Polynomial regression",
+    "question": "What name refers to the basis matrix `[[1, x_i, x_i^2, ..., x_i^d]]` used in univariate Polynomial Regression?",
+    "options": [
+      "Covariance matrix",
+      "Hessian identity matrix",
+      "Vandermonde matrix",
+      "Hadamard Walsh matrix"
+    ],
+    "answerIndex": 2,
+    "explanation": "Vandermonde matrices tabulate geometric monomial powers across all samples.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q5",
+    "topic": "Polynomial regression",
+    "question": "What classic phenomenon causes wild boundary oscillations near interval endpoints `[a, b]` when fitting high-degree evenly spaced polynomials (`d = 12`)?",
+    "options": [
+      "Simpson's Paradox",
+      "Runge's Phenomenon",
+      "Heisenberg Uncertainty",
+      "Curse of Orthogonality"
+    ],
+    "answerIndex": 1,
+    "explanation": "High-degree evenly spaced polynomials experience huge edge swings (`Runge waves`) between anchor nodes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q6",
+    "topic": "Polynomial regression",
+    "question": "Can wrapping **`PolynomialFeatures(degree=2)`** ahead of **`LogisticRegression`** solve non-linear concentric circles or `XOR` classification?",
+    "options": [
+      "Yes — conic sections (`circles, ellipses, hyperbolas, x_1*x_2`) cleanly separate curved classes linearly in lifted space",
+      "No — PolynomialFeatures only works for continuous target regression",
+      "No — XOR stays impossible even with `x_1 * x_2`",
+      "Only if `degree=1` is set"
+    ],
+    "answerIndex": 0,
+    "explanation": "Degree-2 expansion puts linear classification in quadratic feature space where circles & XOR separate flatly!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q7",
+    "topic": "Polynomial regression",
+    "question": "Why is **`Ridge (L2)`** frequently paired with higher-degree (`d = 4..8`) polynomials?",
+    "options": [
+      "Ridge removes `x^2` automatically when negative",
+      "Ridge makes polynomials linearly straight lines (`d=1`)",
+      "Ridge removes the intercept completely",
+      "L2 shrinks huge alternating `+5000 x^7 - 4990 x^6` weights down gently into smooth curves"
+    ],
+    "answerIndex": 3,
+    "explanation": "Penalizing squared norms tames edge ringing without discarding smooth curve detail.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q8",
+    "topic": "Polynomial regression",
+    "question": "Wait: How many parameters (including intercept `w_0`) does a **1-feature** (`univariate`) Degree-`6` polynomial regression fit?",
+    "options": [
+      "6 parameters",
+      "12 parameters",
+      "7 parameters (`w_0, w_1, ..., w_6`)",
+      "28 parameters"
+    ],
+    "answerIndex": 2,
+    "explanation": "1 intercept + d power coefficients = d + 1 total parameters.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q9",
+    "topic": "Polynomial regression",
+    "question": "Evaluate polynomial `y_hat = 2.0 - 1.5*x + 0.5*x^2` cleanly at `x = 4.0`.",
+    "options": [
+      "+2.0",
+      "+4.0 (`2.0 - 6.0 + 8.0`)",
+      "+8.0",
+      "-4.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "2 - 1.5(4) + 0.5(16) = 2 - 6 + 8 = +4.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q10",
+    "topic": "Polynomial regression",
+    "question": "When comparing **Cubic Splines (`piecewise smooth`)** against **Global Degree-14 Polynomials**, why do Splines win on noisy wide intervals?",
+    "options": [
+      "Local cubic knots prevent distant points from causing wild global Runge edge oscillations",
+      "Cubic splines always enforce `Train MSE = 0.0`",
+      "Cubic splines drop all intercept columns",
+      "Cubic splines forbid positive slopes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Piecewise local basis splines isolate wiggles locally instead of shaking the entire domain.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q11",
+    "topic": "Polynomial features",
+    "question": "List ALL `6` terms created by `PolynomialFeatures(degree=2)` on two features `[a, b]` (`with include_bias=True`).",
+    "options": [
+      "`[1, a, b, a^2, b^2]` (misses `a*b`!)",
+      "`[1, a, b, a^2, a*b, b^2]`",
+      "`[a, b, a^2, b^2, a*b, a^2*b^2]`",
+      "`[1, a, b, a*b]`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Includes constant 1, linear terms, pure squares, AND all pairwise cross products `a*b`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q12",
+    "topic": "Polynomial features",
+    "question": "State the exact combinatorial total column formula (`including constant 1`) for expanding **`n` raw inputs** to **degree `d`**.",
+    "options": [
+      "`C(n + d, d) = (n + d)! / (n! * d!)`",
+      "`n^d`",
+      "`n * d + 1`",
+      "`C(n, d)`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Stars-and-bars across `(n + 1)` symbols choosing `d` degrees with replacement yields `(n + d choose d)`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q13",
+    "topic": "Polynomial features",
+    "question": "Calculate exact non-constant feature count (`include_bias=False`) when expanding **`n = 4` inputs** to **degree `d = 2`**.",
+    "options": [
+      "`15`",
+      "`8`",
+      "`10`",
+      "`14` features (`C(6, 2) - 1 = 15 - 1 = 14`: `4 lin + 4 sq + 6 cross`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Check n*(n+3)/2 = 4*7/2 = 14 (`or 15 - 1`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q14",
+    "topic": "Polynomial features",
+    "question": "Why should `interaction_only=True` be used on strictly **binary `{0, 1}` One-Hot columns**?",
+    "options": [
+      "Because `0 * 1` fails in float64",
+      "Because binary features cannot mix with intercepts",
+      "Because `{0, 1}^k == {0, 1}` identically, so pure squares `x_i^2` create exact duplicate singular columns!",
+      "Because `interaction_only=True` keeps only `x_i^2` and drops `x_i*x_j`"
+    ],
+    "answerIndex": 2,
+    "explanation": "`interaction_only` creates distinct pair products `x_i*x_j` while skipping redundant `x_i^2 == x_i` clones.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q15",
+    "topic": "Polynomial features",
+    "question": "In scikit-learn `PolynomialFeatures`, should `include_bias` be `True` or `False` when feeding `Ridge` or `Lasso` (`which keep fit_intercept=True`)?",
+    "options": [
+      "`True` — otherwise `Ridge` fails with zero weights",
+      "`False` — let `Ridge`/`Lasso` handle `intercept_` unregularized instead of creating a duplicate constant column",
+      "`True` — bias needs to be L2-penalized inside `StandardScaler`",
+      "Doesn't matter even if `StandardScaler` crashes on constant cols"
+    ],
+    "answerIndex": 1,
+    "explanation": "`include_bias=False` cleanly avoids zero-variance scaler warnings and protects the unpenalized intercept.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q16",
+    "topic": "Polynomial features",
+    "question": "Notice the **Feature Hierarchy Principle**: if a model retains `x_1^2` or interaction `x_1 * x_2`, why do statisticians advise keeping lower-order `x_1` & `x_2` (`even if small`)?",
+    "options": [
+      "Without linear `x_1`, quadratic `w_2 x_1^2 + b` freezes its turning vertex rigidly at `x_1 = 0` (`losing translational shift invariance`!)",
+      "Because `x_1^2` raises `RankWarning` unless `x_1` multiplies by `10`",
+      "Because Lasso crashes without linear terms",
+      "Pure aesthetic preference with zero geometric effect"
+    ],
+    "answerIndex": 0,
+    "explanation": "Lower linear terms allow arbitrary horizontal/rotated shifts of curves and surfaces.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q17",
+    "topic": "Polynomial features",
+    "question": "What physical meaning does cross-interaction term `+w_{12} * Fertilizer * Rainfall` carry (`where dy/dFert = w_1 + w_{12}*Rain`)?",
+    "options": [
+      "Fertilizer and Rainfall act strictly independently",
+      "Fertilizer weight doubles every year automatically",
+      "Rainfall becomes binary `{0, 1}`",
+      "The marginal impact of Fertilizer depends conditionally on Rainfall level (`synergy / modulation`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Cross-products capture non-additive joint modulation between variables.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q18",
+    "topic": "Polynomial features",
+    "question": "When expanding `n = 60` raw features to `degree = 3`, approximately how many columns explode into RAM (`C(63, 3)`)?",
+    "options": [
+      "`180` columns",
+      "`3,600` columns",
+      "`39,711` columns (`severe O(n^d) memory & overfitting danger!`)",
+      "`63` columns"
+    ],
+    "answerIndex": 2,
+    "explanation": "63 * 62 * 61 / 6 = 39,711 — motivating kernels or dimensionality reduction first!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q19",
+    "topic": "Polynomial features",
+    "question": "What does `PolynomialFeatures(degree=1, include_bias=False)` do to input matrix `X`?",
+    "options": [
+      "Drops the last column",
+      "Leaves `X` completely unchanged (`identity pass-through`)",
+      "Squares every element",
+      "Centers every column to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Degree 1 retains strictly original linear predictors.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q20",
+    "topic": "Polynomial features",
+    "question": "Compare **Explicit `PolynomialFeatures`** vs **Polynomial Kernel (`K(u, v) = (u·v + c)^d`)** in SVR/KernelRidge.",
+    "options": [
+      "Explicit materializes `C(n+d, d)` columns (`fast when N_rows >> P_poly`); Kernel computes dot products implicitly in `O(N^2)` (`best when P_poly >> N_rows!`)",
+      "Kernel materializes `C(n+d, d)` explicit dense columns in RAM",
+      "Explicit PolynomialFeatures works on strings natively",
+      "Both require exact identical memory regardless of `N` vs `P`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Primal vs Dual choice optimizes either tall (`N >> P`) or ultra-wide (`P >> N`) dimensions cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q21",
+    "topic": "Polynomial degree",
+    "question": "At most how many local bends (`turning points`) can a univariate Degree-`5` polynomial execute in 1D?",
+    "options": [
+      "5 bends",
+      "4 bends (`d - 1`)",
+      "6 bends",
+      "25 bends"
+    ],
+    "answerIndex": 1,
+    "explanation": "Derivative `dy/dx` has degree `d - 1 = 4`, allowing at most 4 real zero-slope turning points.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q22",
+    "topic": "Polynomial degree",
+    "question": "With `n = 15` distinct 1D sample coordinates `(x_i, y_i)`, which minimum degree guarantees **Training MSE = `0.000`** even on pure noise?",
+    "options": [
+      "`d = 14` (`n - 1`)",
+      "`d = 15`",
+      "`d = 2`",
+      "`d = 7`"
+    ],
+    "answerIndex": 0,
+    "explanation": "A polynomial of degree `n - 1` holds `n` free parameters matching `n` linearly independent Vandermonde rows!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q23",
+    "topic": "Polynomial degree",
+    "question": "As degree `d` rises continuously (`1 -> 2 -> 4 -> 10`), how do **Training Error** and **Cross-Validation Error** typically evolve on noisy curved data?",
+    "options": [
+      "Both drop monotonically cleanly toward `0` forever",
+      "Train climbs while Validation drops steadily",
+      "Validation stays completely flat across all degrees",
+      "Training Error drops monotonically toward `0`; CV Validation Error traces a U-shape (`drops first, hits sweet spot d*, then climbs sharply`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Extra complexity shrinks Bias cleanly first, then blows up Variance past `d*`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q24",
+    "topic": "Polynomial degree",
+    "question": "Why is choosing optimal degree `d*` strictly from **`Training R^2`** fundamentally broken?",
+    "options": [
+      "Because `R^2` decreases when adding `x^2`",
+      "Because scikit-learn sets `Train R^2 = 0` above `d = 3`",
+      "Because nested polynomial sets ALWAYS push Training `R^2` monotonically up toward `1.000` (`rewarding pure noise memorization!`)",
+      "Only because `Training R^2` cannot evaluate integers"
+    ],
+    "answerIndex": 2,
+    "explanation": "Always evaluate degree on held-out Cross-Validation folds!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q25",
+    "topic": "Polynomial degree",
+    "question": "State the **One-Standard-Error (1-SE) Parsimony Rule** for picking polynomial degree `d` from CV scores.",
+    "options": [
+      "Always pick the highest degree having positive CV score",
+      "Select the lowest degree `d` whose mean CV error sits within `1` standard error of the observed CV global minimum",
+      "Always add `+1` to whichever degree wins lowest CV",
+      "Always pick `d = 1` whenever standard error > 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Avoids adopting erratic extra parameters when a simpler model lies statistically tied.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q26",
+    "topic": "Polynomial degree",
+    "question": "Will collecting **10x more training rows** cure an underfitting **Degree-1** line trying to model a steep quadratic parabola?",
+    "options": [
+      "No! Extra samples tighten variance without ever fixing structural linear **High Bias** (`must raise d!`)",
+      "Yes — 10x data automatically curves a straight line",
+      "Yes — larger `N` raises Effective DoF cleanly",
+      "Only if `Ridge(alpha=100)` is added"
+    ],
+    "answerIndex": 0,
+    "explanation": "High Bias requires architectural/basis capacity upgrade, not just more sample rows.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q27",
+    "topic": "Polynomial degree",
+    "question": "What happens when you try approximating a sharp discontinuous **step jump (`0` to `1`)** using higher and higher polynomial degrees (`d = 20`)?",
+    "options": [
+      "Degree 20 traces a razor-sharp flat 90-degree jump smoothly with 0 overshoot",
+      "Polynomial coefficients turn all zero automatically",
+      "Degree 20 forces step heights negative",
+      "High-degree polynomials exhibit ringing overshoot ripples near the jump (**Gibbs Phenomenon**), where Tree splits excel cleanly"
+    ],
+    "answerIndex": 3,
+    "explanation": "Smooth global polynomials struggle at sharp step edges (`prefer Decision Trees / Piecewise`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q28",
+    "topic": "Polynomial degree",
+    "question": "Look at a CV curve: `d = 1` achieves `Val MSE = 0.042`, `d = 2 -> 0.044`, `d = 3 -> 0.051`, `d = 4 -> 0.089`. Which degree wins?",
+    "options": [
+      "`d = 4`",
+      "`d = 2`",
+      "`d = 1` (True Linear Model!) — don't force curves when flat linear already predicts best!",
+      "`d = 3`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Never force polynomial curvature if `d = 1` minimizes validation error.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q29",
+    "topic": "Polynomial degree",
+    "question": "Compare discrete **Degree `d` pruning** vs keeping slightly richer `d = 5` + continuous **Ridge (`λ`)**.",
+    "options": [
+      "Ridge cannot modify a Degree-5 polynomial",
+      "Continuous `λ` tunes effective DoF smoothly along fractional steps (`e.g., 3.2 DoF`), often smoothing edge curves better than rigid integer degree truncation",
+      "Degree 5 + Ridge ALWAYS underperforms OLS Degree 2",
+      "Discrete degree jumps give smoother control than continuous `λ`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Continuous regularization gives fine-grained Bias-Variance control over richer smooth bases.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q30",
+    "topic": "Polynomial degree",
+    "question": "Which error signature defines **Overfitting (High Variance)** cleanly across polynomial degrees?",
+    "options": [
+      "Very low Training MSE (`~0`) paired with dramatically higher Validation / Test MSE",
+      "Equally high Training & Validation MSE",
+      "Zero slope `w_k = 0` everywhere",
+      "Training MSE strictly higher than Validation MSE by 10x"
+    ],
+    "answerIndex": 0,
+    "explanation": "Memorizing noise drops Training error near 0 while ruining out-of-sample generalization.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q31",
+    "topic": "Polynomial model fitting",
+    "question": "Why does scikit-learn's `LinearRegression()` solve `Phi w = y` using **SVD (`np.linalg.lstsq`)** rather than computing `inv(Phi.T @ Phi) @ Phi.T @ y` directly?",
+    "options": [
+      "Because `Phi.T @ Phi` is always rectangular (`not square`)",
+      "Because SVD requires zero matrix multiplications",
+      "Forming `Phi^T Phi` squares the condition number (`kappa(Phi)^2`), losing 2x floating-point accuracy and crashing on singular duplicate columns",
+      "Because `LinearRegression` ignores intercept weights under SVD"
+    ],
+    "answerIndex": 2,
+    "explanation": "SVD operates directly on `Phi` safely even on rank-deficient matrices without squaring `kappa`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q32",
+    "topic": "Polynomial model fitting",
+    "question": "State the exact **Normal Equation Residual Orthogonality Identity** satisfied by unregularized polynomial OLS fits.",
+    "options": [
+      "`Phi (y - Phi w_hat) == 1`",
+      "`Phi^T (y - Phi w_hat) == 0` (`residual vector orthogonal to every basis column`)",
+      "`sum(|y - y_hat|) == 0`",
+      "`w_hat^T Phi == 0`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Including constant column `1` in `Phi` automatically implies `sum(y - y_hat) == 0` too!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q33",
+    "topic": "Polynomial model fitting",
+    "question": "What disaster happens if you run vanilla unscaled Gradient Descent (`eta = 0.05`) on `[x, x^2, x^5]` where `x` spans `[0, 10]`?",
+    "options": [
+      "`x^5 = 10^5` drives giant `~10^10` gradients in `w_5`, exploding weights to `NaN` within iterations unless features scale first!",
+      "Gradient Descent converges in exactly 1 step cleanly",
+      "Intercept drops permanently negative",
+      "`x^5` automatically normalizes itself inside MSE"
+    ],
+    "answerIndex": 0,
+    "explanation": "Power spread forces wildly elongated MSE valleys that crash unscaled Gradient Descent.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q34",
+    "topic": "Polynomial model fitting",
+    "question": "Which solver MUST scikit-learn `Ridge` ensure `(Phi^T Phi + λ I)` satisfies for `solver='cholesky'`?",
+    "options": [
+      "Strictly non-symmetric triangularity",
+      "Zero determinant",
+      "All integer entries",
+      "Symmetric Positive-Definiteness (`guaranteed automatically whenever λ > 0!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "`λI` lifts all eigenvalues >= `λ > 0`, ensuring Cholesky runs cleanly at top speed.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q35",
+    "topic": "Polynomial model fitting",
+    "question": "Why does **unregularized Gradient Descent** on polynomial regression NEVER get stuck in poor spurious local minima (`provided η small enough`)?",
+    "options": [
+      "Because step functions flatten local minima",
+      "Because polynomials only use 2 weights",
+      "Objective `||y - Phi w||_2^2` wrt `w` is a **convex quadratic bowl** with no false local traps",
+      "Because SGD adds non-convex momentum"
+    ],
+    "answerIndex": 2,
+    "explanation": "Linear-in-parameters MSE guarantees global convexity wrt `w`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q36",
+    "topic": "Polynomial model fitting",
+    "question": "Why must `PolynomialFeatures` + `StandardScaler` wrap INSIDE a unified `Pipeline` before calling `cross_val_score`?",
+    "options": [
+      "Pipelines halve dataset row counts",
+      "Ensures each CV fold computes its scaling stats (`mean/std`) strictly on its own training fold without leaking validation fold distribution",
+      "Scikit-learn forbids running `StandardScaler` standalone outside Pipelines",
+      "Pipelines convert OLS into L1 Lasso"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pipeline encapsulation blocks train-validation scaling leakage systematically.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q37",
+    "topic": "Polynomial model fitting",
+    "question": "If you accidentally penalize intercept `w_0` inside `(Phi_aug^T Phi_aug + λ I)^-1 Phi_aug^T y` (`without zeroing I[0, 0]`), what error occurs?",
+    "options": [
+      "Model biases average prediction downward toward `0` instead of tracking `mean(y)` (`systematic offset error`!)",
+      "Model variance explodes cleanly",
+      "Polynomial powers flip signs evenly",
+      "Residuals automatically stay zero-mean"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always exclude the constant intercept from Ridge & Lasso shrinkage!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q38",
+    "topic": "Polynomial model fitting",
+    "question": "What happens cleanly if you have **`P > n`** (`more polynomial columns than samples`) under `OLS (np.linalg.lstsq)` vs `Ridge(λ > 0)`?",
+    "options": [
+      "Both crash with `LinAlgError`",
+      "Ridge drops rows until `n > P`",
+      "OLS chooses maximum-norm infinite vector",
+      "OLS SVD picks minimum-norm exact-0 fit (`zero residual, high variance`); Ridge lifts eigenvalues >= `λ`, yielding unique regularized non-singular solution"
+    ],
+    "answerIndex": 3,
+    "explanation": "SVD returns min-norm pseudoinverse; Ridge smoothly shrinks singular modes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q39",
+    "topic": "Polynomial model fitting",
+    "question": "When `Phi` has condition number `10^10`, how many digits roughly remain reliable inside explicit `(Phi^T Phi)` normal equations under 64-bit float (`~16 digits max`)?",
+    "options": [
+      "`16` exact digits",
+      "`10` digits",
+      "`16 - 2*10 = -4` (`zero reliable digits! Normal eq blows precision completely, whereas SVD stays near ~6 safe digits`)",
+      "`6` digits in Normal Eq"
+    ],
+    "answerIndex": 2,
+    "explanation": "Explicit Gram `Phi^T Phi` squares condition number (`10^20 > 10^16`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q40",
+    "topic": "Polynomial model fitting",
+    "question": "Why cannot `Lasso` solve polynomial fitting via one closed-form `(Phi^T Phi + αI)^-1` equation?",
+    "options": [
+      "Because `|w_j|` is concave (`inverted bowl`)",
+      "L1 term `|w_j|` has a non-differentiable corner kink at `w_j = 0`, requiring iterative Coordinate Descent or LARS",
+      "Because Lasso sets `Phi = 0` everywhere",
+      "Because Coordinate Descent runs only on unscaled data"
+    ],
+    "answerIndex": 1,
+    "explanation": "L1 subdifferential corners eliminate linear matrix normal closed forms.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q41",
+    "topic": "Polynomial prediction",
+    "question": "Compare **Interpolation** vs. **Extrapolation** risks in Polynomial Prediction.",
+    "options": [
+      "Extrapolation stays constant flat like a Decision Tree",
+      "Interpolation inside `[x_min, x_max]` stays tight & accurate; Extrapolation far outside `[x_min, x_max]` blows up proportional to `w_d x^d`",
+      "Interpolation suffers exponential `x^d` explosions",
+      "Both produce identical prediction uncertainty variance"
+    ],
+    "answerIndex": 1,
+    "explanation": "Unbounded monomial powers accelerate wildly right past domain borders.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q42",
+    "topic": "Polynomial prediction",
+    "question": "What catastrophic error occurs if an API re-runs **`StandardScaler().fit_transform(X_query)`** on a single unseen query row (`X_query.shape = (1, P)`)?",
+    "options": [
+      "Row mean equals `X_query` itself, normalizing EVERY feature to `0.0` (`returning constant intercept for all users!`)",
+      "Predictions scale smoothly by `1.0`",
+      "StandardScaler fetches `X_train` variance from weights",
+      "Divides by `P` cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always persist the training `StandardScaler` inside your serialized Pipeline and call `.transform()` strictly!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q43",
+    "topic": "Polynomial prediction",
+    "question": "How does **prediction variance `Var(y_hat(x_new))`** scale outside training range `[min, max]` for a Degree-`d` polynomial?",
+    "options": [
+      "Shrinks toward `0.0` outside training edges",
+      "Stays strictly constant everywhere",
+      "Grows linearly like `log(x_new)`",
+      "Grows sharply as **`x_new^(2d)`** (`prediction interval bands flare dramatically wider past edges!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Quadratic form `phi(x_new)^T Cov(w) phi(x_new)` multiplies `(x_new^d)^2 = x_new^(2d)`!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q44",
+    "topic": "Polynomial prediction",
+    "question": "What algorithm evaluates `w_0 + w_1 x + w_2 x^2 + w_3 x^3` cleanly in `O(d)` ops as **`w_0 + x*(w_1 + x*(w_2 + x*w_3))`** without overflow?",
+    "options": [
+      "Cramer's Rule",
+      "Hadamard Transform",
+      "Horner's Rule (`used inside np.polyval`)",
+      "Tikhonov Inversion"
+    ],
+    "answerIndex": 2,
+    "explanation": "Nested factorization avoids forming unstable high explicit power intermediates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q45",
+    "topic": "Polynomial prediction",
+    "question": "Catch this subtle Python coefficient ordering trap: `PolynomialFeatures(2)` outputs `[1, x, x^2]` (**ascending powers**), whereas `np.polyval(p, x)` reads `p` as:",
+    "options": [
+      "Ascending powers `[w_0, w_1, ..., w_d]` identical to sklearn",
+      "**Descending powers `[w_d, ..., w_1, w_0]`** (`highest power FIRST!`)",
+      "Random order sorted by weight magnitude",
+      "Only odd powers first"
+    ],
+    "answerIndex": 1,
+    "explanation": "Reversing weights manually (`p[::-1]`) avoids silent polynomial inversion bugs across libraries.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q46",
+    "topic": "Polynomial prediction",
+    "question": "How do **Natural Cubic Splines** safeguard edge forecasts compared to unregularized high-degree polynomials?",
+    "options": [
+      "Enforce zero second derivative (`straight linear tails`) beyond boundary knots, avoiding `x^d` tail rockets cleanly",
+      "Turn all outer predictions identically zero",
+      "Force edge curves to degree 10 oscillations",
+      "Drop bias offsets near boundaries"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear tails extrapolate steadily without runaway curvature.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q47",
+    "topic": "Polynomial prediction",
+    "question": "What simple threshold guard detects single-feature Out-of-Distribution (`OOD`) polynomial queries before serving?",
+    "options": [
+      "Checking `x_new == 0`",
+      "Checking `y_hat > 0`",
+      "Checking `len(w) > 1`",
+      "Checking `x_new < x_train_min` OR `x_new > x_train_max` (`flagging or clamping beyond calibrated domain`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Explicit domain range checks protect live APIs from blind high-degree extrapolation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q48",
+    "topic": "Polynomial prediction",
+    "question": "How can **multivariate** input `[x_1, x_2]` STILL commit **'hidden extrapolation'** even when BOTH `x_1 in [x_1_min, x_1_max]` and `x_2 in [x_2_min, x_2_max]` look inside range individually?",
+    "options": [
+      "Multivariate box bounds guarantee zero extrapolation ever",
+      "Only occurs if bias is missing",
+      "If training data ran diagonally (`say x_1 ≈ x_2`) leaving corner `[x_1_max, x_2_min]` completely empty—detected via **Hat-Matrix Leverage `phi(x_new)^T (Phi^T Phi)^-1 phi(x_new)`**!",
+      "Only happens in `d = 1` linear models"
+    ],
+    "answerIndex": 2,
+    "explanation": "Marginal min/max boxes fail to spot empty off-diagonal pockets inside correlated joint distributions!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q49",
+    "topic": "Polynomial prediction",
+    "question": "Compare edge extrapolation (`x >> x_max`) of a **Degree-2 Polynomial** vs a **Random Forest Regressor**!",
+    "options": [
+      "Random Forest climbs exponentially beyond bounds",
+      "Degree-2 climbs/falls parabolically (`w_2 x^2`), whereas Random Forest stays strictly **flat constant** at the outermost leaf average",
+      "Degree-2 plateaus flat beyond `x_max`",
+      "Both always output zero past `x_max`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tree models cannot extrapolate trends past outermost training leaves.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q50",
+    "topic": "Polynomial prediction",
+    "question": "Evaluate `y_hat = 1.0 + 3.0*x - 0.5*x^2 + 0.25*x^3` at `x = -2.0` cleanly.",
+    "options": [
+      "`-9.0` (`1 - 6 - 2 - 2 = -9`)",
+      "`-5.0`",
+      "`+1.0`",
+      "`-3.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Horner check: 1 + (-2)*(3 + (-2)*(-0.5 + (-2)*0.25)) = 1 - 2*(3 + 2) = -9.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q51",
+    "topic": "Model complexity",
+    "question": "Write the 3 exact components inside Expected Test Mean Squared Error decomposition.",
+    "options": [
+      "`Train MSE + L1 + L2`",
+      "`Bias + Slope + Intercept`",
+      "`Bias² + Variance + Irreducible Noise (sigma²)`",
+      "`R² + Adjusted R² + RSS`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Irreducible noise sets the error floor; complexity tunes `Bias²` vs `Variance`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q52",
+    "topic": "Model complexity",
+    "question": "Looking at a Learning Curve (`Error vs Sample Count N`): Training Error AND Validation Error BOTH converge close together at an unacceptably HIGH `30%` error plateau. Diagnose cleanly!",
+    "options": [
+      "**High Variance (Overfitting)** — add 10x more training rows immediately",
+      "**High Bias (Underfitting)** — increase model capacity (`raise degree d`, add features, or reduce `λ`)",
+      "Insufficient L2 regularization — crank `λ` 100x higher",
+      "Zero irreducible noise in dataset"
+    ],
+    "answerIndex": 1,
+    "explanation": "High plateau with narrow gap means the model lacks flexibility; adding rows won't cure Bias!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q53",
+    "topic": "Model complexity",
+    "question": "State the exact **Ridge Effective Degrees of Freedom `df(λ)`** formula using matrix singular values `sigma_j`.",
+    "options": [
+      "`sum_{j=1}^P sigma_j^2 / (sigma_j^2 + λ)` (`equals trace(X (X^T X + λI)^-1 X^T)`)",
+      "`sum sigma_j / λ`",
+      "`P - λ`",
+      "`trace(X^T X) * λ`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shrinks smoothly from `rank(X)` at `λ = 0` down cleanly toward `0` as `λ -> inf`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q54",
+    "topic": "Model complexity",
+    "question": "Approximately what simple metric equals the **Effective Degrees of Freedom** of a **Lasso (`L1`)** fit?",
+    "options": [
+      "Total initial features `P` strictly",
+      "`sum |w_j| * λ`",
+      "`1 / α`",
+      "The number of surviving **non-zero coefficients (`||w||_0`)**"
+    ],
+    "answerIndex": 3,
+    "explanation": "Zou et al. (2007) proved the count of active non-zero predictors is an unbiased estimate of Lasso DoF.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q55",
+    "topic": "Model complexity",
+    "question": "If **`Variance = 0.002` and `Bias² = 0.65`** cleanly, should you raise Ridge penalty `λ`?",
+    "options": [
+      "Yes — Ridge reduces Bias² cleanly down to zero",
+      "Yes — raise `λ` until `Variance == 0`",
+      "**No!** Raising `λ` increases `Bias²` even worse (`you are underfitting—lower λ or add richer polynomial/nonlinear features!`).",
+      "Collect 5x duplicate training rows"
+    ],
+    "answerIndex": 2,
+    "explanation": "Never apply harsher shrinkage to a model already suffering from High Bias!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q56",
+    "topic": "Model complexity",
+    "question": "Contrast what a **Validation Curve** plots vs a **Learning Curve**.",
+    "options": [
+      "Both plot `Error vs Epochs` identically",
+      "Validation Curve sweeps **hyperparameter complexity (`d` or `λ`)** at fixed `N`; Learning Curve sweeps **training sample size `N`** at fixed model",
+      "Learning Curve sweeps `λ`, Validation Curve sweeps `N`",
+      "Validation Curve inspects `X_test` only"
+    ],
+    "answerIndex": 1,
+    "explanation": "One tunes complexity at fixed N; the other diagnoses data hunger vs capacity.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q57",
+    "topic": "Model complexity",
+    "question": "Why can a deliberately **Biased Ridge estimator (`λ > 0`)** outperform **Unbiased Gauss-Markov OLS** strictly on out-of-sample Total MSE?",
+    "options": [
+      "Because Gauss-Markov minimizes variance ONLY among zero-bias estimators (`ignoring total MSE`); introducing tiny Bias frequently slashes Variance **vastly more** (`Bias² + Variance < Var_OLS`!)",
+      "Because OLS violates matrix symmetry",
+      "Because Ridge eliminates Irreducible Noise `sigma²`",
+      "Because Ridge violates triangle inequality"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shrinkage trades tiny controlled Bias for massive Variance reduction (`Stein's Phenomenon`).",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q58",
+    "topic": "Model complexity",
+    "question": "Does adding 10x **more independent diverse rows** help cure **High Bias (`d=1` on a sine wave)** OR **High Variance (`d=8` on noisy curves)**?",
+    "options": [
+      "Cures High Bias completely while worsening Variance",
+      "Neither — sample size never affects Variance",
+      "Worsens both High Bias and High Variance",
+      "**High Variance** cleanly (`pins down erratic polynomial noise swings`), while doing little to cure `d=1` linear structural Bias!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Additional samples suppress estimation variance (`~ 1/N`) cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q59",
+    "topic": "Model complexity",
+    "question": "How does **Bagging (`e.g. Random Forest`)** lower Test Error cleanly?",
+    "options": [
+      "Eliminates High Bias cleanly without changing Variance",
+      "Forces all coefficients strictly equal to `0`",
+      "Averages independent high-variance estimators across bootstrap samples, **cutting Variance strongly while leaving Bias roughly constant**",
+      "Increases feature degree `d` dynamically"
+    ],
+    "answerIndex": 2,
+    "explanation": "Averaging uncorrelated trees cancels erratic noise swings cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q60",
+    "topic": "Model complexity",
+    "question": "What complexity metric in `sklearn`/`statsmodels` penalizes model flexibility by `k * ln(n)` (`stronger complexity penalty than AIC's 2*k`)?",
+    "options": [
+      "Training `R²`",
+      "BIC (`Bayesian Information Criterion`)",
+      "Training MAE",
+      "Silhouette Score"
+    ],
+    "answerIndex": 1,
+    "explanation": "BIC multiplies parameter count k by ln(n), favoring more parsimonious models as n grows.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q61",
+    "topic": "Ridge regression",
+    "question": "Who introduced **Ridge Regression** in 1970 (`and what historical mathematical regularization matches its `(X^T X + λI)^-1 X^T y` inverse`)?",
+    "options": [
+      "Hoerl & Kennard (`Tikhonov Regularization`)",
+      "Tibshirani 1996 (`Coordinate Descent`)",
+      "Rosenblatt 1957 (`Step Perceptron`)",
+      "Ester et al. 1996 (`DBSCAN`)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hoerl & Kennard formalized Ridge for ill-conditioned collinear regression matching Tikhonov stabilization.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q62",
+    "topic": "Ridge regression",
+    "question": "Write the exact closed-form Ridge coefficient formula on centered `(X, y_c)`.",
+    "options": [
+      "`w_Ridge = (X^T X - λ I)^-1 X^T y_c`",
+      "`w_Ridge = (X^T X)^-1 (X^T y_c + λ)`",
+      "`w_Ridge = sign(X^T y_c) * max(0, |X^T y_c| - λ)`",
+      "`w_Ridge = (X^T X + λ I)^-1 X^T y_c`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Adding positive `λ` down the diagonal lifts eigenvalues cleanly above zero.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q63",
+    "topic": "Ridge regression",
+    "question": "Why is `(X^T X + λ I)` **ALWAYS strictly invertible** for any `λ > 0`, even when `P > n` or columns are identical clones?",
+    "options": [
+      "Because `X` shrinks to `n x n` automatically",
+      "Because Ridge sets `det(X^T X) = 1` cleanly",
+      "Positive semi-definite `X^T X` has eigenvalues `>= 0`; adding `λ I` lifts every eigenvalue strictly to `>= λ > 0` (`zero eigenvalues eliminated`!)",
+      "Because Ridge deletes correlated columns permanently before inversion"
+    ],
+    "answerIndex": 2,
+    "explanation": "Strictly positive eigenvalues guarantee clean Cholesky/LU invertibility everywhere.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q64",
+    "topic": "Ridge regression",
+    "question": "Suppose two identical twin features (`x_2 == x_1`, combined true effect `+10`) are fed into **Ridge (`λ > 0`)**. What weights does Ridge assign?",
+    "options": [
+      "`w_1 = 10, w_2 = 0` (`drops twin cleanly`)",
+      "Symmetric equal weights (`w_1 == w_2`, around `~5` minus minor shrinkage)—called the **Grouping Effect**",
+      "`w_1 = +500, w_2 = -490` (`OLS noise split`)",
+      "`LinAlgError`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Minimizing `w_1^2 + w_2^2` subject to `w_1 + w_2 = c` uniquely splits weight evenly `c/2` each.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q65",
+    "topic": "Ridge regression",
+    "question": "Wait: Does Ridge Regression EVER perform exact automatic feature zeroing (`w_j == 0.000`) for finite `λ` on nonzero-correlation columns?",
+    "options": [
+      "No — Ridge shrinks small weights asymptotically toward `0` without hitting exact `0.000`",
+      "Yes — whenever `λ > 1.0`, half the columns snap strictly to `0.000`",
+      "Yes — Ridge zeroes correlated twins immediately",
+      "Only if `fit_intercept=True`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Smooth spherical L2 geometry lacks axis corners (`switch to Lasso for exact zeroing`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q66",
+    "topic": "Ridge regression",
+    "question": "What critical bug occurs if you construct augmented `X_aug = [1, X]` and blindly run `inv(X_aug^T X_aug + λ * np.eye(P + 1))`?",
+    "options": [
+      "`X_aug^T X_aug` turns non-symmetric",
+      "Weights turn complex-valued",
+      "Intercept grows infinitely large",
+      "You accidentally penalize **intercept `w_0` (`b`)**, biasing predictions falsely toward `0` (`always set top-left penalty entry I[0,0] = 0 or pre-center!`)."
+    ],
+    "answerIndex": 3,
+    "explanation": "Intercepts must remain completely unregularized so predictions match `mean(y)` cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q67",
+    "topic": "Ridge regression",
+    "question": "Why is **`RidgeCV`** dramatically faster than running a manual `for alpha` + `10-Fold CV` loop over `30` alpha values?",
+    "options": [
+      "`RidgeCV` tests ONLY `alpha = 1.0` cleanly",
+      "`RidgeCV` skips cross-validation and uses Training MSE",
+      "Exploits closed-form **Generalized Leave-One-Out Hat-Matrix algebra** to score all alphas from a single decomposition!",
+      "`RidgeCV` drops 90% of samples automatically"
+    ],
+    "answerIndex": 2,
+    "explanation": "Matrix trace shortcuts compute exact LOO validation across whole `alpha` grids in milliseconds.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q68",
+    "topic": "Ridge regression",
+    "question": "Which SVD directions (`large singular value σ₁` vs `tiny singular value σ_p`) does Ridge shrink **most aggressively**?",
+    "options": [
+      "Largest dominant signal directions `σ₁^2`",
+      "Tiny singular value directions (`small σ_p^2`), where data barely varies and noise variance dominates: `σ^2 / (σ^2 + λ) -> ~0`!",
+      "All singular directions shrink identically by fixed subtraction",
+      "Only negative eigenvalues shrink"
+    ],
+    "answerIndex": 1,
+    "explanation": "Spectral shrinkage selectively damps noisy low-variance subspaces while preserving primary signal.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q69",
+    "topic": "Ridge regression",
+    "question": "Why is `StandardScaler()` strictly mandatory BEFORE Ridge (`unlike OLS`)?",
+    "options": [
+      "Equal L2 penalty `λ w_j^2` unfairly penalizes small-unit columns (`requiring larger |w|`!) unless all inputs share unit variance",
+      "Ridge crashes without zero-mean inputs",
+      "Because OLS divides weights by `λ` too",
+      "StandardScaler makes `w_Ridge == w_OLS`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Standardizing inputs guarantees unit invariance for uniform `||w||_2^2` shrinkage.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q70",
+    "topic": "Ridge regression",
+    "question": "Check 1D centered Ridge arithmetic: `sum(x_c^2) = 15`, `sum(x_c * y_c) = 60`, `λ = 5`. Compute `w_Ridge` vs `w_OLS`.",
+    "options": [
+      "`w_Ridge = 4.0`",
+      "`w_Ridge = 12.0`",
+      "`w_Ridge = 3.75`",
+      "`w_OLS = 4.0` ; `w_Ridge = 60 / (15 + 5) = 3.0`"
+    ],
+    "answerIndex": 3,
+    "explanation": "60 / 15 = 4.0 unregularized; adding +5 to denominator gives 60 / 20 = 3.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q71",
+    "topic": "L2 regularization",
+    "question": "What exact geometric shape represents the L2 constraint `{ w in R^2 : w_1^2 + w_2^2 <= t }`?",
+    "options": [
+      "A 45-degree rotated square diamond",
+      "A flat open half-space",
+      "Two parallel infinite strips",
+      "A filled smooth **circle (disk)** centered at `(0, 0)` with zero sharp corners"
+    ],
+    "answerIndex": 3,
+    "explanation": "Hyperspheres curve smoothly past all coordinate axes without vertices.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q72",
+    "topic": "L2 regularization",
+    "question": "In vanilla Gradient Descent (`learning rate η`), adding `λ ||w||_2^2` directly turns weight updates into which **Deep Learning** mechanism?",
+    "options": [
+      "**Soft-Thresholding**",
+      "**Gradient Clipping**",
+      "**Weight Decay**: `w <- (1 - 2 η λ) w - η * grad_Loss`",
+      "**Dropout Masking**"
+    ],
+    "answerIndex": 2,
+    "explanation": "Differentiating `λ w^2` gives `+2λw`, multiplying existing weights by decay `(1 - 2ηλ) < 1` each step.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q73",
+    "topic": "L2 regularization",
+    "question": "Look carefully at `Adam` vs **`AdamW`**: why do modern Transformers use decoupled **`AdamW`** instead of simply adding `λ ||w||^2` into loss?",
+    "options": [
+      "`AdamW` converts L2 into L1 diamonds automatically",
+      "Standard coupled L2 inside adaptive Adam gets divided by adaptive gradient norm `sqrt(v_t)`, weakening regularization unevenly—`AdamW` applies clean decoupled `(1 - η λ) w` decay!",
+      "Adam cannot differentiate `w^2` cleanly",
+      "`AdamW` penalizes biases harder than weights"
+    ],
+    "answerIndex": 1,
+    "explanation": "Loshchilov & Hutter (2019) showed decoupling weight decay restores optimal L2 regularization in adaptive optimizers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q74",
+    "topic": "L2 regularization",
+    "question": "Explain why **Logistic Regression** on perfectly **linearly separable classes** blows weights `||w|| -> infinity` unless L2 (`C < inf`) is active.",
+    "options": [
+      "Because sigmoid log-loss drops closer to `0` monotonically as slope `||w||` grows infinitely steep—only L2 keeps `w` cleanly finite!",
+      "Because bias `b` cannot remain finite without L2",
+      "Because separable log-loss has non-convex traps",
+      "Because `C = 0` is used by default"
+    ],
+    "answerIndex": 0,
+    "explanation": "Default L2 penalty in `sklearn LogisticRegression` stabilizes finite margins on separable problems.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q75",
+    "topic": "L2 regularization",
+    "question": "Which **Bayesian prior** distribution over weights `w` derives L2 regularization as exact MAP estimation?",
+    "options": [
+      "Zero-mean **Laplace Prior**",
+      "Uniform flat prior on `(-inf, +inf)`",
+      "Poisson discrete prior",
+      "Zero-mean isotropic **Gaussian Normal Prior `N(0, τ^2 I)`**"
+    ],
+    "answerIndex": 3,
+    "explanation": "Negative log Gaussian prior `-log exp(-w^2 / 2τ^2) = w^2 / 2τ^2` yields squared L2 penalty!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q76",
+    "topic": "L2 regularization",
+    "question": "Verify **Rotational Invariance** of L2 vs L1 when features undergo orthogonal rotation `Q` (`Q^T Q = I`): which penalty stays 100% invariant?",
+    "options": [
+      "L1 only",
+      "Both L1 & L2 stay invariant",
+      "**L2 (`||Q w||_2^2 == ||w||_2^2`) stays identical** (`L1 depends on chosen coordinate axes`!)",
+      "Neither is invariant"
+    ],
+    "answerIndex": 2,
+    "explanation": "Spherical Euclidean length preserves distance identically under arbitrary rotations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q77",
+    "topic": "L2 regularization",
+    "question": "How does **L2** treat giant noise weights (`w = 100`) vs tiny weights (`w = 0.02`) differently from L1 (`|w|`)?",
+    "options": [
+      "L2 hits tiny `0.02` hardest while letting `100` pass lightly",
+      "Quadratic cost `100^2 = 10,000` crushes giant outliers ruthlessly, while `2λ * 0.02 ~ 0` leaves tiny weights > `0` (`opposite of L1!`)",
+      "Both apply exact constant force regardless of magnitude",
+      "L2 sets `0.02 -> 0.000` instantaneously"
+    ],
+    "answerIndex": 1,
+    "explanation": "Remember the crossover at `|w| = 1`: `w^2 > |w|` above 1, `|w| > w^2` below 1!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q78",
+    "topic": "L2 regularization",
+    "question": "Calculate total L2 squared penalty contribution `λ * ||w||_2^2` for `w = [3, -4, 0, 1]` at `λ = 0.5`.",
+    "options": [
+      "`13.0` (`0.5 * (9 + 16 + 0 + 1) = 0.5 * 26 = 13.0`)",
+      "`26.0`",
+      "`4.0`",
+      "`5.1`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always verify whether penalty squares entries without taking square root!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q79",
+    "topic": "L2 regularization",
+    "question": "Why does **Early Stopping** during linear MSE Gradient Descent produce solutions remarkably close to **L2 Regularization**?",
+    "options": [
+      "Early Stopping explicitly zeroes small coordinates via Soft-Thresholding",
+      "Early Stopping turns step size `η` negative",
+      "Early Stopping converts L2 into L1 after Epoch 5",
+      "Starting from `w = 0`, stopping early limits distance `||w_t||` traveled mostly along high-singular directions, mimicking an **implicit L2 sphere constraint**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "High-curvature (`large σ²`) signal modes align fastest initially while low-`σ²` noise directions barely budge before stopping.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q80",
+    "topic": "L2 regularization",
+    "question": "Does adding `L2` decay (`w <- (1 - 2ηλ) w`) add any computational slowdown at **test-time model serving**?",
+    "options": [
+      "Yes — doubles inference latency checking `||w||`",
+      "Yes — requires inverting `(X^T X + λI)` per query",
+      "Zero extra inference compute (`weights w_hat are already fixed floats inside X_test @ w_hat + b`)",
+      "Only when `b = 0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Penalties reshape training optimization only; test serving stays pure dot product.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q81",
+    "topic": "Lasso regression",
+    "question": "What does **LASSO** stand for (`Tibshirani 1996`)?",
+    "options": [
+      "Least Absolute Shrinkage and Selection Operator",
+      "Linear Adaptive Singular Shrinkage Optimization",
+      "Least-Squares Asymmetric Sparse Step Output",
+      "Logarithmic Absolute Sensitivity Optimizer"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shrinks coefficients AND explicitly selects sparse feature subsets simultaneously.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q82",
+    "topic": "Lasso regression",
+    "question": "Explain cleanly why Lasso **automatically sets redundant weights to exact `0.000`** (`whereas Ridge doesn't`).",
+    "options": [
+      "Lasso deletes weights randomly via Dropout",
+      "Lasso computes matrix inverse with `0` along diagonal",
+      "Lasso clamps weights only if negative",
+      "Its **diamond L1 polytope has sharp vertices lying directly on coordinate axes** (`and subgradient keeps constant ±α push all the way into zero!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Elliptical MSE level sets hit pointy diamond corners along `w_j = 0` axes!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q83",
+    "topic": "Lasso regression",
+    "question": "What algorithm does scikit-learn's `Lasso` use by default to handle the non-differentiable kink at `w_j = 0`?",
+    "options": [
+      "Closed-form Cholesky matrix inversion",
+      "QR Vandermonde factorization",
+      "Coordinate Descent (cyclic 1D soft-thresholding sweeps across features)",
+      "DBSCAN density search"
+    ],
+    "answerIndex": 2,
+    "explanation": "Each 1D slice minimizes cleanly in closed form via exact Soft-Thresholding!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q84",
+    "topic": "Lasso regression",
+    "question": "Calculate **`alpha_max`** (`minimum α zeroing ALL weights`) if standardized column dot products `(X_j^T y_c) / n` equal `[+2.4, -3.7, +0.9, -1.1]`.",
+    "options": [
+      "`2.4`",
+      "`3.7` (`max |rho_j|`)",
+      "`0.9`",
+      "`8.1`"
+    ],
+    "answerIndex": 1,
+    "explanation": "At `alpha >= 3.7`, every feature falls inside `[-α, +α]` subdifferential at zero.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q85",
+    "topic": "Lasso regression",
+    "question": "Using those same standardized orthogonal correlations `[+2.4, -3.7, +0.9, -1.1]`, apply Lasso Soft-Thresholding at **`α = 1.2`**.",
+    "options": [
+      "`[+1.2, -2.5, 0.0, 0.0]` (`both +0.9 and -1.1 satisfy |rho| <= 1.2 and snap strictly to 0.0!`)",
+      "`[+1.2, -2.5, -0.3, +0.1]`",
+      "`[+1.09, -1.68, +0.41, -0.50]`",
+      "`[+2.4, -3.7, 0.0, 0.0]`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Soft-Thresholding subtracts α from magnitudes exceeding α and snaps everything <= α strictly to 0.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q86",
+    "topic": "Lasso regression",
+    "question": "What critical **max survivor limit** restricts plain Lasso whenever `P >> n` (`e.g. n = 50 patients, P = 1,000 genes`)?",
+    "options": [
+      "Lasso must keep at least `P / 2 = 500` features",
+      "Lasso can select all `1,000` features smoothly",
+      "Lasso zeroes everything whenever `P > n`",
+      "Lasso can select **at most `n = 50` non-zero features** (`bounded cleanly by min(n, P)`!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Convex polytope geometry limits active support strictly to `<= n` (`solved by adding L2 -> ElasticNet`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q87",
+    "topic": "Lasso regression",
+    "question": "What **bias side-effect** affects LARGE surviving coefficients (`say true w_1 = 20`) inside Lasso?",
+    "options": [
+      "Large surviving weights double artificially (`40`)",
+      "Surviving weights flip negative automatically",
+      "Constant subtraction (`w_1 ~ 20 - α`) biases large strong parameters downward slightly (`motivating Relaxed Lasso / Adaptive Lasso`)",
+      "Large weights keep zero bias under Lasso (`never shifted!`)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Unlike Adaptive Lasso, standard L1 penalizes even huge active drivers uniformly by `α`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q88",
+    "topic": "Lasso regression",
+    "question": "Why is `Lasso(alpha=0.0)` discouraged (`triggering UserWarning`) inside scikit-learn?",
+    "options": [
+      "Because `alpha = 0` forbids intercepts",
+      "Coordinate Descent converges slowly on unregularized correlated OLS—use SVD-backed **`LinearRegression()`** for exact `α = 0`!",
+      "Because `Lasso` crashes on negative weights at `0`",
+      "Because `LinearRegression()` uses L1 penalties too"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero penalty turns objective purely quadratic where closed-form SVD dominates Coordinate Descent.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q89",
+    "topic": "Lasso regression",
+    "question": "What path solver computes the **ENTIRE piecewise-linear Lasso trajectory** across ALL `alpha` breakpoints in roughly `1` OLS solve runtime?",
+    "options": [
+      "LARS (`Least Angle Regression` — Efron et al. 2004)",
+      "Runge-Kutta RK4",
+      "DBSCAN Expansion",
+      "K-Means++ Initialization"
+    ],
+    "answerIndex": 0,
+    "explanation": "LARS exploits exact piecewise linearity between active-set entry breakpoints.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q90",
+    "topic": "Lasso regression",
+    "question": "True or False: 'Without `StandardScaler`, multiplying one feature column `x_1` by `1,000` (`meters -> mm`) has zero impact on which variables Lasso selects.'",
+    "options": [
+      "True — Lasso is scale-equivariant exactly like OLS",
+      "True — Soft-Thresholding divides by `std(X)` automatically",
+      "False — multiplying `x_1` by `1,000` guarantees `x_1` becomes `0.0`",
+      "**False!!** Rescaling `x_1 * 1000` shrinks `|w_1|` by `1000x`, cutting its `α |w_1|` penalty 1000x and unfairly favoring larger-unit columns!"
+    ],
+    "answerIndex": 3,
+    "explanation": "ALWAYS run `StandardScaler` ahead of Lasso (`just like Ridge!`).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q91",
+    "topic": "L1 regularization",
+    "question": "Which mathematical norm defines **L1 Regularization**?",
+    "options": [
+      "`sum w_j^2`",
+      "`max |w_j|`",
+      "`count(w_j != 0)`",
+      "`||w||_1 = sum_{j=1}^P |w_j|` (`Manhattan sum of absolute weights`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Manhattan L1 norm sums parameter magnitudes linearly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q92",
+    "topic": "L1 regularization",
+    "question": "Why is **L1 (`||w||_1`)** preferred over exact **L0 (`||w||_0`, count of nonzeros)** in real optimizers?",
+    "options": [
+      "`L0` never sets any weight equal to zero",
+      "`L1` runs without needing training targets `y`",
+      "Minimizing `||w||_0` is **non-convex and NP-hard (`2^P` subsets)**, whereas **`||w||_1`** is its **tightest convex surrogate** solvable globally in polynomial time!",
+      "`L0` is differentiable everywhere while `L1` isn't"
+    ],
+    "answerIndex": 2,
+    "explanation": "L1 turns intractable combinatorial subset selection into tractable convex programming.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q93",
+    "topic": "L1 regularization",
+    "question": "What is the **subdifferential set** of `f(w) = |w|` right at the non-smooth kink **`w = 0`**?",
+    "options": [
+      "`{0}` strictly",
+      "Closed interval **`[-1, +1]`**",
+      "`{-inf, +inf}`",
+      "`{1}` strictly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Any line with slope inside `[-1, +1]` passes cleanly beneath `|w|` at the origin (`creating the sticky [-λ, +λ] zero trap!`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q94",
+    "topic": "L1 regularization",
+    "question": "Why does **naive subgradient descent** (`w <- w - η*(g + λ*sign(w))`) fail to output crisp floating-point **`0.000`** weights cleanly?",
+    "options": [
+      "Step overshoots slightly across zero back and forth (`+0.004 -> -0.006 -> +0.004`); **Proximal Soft-Thresholding (`ISTA`)** is required for exact `0.0`!",
+      "Because `sign(0)` returns `NaN` in NumPy",
+      "Because L1 forces `||w|| -> inf` cleanly",
+      "Because subgradient descent stops after 1 step"
+    ],
+    "answerIndex": 0,
+    "explanation": "Proximal clipping clamps everything inside `[-ηλ, +ηλ]` cleanly onto exact `0.000`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q95",
+    "topic": "L1 regularization",
+    "question": "What probabilistic **Bayesian prior** produces L1 Regularization as its exact MAP estimate?",
+    "options": [
+      "Isotropic **Gaussian Normal Prior**",
+      "Beta uniform prior on `[0, 1]`",
+      "Binomial discrete prior",
+      "Zero-mean **Laplace (`Double Exponential`) Prior** `p(w) ~ exp(-|w| / b)`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Taking `-log` of Laplace density yields linear `|w| / b` L1 penalty.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q96",
+    "topic": "L1 regularization",
+    "question": "For small fractional weights (`|w| = 0.05 < 1.0`) vs giant weights (`|w| = 20 > 1.0`), compare L1 (`|w|`) vs L2 (`w^2`) penalty sizes!",
+    "options": [
+      "`w^2 > |w|` everywhere (`both below and above 1`)",
+      "`|w| > w^2` everywhere",
+      "Below `1`, **`|w| > w^2` (`L1 crushes small weights harder`)**; above `1`, **`w^2 >> |w|` (`L2 crushes large weights harder`)**!",
+      "Equal cleanly at `|w| = 0.5`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Exact quadratic-vs-linear crossover happens at `|w| = 1.0`!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q97",
+    "topic": "L1 regularization",
+    "question": "Which scikit-learn `LogisticRegression` solver throws a **`ValueError`** when paired with `penalty='l1'` (`and which solvers succeed`)?",
+    "options": [
+      "`'liblinear'` fails; `'lbfgs'` succeeds cleanly",
+      "**`'lbfgs'` fails** (`requires smooth gradients`); **`'liblinear'`** and **`'saga'`** handle L1 kinks cleanly!",
+      "`'saga'` fails; `'newton-cg'` handles L1",
+      "All solvers refuse `penalty='l1'` in LogisticRegression"
+    ],
+    "answerIndex": 1,
+    "explanation": "Remember `'lbfgs'` / `'newton-cg'` require C1 smooth Hessians (`use 'liblinear' or 'saga' for L1`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q98",
+    "topic": "L1 regularization",
+    "question": "Why is **Group Lasso (`Σ ||w_group||_2`)** useful when applying L1 regularization to a **10-level One-Hot categorical column (`City`)**?",
+    "options": [
+      "Drops or retains ALL `10` dummies of `City` cleanly together as one unit (`all-in or all-out`) instead of leaving awkward partial dummies",
+      "Converts categorical columns back into integer ordinals `1..10`",
+      "Makes L1 rotationally invariant globally",
+      "Forces all 10 dummies to share identical numerical weight"
+    ],
+    "answerIndex": 0,
+    "explanation": "Group L2-within-group + L1-across-groups preserves multi-level categorical coherence.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q99",
+    "topic": "L1 regularization",
+    "question": "Check the **ISTA Proximal Step** numerically: `w_t = 0.08`, gradient `g = +0.5`, `η = 0.1`, `λ = 0.5`. Compute `SoftThreshold(w_t - η*g, η*λ)`.",
+    "options": [
+      "`+0.03`",
+      "`-0.02`",
+      "`+0.08`",
+      "`z = 0.08 - 0.05 = +0.03`; threshold `η*λ = 0.05` -> since `0.03 <= 0.05`, **`w_{t+1} = 0.000`**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Notice ISTA landed cleanly on exact `0.000` in one step!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q100",
+    "topic": "L1 regularization",
+    "question": "In 3D parameter space (`w_1, w_2, w_3`), what classic polyhedral shape forms the L1 constraint `|w_1| + |w_2| + |w_3| <= t`?",
+    "options": [
+      "A 3D sphere",
+      "A smooth cylinder",
+      "A regular **3D Octahedron** (`8` triangular faces, `6` sharp tips sitting strictly on axes)",
+      "An infinite cube aligned at 0 degrees"
+    ],
+    "answerIndex": 2,
+    "explanation": "6 vertices `(±t, 0, 0)`, `(0, ±t, 0)`, `(0, 0, ±t)` protrude cleanly along sparse axes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q101",
+    "topic": "Regularization parameter",
+    "question": "What extreme models appear cleanly at limits **`λ = 0`** and **`λ -> +infinity`** in Ridge / Lasso regression?",
+    "options": [
+      "`λ = 0` recovers unregularized **OLS**; `λ -> +inf` squashes ALL feature weights to `0` (`predicting constant sample mean y_bar`)",
+      "`λ = 0` predicts constant `0`; `λ -> inf` recovers OLS",
+      "Both extremes yield identical OLS coefficients",
+      "`λ -> inf` maximizes polynomial degree automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Penalty `λ` interpolates smoothly between max-flex OLS and zero-slope mean baseline.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q102",
+    "topic": "Regularization parameter",
+    "question": "In scikit-learn's **`LogisticRegression(C=...)`** and **`SVC(C=...)`**, how does increasing `C` (`0.01 -> 100`) change regularization?",
+    "options": [
+      "**STRENGTHENS** regularization identically to raising `alpha`",
+      "Zeroes out half of all weights automatically",
+      "Fixes `w = 0` strictly",
+      "**WEAKENS** regularization (`C = 1 / λ` weights data loss directly, so larger `C` allows complex overfitting weights!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Always keep `C = 1 / alpha` crystal clear: SMALL `C` = STRONG shrinkage!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q103",
+    "topic": "Regularization parameter",
+    "question": "Why should hyperparameter `alpha` (`λ`) be searched with **`np.logspace(-4, 4, 33)`** instead of linear `np.linspace(0, 10, 33)`?",
+    "options": [
+      "Because `linspace` crashes on floats",
+      "Because `logspace` converts L1 into L2",
+      "Regularization sensitivity spans multiple multiplicative orders of magnitude (`both 0.001..0.05 and 10..1000`), which linear grids skip unevenly",
+      "Because optimal `alpha` is always strictly > 1.0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Geometric spacing tests fine small-penalty adjustments AND wide high-penalty regimes fairly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q104",
+    "topic": "Regularization parameter",
+    "question": "Suppose `RidgeCV(alphas=[0.1, 1.0, 10.0])` picks **`alpha_ = 10.0`** right on the top grid boundary. What immediate action must you take?",
+    "options": [
+      "Stop immediately and deploy `alpha = 10.0` (`grid limit is always optimal`)",
+      "Expand the candidate grid higher (`e.g. [10, 50, 100, 500, 1000]`) because the true CV minimum likely sits beyond `10.0`!",
+      "Switch `RidgeCV` to `alpha = 0.0`",
+      "Drop `StandardScaler` so `10.0` becomes smaller"
+    ],
+    "answerIndex": 1,
+    "explanation": "An endpoint winner warns that your search window truncated the U-curve.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q105",
+    "topic": "Regularization parameter",
+    "question": "Notice `sklearn`'s `Ridge` minimizes **`SSE + alpha ||w||^2`**, whereas `Lasso` minimizes **`(1/2n)*SSE + alpha ||w||_1`**. If you duplicate identical training rows (`n -> 2n`), how does `alpha_opt` shift?",
+    "options": [
+      "`Ridge`'s unnormalized SSE doubles (`alpha_opt roughly 2x`), while `Lasso`'s `(1/2n)` average stays roughly scale-invariant",
+      "Both shift identically by `10x`",
+      "`Lasso alpha_opt` doubles while `Ridge` stays fixed",
+      "Neither changes under any objective scaling"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always note whether MSE divides by sample count `n` inside software libraries.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q106",
+    "topic": "Regularization parameter",
+    "question": "How does **higher irreducible label noise `σ_noise^2`** shift optimal regularization `λ*`?",
+    "options": [
+      "Shifts `λ*` down toward `0.0`",
+      "Leaves `λ*` unchanged always",
+      "Eliminates need for cross-validation",
+      "Shifts **`λ*` HIGHER** (`needs stronger shrinkage to stop fitting wilder noise fluctuations!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Noisier targets require heavier damping against variance overfitting.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q107",
+    "topic": "Regularization parameter",
+    "question": "What happens inside **`ElasticNet(alpha=..., l1_ratio=...)`** when `l1_ratio` varies across `[0.0, 0.5, 1.0]`?",
+    "options": [
+      "`l1_ratio = 1.0` selects Ridge",
+      "`l1_ratio` controls polynomial degree `d`",
+      "`l1_ratio = 1.0` matches pure **Lasso**; `0.0` approaches pure **Ridge**; `0.5` mixes equal L1 & L2 fractions cleanly",
+      "`l1_ratio` shrinks bias intercept `b`"
+    ],
+    "answerIndex": 2,
+    "explanation": "`l1_ratio` balances the convex blend between sparse diamond pruning and smooth sphere grouping.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q108",
+    "topic": "Regularization parameter",
+    "question": "Convert textbook L2 strength `λ = 0.02` cleanly into scikit-learn **`SVC(C = ?)`**.",
+    "options": [
+      "`C = 0.02`",
+      "`C = 50.0` (`1 / 0.02 = 50`)",
+      "`C = 2.0`",
+      "`C = 0.50`"
+    ],
+    "answerIndex": 1,
+    "explanation": "`C = 1 / λ`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q109",
+    "topic": "Regularization parameter",
+    "question": "Can an optimal `λ*` validated for **Degree-2** Polynomial Ridge stay blindly unchanged when you switch to **Degree-8** Polynomial Ridge?",
+    "options": [
+      "**No!** Raising degree alters feature count, correlations, & variance sharply—you MUST re-tune `λ` cleanly via CV!",
+      "Yes — optimal `λ*` depends solely on sample count `n`",
+      "Yes — higher degree requires zero change to `λ*`",
+      "No — you must always lower `λ*` to `0` at higher degrees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Every change in feature basis changes optimal penalty equilibrium.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q110",
+    "topic": "Regularization parameter",
+    "question": "Why is tuning `alpha` cleanly via **Cross-Validation (`RidgeCV` / `LassoCV`)** essential instead of optimizing `alpha` on `X_test` directly?",
+    "options": [
+      "Because `X_test` has zero features",
+      "Because `alpha` cannot run on test arrays",
+      "Because Cross-Validation disables feature scaling",
+      "Picking `alpha` directly on `X_test` leaks held-out evaluation feedback, overfitting the tuning step itself and biasing final scores optimistically"
+    ],
+    "answerIndex": 3,
+    "explanation": "Keep final test holdout strictly sealed until all hyperparameters (`d, alpha`) are frozen.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q111",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "Compare visual trajectories of coefficients (`vs log λ`) in **Ridge** vs **Lasso**.",
+    "options": [
+      "Ridge produces **smooth asymptotic curves** never touching zero cleanly; Lasso traces **piecewise-linear segments** hitting exact `0.0` sequentially",
+      "Ridge drops linearly to zero in discrete jumps; Lasso stays asymptotically non-zero",
+      "Both always trace straight horizontal lines unaffected by `λ`",
+      "Lasso weights grow monotonically toward `+infinity`"
+    ],
+    "answerIndex": 0,
+    "explanation": "L2 smooth curvature creates rounded traces; L1 polytopes create piecewise-linear LARS breakpoints.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q112",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "Which global invariant strictly decreases (`or stays constant`) monotonically as penalty `λ` grows cleanly in Ridge & Lasso?",
+    "options": [
+      "Every isolated scalar coefficient `|w_j|` individually without exception",
+      "Training accuracy",
+      "Intercept `b` toward `0`",
+      "Total **penalty vector norm** (`||w||_2` in Ridge; `||w||_1` in Lasso)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Correlated predictors allow individual coordinate shifts while guaranteeing total vector norm decays monotonically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q113",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "Can a correlated predictor's coefficient **flip signs (`e.g. OLS -42 -> Ridge +1.0`)** cleanly as `λ` increases slightly from `0 -> 0.2`?",
+    "options": [
+      "Impossible — weights never cross zero under Ridge",
+      "Only if target `y` negates mid-training",
+      "Yes! Tiny L2 immediately collapses spurious collinear opposing spikes (`+44 vs -42`), letting both twins reveal true shared positive sign",
+      "Only in 1-feature regression"
+    ],
+    "answerIndex": 2,
+    "explanation": "Suppressor sign flips on Ridge traces directly diagnose cured multicollinearity!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q114",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "In a standardized **Ridge Trace (`w_j` vs `λ`)**, which features display steep wild plunges right inside tiny `λ in [0, 0.2]`?",
+    "options": [
+      "Completely orthogonal clean features (`zero correlation`)",
+      "Heavily **multicollinear predictors** (`high VIF`), whose noisy OLS cancellation blows up at `λ = 0`",
+      "Unregularized intercept `b`",
+      "All-zero missing features"
+    ],
+    "answerIndex": 1,
+    "explanation": "Wild early plunge on small `λ` flags collinear variance instability instantaneously.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q115",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "After fitting `Ridge / Lasso` on **Standardized (`μ, σ`)** inputs, how do you recover interpretable raw physical slopes **`w_raw`** (`e.g. $ / sq-ft`)?",
+    "options": [
+      "`w_raw_j = w_scaled_j / std(X_j)` (with `b_raw = b_scaled - sum(w_raw_j * mean(X_j))`)",
+      "`w_raw_j = w_scaled_j * std(X_j)`",
+      "`w_raw_j = w_scaled_j + mean(X_j)`",
+      "`w_raw_j` cannot be converted back after training"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing `($/SD)` by `(units/SD)` restores `$ / unit` (`always verify w_raw·mean_X + b_raw == mean_y`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q116",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "Why is printing naive textbook OLS **`p-values`** directly on heavily shrunk **Ridge / Lasso** coefficients statistically invalid?",
+    "options": [
+      "Because regularized models forbid normal error distributions",
+      "Because `p-values` always equal `1.0` after standardization",
+      "Because `statsmodels` crashes on standardized data",
+      "Regularized coefficients are deliberately biased inward (`and Lasso pre-selected features from y`), invalidating unbiased OLS Gaussian `t`-test assumptions"
+    ],
+    "answerIndex": 3,
+    "explanation": "Use Sample Splitting, Bootstrap, or exact Selective Inference methods for post-regularization inference.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q117",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "Wait: When columns of `X` are **mutually orthogonal (`X^T X = n I`)**, can ANY individual weight in Ridge or Lasso EVER bump up or flip sign as `λ` grows?",
+    "options": [
+      "Yes — orthogonal features bounce randomly along traces",
+      "Yes — orthogonal Ridge still flips signs regularly",
+      "No! Zero off-diagonal coupling forces every single coordinate `|w_j|` to shrink strictly monotonically toward zero",
+      "Only if `b != 0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Non-monotonic individual bumps arise strictly from non-zero off-diagonal feature correlations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q118",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "If you know `w_scaled_1 = +4.0` and `w_scaled_2 = +0.5` (`from standardized features`), what valid interpretation holds directly?",
+    "options": [
+      "Feature 1 is `8` raw dollars per unit regardless of `std_X`",
+      "A `+1 standard deviation` bump in Feature 1 shifts predicted target by `+4.0` units (`8x stronger standardized shift than +1 SD of Feature 2`)",
+      "Feature 2 is strictly `0.0` causal effect",
+      "Removing Feature 1 cuts variance 8x automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Standardized weights compare `1-sigma` effect magnitudes fairly across mismatched physical units.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q119",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "Under **`α >= alpha_max`** in Lasso (`so ALL w_j == 0.0`), what equals the surviving unpenalized **intercept `b`**?",
+    "options": [
+      "Exact sample target average **`mean(y)`**",
+      "`0.0`",
+      "`median(y)`",
+      "`std(y)`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without any active slope terms, MSE minimization sets constant offset `b = mean(y)`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q120",
+    "topic": "Effect of regularization on model coefficients",
+    "question": "In `sklearn`, why does `SelectFromModel` check `abs(coef_) > 1e-5` cleanly instead of `!= 0` strictly sometimes?",
+    "options": [
+      "Because Ridge sets weights cleanly to `1e-5`",
+      "Because `!= 0` raises syntax errors on floats",
+      "To convert L2 norms into L1",
+      "Guards against tiny `1e-16` iterative solver convergence tolerance residuals while easily discarding true zeros cleanly"
+    ],
+    "answerIndex": 3,
+    "explanation": "Tolerance guards avoid floating-point numerical chatter near exact threshold cutoffs.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q121",
+    "topic": "Feature selection using Lasso",
+    "question": "Into which of the three classical feature-selection families (**Filter, Wrapper, Embedded**) does **Lasso (`L1`)** fall?",
+    "options": [
+      "Filter Method",
+      "**Embedded Method** (`learns weights AND prunes features to 0.0 inside one joint optimization pass`)",
+      "Wrapper Method",
+      "Unsupervised Clustering Selector"
+    ],
+    "answerIndex": 1,
+    "explanation": "Embedded selectors prune variables directly during model fitting.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q122",
+    "topic": "Feature selection using Lasso",
+    "question": "An analyst runs `Lasso` on the **ENTIRE dataset (`X, y`)** to extract top 10 features, THEN evaluates 5-fold CV accuracy strictly on those 10 features (`achieving 89% on pure noise!`). Diagnose the fatal mistake!",
+    "options": [
+      "**Pre-CV Target Data Leakage** (`held-out validation targets y helped pick lucky noise columns before CV split!` — wrap `SelectFromModel(LassoCV())` INSIDE CV!)",
+      "Missing bias inside CV",
+      "Lasso picked too few features",
+      "StandardScaler ran inside CV instead of outside"
+    ],
+    "answerIndex": 0,
+    "explanation": "Any target-guided selection MUST happen strictly inside each training fold!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q123",
+    "topic": "Feature selection using Lasso",
+    "question": "Suppose true target follows **`y = x_1^2`** cleanly across symmetric `x_1 in [-2, +2]`. What happens if you run plain linear **Lasso (`without PolynomialFeatures`)**?",
+    "options": [
+      "Lasso fits parabola `x_1^2` automatically",
+      "Lasso gives `w_1 = +2.0` cleanly",
+      "Lasso flags `x_1` as `-1 Noise`",
+      "Linear correlation `E[x_1 * x_1^2] = 0`, so plain **Lasso zeroes out `x_1` (`0.000`)** completely even though `x_1` determines `y` 100%!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Linear L1 detects linear dependence only (`always pair PolynomialFeatures or nonlinear checks when curves exist`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q124",
+    "topic": "Feature selection using Lasso",
+    "question": "If two useful biomarkers correlate identically (`B_1 ≈ B_2`), single-run Lasso picks `B_1` cleanly and zeroes **`B_2 = 0.0`**. How does **Bootstrap Stability Selection** expose BOTH?",
+    "options": [
+      "Stability Selection drops `B_1` permanently too",
+      "Stability Selection removes `StandardScaler`",
+      "Refits Lasso across `B` random half-subsamples and logs selection frequency `Pi_j` (`exposing twins hovering ~50% each while pure noise stays near 0%`)",
+      "Stability Selection runs OLS on `alpha = infinity`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ensemble resampling frequency separates noisy coin-flip winners from genuine twin drivers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q125",
+    "topic": "Feature selection using Lasso",
+    "question": "Explain **Relaxed Lasso** (`and why it helps accurate slope inference after feature pruning`).",
+    "options": [
+      "Runs Lasso without subtracting bias",
+      "Uses Lasso strictly to pick active subset `S`, then runs **unpenalized OLS (`or light Ridge`) cleanly on `S`** (`removing L1 downward shrinkage bias`, verified via CV!)",
+      "Sets `alpha = -1` cleanly",
+      "Replaces `Coordinate Descent` with `DBSCAN`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Decoupling model selection (`L1`) from unbiased magnitude recovery (`OLS on S`) often lifts accuracy cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q126",
+    "topic": "Feature selection using Lasso",
+    "question": "How do you safely rank **`k = 6` top active features** cleanly if business constraints cap your live model strictly to `6` predictors?",
+    "options": [
+      "Trace **`lasso_path(X, y)`** smoothly downward from `alpha_max` right until exactly `6` coefficients become non-zero (`then validate cleanly!`)",
+      "Take top `6` OLS weights ignoring `StandardScaler`",
+      "Use `Ridge` with `alpha = 1000` and pick smallest 6",
+      "Randomly sample 6 columns"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tracing path entry order aligns strictly with multivariate residual selection order.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q127",
+    "topic": "Feature selection using Lasso",
+    "question": "Notice **Unscaled Unit Bias** in feature selection (`no StandardScaler`): if `x_km` and `x_mm` represent the exact SAME road length (`x_mm = 1000 * x_km`), which does unscaled Lasso KEEP?",
+    "options": [
+      "`x_km` (`keeps smaller numbers cleanly`)",
+      "Splits cleanly `50/50` regardless of units",
+      "Drops BOTH to zero",
+      "**`x_mm` (`1,000x` larger values need `1,000x` smaller weight `|w|`**, costing **1,000x less L1 penalty** for identical MSE!!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Shrinkage magnitude depends reciprocally on unit scale unless `StandardScaler` normalizes first!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q128",
+    "topic": "Feature selection using Lasso",
+    "question": "When comparing **Forward Stepwise Regression** vs **Lasso** for feature selection, why does Lasso yield lower selection variance cleanly?",
+    "options": [
+      "Forward Stepwise fits convexly faster (`O(P)` only)",
+      "Lasso uses `2^P` brute force subsets",
+      "Forward Stepwise steps greedily & discontinuously (`discrete binary add/drop`), whereas Lasso shrinks continuously & convexly along smooth piecewise paths",
+      "Lasso guarantees finding true causal features regardless of correlation"
+    ],
+    "answerIndex": 2,
+    "explanation": "Continuous convex shrinkage stabilizes variable inclusion against slight sample jitter.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q129",
+    "topic": "Feature selection using Lasso",
+    "question": "What transformer in `sklearn.feature_selection` selects surviving Lasso predictors seamlessly inside a Pipeline?",
+    "options": [
+      "`VarianceThreshold(threshold=10)`",
+      "`SelectFromModel(LassoCV())`",
+      "`PCA(n_components=1)`",
+      "`Normalizer()`"
+    ],
+    "answerIndex": 1,
+    "explanation": "`SelectFromModel` masks any weights above `threshold` cleanly inside `.transform()`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q130",
+    "topic": "Feature selection using Lasso",
+    "question": "If you want to run valid post-selection **statistical hypothesis tests (`p-values`)** after using Lasso for pruning, what clean data split protects against snooping bias?",
+    "options": [
+      "**Sample Splitting**: use **Half A (`50%`) strictly for Lasso feature selection**, then compute classical OLS `t`/`p`-values strictly on unseen **Half B (`50%`)**!",
+      "Re-run OLS and p-values directly on the SAME data used inside Lasso",
+      "Just multiply p-values by `alpha`",
+      "Run OLS on standardized `X_all` first"
+    ],
+    "answerIndex": 0,
+    "explanation": "Separating selection data from testing data restores valid Type-I error control cleanly!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q131",
+    "topic": "Ridge vs Lasso",
+    "question": "Summarize the classic **Dense Signal vs. Sparse Haystack** decision rule comparing **Ridge vs. Lasso**.",
+    "options": [
+      "**Ridge** wins when **many dense/correlated predictors** contribute smoothly; **Lasso** wins when **only a sparse few** true features matter amid heavy noise",
+      "**Lasso** always beats **Ridge** across every real-world regression",
+      "**Ridge** deletes noisy features cleanly while **Lasso** groups twins",
+      "Both perform identically whenever `alpha = 1.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Match penalty geometry cleanly to true signal sparsity vs correlation density.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q132",
+    "topic": "Ridge vs Lasso",
+    "question": "Why does **ElasticNet** (`L1 + L2`) beat **plain Lasso (`L1`)** in genomics where `P = 5,000` genes cluster into `50` correlated biological pathways (`n = 80` patients)?",
+    "options": [
+      "Because ElasticNet runs in closed matrix form",
+      "Because ElasticNet drops all 5,000 genes cleanly to zero",
+      "Because ElasticNet requires no tuning parameters (`zero alpha`)",
+      "ElasticNet **groups correlated genes cleanly (`like Ridge`)** AND **breaks Lasso's `<= 80` survivor cap**, while still pruning unrelated noise cleanly (`like Lasso`!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Combining L1 + L2 resolves both of plain Lasso's classic structural limits.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q133",
+    "topic": "Ridge vs Lasso",
+    "question": "Compare constraint shapes (`2D`) of Ridge, Lasso, and ElasticNet cleanly.",
+    "options": [
+      "Ridge = Diamond; Lasso = Circle; ElasticNet = Half-space",
+      "All three share identical square hypercubes",
+      "Ridge = **Smooth Circle**; Lasso = **Tilted Diamond**; ElasticNet = **Rounded Diamond (`retains axis corners while curving sides!`)**",
+      "ElasticNet removes axis corners completely like a circle"
+    ],
+    "answerIndex": 2,
+    "explanation": "Retaining pointy axis tips keeps sparsity while convex curved edges restore strict grouping!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q134",
+    "topic": "Ridge vs Lasso",
+    "question": "Wait: Using **Woodbury / Dual Kernel Identity** (`w = X^T (X X^T + λI_n)^-1 y`), why can **Ridge** fit `n = 100` rows × `P = 50,000` features in **milliseconds**?",
+    "options": [
+      "Because Ridge zeroes `49,900` columns first",
+      "Solves tiny **`100 × 100` (`n × n`) dual Gram system** instead of inverting `50,000 × 50,000`!",
+      "Because `50,000 × 50,000` matrices invert in `O(1)`",
+      "Only works when `λ = 0`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dual formulation (`O(n^3 + n^2 P)`) unlocks closed-form Ridge on massive wide feature spaces (`P >> n`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q135",
+    "topic": "Ridge vs Lasso",
+    "question": "Which penalty (`Ridge L2` vs `Lasso L1`) guarantees a **strictly unique global optimal weight vector `w*`** even when two input columns are **exact 100% duplicates**?",
+    "options": [
+      "**Ridge (`L2`)** — strict convexity of `w_1^2 + w_2^2` uniquely forces exact split `w_1 = w_2` (`plain Lasso leaves segment (t, 0)..(0, t) non-unique!`)",
+      "**Lasso (`L1`)** only",
+      "Both give non-unique splits",
+      "Neither (`duplicate columns make Ridge crash`)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Strict quadratic convexity ensures unique optimal solutions regardless of exact column clones.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q136",
+    "topic": "Ridge vs Lasso",
+    "question": "Compare exact penalty expressions: **`Ridge`** minimizes `SSE + λ * ?`, while **`Lasso`** minimizes `MSE/2 + α * ?`.",
+    "options": [
+      "Ridge: `sum(|w_j|)` ; Lasso: `sum(w_j^2)`",
+      "Ridge: `max|w_j|` ; Lasso: `sum(w_j^3)`",
+      "Both penalize `sum(w_j)` unsquared without `abs`",
+      "Ridge: `sum(w_j^2)` (`||w||_2^2`); Lasso: `sum(|w_j|)` (`||w||_1`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Squared L2 vs absolute L1 magnitudes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q137",
+    "topic": "Ridge vs Lasso",
+    "question": "Notice in **`ElasticNet` (`sklearn`)** if CV discovers `l1_ratio = 0.0`, why does scikit-learn warn you to run **`Ridge()`** directly instead?",
+    "options": [
+      "`ElasticNet(l1_ratio=0)` fails to penalize weights",
+      "`Ridge()` performs automatic feature zeroing cleanly",
+      "`Ridge()` solves pure L2 cleanly using **fast exact closed-form Cholesky/SVD**, whereas ElasticNet runs slower iterative Coordinate Descent!",
+      "ElasticNet cannot set `alpha > 0` when `l1_ratio=0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Exact closed-form algebra outperforms iterative coordinate passes for pure L2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q138",
+    "topic": "Ridge vs Lasso",
+    "question": "Suppose `w_true = [2, 2, 2, 2, 2, 2]` (`all 6 standardized features equally moderate`) vs `w_true = [12, 0, 0, 0, 0, 0]`. Predict CV winners!",
+    "options": [
+      "Lasso wins both cleanly",
+      "Equal dense `[2,2,2,2,2,2]` favors **Ridge**; ultra-sparse `[12,0,0,0,0,0]` favors **Lasso**!",
+      "Ridge wins both cleanly",
+      "Equal `[2..2]` favors Lasso; sparse `[12,0..0]` favors Ridge"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dense uniform signal vs sparse single-driver contrast.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q139",
+    "topic": "Ridge vs Lasso",
+    "question": "How do **Training Errors (`Train MSE`)** compare against OLS (`λ = 0`) when adding tuned Ridge OR tuned Lasso (`λ > 0`)?",
+    "options": [
+      "In BOTH Ridge and Lasso, adding penalty (`λ > 0`) **increases (or equals) Training Error** cleanly (`trading slight training fit for lower Test MSE!`)",
+      "Both drop Training MSE strictly lower than OLS",
+      "Lasso drops Training MSE while Ridge raises it",
+      "Neither alters Training MSE at all"
+    ],
+    "answerIndex": 0,
+    "explanation": "Adding positive constraints shrinks feasible parameter space cleanly (`cannot beat unconstrained minimum on train loss!`).",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q140",
+    "topic": "Ridge vs Lasso",
+    "question": "In practice, what is the most objective way to choose between **Ridge (`L2`), Lasso (`L1`), and ElasticNet (`L1+L2`)** on a new tabular dataset?",
+    "options": [
+      "Always guess Lasso blindly on every problem",
+      "Pick based on which gives lowest Training MSE",
+      "Compare `Ridge(alpha=1)` vs `Lasso(alpha=1)` without standardization",
+      "Evaluate ALL THREE (`RidgeCV`, `LassoCV`, `ElasticNetCV`) inside the same leak-free standardized Cross-Validation pipeline and compare CV error + sparsity!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Data-driven standardized Cross-Validation removes guesswork.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q141",
+    "topic": "Regularization and overfitting",
+    "question": "Which quantitative pair signals **Overfitting (`High Variance`)** most clearly in model diagnostics?",
+    "options": [
+      "Equally high `Train MSE` and `Validation MSE`",
+      "`Validation MSE` much lower than `Train MSE`",
+      "Very low `Train MSE` paired with sharply higher `Validation MSE` (`plus bloated weight norms ||w||`)",
+      "All weights equal exact `0.0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Large train-to-validation generalization gap exposes noise memorization.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q142",
+    "topic": "Regularization and overfitting",
+    "question": "State **Bishop's Theorem (1995)**: what mathematical penalty equals training least-squares with small zero-mean Gaussian input noise **`N(0, σ_jit^2)`** added to features `X`?",
+    "options": [
+      "**L1 Lasso Sparsity** (`exact zeros`)",
+      "**L2 Tikhonov / Ridge Regularization** with **`λ = N * σ_jit^2`** (`Data Augmentation == L2 Shrinkage!`)",
+      "Polynomial Degree expansion",
+      "Unregularized OLS interpolation"
+    ],
+    "answerIndex": 1,
+    "explanation": "Expectation over additive noise adds `sigma^2 * ||w||_2^2` directly onto data SSE.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q143",
+    "topic": "Regularization and overfitting",
+    "question": "How does **Early Stopping** prevent overfitting without modifying loss equations (`and why should best weights be restored`)?",
+    "options": [
+      "Halting training right at Validation Error minimum prevents wandering into late noise-chasing basins (`acts like L2 ball`); restore checkpoint BEFORE patience overshoot!",
+      "Early Stopping doubles learning rate monotonically",
+      "Restores the LAST final patience epoch (`worst overfit weights`)",
+      "Deletes validation columns from memory"
+    ],
+    "answerIndex": 0,
+    "explanation": "Restoring the checkpoint at min validation loss locks peak generalization before overfitting creeps in.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q144",
+    "topic": "Regularization and overfitting",
+    "question": "What mistake occurs if you add heavy regularization (`λ = 500`) to a simple linear model that ALREADY has **`High Bias` (`Train 35%, Val 36%`)**?",
+    "options": [
+      "Fixes High Bias completely (`Train drops to 1%`)",
+      "Lowers Validation Error magically without touching capacity",
+      "Adds cubic polynomial curves implicitly",
+      "Underfits even worse (`both Train & Val errors climb together cleanly` — regularization fixes **Overfitting**, NEVER High Bias!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Regularization reduces complexity; apply extra capacity (`d, features`) to cure Underfitting!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q145",
+    "topic": "Regularization and overfitting",
+    "question": "How does **`Dropout` (`p = 0.3..0.5`)** in Multi-Layer Perceptrons suppress overfitting cleanly?",
+    "options": [
+      "Turns ReLU into linear identity everywhere",
+      "Forces all test predictions to stay constant",
+      "Randomly zeroes hidden activations per mini-batch, preventing brittle co-adaptation and creating an **implicit ensemble** across thinned sub-networks",
+      "Deletes `50%` of training samples permanently"
+    ],
+    "answerIndex": 2,
+    "explanation": "Stochastic sub-network sampling slashes hidden layer co-adaptation variance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q146",
+    "topic": "Regularization and overfitting",
+    "question": "Wait: Does generating **10x exact identical copies** of existing noisy rows fix High-Variance overfitting (`same noise cloned 10 times!`)?",
+    "options": [
+      "Yes — cloning rows cuts Variance `10x` effortlessly",
+      "No! Exact clones provide zero new independent information (`must gather diverse fresh samples or use valid domain augmentation / regularization`!)",
+      "Yes — identical rows create orthogonal subspaces",
+      "Yes — clones double effective VC dimension safely"
+    ],
+    "answerIndex": 1,
+    "explanation": "Variance drops via genuinely independent draws or jittered augmentations (`Bishop`), not duplicated clones.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q147",
+    "topic": "Regularization and overfitting",
+    "question": "Name **three** hyperparameters acting directly as regularizers against overfitting in **Decision Trees / Gradient Boosting**.",
+    "options": [
+      "`max_depth` limit, `min_samples_leaf` (`min_child_weight`), and `learning_rate` shrinkage (`plus subsampling / L2 reg_lambda`)",
+      "`n_jobs`, `random_state`, `verbose`",
+      "Only `PolynomialFeatures` degree",
+      "Increasing tree depth toward infinity (`max_depth=None`)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shallow depths, minimum leaf sizes, and small shrinkage rates constrain tree memorization cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q148",
+    "topic": "Regularization and overfitting",
+    "question": "Why does **small mini-batch SGD (`batch 32`)** often generalize slightly better than giant **full-batch GD (`batch N`)** cleanly (`flat vs sharp minima`)?",
+    "options": [
+      "Full-batch GD computes zero gradients everywhere",
+      "Small batches eliminate the need for learning rates",
+      "Mini-batches double parameter count automatically",
+      "Stochastic mini-batch gradient jitter nudges weights out of brittle **sharp narrow overfit minima** into **wide flat generalizing basins**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Moderate SGD stochastic noise acts as gentle implicit flatness regularization.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q149",
+    "topic": "Regularization and overfitting",
+    "question": "What happens cleanly if you crank `λ` too tiny (`λ = 1e-12`) vs too enormous (`λ = 1e12`) on a Degree-9 polynomial?",
+    "options": [
+      "`1e-12` underfits; `1e12` overfits",
+      "Both give `0.0` Test MSE cleanly",
+      "`1e-12` leaves **Runge overfitting (`wide gap`)**; `1e12` crushes weights flat into **mean-only Underfitting (`high bias`)**!",
+      "`1e12` preserves smooth cubic curvature"
+    ],
+    "answerIndex": 2,
+    "explanation": "Extreme `λ` spans the full Variance-to-Bias trade-off curve.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q150",
+    "topic": "Regularization and overfitting",
+    "question": "Check **Label Smoothing (`e.g. targets 0.05 / 0.95 instead of 0 / 1`)**: what overfit symptom does it prevent in classification?",
+    "options": [
+      "Eliminates bias terms completely",
+      "Prevents linear/neural weights from growing unboundedly toward `±infinity` chasing extreme `1.0000` overconfident training logits!",
+      "Turns classification into continuous OLS",
+      "Increases training overfitting deliberately"
+    ],
+    "answerIndex": 1,
+    "explanation": "Softened targets keep logits cleanly finite and calibrated.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q151",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "In Worked Example 1 (`x = [-2, -1, 0, 1, 2], y = [5, 2, 1, 2, 5]`), construct exact `3 × 3` symmetric Gram matrix `Φ^T Φ` (`where Φ = [1, x, x^2]`).",
+    "options": [
+      "`[[5, 0, 10], [0, 34, 0], [10, 0, 10]]`",
+      "`[[5, 0, 10], [0, 10, 0], [10, 0, 34]]`",
+      "`[[5, 5, 10], [5, 10, 10], [10, 10, 34]]`",
+      "`[[5, 0, 0], [0, 10, 0], [0, 0, 34]]`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Symmetry zeroes `Σx = 0` & `Σx^3 = 0`, leaving strictly `Σ1=5`, `Σx^2=10`, `Σx^4=34`!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q152",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "Compute right-hand vector `Φ^T y` (`using x = [-2,-1,0,1,2], y = [5,2,1,2,5]`) explicitly.",
+    "options": [
+      "`[15, 0, 44]` (`4*5 + 1*2 + 0*1 + 1*2 + 4*5 = 44`)",
+      "`[15, 10, 50]`",
+      "`[15, 0, 50]`",
+      "`[5, 0, 34]`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always verify row products individually (`1*2 = 2`, NOT `5`, giving 44!).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q153",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "Solve `[[5, 0, 10], [0, 10, 0], [10, 0, 34]] w = [15, 0, 44]` cleanly for `[w_0, w_1, w_2]`.",
+    "options": [
+      "`w = [0.0, 1.0, 1.0]`",
+      "`w = [3.0, 0.0, 0.0]`",
+      "`w = [1.0, 0.5, 1.0]`",
+      "`w = [1.0, 0.0, 1.0]` (`y_hat = 1 + x^2`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Row 2 gives 10*w_1 = 0 -> w_1 = 0; 2x2 gives 14*w_2 = 14 -> w_2 = 1, w_0 = 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q154",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "What model and `R^2` does a straight **Degree-1** line (`y_hat = w_0 + w_1 x`) fit onto those symmetric `U`-points `[-2..+2] -> [5, 2, 1, 2, 5]`?",
+    "options": [
+      "`y_hat = 1 + 2x` (`R^2 = 0.85`)",
+      "`y_hat = 1 + x^2`",
+      "Flat horizontal line `y_hat = 3.0` with **`R^2 = 0.000`** and **`MSE = 2.80`** (`100% underfit!`)",
+      "`R^2 = 1.000` cleanly"
+    ],
+    "answerIndex": 2,
+    "explanation": "Symmetric quadratic points have zero linear covariance with x, collapsing straight lines to mean 3.0!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q155",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "Predict `y_hat` at interior point `x = 1.5` using fitted Worked Example 1 quadratic `y_hat = 1 + x^2`.",
+    "options": [
+      "`2.50`",
+      "`3.25` (`1 + 2.25`)",
+      "`4.00`",
+      "`3.00`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Direct quadratic substitution: 1.0 + 1.5^2 = 3.25.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q156",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "If inputs were shifted `x_shift = [10, 11, 12, 13, 14]`, how can you compute Normal Equations without building `[10^4 .. 14^4]`?",
+    "options": [
+      "Subtract `mean = 12` (`so u = x - 12 = [-2, -1, 0, 1, 2]`) cleanly reusing identical diagonal `[[5, 0, 10], [0, 10, 0], [10, 0, 34]]`!",
+      "Divide `x` by `14` before inverting `14^4` directly",
+      "Drop the squared `u^2` column",
+      "Cannot reuse `Φ^T Φ` when shifted"
+    ],
+    "answerIndex": 0,
+    "explanation": "Origin shifting preserves polynomial space while stabilizing conditioning and decoupling odd moments.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q157",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "If you check `r = y - Φ w_hat` on any noisy fit `y_noisy` over `Φ = [1, x, x^2]`, what MUST `Φ^T r` equal?",
+    "options": [
+      "`[1.0, 1.0, 1.0]`",
+      "`[5.0, 0.0, 10.0]`",
+      "Non-zero equal to `MSE`",
+      "`[0.0, 0.0, 0.0]` exact (`every basis column orthogonal to OLS residuals!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Residual orthogonality check catches Normal Equation arithmetic bugs instantly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q158",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "Notice `[[5, 0, 10], [0, 10, 0], [10, 0, 34]]`: check why EVEN power columns `[1, x^2]` ALWAYS hold **`0` inner product** with ODD columns (`[x, x^3]`) on symmetric zero-centered grids!",
+    "options": [
+      "Only because `x` contains integer `-1, 0, +1`",
+      "Only holds up to degree 2 (`breaks at x^4 vs x^3!`)",
+      "Because `even * odd = odd`, and symmetric `(-x_i)^odd + (+x_i)^odd = 0` sums pairwise cleanly to zero!",
+      "Only holds when `y = 0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Parity orthogonality works for ALL degrees `even` vs `odd` on zero-symmetric intervals!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q159",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "Adding **`Ridge (λ = 2.0)`** strictly to `w_1, w_2` (`unpenalized w_0`) changes `w = [1, 0, 1]` on Worked Example 1 to what exact values (`34 + 2 = 36` in row 3!)?",
+    "options": [
+      "`w_0 = 1.0, w_1 = 0.0, w_2 = 0.50`",
+      "`w_0 = 1.250`, `w_1 = 0.0`, **`w_2 = 0.875` (`14 / 16 = 7/8`)** (`keeping mean prediction 1.25 + 2*(0.875) = 3.0 == mean(y)`!)",
+      "`w_0 = 0.875, w_1 = 0.0, w_2 = 1.0`",
+      "`w_0 = 1.0, w_1 = 0.5, w_2 = 0.875`"
+    ],
+    "answerIndex": 1,
+    "explanation": "10(3 - 2*w_2) + 36*w_2 = 44 -> 16*w_2 = 14 -> w_2 = 0.875; w_0 shifts upward to keep unbiased mean 3.0!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q160",
+    "topic": "Worked Example 1: Polynomial regression",
+    "question": "What happens if a Degree-`4` polynomial (`5` parameters) fits ALL `n = 5` noisy points `[5.2, 1.8, 1.1, 2.2, 4.7]`?",
+    "options": [
+      "Exact interpolation achieving **`Train MSE = 0.000`** (`pure overfitting`!)",
+      "Still gives `MSE = 2.80`",
+      "Singular crash (`cannot fit d=4 on 5 points`)",
+      "Recovers `[1, 0, 1, 0, 0]` cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "5 unknowns fit 5 distinct points with zero residual error.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q161",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "In Worked Example 2 (`X = [[1,1],[-1,-1],[2,1],[-2,-1]]`, `y = [4, 0, 5, -1]`), verify `X^T X` and `mean(y)`.",
+    "options": [
+      "`X^T X = [[10, 4], [4, 6]]` ; `mean(y) = 4.0`",
+      "`X^T X = [[6, 4], [4, 10]]` ; `mean(y) = 2.0`",
+      "`X^T X = [[10, 6], [6, 4]]` (`det = 4`) ; `mean(y) = 2.0` (`y_c = [2, -2, 3, -3]`)",
+      "`X^T X = [[12, 6], [6, 6]]` ; `mean(y) = 0.0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verify sum(col1^2) = 1+1+4+4 = 10, sum(col1*col2) = 1+1+2+2 = 6, sum(col2^2) = 4.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q162",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "When adding **`λ = 2.0`** down the diagonal of `[[10, 6], [6, 4]]`, verify updated `det(A)` and inverse `A^-1`.",
+    "options": [
+      "`det = 40 - 36 = 4`; `A^-1 = (1/4)*[[6, -6], [-6, 12]]`",
+      "`A = [[12, 6], [6, 6]]` -> `det = 72 - 36 = 36` (`9x jump!`); `A^-1 = (1/36)*[[6, -6], [-6, 12]]`",
+      "`det = 72 + 36 = 108`",
+      "`det = 18`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Lifting eigenvalues increases determinant by 9x (`4 -> 36`), dramatically stabilizing inversion.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q163",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "Using `A^-1 = (1/36)*[[6, -6], [-6, 12]]` and `X^T y_c = [16, 10]`, compute exact **`w_Ridge`** & **`b_Ridge`**.",
+    "options": [
+      "`w_Ridge = [1.000, 0.6667]` (`[1, 2/3]`), **`b_Ridge = 2.000`**",
+      "`w_Ridge = [0.667, 1.000]`, `b = 2.0`",
+      "`w_Ridge = [0.500, 0.500]`, `b = 1.333`",
+      "`w_Ridge = [1.0, 1.0]`, `b = 2.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "(1/36)*[96 - 60, -96 + 120] = [36/36, 24/36] = [1, 2/3]; mean(X)=[0,0] keeps b=2.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q164",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "Check **KKT Ridge Optimality Gradient** `X^T(X w_Ridge - y_c) + 2*w_Ridge` at `[1, 2/3]`.",
+    "options": [
+      "`[2.0, 1.333]`",
+      "`[16.0, 10.0]`",
+      "`[0.333, -0.333]`",
+      "**`[0.0, 0.0]` exact**"
+    ],
+    "answerIndex": 3,
+    "explanation": "Gradient optimality verifies zero algebraic error.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q165",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "What went wrong if an augmented matrix implementation returned `b = 1.333` (`8 / 6`) instead of **`b = 2.000`** on Worked Example 2?",
+    "options": [
+      "Forgot to center `X`",
+      "Added `2` twice to column 2",
+      "Accidentally included intercept `w_0` inside `λ * np.eye(3)` (`must set I[0, 0] = 0` or center `X, y` beforehand!)",
+      "Normalized `y` by `std(y)`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Regularizing `b` shrinks intercept cleanly toward 0 (`4*b = 8` became `(4+2)*b = 8 -> 1.333`!).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q166",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "Compare **Regularized Objective Loss (`SSE + 2 ||w||_2^2`)** evaluated at OLS `[1, 1]` vs Ridge `[1, 2/3]` (`λ = 2`).",
+    "options": [
+      "OLS gives `3.333`; Ridge gives `4.000`",
+      "OLS gives `0 + 2*(2) = 4.000`; Ridge gives `0.444 + 2*(1.444) = 3.333 < 4.000` (`strict improvement on Ridge loss!`)",
+      "Both tie cleanly at `4.000`",
+      "Ridge gives `SSE = 0.000` too"
+    ],
+    "answerIndex": 1,
+    "explanation": "Ridge explicitly lowers regularized total cost despite slight positive `SSE`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q167",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "What is the exact **sum of training residuals `sum(y_i - y_hat_i)`** at Worked Example 2's proper solution (`w=[1, 2/3], b=2.0`)?",
+    "options": [
+      "**`0.000`** exact (`[+1/3, -1/3, +1/3, -1/3]` cancel cleanly!)",
+      "`+1.333`",
+      "`+2.667`",
+      "`-0.667`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Unregularized intercept ALWAYS forces exact zero residual sum.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q168",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "What happens to `w_1` and `w_2` when raising `λ` further from **`λ = 2` -> `λ = 4`** (`A = [[14, 6], [6, 8]]`)?",
+    "options": [
+      "`w = [1.0, 0.667]` unchanged",
+      "`w = [1.1, 0.7]` increases",
+      "`w = [0.0, 0.0]`",
+      "`det = 112 - 36 = 76`; `w_Ridge = [68/76, 44/76] = [0.895, 0.579]` (`both shrink cleanly, ||w||^2 drops 1.444 -> 1.135!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Clean 2x2 adjugate evaluation verifies continuous monotonic norm reduction.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q169",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "Check **Effective Degrees of Freedom (`trace(X A^-1 X^T)`)** at `λ = 2` cleanly (`eigenvalues of [[10,6],[6,4]] ~ 13.708, 0.292`).",
+    "options": [
+      "`2.000`",
+      "`0.500`",
+      "`13.708/15.708 + 0.292/2.292 = 0.873 + 0.127 = 1.000` (`exact 1.000 out of 2.00`!)",
+      "`1.667`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Matrix trace confirms λ=2 compresses effective feature dimensionality right down from 2.0 to 1.0!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q170",
+    "topic": "Worked Example 2: Ridge regression",
+    "question": "Predict `y_hat` cleanly at center `(x_1, x_2) = (0, 0)` and query `(3, 0)` using `w_Ridge = [1, 2/3], b = 2.0`.",
+    "options": [
+      "`y_hat(0, 0) = 0.0` ; `y_hat(3, 0) = 3.0`",
+      "`y_hat(0, 0) = 2.0` ; `y_hat(3, 0) = 5.0`",
+      "`y_hat(0, 0) = 2.0` ; `y_hat(3, 0) = 4.0`",
+      "`y_hat(0, 0) = 1.33` ; `y_hat(3, 0) = 5.0`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Plug directly into `w_1 x_1 + w_2 x_2 + b`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q171",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "In Worked Example 3 (`4×3 orthogonal Hadamard X` with standardized correlations `ρ = [1.80, 0.40, -1.20]`), find `alpha_max`.",
+    "options": [
+      "`1.80` (`max |ρ_j| -> zeroes all weights for α >= 1.80`)",
+      "`0.40`",
+      "`1.20`",
+      "`3.40`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Largest absolute feature correlation sets `alpha_max`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q172",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Compute exact Lasso coefficients at **`α = 0.60`** cleanly on orthogonal `ρ = [1.80, 0.40, -1.20]` (`b_true = 10.0`).",
+    "options": [
+      "`w = [+1.20, -0.20, -0.60]`, `b = 9.4`",
+      "`w = [+1.125, +0.25, -0.75]`, `b = 10.0`",
+      "`w = [+0.60, 0.00, -0.60]`, `b = 10.0`",
+      "`w = [+1.20, 0.00, -0.60]`, `b = 10.0`"
+    ],
+    "answerIndex": 3,
+    "explanation": "1.8 - 0.6 = +1.2; |0.4| <= 0.6 -> 0.0; -(1.2 - 0.6) = -0.6; unpenalized b remains 10.0!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q173",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Verify KKT data gradient vector **`g = X^T (X w - y_c) / 4`** right at `w = [1.20, 0.00, -0.60]` (`α = 0.60`).",
+    "options": [
+      "`[+0.60, +0.40, -0.60]`",
+      "`[0.0, 0.0, 0.0]`",
+      "`g = [-0.60, -0.40, +0.60]` (`exact -α on positive w_1, inside [-α, +α] on zero w_2, and +α on negative w_3!`)",
+      "`[+1.20, 0.00, -0.60]`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Exact KKT signs verify Coordinate Descent optimum down to machine zero.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q174",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Raise penalty further to **`α = 1.30`** on `ρ = [1.80, 0.40, -1.20]`. Which features survive non-zero?",
+    "options": [
+      "`w_1 = +0.50, w_3 = +0.10`",
+      "Only **`w_1 = +0.50`** (`since |0.40| <= 1.30 AND |-1.20| <= 1.30 both drop cleanly to 0.0!`)",
+      "`w = [0.0, 0.0, 0.0]`",
+      "`w_1 = +1.80`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Remaining survivors decrease strictly toward zero by α.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q175",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Why did **1 single pass (`epoch 1`)** of Coordinate Descent solve Worked Example 3 identically to 200 iterations?",
+    "options": [
+      "Because Hadamard columns are **strictly orthogonal (`X^T X = 4 I_3`)**, making every coordinate update 100% independent of all other `w_k`!",
+      "Because `alpha = 0.60` forces convergence in 1 step for ANY correlated matrix",
+      "Because Coordinate Descent ignores residuals",
+      "Because Hadamard rows have size `n = 4`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero off-diagonal cross-products eliminate multi-sweep coordinate coupling.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q176",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Compute total Lasso Objective **`(1 / 2n)||y_c - X w||^2 + α||w||_1`** at `w = [1.2, 0, -0.6]` (`α = 0.6`) and prove it beats OLS (`1.8, 0.4, -1.2`)!",
+    "options": [
+      "Lasso loss = `2.04` (`> OLS 1.52`)",
+      "Lasso loss = `0.00`",
+      "Lasso loss = `1.08`",
+      "Lasso loss = **`0.44 + 1.08 = 1.52`** (`< OLS loss 0 + 0.6*3.4 = 2.04`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verifying total objective drops cleanly confirms exact minimization.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q177",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Apply **ElasticNet (`l1_ratio = p = 0.5`)** closed orthogonal formula `S(rho, α*p) / (1 + α*(1 - p))` at `ρ_2 = 0.40, α = 0.60`!",
+    "options": [
+      "`0.000`",
+      "`+0.100`",
+      "`S(0.40, 0.30) / (1 + 0.30) = 0.10 / 1.30 = +0.0769` (`survives softly where pure Lasso snapped to 0.0!`)",
+      "`+0.250`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Notice `l1_ratio = 0.5` halves L1 threshold from `0.60 -> 0.30` and shrinks denominator via `(1 + 0.30)`!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q178",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "In a **Coordinate Descent loop**, what catastrophic bug occurs if you write `r_no_j = yc - X @ w` WITHOUT adding `+ X[:, j] * w[j]` back before checking `rho_j`?",
+    "options": [
+      "Runs `P` times faster without changing results",
+      "Double-subtracts current coordinate `w_j` (`distorting partial residual away from true optimum!`).",
+      "Fixes correlated twin instability",
+      "Turns Lasso into Ridge automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Partial residual `r_{-j}` MUST exclude strictly feature `j`'s current contribution!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q179",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Check Hadamard `X = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]`: what are the mean and std of every column?",
+    "options": [
+      "`mean = 0.0` and `std = 1.0` (`already cleanly standardized!`)",
+      "`mean = 1.0, std = 0.5`",
+      "`mean = 0.0, std = 2.0`",
+      "`mean = 0.5, std = 1.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Equal counts of +1 and -1 yield exact mean 0 and unit standard deviation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q180",
+    "topic": "Worked Example 3: Lasso regression",
+    "question": "Why does `sklearn.linear_model.Lasso(selection='random')` frequently beat `'cyclic'` (`0, 1, 2...`) on correlated multi-feature tables?",
+    "options": [
+      "`random` skips `alpha` thresholding",
+      "`random` runs closed-form matrix inverse",
+      "`cyclic` forces all weights positive",
+      "Randomly shuffling coordinate update order breaks cyclic oscillatory stalling across tightly coupled correlated pairs"
+    ],
+    "answerIndex": 3,
+    "explanation": "Randomized coordinate updates speed empirical convergence on correlated matrices.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q181",
+    "topic": "Numerical Exercises",
+    "question": "Compute **`PolynomialFeatures(degree=2, include_bias=False)`** column count for **`n = 8` raw features**.",
+    "options": [
+      "`45`",
+      "`36`",
+      "`64`",
+      "**`44`** (`C(10, 2) - 1 = 45 - 1 = 44`: `8 lin + 8 sq + 28 cross`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Use `n*(n+3)/2 = 8*11/2 = 44`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q182",
+    "topic": "Numerical Exercises",
+    "question": "Compute exact `1D` centered Ridge weight for `sum(x_c^2) = 20`, `sum(x_c * y_c) = 100`, `λ = 5`.",
+    "options": [
+      "`5.0`",
+      "`20.0`",
+      "**`4.0`** (`100 / (20 + 5)` vs `w_OLS = 5.0`)",
+      "`3.5`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Divide covariance sum cleanly by `20 + 5 = 25`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q183",
+    "topic": "Numerical Exercises",
+    "question": "For parameter vector `w = [-3, 4, 0, -5]`, calculate exact **`||w||_1`** and **`||w||_2^2`**.",
+    "options": [
+      "`||w||_1 = -4` ; `||w||_2^2 = 50`",
+      "`||w||_1 = 12` ; `||w||_2^2 = 50` (`check 12 >= sqrt(50) = 7.071!`)",
+      "`||w||_1 = 12` ; `||w||_2^2 = 144`",
+      "`||w||_1 = 7.07` ; `||w||_2^2 = 12`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sum of magnitudes 3+4+0+5=12; sum of squares 9+16+0+25=50.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q184",
+    "topic": "Numerical Exercises",
+    "question": "Compute Lasso soft-threshold weights at **`α = 0.9`** for orthogonal correlations `ρ = [-0.2, +1.5, +0.9, -2.1]`.",
+    "options": [
+      "`[0.0, +0.6, 0.0, -1.2]` (`both -0.2 and exact tie +0.9 clamp cleanly to 0.0`)",
+      "`[0.0, +0.6, +0.9, -1.2]`",
+      "`[-0.2, +0.6, 0.0, -1.2]`",
+      "`[0.0, +0.83, 0.0, -1.11]`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shift active magnitudes toward 0 by 0.9; anything `<= 0.9` zeroes identically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q185",
+    "topic": "Numerical Exercises",
+    "question": "Calculate **Ridge Effective Degrees of Freedom** for matrix singular values **`σ = [3, 1, 0]`** (`rank 2`!) at **`λ = 1.0`**.",
+    "options": [
+      "`1.75` (`forgot to square σ`!)",
+      "`3.00`",
+      "`2.00`",
+      "**`1.40`** (`9/(9+1) + 1/(1+1) + 0/(0+1) = 0.90 + 0.50 + 0.0`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Remember formula squares singular values `σ_j^2 / (σ_j^2 + λ)`!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q186",
+    "topic": "Numerical Exercises",
+    "question": "Unscale standardized fit **`y_hat = 100 + 15 * ((x_1 - 50)/10) - 4 * ((x_2 - 20)/2)`** back into raw weights `[w_1, w_2, b_raw]`.",
+    "options": [
+      "`w_1 = +1.5, w_2 = -2.0, b_raw = +100.0`",
+      "`w_1 = +150, w_2 = -8, b_raw = +65.0`",
+      "**`w_1 = +1.5, w_2 = -2.0, b_raw = +65.0`** (`check: 1.5(50) - 2(20) + 65 = 100!`)",
+      "`w_1 = +1.5, w_2 = -2.0, b_raw = +135.0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Divide coefficients by `std` and subtract `(w_raw · mean_X)` cleanly from `100`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q187",
+    "topic": "Numerical Exercises",
+    "question": "If diagonal Gram matrix `X^T X = [[100, 0], [0, 0.01]]` (`condition number = 10,000`) adds Ridge **`λ = 1.0`**, what becomes the NEW condition number?",
+    "options": [
+      "`10,000` (unchanged)",
+      "**`100.0`** (`101.0 / 1.01 = 100` — slashed conditioning **100x** cleanly!)",
+      "`1.0`",
+      "`9,999`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tiny diagonal eigenvalues jump dramatically relative to huge ones (`100x condition cut!`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q188",
+    "topic": "Numerical Exercises",
+    "question": "Convert `LogisticRegression(C = 0.04)` cleanly to equivalent L2 multiplier `λ`.",
+    "options": [
+      "**`25.0`** (`1 / 0.04`)",
+      "`0.04`",
+      "`4.0`",
+      "`2.5`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Inverse scaling `λ = 1 / C`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q189",
+    "topic": "Numerical Exercises",
+    "question": "Evaluate cubic polynomial `y_hat = 1 - 2x + 3x^2 - x^3` cleanly at `x = -1`.",
+    "options": [
+      "`+5.0`",
+      "`+1.0`",
+      "`-3.0`",
+      "**`+7.0`** (`1 - 2(-1) + 3(1) - (-1) = 1 + 2 + 3 + 1`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Watch `-(-1)^3 = -(-1) = +1` carefully.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q190",
+    "topic": "Numerical Exercises",
+    "question": "Compute **Total Columns (`include_bias=True`)** for **`n = 4` raw inputs, `degree = 3`**.",
+    "options": [
+      "`34` (`that drops constant 1`)",
+      "`64` (`4^3`)",
+      "**`35`** (`C(7, 3) = (7 * 6 * 5) / 6 = 35`)",
+      "`12`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Including constant 1 uses full `C(n + d, d)`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q191",
+    "topic": "Practice Problems",
+    "question": "Practice Bug: An engineer puts `StandardScaler` ONLY **BEFORE** `PolynomialFeatures(3)` (`none after!`) ahead of `Ridge`. For standard normal inputs `Z ~ N(0,1)`, what variance discrepancy hits `Z^3` vs `Z`?",
+    "options": [
+      "Variance of `Z^3` drops to `0.001`",
+      "Zero discrepancy (`powers of Z stay exact variance 1.0`)",
+      "`Z^3` turns strictly categorical",
+      "`Var(Z^2) = 2` and **`Var(Z^3) = 15`** (`std = 3.87`), letting cubic weights shrink ~15x less unfairly unless a **second `StandardScaler` runs POST-Poly**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Always use **Double Scaling (`Scale -> Poly -> Scale -> Ridge/Lasso`)**!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q192",
+    "topic": "Practice Problems",
+    "question": "Practice Design: Two physical sensors `T_A ≈ T_B` monitor a turbine (`redundant twin backups!`). Why is **ElasticNet / Ridge** safer than **Lasso** here?",
+    "options": [
+      "Ridge drops both sensors to zero automatically",
+      "Lasso crashes when inputs correlate smoothly",
+      "Lasso loads ~`100%` weight onto `T_A` (`dropping T_B = 0.0`), failing violently if `T_A` goes offline; L2 shares **`50%/50%`** fault redundancy cleanly!",
+      "ElasticNet forbids negative predictions"
+    ],
+    "answerIndex": 2,
+    "explanation": "Fault-tolerant production systems benefit directly from L2's correlated grouping.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q193",
+    "topic": "Practice Problems",
+    "question": "Practice Debug: Why does `Lasso` emit `ConvergenceWarning` on raw unscaled housing dollars + `PolynomialFeatures(4)`, and how do you fix it cleanly?",
+    "options": [
+      "Set `alpha = 0.0` cleanly",
+      "`dollars^4 ~ 10^24` cripples Coordinate Descent steps; apply **Double `StandardScaler`** + **`LassoCV`** (`or raise max_iter`)",
+      "Remove `StandardScaler` permanently",
+      "Use `LinearRegression(max_iter=10)`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Extreme unscaled monomial spans prevent coordinate step tolerances from settling.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q194",
+    "topic": "Practice Problems",
+    "question": "When **features `P = 40` expand cleanly to Degree 3 (`P_poly = 12,341` cols)** on just **`n = 500` rows**, should you compute explicit primal `PolynomialFeatures` or **`KernelRidge(kernel='poly', degree=3)`**?",
+    "options": [
+      "**`KernelRidge` (`Dual`)** (`operates cleanly on 500 × 500 Gram matrix in milliseconds instead of massive 500 × 12,341 primal matrix!`)",
+      "Explicit Primal (`12,341` weights solve faster than `500`!)",
+      "Unregularized `np.linalg.inv(Phi.T @ Phi)`",
+      "Neither works whenever `P > n`"
+    ],
+    "answerIndex": 0,
+    "explanation": "When `P_expanded >> N`, Dual Kernel avoids storing/solving gigantic explicit columns.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q195",
+    "topic": "Practice Problems",
+    "question": "Conversely, if **`n = 1,000,000` rows** and **`P_poly = 35` features**, why MUST you avoid **`KernelRidge(kernel='poly')`** cleanly and pick explicit **Primal `PolynomialFeatures -> Ridge`**?",
+    "options": [
+      "Kernel forbids polynomials when `n > 1,000`",
+      "Primal creates `1,000,000` weights",
+      "Kernel runs strictly in `O(1)` RAM",
+      "Kernel builds a massive **`1,000,000 × 1,000,000` (`8 Terabyte RAM!`)** Gram matrix (`O(n^2)`), whereas Primal solves tiny `35 × 35` (`O(n * P^2)`) instantly!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Know the exact Primal (`N >> P`) vs Dual Kernel (`P >> N`) memory crossover!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q196",
+    "topic": "Practice Problems",
+    "question": "When validating a polynomial **year-over-year retail trend (`2014..2025`)**, why does **Random K-Fold CV** hide overfitting while **`TimeSeriesSplit`** exposes it cleanly?",
+    "options": [
+      "Random CV runs OLS twice per row",
+      "`TimeSeriesSplit` drops intercept columns automatically",
+      "Random folds let future years leak surrounding anchors (`interpolating gently`), whereas forward `TimeSeriesSplit` tests honest edge **extrapolation**!",
+      "Polynomial regressions require chronological sorting only at test time"
+    ],
+    "answerIndex": 2,
+    "explanation": "Chronological forecasting models must always be validated on forward held-out future periods.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q197",
+    "topic": "Practice Problems",
+    "question": "In a **`Pipeline` with Outlier Clipping (`np.clip`) + `PolynomialFeatures(3)`**, why MUST outlier clipping execute **BEFORE `PolynomialFeatures`**?",
+    "options": [
+      "Clipping after `Poly` shrinks RAM 10x",
+      "Stopping extreme outlier `x = +9,999` upfront prevents squaring/cubing it into `+10^12` across multiple interaction columns!",
+      "`PolynomialFeatures` rejects bounded inputs",
+      "Only clipping target `y` matters"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sanitize bad sensor spikes BEFORE multiplying powers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q198",
+    "topic": "Practice Problems",
+    "question": "Wait: Why should you tune **`(degree d, alpha)` JOINTLY inside GridSearchCV** rather than locking `d = 2` with OLS (`λ = 0`) FIRST?",
+    "options": [
+      "At `λ = 0`, overfit `d = 4` loses to `d = 2`, hiding that **`d = 4 + tuned Ridge(α*)`** smoothly beats ALL unregularized models!",
+      "GridSearchCV forbids tuning continuous floats alone",
+      "OLS always beats tuned Ridge at every degree `d`",
+      "Because optimal `alpha` never varies across degrees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Regularization expands the usable degree horizon cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q199",
+    "topic": "Practice Problems",
+    "question": "After running **`SelectFromModel(LassoCV())`** over `34` Degree-3 terms cleanly, **`3` monomials `[x0, x1*x2, x3^2]`** remain non-zero. What key advantage did Lasso deliver?",
+    "options": [
+      "Converted non-zeros into classification labels",
+      "Removed intercept permanently",
+      "Guaranteed zero test extrapolation error forever",
+      "Compressed dense polynomial clutter into an interpretable **symbolic-like sparse nonlinear formula**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Extracting sparse monomials makes nonlinear fits clean and transparent.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q200",
+    "topic": "Practice Problems",
+    "question": "If **even Double-Scaled Degree-4 Polynomial + `RidgeCV / ElasticNetCV`** plateaus at high Validation Error (`High Bias`) on complex tabular data, what next step makes sense?",
+    "options": [
+      "Raise `alpha` cleanly up to `1,000,000`",
+      "Run OLS without regularization (`λ = 0`)",
+      "Upgrade model family cleanly to **Gradient Boosted Trees (`XGBoost / LightGBM`), RBF-SVM, or an MLP**, which capture sharp thresholds & complex interactions effortlessly!",
+      "Fit `StandardScaler` on `X_test` directly"
+    ],
+    "answerIndex": 2,
+    "explanation": "Knowing when linear/polynomial capacity hits a Bias ceiling points smoothly to trees & neural models.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q201",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Trace complete best-practice polynomial modeling pipeline from raw CSV cleanly through deployment.",
+    "options": [
+      "Fit `StandardScaler` + `Lasso` on FULL CSV -> Split Train/Test -> Pick highest `Train R^2` degree -> Unregularized OLS inverse",
+      "Include bias in `Poly` + `np.eye` in Ridge + `.fit_transform(X_test)` at inference",
+      "Fix `alpha = 1.0` without scaling across raw meters & kilometers",
+      "`Split Train/Test -> (Inside Pipeline) Impute/Clip -> Scale -> Poly(include_bias=False) -> Scale -> Tune (d, α/C/l1_ratio) via CV -> Audit Residuals/Norms/OOD -> Serve Serialized Pipeline`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Prevents data leakage, preserves conditioning, equalizes monomial penalties, and guards inference tails.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q202",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Connect **`Bias² + Variance`** directly to BOTH **Polynomial Degree `d`** AND **Penalty `λ`** cleanly!",
+    "options": [
+      "Raising `d` and raising `λ` move Bias & Variance in the exact same direction",
+      "Raising `λ` lowers Bias² toward zero cleanly",
+      "Raising Degree `d` **lowers Bias, raises Variance**; raising Penalty `λ` **raises Bias, lowers Variance** (`effective DoF df(d, λ)` balances their tug-of-war at minimum Val Error!)",
+      "Raising `d` shrinks Estimator Variance toward zero"
+    ],
+    "answerIndex": 2,
+    "explanation": "Degree `d` unlocks flexibility; regularization `λ` reins it back in continuously.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q203",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Contrast **L2 Circle**, **L1 Diamond**, **Bayesian Gaussian/Laplace**, and **Weight Decay / Soft-Threshold** coherently.",
+    "options": [
+      "L2 uses Laplace prior & Soft-Thresholding; L1 uses Gaussian prior & matrix inverse",
+      "**L2** (`circle`, `Gaussian prior`, smooth `2λw` decay) preserves dense collinear weights cleanly; **L1** (`diamond vertices`, `Laplace spiky prior`, constant `±α` Soft-Threshold) snaps noise weights strictly to `0.000`!",
+      "Both produce identical diamond zeros whenever standardized",
+      "Neither changes optimization when features are collinear"
+    ],
+    "answerIndex": 1,
+    "explanation": "Geometry (`circle vs diamond`), Bayesian prior (`Gaussian vs Laplace`), and optimizer (`(X^TX+λI)^-1 vs SoftThreshold`) align 1-to-1!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q204",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Explain BOTH why **`Ridge` ALWAYS outperforms naive `(Φ^T Φ)^-1`** on high-degree curves AND why **double scaling** strengthens it further.",
+    "options": [
+      "`Φ^T Φ` squares extreme polynomial condition numbers (`singular near-collinear powers`); Ridge adds `+λI` (`curing singularity & crushing giant opposing weights`), while post-Poly scaling ensures `Var(x^k) = 1` equalizes shrinkage cleanly!",
+      "Because `(Φ^T Φ)^-1` refuses `y` targets with mean > 0",
+      "Because double scaling raises degree automatically",
+      "Because Ridge turns all odd monomials cleanly to `0.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Conditioning stability (`SVD/+λI`) + fair monomial scaling (`Var(Z^3)=15` fix) work hand in hand.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q205",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Compare **Perceptron**, **SVM**, **Logistic Regression**, **Ridge**, and **Lasso** across regularizers & loss roles.",
+    "options": [
+      "SVM uses L1 diamonds to maximize margin while Ridge uses Step activations",
+      "Logistic Regression cannot accept L1 or L2 penalties cleanly",
+      "Ridge Regression predicts strictly binary `{0, 1}` step labels",
+      "Ridge/Lasso penalize Regression `SSE` (`L2 / L1`); Logistic Regression uses smooth Log-Loss (`default L2 C=1/λ`); SVM maximizes Margin (`equivalent strictly to L2 ||w||_2^2 minimization!`), whereas classic Perceptron uses zero-threshold mistake steps cleanly without L2/L1 (`unless regularized`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Connects Module 006_004 (Perceptron) smoothly forward to 006_005 (Regularization) and 006_006 (SVM)!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q206",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Your `d=4 Polynomial + Lasso` hits `CV R² = 0.91` (`keeping 5 active terms`), `d=4 + Ridge` hits `CV R² = 0.91` (`keeping 34 dense`), and `d=1 OLS` gets `0.45`. Which model should you ship & why (`Occam + Interpretability`)?",
+    "options": [
+      "Ship `d=1 OLS` (`fewest parameters` even at awful `0.45` accuracy!)",
+      "Ship `d=4 OLS` (`always ignore Lasso sparsity`)",
+      "Ship **`d=4 + Lasso`** (or test `ElasticNet`): matches top CV generalization while using **7x fewer terms (`5 vs 34`)**, speeding edge inference & clarifying exact drivers!",
+      "Ship `d=4 Ridge` specifically because `34` weights look richer than `5`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tied validation performance strongly favors sparser compact models cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q207",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Spot ALL **three fatal ML bugs** inside this snippet: `X_p = Poly(4).fit_transform(X); X_s = StandardScaler().fit_transform(X_p); X_tr, X_te = split(X_s); LassoCV().fit(X_tr, y_tr)`.",
+    "options": [
+      "Code has zero leaks (`scaling before split is safe`)",
+      "1) **Targetless feature scaling leakage** (`fit StandardScaler BEFORE split leaks X_te mean/std!`); 2) **Polynomial bias column (`include_bias=True`) defaulted inside `Poly(4)`** (`zero-variance col before Scaler`); 3) Wait—watch **missing OOD extrapolation check** if `X_te` exceeds `X_tr` bounds!",
+      "`LassoCV` forbids degree 4 polynomials",
+      "Only bug is not calling `Lasso(alpha=0.0)` directly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always wrap `Poly(include_bias=False) -> StandardScaler -> Estimator` strictly inside `Pipeline` AFTER `split`!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q208",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Suppose `y = 10 + noise` (`zero signal!`). How do **`OLS d=6`**, **`Ridge(large λ)`**, and **`Lasso(α >= alpha_max)`** behave on unseen test samples?",
+    "options": [
+      "`OLS d=6` chases noise curves violently (`worst Test MSE!`); **`Ridge`** shrinks weights near `0` (`predicts ~10` calmly); **`Lasso(>=α_max)`** drops ALL weights identically to `0.0`, predicting exact sample mean **`10.0`**!",
+      "`OLS d=6` outputs `10.0` everywhere with `0` variance",
+      "`Lasso` overfits noise worst when `α >= alpha_max`",
+      "`Ridge` drops weights to `10.0` identically"
+    ],
+    "answerIndex": 0,
+    "explanation": "Strong regularization safely reduces pure-noise tables back to the robust constant baseline!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q209",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Contrast how **Data Augmentation (`Gaussian input noise`)**, **Early Stopping**, and **Ridge (`L2`)** fight Variance in unified linear systems.",
+    "options": [
+      "Augmentation & Early Stopping mirror L1 sparsity exclusively",
+      "Data Augmentation increases overfitting linearly",
+      "Early Stopping removes weights completely from `coef_`",
+      "All three converge cleanly toward **L2 shrinkage**: Augmentation adds explicit `N*σ² ||w||²` (`Bishop`); Early Stopping caps Euclidean radius `||w_t||` from origin; Ridge penalizes `λ ||w||²` algebraically!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Different algorithmic tools frequently implement the exact same underlying Euclidean geometry!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_005_polynomial_ridge_lasso_q210",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: What single overarching engineering lesson binds **Polynomial Regression, Ridge, Lasso & Regularization** together cleanly?",
+    "options": [
+      "Always set `d = 20` and `λ = 0` for maximum Training `R² = 1.0`",
+      "Regularization works identically regardless of feature scaling",
+      "**Flexibility (`Basis Expansion`) without Control (`Regularization`) chases noise (`Overfitting`); Control without Flexibility misses curvature (`Underfitting`) — Cross-Validated Regularized Basis Models unlock smooth, robust, generalizable accuracy!**",
+      "Lasso always beats Ridge and OLS on every dataset"
+    ],
+    "answerIndex": 2,
+    "explanation": "Balances curve expressive power against strict variance control cleanly.",
+    "level": "Beginner"
+  }
+]

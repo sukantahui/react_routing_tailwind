@@ -9,7 +9,7 @@
     "location": "Barrackpore, West Bengal, India",
     "trackType": "ICSE Class X Java Roadmap",
     "version": "1.1.0",
-    "lastUpdated": "2026-12-14"
+    "lastUpdated": "2026-12-15"
   },
   "folder": "icse-java-x",
   "disableBengali": true,
@@ -1490,10 +1490,10 @@
     },
     {
       "segmentId": "test-paper",
-      "title": "Segment 9 – Test Paper (Solved Board Papers, 20 Model Papers & 30 Probable Sets 2027)",
+      "title": "Segment 9 – Test Paper (Solved Board Papers, 20 Model Papers, 30 Probable Sets & 20 Assertion-Reason Sets)",
       "level": "Board Examination Scope",
-      "summary": "Authentic, solved ICSE Class X Computer Applications board examination papers (2026 – 2022), 20 comprehensive model sample papers, and 30 Probable 2027 Board Exam Question Sets strictly maintaining full CISCE 100-mark structure (Section A 40 Marks + Section B Any 4 of 6 × 15 Marks with complete BlueJ code & Variable Description Tables).",
-      "allocatedHours": 160,
+      "summary": "Authentic, solved ICSE Class X Computer Applications board examination papers (2026 – 2022), 20 comprehensive model sample papers, 30 Probable 2027 Board Exam Question Sets, and 20 exclusive Assertion (A) & Reason (R) Question Sets (400 pattern-pure board exam MCQs with answers, explanations, and printable sheets).",
+      "allocatedHours": 180,
       "modules": [
         {
           "moduleId": "icse-board-papers",
@@ -1748,6 +1748,89 @@
           ],
           "badge": "ICSE 2027 Board Predictor Master",
           "previousModule": "009_002_icse-sample-papers",
+          "nextModule": "009_004_icse-assertion-reason-sets"
+        },
+        {
+          "moduleId": "icse-assertion-reason-sets",
+          "slug": "009_004_icse-assertion-reason-sets",
+          "title": "ICSE Board Pattern: 20 Assertion & Reason Question Sets (20 Questions Each)",
+          "level": "Board Examination Scope",
+          "difficulty": "Advanced",
+          "difficultyIndex": 20,
+          "estimatedHours": 20,
+          "summary": "20 dedicated ICSE Class X Computer Applications Question Sets exclusively following the CISCE Assertion (A) and Reason (R) MCQ pattern (400 unique Assertion-Reason questions across all syllabus chapters: Switch-Case Fall-through, OOP, Data Types, Loops, Constructors, Overloading, Wrapper/Character/Math Classes, Strings, and 1D/2D Arrays).",
+          "tags": [
+            "assertion-reason",
+            "icse-section-a",
+            "board-pattern-mcq",
+            "switch-fallthrough",
+            "java-bluej",
+            "logical-reasoning"
+          ],
+          "topics": [
+            "Set 1: Official ICSE Board Pattern Mix I (20 Assertion-Reason Questions)",
+            "Set 2: Official ICSE Board Pattern Mix II (Code Trace, Libraries & Arrays)",
+            "Set 3: OOP Concepts, Classes, Objects & Data Abstraction",
+            "Set 4: Encapsulation, Access Specifiers & Scope Rules",
+            "Set 5: Tokens, Data Types, Literals & Unicode/ASCII",
+            "Set 6: Operators, Increment/Decrement, Ternary & Type Conversion",
+            "Set 7: Decision Making (if-else, Nested if & switch-case)",
+            "Set 8: Loops (for, while, do-while, break, continue & Nested Loops)",
+            "Set 9: Constructors in Java I (Purpose, Rules & Default vs Parameterized)",
+            "Set 10: Constructors in Java II (Overloading, Chaining & Instantiation)",
+            "Set 11: User-Defined Methods I (Prototypes, Return Types & Pure/Impure)",
+            "Set 12: User-Defined Methods II (Method Overloading & Call Semantics)",
+            "Set 13: Wrapper Classes, Autoboxing, Unboxing & Parsing",
+            "Set 14: Character Class Methods & ASCII Ranges",
+            "Set 15: Math Library Methods (ceil, floor, rint, round, pow, sqrt, random)",
+            "Set 16: Errors, Debugging & Exception Handling Fundamentals",
+            "Set 17: String Class I (Immutability, Pool, equals vs ==, compareTo)",
+            "Set 18: String Class II (indexOf, substring, replace, trim, startsWith)",
+            "Set 19: 1D Arrays, Linear/Binary Search & Bubble/Selection Sort",
+            "Set 20: 2D Arrays (Matrices) & Full CISCE Grand Assertion-Reason Mix"
+          ],
+          "learningOutcomes": [
+            "Master the 3-step Truth-of-A, Truth-of-R, and Causal-Link elimination framework for CISCE Assertion-Reason MCQs",
+            "Avoid classic ICSE traps including switch-case fall-through without break, Integer caching, String immutability, negative Math rounding, and 0-based array/String indices",
+            "Practice 400 unique Assertion (A) & Reason (R) questions organized chapter-by-chapter and in full board exam mixes"
+          ],
+          "prerequisites": [
+            "009_003_icse-2027-probable-question-sets"
+          ],
+          "miniProjects": [
+            "400-Question ICSE Assertion & Reason Mastery Portfolio"
+          ],
+          "exercises": {
+            "mcq": 400,
+            "coding": 0,
+            "projects": 20
+          },
+          "assessment": {
+            "type": "20 Complete Assertion & Reason Question Sets (20 × 1 Mark Each)",
+            "passScore": 85
+          },
+          "useCases": [
+            "Section A Assertion-Reason high-accuracy drill before ICSE Class X Board Exams"
+          ],
+          "careerSkills": [
+            "Precise Java specification reasoning and misconception spotting",
+            "Fast deductive elimination on Board MCQ sections"
+          ],
+          "commonMistakes": [
+            "Confusing option (a) and option (b) when both A and R are individually true but R does not explain A",
+            "Assuming switch-case exits cleanly without break or forgetting Math.round/ceil return types"
+          ],
+          "references": [
+            "CISCE ICSE Class X Computer Applications Specimen & Board Papers (Assertion-Reason Pattern)"
+          ],
+          "teachingTips": [
+            "Verify Assertion (A) alone first, then Reason (R) independently, and only test causal 'Because (R)...' link if BOTH are true."
+          ],
+          "preReading": [
+            "All ICSE Class X Segments 1–8"
+          ],
+          "badge": "ICSE Assertion-Reason Master",
+          "previousModule": "009_003_icse-2027-probable-question-sets",
           "nextModule": null
         }
       ]

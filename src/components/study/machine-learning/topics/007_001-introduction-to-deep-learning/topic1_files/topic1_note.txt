@@ -1,0 +1,5 @@
+TOPIC 1 REVISION NOTE - MACHINE LEARNING VS DEEP LEARNING
+1. Feature split: Classical ML uses manual human features; Deep Learning learns representations end-to-end.
+2. Crossover Law: Classical ML wins small clean tabular sets (CPU speed + low variance); DL soars on huge unstructured data.
+3. Tabular spreadsheets (<50k) routinely still favor XGBoost / LightGBM / SVM over scratch dense MLPs.
+4. Hybrid hero: extract pretrained DL embeddings -> fit fast LogisticRegression / LinearSVC head on CPU!

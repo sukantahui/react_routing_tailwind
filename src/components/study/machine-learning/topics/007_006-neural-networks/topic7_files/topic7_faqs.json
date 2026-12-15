@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn7_faq_1_def",
+    "question": "Define Forward Propagation concisely.",
+    "answer": "The sequential left-to-right flow passing inputs through weighted sums and activations across all layers to produce output predictions.",
+    "hint": "Core cascade."
+  },
+  {
+    "id": "nn7_faq_2_mat_eq",
+    "question": "Write the exact vectorized Forward equations for layer l over mini-batch size B.",
+    "answer": "Z^(l) = A^(l-1) @ W^(l) + b^(l), followed by A^(l) = f^(l)(Z^(l)).",
+    "hint": "Matrix form."
+  },
+  {
+    "id": "nn7_faq_3_vram",
+    "question": "Why does Forward Propagation during Training require vastly more VRAM than Inference?",
+    "answer": "Training caches intermediate layer tensors Z^(l) and A^(l) for Backpropagation, scaling O(B * Depth * Width).",
+    "hint": "Activation memory."
+  },
+  {
+    "id": "nn7_faq_4_eval_nograd",
+    "question": "What two framework safeguards should ALWAYS guard Evaluation / Test Inference runs?",
+    "answer": "`model.eval()` (disables Dropout & locks BatchNorm running stats) AND `no_grad()` (stops caching computational graphs!).",
+    "hint": "Eval pair."
+  },
+  {
+    "id": "nn7_faq_5_forgot_eval",
+    "question": "What happens if you run Validation tests WITHOUT calling `model.eval()`?",
+    "answer": "Dropout randomly silences features during scoring AND BatchNorm normalizes test batches inconsistently (`crashes if B=1!` ).",
+    "hint": "Eval bug."
+  },
+  {
+    "id": "nn7_faq_6_inv_drop",
+    "question": "How does Inverted Dropout maintain consistent signal scale between Train and Inference?",
+    "answer": "Multiplies remaining active weights cleanly by 1 / (1 - drop_prob) during training, leaving Inference scale untouched at 1.0.",
+    "hint": "1/(1-p) scale."
+  },
+  {
+    "id": "nn7_faq_7_ln10",
+    "question": "What Step-0 Forward Pass Cross-Entropy value verifies a random balanced 10-class network BEFORE training?",
+    "answer": "Close to -ln(1/10) = ln(10) ~ 2.3026! Wild deviations flag broken output normalization or extreme scaling!",
+    "hint": "ln(K) check."
+  },
+  {
+    "id": "nn7_faq_8_gemm",
+    "question": "Why is Forward Propagation run on mini-batches `(B, D)` instead of single rows cleanly inside training?",
+    "answer": "GPUs compute dense matrix-matrix multiplies `(B, D) @ (D, H)` tens of times faster than B separate loops.",
+    "hint": "GEMM speed."
+  },
+  {
+    "id": "nn7_faq_9_ckpt",
+    "question": "What is Activation / Gradient Checkpointing?",
+    "answer": "Trading extra ~30% compute during Backprop by discarding most cached activations in Forward and recomputing small chunks cleanly when needed!",
+    "hint": "Memory saver."
+  },
+  {
+    "id": "nn7_faq_10_no_wt_chg",
+    "question": "During Forward Propagation, do network weights `W` or biases `b` change?",
+    "answer": "Never! Forward pass strictly evaluates predictions using fixed current parameters; updates happen strictly AFTER loss & backprop!",
+    "hint": "Read-only pass."
+  },
+  {
+    "id": "nn7_faq_11_cache_why",
+    "question": "Why does caching `Z^(l)` help during ReLU backpropagation?",
+    "answer": "Derivative of ReLU checks whether original pre-activation `Z^(l) > 0` cleanly without re-evaluating dot products!",
+    "hint": "Cache reason."
+  },
+  {
+    "id": "nn7_faq_12_res_fwd",
+    "question": "In Residual Network block `y = x + F(x)`, what happens during Forward Propagation?",
+    "answer": "Compute sub-block `F(x)`, then add input skip tensor `x` element-wise before passing forward (`shapes of x and F(x) match!` ).",
+    "hint": "ResNet forward."
+  },
+  {
+    "id": "nn7_faq_13_early_exit",
+    "question": "Can Forward Propagation stop early at an intermediate exit (`Early-Exit Nets`) cleanly?",
+    "answer": "Yes; confident easy examples can read predictions off lightweight intermediate heads cleanly to slash latency.",
+    "hint": "Early exit."
+  },
+  {
+    "id": "nn7_faq_14_tf",
+    "question": "What does `teacher forcing` change in sequential Decoder Forward Passes?",
+    "answer": "Feeds ground-truth shifted prefix tokens concurrently in parallel rather than feeding noisy self-predicted tokens step-by-step.",
+    "hint": "Seq forward."
+  },
+  {
+    "id": "nn7_faq_15_shape_32_3",
+    "question": "Check dimensions: `X` shape `(32, 10)`, `W^(1)` `(10, 64)`, `b^(1)` `(64,)`, `W^(2)` `(64, 3)`. Output `A^(2)` shape?",
+    "answer": "`(32, 3)` — 32 batch predictions across 3 output heads.",
+    "hint": "Shape trace."
+  },
+  {
+    "id": "nn7_faq_16_nan_fwd",
+    "question": "What occurs if a forward weight matrix produces `NaN` cleanly in Layer 2?",
+    "answer": "All downstream layers `3..L` and output loss immediately turn `NaN`.",
+    "hint": "NaN cascade."
+  },
+  {
+    "id": "nn7_faq_17_infer_speed",
+    "question": "How fast is Forward-Only Inference compared to a full Train Iteration (`Forward + Backprop + Update`)?",
+    "answer": "Typically ~2.5x–3x faster compute AND far lighter in RAM because backward matrix multiplies and Adam states are skipped.",
+    "hint": "Infer vs train."
+  },
+  {
+    "id": "nn7_faq_18_row_ind",
+    "question": "Does shuffling feature rows INSIDE a batch alter individual row predictions in a standard MLP (`without BatchNorm`)?",
+    "answer": "Never! Each row passes independently in parallel (`unlike BatchNorm which couples batch mean/var during training!` ).",
+    "hint": "Row independence."
+  },
+  {
+    "id": "nn7_faq_19_bn_couple",
+    "question": "How does BatchNorm couple rows during Training Forward Pass?",
+    "answer": "Subtracts mean & divides by std computed ACROSS the `B` samples in that mini-batch (`during eval, frozen running stats decouple rows!` ).",
+    "hint": "BN batch coupling."
+  },
+  {
+    "id": "nn7_faq_20_zero_act",
+    "question": "If `A^(l) = 0` identically for EVERY neuron in Hidden Layer 2 on Step 0, check what upstream output becomes:",
+    "answer": "Predicts uniform constant `f^(3)(b^(3))` completely blind to all inputs `x`!",
+    "hint": "Zero bottleneck."
+  },
+  {
+    "id": "nn7_faq_21_hooks",
+    "question": "Can you print Forward intermediate shapes reliably using Forward Hooks?",
+    "answer": "Yes (`register_forward_hook` in PyTorch logs exact tensor shapes, means, min/max cleanly per module!).",
+    "hint": "Debug hooks."
+  },
+  {
+    "id": "nn7_faq_22_cache_mem",
+    "question": "Why use contiguous row-major arrays during Forward GEMM passes?",
+    "answer": "Contiguous memory maximizes L1/L2 cache line prefetching inside BLAS `matmul` kernels.",
+    "hint": "Cache locality."
+  },
+  {
+    "id": "nn7_faq_23_tp_dp",
+    "question": "In multi-GPU Inference pipelines, what splits cleanly across devices for Throughput?",
+    "answer": "Data Parallel splits batches across GPUs (`Data Parallel`), while giant LLMs split giant weight matrices (`Tensor Parallel`).",
+    "hint": "Parallel forward."
+  },
+  {
+    "id": "nn7_faq_24_smoke",
+    "question": "What simple sanity check verifies Forward pass works BEFORE wiring training loops?",
+    "answer": "Pass dummy tensor `np.ones((4, D))`, assert finite shape `(4, K)` and zero exceptions!",
+    "hint": "Shape smoke."
+  },
+  {
+    "id": "nn7_faq_25_summary",
+    "question": "Summarize Forward Propagation cleanly in one line.",
+    "answer": "Left-to-right affine + activation sweep mapping input X to prediction y_hat while caching intermediates only during training.",
+    "hint": "One-liner."
+  }
+]

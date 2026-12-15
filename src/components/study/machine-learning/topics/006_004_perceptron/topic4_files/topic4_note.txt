@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - BIAS
+1. Bias b translates hyperplane w.x + b = 0 away from origin (distance |b| / ||w||_2).
+2. Equivalent firing threshold: theta = -b (w.x >= theta <==> w.x + b >= 0).
+3. Without bias (b=0), boundary is pinned at (0,0) -- unable to separate {1,2} vs {4,5} in 1D!
+4. Holding w=[1,1] fixed, sliding b from -1.5 to -0.5 switches logic cleanly from AND to OR.

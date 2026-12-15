@@ -1,279 +1,234 @@
 /**
  * Topic 14: Project presentation
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Mini Project Viva, Defense & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #1)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "How many minutes should Slide 1 + Setup take in a crisp 5-minute defense?",
+    "shortAnswer": "At most ~60–90 seconds combined (`save >= 3 minutes for Splits, Leaderboard, Profit Impact, Error Analysis, & Fairness!`).",
+    "explanation": "At most ~60–90 seconds combined (`save >= 3 minutes for Splits, Leaderboard, Profit Impact, Error Analysis, & Fairness!`).",
+    "hint": "Front-load impact, don't stall on imports.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"60s_setup_rule\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #2)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "What makes an **Action Slide Title** better than `'Results'` or `'EDA'`?",
+    "shortAnswer": "Writes concrete takeaway upfront (`'Log1p Ridge Halves Appraisal Error vs Baseline to 7.4% MdAPE'`).",
+    "explanation": "Writes concrete takeaway upfront (`'Log1p Ridge Halves Appraisal Error vs Baseline to 7.4% MdAPE'`).",
+    "hint": "Panel absorbs core message instantly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"action_titles\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #3)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "Why enforce `<= 35 words` and `>= 18pt` text per slide?",
+    "shortAnswer": "Eliminates reading walls of tiny text so examiners stay engaged listening to your concise verbal explanation.",
+    "explanation": "Eliminates reading walls of tiny text so examiners stay engaged listening to your concise verbal explanation.",
+    "hint": "Visual slides assist speech.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"35_words_18pt\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #4)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "How should students prepare cleanly for live interactive demo risks?",
+    "shortAnswer": "Test exact CLI/API dry run beforehand AND place pre-captured PNG screenshots on hidden Backup Slides!",
+    "explanation": "Test exact CLI/API dry run beforehand AND place pre-captured PNG screenshots on hidden Backup Slides!",
+    "hint": "Zero demo crash panic.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"backup_screenshots\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #5)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "What are the Top-3 viva questions examiners ALWAYS test across ML projects?",
+    "shortAnswer": "1) `'Where could leakage enter your split/scaling?'`; 2) `'Why this metric & cutoff instead of Accuracy/0.50?'`; 3) `'Why this model over simpler/complex alternatives?'`",
+    "explanation": "1) `'Where could leakage enter your split/scaling?'`; 2) `'Why this metric & cutoff instead of Accuracy/0.50?'`; 3) `'Why this model over simpler/complex alternatives?'`",
+    "hint": "Drill these 3 until effortless.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"top_3_viva_qs\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #6)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "Why never paste raw 30-line Python syntax blocks onto slides?",
+    "shortAnswer": "Projectors make raw code unreadable (`distill pipeline architecture cleanly into 4–5 connected diagram boxes`).",
+    "explanation": "Projectors make raw code unreadable (`distill pipeline architecture cleanly into 4–5 connected diagram boxes`).",
+    "hint": "Diagrams beat raw code walls.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"diagram_not_code_wall\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #7)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "How do you defend a chosen model cleanly if CV tied a fancier neural network within `0.5%`?",
+    "shortAnswer": "Cite **`1-SE` Parsimony Rule**, **sub-millisecond SLA latency**, & **100% Native Reason-Code Transparency**!",
+    "explanation": "Cite **`1-SE` Parsimony Rule**, **sub-millisecond SLA latency**, & **100% Native Reason-Code Transparency**!",
+    "hint": "Principled Occam's Razor.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"1_se_viva_defense\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #8)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
+    "question": "What opens a **30-Second Executive Hook** cleanly?",
+    "shortAnswer": "Combine real domain dollar/human stake (`cost asymmetry`) directly with achieved validated gain (`vs simple baseline`).",
+    "explanation": "Combine real domain dollar/human stake (`cost asymmetry`) directly with achieved validated gain (`vs simple baseline`).",
+    "hint": "Start with why anyone cares.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"domain_stake_hook\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #9)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why dedicate an explicit Slide/Bullet strictly to **Limitations & When NOT to Use Your Model**?",
+    "shortAnswer": "Anticipates adversarial questions proactively (`honest boundaries convey technical seniority!`).",
+    "explanation": "Anticipates adversarial questions proactively (`honest boundaries convey technical seniority!`).",
+    "hint": "Own your model boundaries.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"state_limitations\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #10)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Project presentation (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should you answer if an examiner spots a genuine weakness (`e.g. 'Rural counts small n=15'`)?",
+    "shortAnswer": "Never bluff! Acknowledge exact `n=15` CI uncertainty honestly and describe exact multi-site sampling/weighting cure for v2.",
+    "explanation": "Never bluff! Acknowledge exact `n=15` CI uncertainty honestly and describe exact multi-site sampling/weighting cure for v2.",
+    "hint": "Honesty beats defensive bluffing.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"acknowledge_and_remediate\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #11)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why explain your **Negative Ablation (`Catching & Dropping Leaky Stamp_Duty`)** during the presentation?",
+    "shortAnswer": "Proves rigorous data hygiene and separates thoughtful engineering from naive Kaggle chasing.",
+    "explanation": "Proves rigorous data hygiene and separates thoughtful engineering from naive Kaggle chasing.",
+    "hint": "Highlight leak catch proudly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"show_leak_ablation\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #12)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Which chart communicates **Business ROI** fastest during Client/Management briefings?",
+    "shortAnswer": "`Threshold Cutoff vs Net Saved Rupees` (or `Predicted vs Baseline MdAPE`) with clear `tau*` annotation.",
+    "explanation": "`Threshold Cutoff vs Net Saved Rupees` (or `Predicted vs Baseline MdAPE`) with clear `tau*` annotation.",
+    "hint": "Visual monetary impact.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"profit_cutoff_slide\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #13)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should slide legends and direct labels work on projector screens?",
+    "shortAnswer": "Put big direct data labels (`'Logistic 0.85'`, `'Dummy 0.50'`) right next to curve endpoints so eyes never hunt tiny corner legends.",
+    "explanation": "Put big direct data labels (`'Logistic 0.85'`, `'Dummy 0.50'`) right next to curve endpoints so eyes never hunt tiny corner legends.",
+    "hint": "Direct labeling over tiny legends.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"direct_curve_labels\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #14)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why practice pacing aloud strictly against a 5-minute stopwatch twice beforehand?",
+    "shortAnswer": "Ensures transitions feel effortless and keeps time for live Q&A without speeding frantically through Slide 6!",
+    "explanation": "Ensures transitions feel effortless and keeps time for live Q&A without speeding frantically through Slide 6!",
+    "hint": "Dry-run timed aloud.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"timed_rehearsal\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #15)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Should team presentations divide slides cleanly per topic or flow one story cleanly?",
+    "shortAnswer": "Follow logical narrative flow smoothly while letting each teammate own deep Q&A domains cleanly.",
+    "explanation": "Follow logical narrative flow smoothly while letting each teammate own deep Q&A domains cleanly.",
+    "hint": "Smooth narrative handoffs.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"unified_story_flow\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #16)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you explain **Confusion Matrix errors** verbally cleanly?",
+    "shortAnswer": "`'At optimal tau*=0.12, we caught 84% of defaults while flagging only 9 borderline manual checks per 100 loans!'`",
+    "explanation": "`'At optimal tau*=0.12, we caught 84% of defaults while flagging only 9 borderline manual checks per 100 loans!'`",
+    "hint": "Natural rate translation.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"plain_english_cm\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #17)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid hiding low/mediocre metrics behind deceptive color themes or cropped bar axes?",
+    "shortAnswer": "Sharp examiners catch truncated Y-axes immediately and question total report integrity.",
+    "explanation": "Sharp examiners catch truncated Y-axes immediately and question total report integrity.",
+    "hint": "Integrity first on every axis.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"honest_axes_always\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #18)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What belongs on the closing Slide #7 (`Recommendations & Future`)",
+    "shortAnswer": "Immediate Deployment Decision (`Shadow -> 5% Canary -> PSI Monitor`) + Exact #1 Data Upgrade identified by Error Taxonomy.",
+    "explanation": "Immediate Deployment Decision (`Shadow -> 5% Canary -> PSI Monitor`) + Exact #1 Data Upgrade identified by Error Taxonomy.",
+    "hint": "Actionable concrete close.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"concrete_next_steps\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #19)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When answering an unexpected question you didn't pre-test (`'What if inflation triples?'`), what crisp structure works?",
+    "shortAnswer": "1) Acknowledge exact scenario (`Covariate/Concept shift`); 2) Explain how **PSI Monitor + Fallback Kill-Switch + Temporal Retrain** detects & resolves cleanly!",
+    "explanation": "1) Acknowledge exact scenario (`Covariate/Concept shift`); 2) Explain how **PSI Monitor + Fallback Kill-Switch + Temporal Retrain** detects & resolves cleanly!",
+    "hint": "Structured operational reasoning.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"answer_drift_framework\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #20)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep slide visual styling unified (`1 dark/light template, 2 accent hues max`)?",
+    "shortAnswer": "Polished typography signals disciplined engineering craftsmanship subconsciously before you even speak.",
+    "explanation": "Polished typography signals disciplined engineering craftsmanship subconsciously before you even speak.",
+    "hint": "Consistent clean design.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"unified_palette\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #21)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you summarize **Fairness (`DI`)** concisely in 15 seconds on Slide 6?",
+    "shortAnswer": "`'Evaluated Four-Fifths DI at deployment cutoff tau*: Unprivileged approval sits at 0.89 of Privileged (passing >=0.80 cleanly), audited monthly!'`",
+    "explanation": "`'Evaluated Four-Fifths DI at deployment cutoff tau*: Unprivileged approval sits at 0.89 of Privileged (passing >=0.80 cleanly), audited monthly!'`",
+    "hint": "Concise metric + threshold.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"concise_di_pitch\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #22)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Project presentation (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why never apologize (`'Sorry this is just a small student project...'`) during opening remarks?",
+    "shortAnswer": "Own your engineering discipline confidently (`small clean scope solved rigorously beats sprawling fragile hype!`).",
+    "explanation": "Own your engineering discipline confidently (`small clean scope solved rigorously beats sprawling fragile hype!`).",
+    "hint": "Quiet confident rigor.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"own_clean_rigor\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #23)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What quick slide check prevents broken projector text overflows?",
+    "shortAnswer": "Test deck PDF exported cleanly across full-screen display verifying fonts & equations never wrap into overlaps.",
+    "explanation": "Test deck PDF exported cleanly across full-screen display verifying fonts & equations never wrap into overlaps.",
+    "hint": "Export PDF & test fullscreen.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"pdf_fullscreen_test\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #24)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep 3 hidden Appendix slides (`Full Hyperparameter Grid, Complete Feature List, Data Dictionary`) behind Thanks/Conclusion?",
+    "shortAnswer": "Ready instantaneously if technical examiners drill deep without cluttering your crisp 7-slide core deck!",
+    "explanation": "Ready instantaneously if technical examiners drill deep without cluttering your crisp 7-slide core deck!",
+    "hint": "Clean core + deep appendix.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"appendix_depth\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #25)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #26)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #27)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #28)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #29)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Project presentation: What is a critical conceptual principle of Project presentation (Concept #30)?",
-    "shortAnswer": "Essential principle of Project presentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Project presentation (Machine Learning Mini Project), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Project presentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Project presentation (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Stage 15 Presentation mastery:",
+    "shortAnswer": "30s Cost Hook -> Leak-Free Split Proof -> Paired Table + Impact Chart -> Errors, Fairness & Scope Limits in 7 Crisp Slides.",
+    "explanation": "30s Cost Hook -> Leak-Free Split Proof -> Paired Table + Impact Chart -> Errors, Fairness & Scope Limits in 7 Crisp Slides.",
+    "hint": "Clear, calm, persuasive.",
+    "level": "Advanced",
+    "codeExample": "# Topic 14: Project presentation\n# Key Takeaway Check\nrule_check = \"hook_proof_impact_honesty\""
   }
 ];
 

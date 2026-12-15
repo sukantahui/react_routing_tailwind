@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd11_faq_1_def",
+    "question": "What does Convergence mean in Gradient Descent optimization?",
+    "answer": "Parameters theta^(t) approaching a stationary point (grad = 0) or global optimum theta* smoothly as iterations grow.",
+    "hint": "Settling down."
+  },
+  {
+    "id": "gd11_faq_2_two_over_l",
+    "question": "What exact upper threshold on learning rate eta separates stability from divergence on an L-smooth quadratic?",
+    "answer": "eta < 2 / L, where L is the largest Hessian eigenvalue (smoothness constant).",
+    "hint": "Strict 2/L cap."
+  },
+  {
+    "id": "gd11_faq_3_exact_2l",
+    "question": "What happens right AT exact boundary eta = 2 / L on 0.5 * L * w^2?",
+    "answer": "Gradient Descent flips sign cleanly every step (+w -> -w -> +w), bouncing at constant amplitude forever!",
+    "hint": "Period-2 bounce."
+  },
+  {
+    "id": "gd11_faq_4_one_over_l",
+    "question": "What is the optimal single-step decrease learning rate from the Descent Lemma?",
+    "answer": "eta = 1 / L, maximizing guaranteed reduction >= ||grad||^2 / (2L).",
+    "hint": "Best single step."
+  },
+  {
+    "id": "gd11_faq_5_linear_def",
+    "question": "What does 'Linear Convergence Rate' actually look like mathematically?",
+    "answer": "Error decays geometrically: ||w_t - w*|| <= rho^t * ||w_0 - w*|| for 0 < rho < 1 (looks straight on semilog plot!).",
+    "hint": "Exponential decay."
+  },
+  {
+    "id": "gd11_faq_6_why_linear",
+    "question": "Why is it called 'Linear Convergence' when it decays exponentially?",
+    "answer": "Because error_{t+1} scales linearly as constant multiple rho * error_t^1 (exponent 1, unlike Newton's quadratic error_t^2!).",
+    "hint": "Ratio power 1."
+  },
+  {
+    "id": "gd11_faq_7_kappa_rate",
+    "question": "How does Condition Number kappa = L / mu affect Linear Convergence speed?",
+    "answer": "Contraction factor equals (kappa - 1) / (kappa + 1); kappa = 1,000 keeps 0.998^t error per step (painfully slow!).",
+    "hint": "kappa bottleneck."
+  },
+  {
+    "id": "gd11_faq_8_sublinear",
+    "question": "What convergence rate does smooth Convex GD achieve WITHOUT Strong Convexity (mu = 0)?",
+    "answer": "Sublinear O(1 / t) decay in objective gap J(w_t) - J*.",
+    "hint": "Sublinear O(1/t)."
+  },
+  {
+    "id": "gd11_faq_9_l2_speed",
+    "question": "Why does adding tiny L2 penalty accelerate unregularized Logistic Regression convergence?",
+    "answer": "L2 adds curvature mu >= lambda > 0 everywhere, turning mu = 0 sublinear convergence into fast exponential Linear Convergence!",
+    "hint": "mu boost."
+  },
+  {
+    "id": "gd11_faq_10_nonconvex",
+    "question": "For Deep Non-Convex Networks, what is the strongest standard GD convergence guarantee?",
+    "answer": "Gradient norm squared reaches a stationary point (grad J -> 0, either local min or saddle), NOT guaranteed global minimum!",
+    "hint": "Stationary point."
+  },
+  {
+    "id": "gd11_faq_11_tiny_delta",
+    "question": "Why can training loss stopping rule `|J_t - J_{t-1}| < 1e-6` trick you on tiny learning rates?",
+    "answer": "Tiny eta moves parameters slowly so loss delta looks tiny every step even miles away from any minimum!",
+    "hint": "False stop trap."
+  },
+  {
+    "id": "gd11_faq_12_grad_tol",
+    "question": "Why check Gradient Norm `||grad J||_2 < tol` directly?",
+    "answer": "True optima satisfy ||grad|| -> 0 cleanly independent of how tiny learning rate eta was picked.",
+    "hint": "Exact stationary check."
+  },
+  {
+    "id": "gd11_faq_13_early_stop",
+    "question": "What is Early Stopping in ML convergence?",
+    "answer": "Monitoring validation loss after every epoch and returning weights from the best historical checkpoint once validation degrades.",
+    "hint": "Overfit defense."
+  },
+  {
+    "id": "gd11_faq_14_sgd_stop",
+    "question": "Why can Mini-Batch SGD never satisfy exact deterministic convergence criteria like `||grad|| < 1e-8` with fixed eta?",
+    "answer": "Single batch variance keeps stochastic gradients non-zero even at true full-dataset optimum.",
+    "hint": "Noisy floor."
+  },
+  {
+    "id": "gd11_faq_15_quadratic",
+    "question": "What is Superlinear / Quadratic Convergence, and which optimizer achieves it?",
+    "answer": "Error squares every step (e_{t+1} ~ e_t^2); Newton's method achieves quadratic convergence near convex minima via inverse Hessian H^-1!",
+    "hint": "Newton speed."
+  },
+  {
+    "id": "gd11_faq_16_std_rate",
+    "question": "How does Feature Standardization impact convergence speed mathematically?",
+    "answer": "It shrinks largest curvature L and narrows kappa = L / mu toward 1, cutting iteration counts exponentially.",
+    "hint": "Shrinks kappa."
+  },
+  {
+    "id": "gd11_faq_17_sign_bug",
+    "question": "If loss increases smoothly instead of oscillating up-and-down, what is likely wrong?",
+    "answer": "Almost certainly a sign error (`+ eta * grad` Ascent instead of `- eta * grad`)!",
+    "hint": "Sign bug."
+  },
+  {
+    "id": "gd11_faq_18_osc_cause",
+    "question": "If loss alternates sharply up-down every epoch (`loss[t] spiky`) on Full Batch GD, what failed?",
+    "answer": "Learning rate eta exceeds `1/L` (`oscillating across valley or diverging above 2/L!`).",
+    "hint": "LR too high."
+  },
+  {
+    "id": "gd11_faq_19_semilog",
+    "question": "How do you visually confirm Linear Convergence on an experiment plot?",
+    "answer": "Plot log(J_t - J*) vs iteration t; true linear convergence yields a clean straight downward-sloping line.",
+    "hint": "Semilog check."
+  },
+  {
+    "id": "gd11_faq_20_pl",
+    "question": "What is the Polyak-Lojasiewicz (PL) condition?",
+    "answer": "Weakened non-convex condition ||grad J||^2 >= 2*mu*(J - J*) still giving fast Linear Convergence without strict convexity!",
+    "hint": "PL rate."
+  },
+  {
+    "id": "gd11_faq_21_iters_10x",
+    "question": "How many iterations does (kappa - 1)/(kappa + 1) roughly require to reduce error by 10x?",
+    "answer": "Approximately 1.15 * kappa iterations (`scales linearly with condition number kappa!`).",
+    "hint": "kappa scaling."
+  },
+  {
+    "id": "gd11_faq_22_accel_kappa",
+    "question": "How does Nesterov Momentum improve convergence scaling with kappa?",
+    "answer": "Shrinks iteration dependence from O(kappa * log(1/eps)) cleanly down to O(sqrt(kappa) * log(1/eps)) (`accelerated rate!`).",
+    "hint": "Sqrt(kappa) win."
+  },
+  {
+    "id": "gd11_faq_23_plateau",
+    "question": "What is a Plateau in non-convex convergence?",
+    "answer": "Near-flat region around a Saddle Point or saturated sigmoids where gradient norm drops near zero while loss remains high.",
+    "hint": "Flat stall."
+  },
+  {
+    "id": "gd11_faq_24_patience",
+    "question": "In Adam / PyTorch loops, what patience value is common for Validation Early Stopping?",
+    "answer": "Typically 5 to 20 consecutive validation checks without improvement (`patience`), tolerating brief mini-batch noise bumps.",
+    "hint": "Patience count."
+  },
+  {
+    "id": "gd11_faq_25_summary",
+    "question": "Summarize Convergence stability in 1 crisp rule.",
+    "answer": "Keep eta <= 1/L for guaranteed descent, standardize inputs to shrink kappa, and pair ||grad||/validation checks to stop cleanly.",
+    "hint": "Core summary."
+  }
+]

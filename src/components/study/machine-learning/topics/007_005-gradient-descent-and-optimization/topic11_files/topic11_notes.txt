@@ -1,0 +1,4 @@
+TOPIC 11 REVISION NOTE - CONVERGENCE
+1. L-Smoothness caps stable fixed step size strictly below 2/L (optimal single-step drop at eta = 1/L).
+2. Strong Convexity (mu > 0) gives fast exponential (Linear) rate ((kappa - 1)/(kappa + 1))^t governed by kappa = L/mu.
+3. Combine ||grad|| < tol with Validation Early Stopping rather than naive small training loss deltas.

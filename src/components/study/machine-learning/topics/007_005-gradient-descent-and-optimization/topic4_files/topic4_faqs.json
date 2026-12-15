@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd4_faq_1_def",
+    "question": "Write the exact Gradient Descent parameter update loop concisely.",
+    "answer": "theta_{t+1} = theta_t - eta * grad_theta J(theta_t) repeated until convergence criteria trigger.",
+    "hint": "Core update equation."
+  },
+  {
+    "id": "gd4_faq_2_lemma",
+    "question": "Why is step size range 0 < eta < 2 / L proven safe by the Descent Lemma?",
+    "answer": "Smooth quadratic Taylor upper bound proves loss decreases by eta*(1 - 0.5*L*eta)*||g||^2 > 0 strictly within (0, 2/L).",
+    "hint": "Smooth drop guarantee."
+  },
+  {
+    "id": "gd4_faq_3_step1",
+    "question": "For J(w) = 4(w - 3)^2 (L = 8), what step size jumps cleanly to exact minimum w = 3 in ONE step?",
+    "answer": "eta = 1 / L = 1 / 8 = 0.125.",
+    "hint": "1-step Newton tie."
+  },
+  {
+    "id": "gd4_faq_4_div",
+    "question": "What happens for J(w) = 4(w - 3)^2 if learning rate eta >= 0.25 (`>= 2 / L`)?",
+    "answer": "Steps overshoot opposite sides equally or diverge exponentially toward infinity.",
+    "hint": "Oscillation / explosion."
+  },
+  {
+    "id": "gd4_faq_5_self_damp",
+    "question": "Why does Gradient Descent naturally slow down as it nears a smooth minimum?",
+    "answer": "Gradient vector ||grad J|| shrinks smoothly toward zero as slopes flatten near bottom.",
+    "hint": "Self-damping."
+  },
+  {
+    "id": "gd4_faq_6_sym",
+    "question": "Why is initializing ALL neural weights W = 0 fatal for 2+ layer architectures?",
+    "answer": "Zero symmetry prevents sibling hidden neurons from differentiating—every neuron copies identical dead gradients forever.",
+    "hint": "Symmetry freeze."
+  },
+  {
+    "id": "gd4_faq_7_lin0",
+    "question": "Why IS initializing weights w = 0 completely fine for Logistic Regression or Ridge Linear SVM?",
+    "answer": "Single-layer convex problems have zero hidden sibling units and 1 unique global bowl reachable safely from anywhere!",
+    "hint": "Convex safety."
+  },
+  {
+    "id": "gd4_faq_8_stop",
+    "question": "List 3 reliable stopping criteria for Full-Batch Gradient Descent.",
+    "answer": "Small gradient norm ||g|| < eps, tiny relative cost drop |dJ/J| < tol, and max epoch guard (plus Val Early Stopping).",
+    "hint": "Three checks."
+  },
+  {
+    "id": "gd4_faq_9_plat_trap",
+    "question": "Why shouldn't you rely solely on |J_t - J_{t+1}| < 1e-6 as your ONLY stop rule?",
+    "answer": "Tiny learning rate or flat saddle shelf triggers negligible dJ even though ||grad|| remains large far from optimum.",
+    "hint": "Plateau illusion."
+  },
+  {
+    "id": "gd4_faq_10_up_bump",
+    "question": "In a convex optimization check, what does a SINGLE upward bump J_{t+1} > J_t indicate immediately?",
+    "answer": "Either learning rate exceeds stable ceiling 2/L OR there is a sign/algebra error inside your analytical gradient!",
+    "hint": "Sanity alert."
+  },
+  {
+    "id": "gd4_faq_11_rate",
+    "question": "How fast does Gradient Descent converge on mu-strongly convex L-smooth bowls?",
+    "answer": "Geometrically (`linearly` in log error): (1 - 1/kappa)^t where kappa = L / mu.",
+    "hint": "Geometric convergence."
+  },
+  {
+    "id": "gd4_faq_12_trap",
+    "question": "Can Gradient Descent get trapped in a sub-optimal local minimum?",
+    "answer": "Impossible on convex objectives (`OLS, LogReg, SVM`); possible conceptually on tiny non-convex landscapes (`mitigated in wide nets`).",
+    "hint": "Convex vs non-convex."
+  },
+  {
+    "id": "gd4_faq_13_saddles",
+    "question": "Why did early deep learning think local minima were the worst enemy, while modern research blames Saddle Points?",
+    "answer": "In millions of dimensions, escaping mixed-curvature flat Saddle shelves slows GD far more frequently than true trapped local minima.",
+    "hint": "Modern saddle insight."
+  },
+  {
+    "id": "gd4_faq_14_warm",
+    "question": "How does `theta_0` start scale affect convergence time?",
+    "answer": "Starting closer (e.g. pretrained weights or warm start) requires far fewer iterations.",
+    "hint": "Warm start edge."
+  },
+  {
+    "id": "gd4_faq_15_scale_l",
+    "question": "If `J(w)` multiplies by 10x globally (`10 * J`), how must `eta` adjust cleanly?",
+    "answer": "Curvature L increases 10x, so safe step ceiling `1/L` MUST divide by 10x identically!",
+    "hint": "Scale L coupling."
+  },
+  {
+    "id": "gd4_faq_16_coord",
+    "question": "What differentiates Gradient Descent from Coordinate Descent?",
+    "answer": "GD updates ALL P coordinates simultaneously along -grad; Coordinate Descent sweeps updating ONE coordinate at a time (as in Lasso/SMO).",
+    "hint": "Simultaneous vs cyclic."
+  },
+  {
+    "id": "gd4_faq_17_subg",
+    "question": "How does Subgradient Descent differ slightly from smooth Gradient Descent (`Topic 007_004` Hinge)?",
+    "answer": "Does NOT guarantee monotonic J drop every single step near kinks—requires decaying step schedules `1/sqrt(t)`.",
+    "hint": "Non-smooth kinks."
+  },
+  {
+    "id": "gd4_faq_18_l2_kappa",
+    "question": "Does L2 Weight Decay help Gradient Descent converge faster on flat bowls?",
+    "answer": "Yes—lifting minimum curvature mu >= lambda decreases condition number kappa = L / mu!",
+    "hint": "Preconditioning effect."
+  },
+  {
+    "id": "gd4_faq_19_armijo",
+    "question": "What is Line Search (`Armijo / Backtracking`)?",
+    "answer": "Automatically shrinking trial step eta *= 0.5 inside each outer step until Descent Lemma reduction criterion holds cleanly.",
+    "hint": "Adaptive step finder."
+  },
+  {
+    "id": "gd4_faq_20_no_line_dl",
+    "question": "Why isn't Armijo Line Search used on every mini-batch of modern Deep Learning?",
+    "answer": "Evaluating full/batch forward losses multiple times per step blows up wall-clock cost compared to AdamW + Cosine LR schedules!",
+    "hint": "DL speed overhead."
+  },
+  {
+    "id": "gd4_faq_21_huge_w",
+    "question": "What happens if initial weights in deep Tanh/ReLU nets start 100x too huge (`W ~ N(0, 10)`)?",
+    "answer": "Tanh saturates flat `grad=0` cleanly, and ReLU outputs overflow NaNs—Xavier/He init keeps initial `L` sane!",
+    "hint": "Init scale matters."
+  },
+  {
+    "id": "gd4_faq_22_qstep",
+    "question": "Check quick arithmetic: at w=5, grad = +8, eta = 0.25 -> compute updated w_1.",
+    "answer": "5.0 - 0.25*(8.0) = 5.0 - 2.0 = 3.0.",
+    "hint": "Quick step."
+  },
+  {
+    "id": "gd4_faq_23_qstep_n",
+    "question": "If w=5, grad = -8, eta = 0.25 -> compute updated w_1.",
+    "answer": "5.0 - 0.25*(-8.0) = 5.0 + 2.0 = +7.0 (`climbs positively toward lower loss!` ).",
+    "hint": "Negative slope check."
+  },
+  {
+    "id": "gd4_faq_24_t5_prev",
+    "question": "Topic 5 drills directly into the single most sensitive hyperparameter in AI: what governs step size `eta` (`Learning Rate`)?",
+    "answer": "Learning Rate (`eta`) balances crawl speed vs oscillatory/exploding divergence + schedules (`Warmup + Cosine Decay`!)",
+    "hint": "Learning rate preview."
+  },
+  {
+    "id": "gd4_faq_25_lab_chk",
+    "question": "Verify Topic 4 Lab result: why did All-Zero XOR hit strictly 50.0% while Random Init jumped to 100.0%?",
+    "answer": "Zero weights kept all hidden derivatives locked zero/identical; random init broke symmetry immediately!",
+    "hint": "Lab summary."
+  }
+]

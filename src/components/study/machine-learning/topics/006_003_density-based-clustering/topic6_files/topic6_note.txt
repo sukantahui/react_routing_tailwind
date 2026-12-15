@@ -1,0 +1,5 @@
+TOPIC 6 REVISION NOTE - NOISE POINT (-1)
+1. Final Noise = < MinPts AND > eps from EVERY Core point.
+2. Isolated 2-point pairs (< MinPts) STILL label cleanly as -1 Noise!
+3. Always compute K via len(set(labels) - {-1}); NEVER count -1 as a Cluster.
+4. Exclude -1 before computing Silhouette (scattered outliers do not form one cohesive cluster!).

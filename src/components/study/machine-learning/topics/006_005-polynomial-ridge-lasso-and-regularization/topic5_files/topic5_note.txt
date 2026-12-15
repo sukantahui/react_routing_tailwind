@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - MODEL COMPLEXITY
+1. Expected Test Error = Bias^2 + Variance + Irreducible Noise (sigma^2).
+2. High Bias (Underfit): High train & val error -> add capacity (raise d / lower lambda).
+3. High Variance (Overfit): Tiny train error, high val error -> raise lambda / add rows / prune.
+4. Ridge Effective DoF df(lambda) = sum(sigma_j^2 / (sigma_j^2 + lambda)) shrinks smoothly from P -> 0.

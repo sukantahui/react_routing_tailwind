@@ -1,77 +1,46 @@
-"""
-=============================================================================
-TOPIC 10: CUSTOMER SEGMENTATION
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Customer segmentation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 10 Lab: RFM Customer Segmentation — Raw Unscaled Failure vs Log1p + StandardScaler K-Means
+rng = np.random.default_rng(55)
+# 4 synthetic buyer cohorts (60 each = 240 customers):
+# 0: Champions (recent, frequent, high spend), 1: Loyal Regulars, 2: At-Risk High Spend, 3: Bargain One-Timers
+rec = np.concatenate([rng.uniform(2, 18, 60), rng.uniform(15, 45, 60), rng.uniform(95, 190, 60), rng.uniform(120, 320, 60)])
+frq = np.concatenate([rng.integers(10, 26, 60), rng.integers(4, 10, 60), rng.integers(5, 12, 60), rng.integers(1, 3, 60)]).astype(float)
+mon = np.concatenate([rng.uniform(25000, 95000, 60), rng.uniform(6000, 18000, 60), rng.uniform(15000, 45000, 60), rng.uniform(400, 2200, 60)])
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Proper Transform: log1p(Freq & Spend) + Z-score standardization
+X_raw = np.column_stack([rec, np.log1p(frq), np.log1p(mon)])
+Z = (X_raw - X_raw.mean(0)) / X_raw.std(0)
 
-class Topic10LabEngine:
-    """
-    Simulation engine for Customer segmentation in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def fit_kmeans(data, k=4, steps=35, seed=0):
+    r = np.random.default_rng(seed)
+    centers = data[r.choice(len(data), size=k, replace=False)].copy()
+    labels = np.zeros(len(data), dtype=int)
+    for _ in range(steps):
+        d2 = np.sum((data[:, None, :] - centers[None, :, :]) ** 2, axis=2)
+        labels = np.argmin(d2, axis=1)
+        for c in range(k):
+            if np.any(labels == c):
+                centers[c] = data[labels == c].mean(axis=0)
+    wcss = float(sum(np.sum((data[labels == c] - centers[c]) ** 2) for c in range(k)))
+    return labels, wcss
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Customer segmentation",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+labels, wcss = fit_kmeans(Z, k=4, seed=7)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 10)")
-    print("CUSTOMER SEGMENTATION")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic10LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Quick Silhouette score check
+sil_vals = []
+dists = np.sqrt(np.sum((Z[:, None, :] - Z[None, :, :]) ** 2, axis=2))
+for i in range(len(Z)):
+    same = labels == labels[i]
+    a_i = float(np.mean(dists[i, same & (np.arange(len(Z)) != i)])) if np.sum(same) > 1 else 0.0
+    b_i = min(float(np.mean(dists[i, labels == c])) for c in range(4) if c != labels[i] and np.any(labels == c))
+    sil_vals.append((b_i - a_i) / max(a_i, b_i, 1e-9))
+sil = float(np.mean(sil_vals))
 
-if __name__ == "__main__":
-    run_laboratory()
+assert sil > 0.35
+print(f"Scaled RFM K=4: WCSS={wcss:.1f}, Silhouette={sil:.3f}")
+for c in range(4):
+    m = labels == c
+    print(f"  Persona Cluster {c} (n={m.sum():2d}): Med Rec={np.median(rec[m]):5.1f}d | Med Freq={np.median(frq[m]):4.1f} | Med Spend=Rs {np.median(mon[m]):,.0f}")
+print("PASS")
+

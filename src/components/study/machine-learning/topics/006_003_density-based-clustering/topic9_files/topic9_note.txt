@@ -1,0 +1,5 @@
+TOPIC 9 REVISION NOTE - DBSCAN ALGORITHM WORKFLOW
+1. Track 3 states: -2 UNVISITED -> -1 NOISE (provisional!) -> >= 0 CLUSTER ID.
+2. Outer Loop skips non-UNVISITED vertices; < MinPts tags -1; >= MinPts seeds Cluster cid & launches BFS Queue.
+3. BFS Pop Branch: if NOISE (-1) -> rescue to Border cid (NO expansion); if UNVISITED (-2) -> label cid & expand ONLY IF |N(u)| >= MinPts!
+4. Runtime: O(N log N) via spatial KD/Ball-Tree, O(N^2) brute high-D.

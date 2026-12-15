@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd10_faq_1_def",
+    "question": "What is Batch Optimization broadly about beyond picking one static integer B?",
+    "answer": "Engineering batch scaling laws, LR warmup/decay schedules, momentum/adaptive velocity, and hardware throughput together.",
+    "hint": "Holistic design."
+  },
+  {
+    "id": "gd10_faq_2_mom_math",
+    "question": "How does Heavy-Ball Momentum update weights?",
+    "answer": "v <- beta*v + grad J; w <- w - eta*v, accumulating an exponentially decaying memory of past gradients.",
+    "hint": "Momentum math."
+  },
+  {
+    "id": "gd10_faq_3_mom_cancel",
+    "question": "Why does Momentum accelerate along shallow valleys while calming perpendicular wall bounces?",
+    "answer": "Persistent gradient components stack geometrically to 1/(1-beta), whereas alternating +/- cross-canyon gradients cancel each other out!",
+    "hint": "Directional filter."
+  },
+  {
+    "id": "gd10_faq_4_nag",
+    "question": "How does Nesterov Accelerated Gradient (NAG) differ from Heavy-Ball Momentum?",
+    "answer": "Nesterov evaluates the gradient AFTER taking the momentum velocity step: grad J(w - eta*beta*v), braking earlier ahead of turns.",
+    "hint": "Lookahead brake."
+  },
+  {
+    "id": "gd10_faq_5_warmup",
+    "question": "Why is Learning Rate Warmup crucial when scaling mini-batches to B = 2,048+?",
+    "answer": "Early random weights experience sharp erratic loss curvatures where giant steps immediately explode unless eta ramps up gently from 0.",
+    "hint": "Early stability."
+  },
+  {
+    "id": "gd10_faq_6_cosine",
+    "question": "What is Cosine Annealing learning rate schedule?",
+    "answer": "Smoothly decaying lr from eta_max down toward eta_min along (1 + cos(pi * progress)) / 2 after warmup.",
+    "hint": "Cosine curve."
+  },
+  {
+    "id": "gd10_faq_7_crit_b",
+    "question": "What does Critical Batch Size measure?",
+    "answer": "Batch size where further increasing B stops saving optimization steps proportional to added FLOPs per step.",
+    "hint": "Efficiency cliff."
+  },
+  {
+    "id": "gd10_faq_8_adam",
+    "question": "What happens inside Adam / AdamW adaptive batch optimizers?",
+    "answer": "They divide each parameter's momentum average by the square root of its running squared-gradient EMA, auto-normalizing scale mismatches.",
+    "hint": "Adaptive per-dim."
+  },
+  {
+    "id": "gd10_faq_9_sgd_adam",
+    "question": "Why do Vision ConvNets often generalize slightly better with SGD + Momentum than Adam?",
+    "answer": "SGD+Momentum explores broader landscapes at late stages, whereas Adam can converge rapidly into slightly sharper local solutions if under-regularized.",
+    "hint": "SGD vs Adam."
+  },
+  {
+    "id": "gd10_faq_10_syncbn",
+    "question": "How does Batch Normalization fail when per-GPU batch size drops to B=2 in distributed training?",
+    "answer": "Batch mean/variance from 2 rows becomes horribly noisy; SyncBatchNorm averages statistics across all GPUs or LayerNorm replaces BN.",
+    "hint": "Distributed BN."
+  },
+  {
+    "id": "gd10_faq_11_onecycle",
+    "question": "What is OneCycle LR policy?",
+    "answer": "Ramping LR smoothly up from low -> max peak -> down far below initial base in one single cycle ('Super-Convergence').",
+    "hint": "OneCycle."
+  },
+  {
+    "id": "gd10_faq_12_tail_wt",
+    "question": "Why must you weight tail partial batch loss properly during batch accumulation?",
+    "answer": "Otherwise a 2-sample remainder contributes equal gradient magnitude to a 64-sample batch, corrupting effective weighting!",
+    "hint": "Loss normalization."
+  },
+  {
+    "id": "gd10_faq_13_mom_eta",
+    "question": "Does Momentum completely eliminate the need to tune learning rate eta?",
+    "answer": "No! High eta still causes overshooting even with beta = 0.9.",
+    "hint": "Still tune eta."
+  },
+  {
+    "id": "gd10_faq_14_beta09",
+    "question": "What is a typical Momentum coefficient beta?",
+    "answer": "beta = 0.9 (effective memory window ~ 1/(1-0.9) = 10 iterations).",
+    "hint": "beta 0.9."
+  },
+  {
+    "id": "gd10_faq_15_amp_accum",
+    "question": "Can you combine Gradient Accumulation with mixed precision FP16?",
+    "answer": "Yes! Standard technique (`autocast` + `GradScaler`) allowing 4B+ models on modest workstation GPUs.",
+    "hint": "Memory combo."
+  },
+  {
+    "id": "gd10_faq_16_short_warm",
+    "question": "What happens if Warmup duration is set too short (e.g., 1 step)?",
+    "answer": "Weights still face steep unrelaxed curvature cliffs at step 2 and may still spike.",
+    "hint": "Too brief."
+  },
+  {
+    "id": "gd10_faq_17_long_warm",
+    "question": "What happens if Warmup runs all the way across 90% of training?",
+    "answer": "The model wastes almost the whole budget creeping slowly before hitting useful learning speed.",
+    "hint": "Too long."
+  },
+  {
+    "id": "gd10_faq_18_adamw",
+    "question": "Why is `AdamW` preferred over standard `Adam` with L2 loss penalty?",
+    "answer": "Decoupling weight decay ensures large-gradient coordinates still receive uniform proportional shrinkage.",
+    "hint": "Decoupled decay."
+  },
+  {
+    "id": "gd10_faq_19_dpsgd",
+    "question": "How does Batch Size interact with Differential Privacy (DP-SGD)?",
+    "answer": "DP-SGD clips per-sample gradients BEFORE summing and adding calibrated Gaussian noise—often preferring large logical batches for higher signal-to-noise.",
+    "hint": "DP batching."
+  },
+  {
+    "id": "gd10_faq_20_profile",
+    "question": "What does `epoch` vs `iteration` wall-clock profiling check?",
+    "answer": "Whether increasing batch size actually lowers total GPU seconds per step vs exhausting memory bandwidth.",
+    "hint": "System profiling."
+  },
+  {
+    "id": "gd10_faq_21_eta_min",
+    "question": "When using Cosine Annealing, what value should `eta_min` typically take?",
+    "answer": "Usually 0 or `0.01 * eta_max` (`1e-5..1e-6`), letting weights settle gently without premature freeze.",
+    "hint": "Cosine floor."
+  },
+  {
+    "id": "gd10_faq_22_mom_state",
+    "question": "Does momentum buffer `v` persist seamlessly across epoch boundaries?",
+    "answer": "Yes! Optimizers keep velocity `v` alive across all steps and epochs unless manually reset.",
+    "hint": "Continuous state."
+  },
+  {
+    "id": "gd10_faq_23_llm_adamw",
+    "question": "Why do LLMs favor AdamW + Warmup + Cosine/WSD over pure SGD?",
+    "answer": "Rare token embeddings receive tiny sparse updates compared to dense MLP layers; adaptive second moments balance learning rates cleanly across embeddings and attention!",
+    "hint": "Sparse gradients."
+  },
+  {
+    "id": "gd10_faq_24_dataloader",
+    "question": "How do you check if batch data loading (CPU I/O) is bottlenecking optimization?",
+    "answer": "Inspect GPU utilization; if < 80%, increase `num_workers`, prefetching, or memory pinning.",
+    "hint": "Data pipeline."
+  },
+  {
+    "id": "gd10_faq_25_pillars",
+    "question": "Name the 3 pillars of effective Batch Optimization.",
+    "answer": "Matched batch size (B <= B_crit), Warmup + LR schedule, and Momentum/Adaptive variance smoothing.",
+    "hint": "Three pillars."
+  }
+]

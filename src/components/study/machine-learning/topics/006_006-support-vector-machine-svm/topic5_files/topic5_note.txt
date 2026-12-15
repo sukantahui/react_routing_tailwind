@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - MAXIMUM-MARGIN CLASSIFICATION
+1. Primal QP: min 0.5 ||w||^2 s.t. y_i(w^T x_i + b) >= 1 (unique global optimum!).
+2. Wolfe Dual: max sum(alpha_i) - 0.5 sum alpha_i alpha_j y_i y_j (x_i . x_j) s.t. alpha_i >= 0, sum alpha_i y_i = 0.
+3. Strong Duality guarantees Primal_Opt == Dual_Opt == 0.5 ||w*||^2 == 0.5 sum(alpha_i*).
+4. Use Primal when N >> P (linear); use Dual when P >> N or applying non-linear kernels.

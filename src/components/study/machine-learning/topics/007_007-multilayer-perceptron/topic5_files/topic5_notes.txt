@@ -1,0 +1,4 @@
+TOPIC 5 REVISION NOTE - FORWARD PROPAGATION IN MLP
+1. Recurrence A^(0)=X; Z^(l)=A^(l-1)@W^(l)+b^(l); A^(l)=f^(l)(Z^(l)) executes entire batches in parallel.
+2. Audit Step-0 activation std across depth (He holds ~1.0; mis-scaling explodes/vanishes exponentially!).
+3. Maintain strict 2D (B, 1) shapes on single outputs & targets to avoid silent (B, B) outer-broadcast bugs.

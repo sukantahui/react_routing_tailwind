@@ -1,279 +1,234 @@
 /**
  * Topic 8: House price prediction
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #1)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "Why train housing regression on log1p(y) instead of raw y?",
+    "shortAnswer": "Stabilizes extreme right-tail luxury prices so percentage errors weigh evenly across suburbs and mansions.",
+    "explanation": "Stabilizes extreme right-tail luxury prices so percentage errors weigh evenly across suburbs and mansions.",
+    "hint": "Transform y then invert expm1.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"log1p(y) -> expm1\""
   },
   {
     "id": 2,
-    "question": "Question 2 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #2)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "Why is `Price_per_Sqft` fatal target leakage?",
+    "shortAnswer": "Calculated directly as `Sale_Price / Area`, unavailable prior to actual sale.",
+    "explanation": "Calculated directly as `Sale_Price / Area`, unavailable prior to actual sale.",
+    "hint": "Strip immediately from inputs.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"no_derived_price_cols\""
   },
   {
     "id": 3,
-    "question": "Question 3 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #3)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "What does Median APE (`MdAPE`) tell homeowners better than RMSE?",
+    "shortAnswer": "Typical percentage miss (e.g. `±7.5%`) untouched by single extreme villa errors.",
+    "explanation": "Typical percentage miss (e.g. `±7.5%`) untouched by single extreme villa errors.",
+    "hint": "Evaluate alongside MAE & RMSE.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"median(|e|/y)\""
   },
   {
     "id": 4,
-    "question": "Question 4 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #4)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "Why split real estate sales chronologically (`past years -> recent quarter`)?",
+    "shortAnswer": "Interest rates, inflation, and new transit lines drift baseline price levels over time.",
+    "explanation": "Interest rates, inflation, and new transit lines drift baseline price levels over time.",
+    "hint": "Avoid random cross-year leakage.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"date_train < date_test\""
   },
   {
     "id": 5,
-    "question": "Question 5 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #5)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "What goes wrong if neighborhood target encoding runs on full CSV?",
+    "shortAnswer": "Test home's own closing price leaks into its neighborhood mean column (`Target Leak!`).",
+    "explanation": "Test home's own closing price leaks into its neighborhood mean column (`Target Leak!`).",
+    "hint": "Fit TargetEncoder strictly inside CV Pipeline.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"Pipeline(TargetEncoder)\""
   },
   {
     "id": 6,
-    "question": "Question 6 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #6)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "Why check residual Bias separately across price quartiles (`affordable vs luxury`)?",
+    "shortAnswer": "Note minor bias when `exp(E[log y])` slightly under-predicts raw arithmetic mean (`Jensen's inequality`)!",
+    "explanation": "Note minor bias when `exp(E[log y])` slightly under-predicts raw arithmetic mean (`Jensen's inequality`)!",
+    "hint": "Check raw residual mean per tier.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"duan_smearing / gbm_log\""
   },
   {
     "id": 7,
-    "question": "Question 7 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #7)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "What is Spatial Autocorrelation in property data?",
+    "shortAnswer": "Nearby homes share latent street charm, school quality, and noise levels.",
+    "explanation": "Nearby homes share latent street charm, school quality, and noise levels.",
+    "hint": "Include lat/lon KNN spatial lag comps.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"oof_neighbor_comps\""
   },
   {
     "id": 8,
-    "question": "Question 8 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #8)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
+    "question": "How can spatial neighbor features leak if built naively?",
+    "shortAnswer": "Averaging the nearest 5 sales across train+test includes future or test-home labels directly.",
+    "explanation": "Averaging the nearest 5 sales across train+test includes future or test-home labels directly.",
+    "hint": "Compute neighbor comps strictly from prior past closed sales!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"past_sales_only\""
   },
   {
     "id": 9,
-    "question": "Question 9 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #9)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why prefer Tree Ensembles or Feature Interactions over naive additive OLS?",
+    "shortAnswer": "Sqft value depends heavily on Zone (`1000 sqft South Kolkata >> 1000 sqft outskirts`: `Area * Location`).",
+    "explanation": "Sqft value depends heavily on Zone (`1000 sqft South Kolkata >> 1000 sqft outskirts`: `Area * Location`).",
+    "hint": "Model location interactions.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"area * zone_premium\""
   },
   {
     "id": 10,
-    "question": "Question 10 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #10)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for House price prediction (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Hit-Rate@10% (`PPE10`) in AVMs?",
+    "shortAnswer": "Percentage of all test homes appraised cleanly within `±10%` of closing price.",
+    "explanation": "Percentage of all test homes appraised cleanly within `±10%` of closing price.",
+    "hint": "Direct intuitive underwriting KPI.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"mean(|e|/y <= 0.10)\""
   },
   {
     "id": 11,
-    "question": "Question 11 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #11)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why clean structural missingness vs true nulls (`Garage_Area = NaN`)?",
+    "shortAnswer": "Missing Garage_Area on a city apartment means `0 sqft garage + has_garage=0`, not average house garage!",
+    "explanation": "Missing Garage_Area on a city apartment means `0 sqft garage + has_garage=0`, not average house garage!",
+    "hint": "Separate domain zero + missing flag.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"has_garage=0\""
   },
   {
     "id": 12,
-    "question": "Question 12 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #12)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid feeding `Asking_List_Price` unless modeling bid discount?",
+    "shortAnswer": "In an appraisal tool (`before homeowner picks list price`), asking price does not exist yet (`or leaks agent estimate`).",
+    "explanation": "In an appraisal tool (`before homeowner picks list price`), asking price does not exist yet (`or leaks agent estimate`).",
+    "hint": "Define exact product moment upfront.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"pre_listing_features\""
   },
   {
     "id": 13,
-    "question": "Question 13 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #13)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens to OLS extrapolation on unusual 12,000 sqft mansions?",
+    "shortAnswer": "Unregularized polynomials blow up wildly outside training area domain (`use Ridge/Tree clipping`).",
+    "explanation": "Unregularized polynomials blow up wildly outside training area domain (`use Ridge/Tree clipping`).",
+    "hint": "Inspect tail prediction sanity.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"check_outliers\""
   },
   {
     "id": 14,
-    "question": "Question 14 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #14)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does temporal inflation index normalization help linear models?",
+    "shortAnswer": "Deflating historic sales to current CPI/index or including `Sale_Quarter` lets linear slopes track inflation.",
+    "explanation": "Deflating historic sales to current CPI/index or including `Sale_Quarter` lets linear slopes track inflation.",
+    "hint": "Model time trend explicitly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"quarter_index\""
   },
   {
     "id": 15,
-    "question": "Question 15 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #15)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why prefer MAE/Huber loss when dataset contains suspicious noisy distressed family transfers?",
+    "shortAnswer": "Squared MSE chases erroneous ₹1 nominal family deeds; Huber/L1 stays robust.",
+    "explanation": "Squared MSE chases erroneous ₹1 nominal family deeds; Huber/L1 stays robust.",
+    "hint": "Audit extreme residual drops.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"huber_loss\""
   },
   {
     "id": 16,
-    "question": "Question 16 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #16)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does permutation importance reveal in real estate AVMs?",
+    "shortAnswer": "`SqFt`, `Locality Comps`, `Metro_km`, & `Floor/Age` dominate—sanity checks against ID/Zip quirks.",
+    "explanation": "`SqFt`, `Locality Comps`, `Metro_km`, & `Floor/Age` dominate—sanity checks against ID/Zip quirks.",
+    "hint": "Verify domain plausibility.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"perm_importance\""
   },
   {
     "id": 17,
-    "question": "Question 17 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #17)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should unseen brand-new housing societies encode cleanly?",
+    "shortAnswer": "Smooth rare pin codes/complexes hierarchically back toward Zone/City median (`Hierarchical Shrinkage`).",
+    "explanation": "Smooth rare pin codes/complexes hierarchically back toward Zone/City median (`Hierarchical Shrinkage`).",
+    "hint": "Avoid 1-sample variance spikes.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"empirical_bayes_smooth\""
   },
   {
     "id": 18,
-    "question": "Question 18 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #18)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why monitor AVM live error drift every quarter?",
+    "shortAnswer": "Sudden RBI repo rate hikes or metro inaugurations shift market clearing levels quickly.",
+    "explanation": "Sudden RBI repo rate hikes or metro inaugurations shift market clearing levels quickly.",
+    "hint": "Monitor quarterly MdAPE & Bias.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"quarterly_recalibrate\""
   },
   {
     "id": 19,
-    "question": "Question 19 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #19)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What latency does an interactive home-estimate webpage need?",
+    "shortAnswer": "`< 50ms` single-row inference cleanly satisfied by compact Ridge or serialized LightGBM.",
+    "explanation": "`< 50ms` single-row inference cleanly satisfied by compact Ridge or serialized LightGBM.",
+    "hint": "Benchmark single-row API latency.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"p99_ms < 50\""
   },
   {
     "id": 20,
-    "question": "Question 20 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #20)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check `y_hat > 0` post-conditions on raw linear OLS?",
+    "shortAnswer": "Uncapped raw linear fits occasionally output negative house prices for tiny plots—log1p+exp guarantees strict positivity!",
+    "explanation": "Uncapped raw linear fits occasionally output negative house prices for tiny plots—log1p+exp guarantees strict positivity!",
+    "hint": "Log-scale enforces positive prices.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"exp(pred) > 0\""
   },
   {
     "id": 21,
-    "question": "Question 21 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #21)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What causes overfitting in high-degree polynomial spatial coordinates (`lat^5 * lon^5`)?",
+    "shortAnswer": "Memorizes isolated historic street noise failing across adjacent blocks.",
+    "explanation": "Memorizes isolated historic street noise failing across adjacent blocks.",
+    "hint": "Validate spatial generalization by zip-block holdout!",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"GroupKFold(Locality)\""
   },
   {
     "id": 22,
-    "question": "Question 22 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #22)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for House price prediction (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do bank mortgage appraisers combine AVM with human review?",
+    "shortAnswer": "Low-confidence wide-variance properties (`unusual heritage villas`) route to physical field valuers.",
+    "explanation": "Low-confidence wide-variance properties (`unusual heritage villas`) route to physical field valuers.",
+    "hint": "Predict point + variance interval.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"prediction_interval\""
   },
   {
     "id": 23,
-    "question": "Question 23 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #23)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect Top-10 worst valuation errors manually?",
+    "shortAnswer": "Uncovers dirty unit errors (`sqft entered as sqm` or commercial shop mislabeled residential!).",
+    "explanation": "Uncovers dirty unit errors (`sqft entered as sqm` or commercial shop mislabeled residential!).",
+    "hint": "Catches data ingestion bugs cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"inspect_worst_oof\""
   },
   {
     "id": 24,
-    "question": "Question 24 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #24)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What simple baseline should an AVM beat clearly?",
+    "shortAnswer": "Pin-Code median price-per-sqft × Area (`simple comp rule`).",
+    "explanation": "Pin-Code median price-per-sqft × Area (`simple comp rule`).",
+    "hint": "Justifies ML modeling lift.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"baseline_pin_psf\""
   },
   {
     "id": 25,
-    "question": "Question 25 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #25)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #26)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #27)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #28)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #29)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on House price prediction: What is a critical conceptual principle of House price prediction (Concept #30)?",
-    "shortAnswer": "Essential principle of House price prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of House price prediction (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how House price prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for House price prediction (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize House Price Prediction rigor:",
+    "shortAnswer": "Log1p target -> Expm1 raw currency eval (`MAE/MdAPE`) -> Time-ordered comps -> Zero price/tax leaks.",
+    "explanation": "Log1p target -> Expm1 raw currency eval (`MAE/MdAPE`) -> Time-ordered comps -> Zero price/tax leaks.",
+    "hint": "Clean valuation pipeline.",
+    "level": "Advanced",
+    "codeExample": "# Topic 8: House price prediction\n# Key Takeaway Check\nrule_check = \"log1p + expm1 + TimeSplit\""
   }
 ];
 

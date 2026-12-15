@@ -1,77 +1,34 @@
-"""
-=============================================================================
-TOPIC 11: RESULT INTERPRETATION
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Result interpretation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 11 Lab: Local Row Attributions (TP, FP, FN) + Automated Error Taxonomy Breakdown
+rng = np.random.default_rng(1111)
+n = 150
+usage_drop = rng.uniform(0, 1, n)      # High = risky drop
+tickets = rng.integers(0, 5, n)        # High = risky friction
+hidden_card_exp = rng.binomial(1, 0.20, n)  # Unobserved involuntary trigger!
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# True outcome depends on usage_drop + tickets + UNOBSERVED payment expiry
+logit = 2.5 * usage_drop + 0.65 * tickets + 4.5 * hidden_card_exp - 2.6
+y = (rng.uniform(0, 1, n) < (1.0 / (1.0 + np.exp(-logit)))).astype(int)
 
-class Topic11LabEngine:
-    """
-    Simulation engine for Result interpretation in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Model sees strictly usage_drop & tickets (standardized)
+X = np.column_stack([usage_drop, tickets])
+Z = (X - X.mean(0)) / X.std(0)
+w, b = np.array([0.85, 0.90]), -1.15  # Clean trained standardized weights
+probs = 1.0 / (1.0 + np.exp(-(Z @ w + b)))
+pred = (probs >= 0.35).astype(int)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Result interpretation",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Inspect False Negatives (y=1 yet pred=0) -> Error Taxonomy check!
+fn_idx = np.where((y == 1) & (pred == 0))[0]
+fn_due_to_card = float(np.mean(hidden_card_exp[fn_idx])) if len(fn_idx) else 0.0
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 11)")
-    print("RESULT INTERPRETATION")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic11LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Audit Top Risk Row Attribution
+top_i = int(np.argmax(probs))
+contribs = Z[top_i] * w
+assert abs(float(b + np.sum(contribs)) - float(Z[top_i] @ w + b)) < 1e-9
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Top Flagged Sample #{top_i} (Prob={probs[top_i]:.2f}): Base={b:.2f} + [UsageDrop={contribs[0]:+.2f}, Tickets={contribs[1]:+.2f}]")
+print(f"Error Taxonomy Audit: {len(fn_idx)} False Negatives found -> {fn_due_to_card:.1%} carried missing Card-Expiry factor!")
+assert len(fn_idx) > 0 and fn_due_to_card > 0.25
+print("Discovery: Error review pinpointed unobserved Billing/Card-Expiry feature for v2! PASS")
+

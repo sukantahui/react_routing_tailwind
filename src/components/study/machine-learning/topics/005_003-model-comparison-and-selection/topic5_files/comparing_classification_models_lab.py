@@ -1,77 +1,55 @@
-"""
-=============================================================================
-TOPIC 5: COMPARING CLASSIFICATION MODELS
-Module: Model Comparison and Selection (Slug: 005_003-model-comparison-and-selection)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Comparing classification models.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 5 Lab: Fair 4-Classifier Benchmark (Dummy, Scaled Logistic, Gaussian NB, Scaled KNN) on Skewed Data!
+rng = np.random.default_rng(555)
+N = 400
+# 18% Positive Skewed Dataset with non-linear + linear mix!
+X = rng.normal(0, 1, size=(N, 3))
+logits = 1.7 * X[:, 0] - 1.3 * X[:, 1] + 0.65 * (X[:, 2] ** 2) - 1.55 + rng.normal(0, 0.55, N)
+y = (logits > 0).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_tr, y_tr, X_te, y_te = X[:280], y[:280], X[280:], y[280:]
+mu, sd = X_tr.mean(axis=0), X_tr.std(axis=0) + 1e-8
+Z_tr, Z_te = (X_tr - mu) / sd, (X_te - mu) / sd
 
-class Topic5LabEngine:
-    """
-    Simulation engine for Comparing classification models in Model Comparison and Selection.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Comparing classification models",
-            "module": "Model Comparison and Selection",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("COMPARING CLASSIFICATION MODELS")
-    print("Module: Model Comparison and Selection")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def eval_probs(y_t, probs, cutoff=0.5):
+    p = np.clip(probs, 1e-9, 1 - 1e-9)
+    logloss = float(-np.mean(y_t * np.log(p) + (1 - y_t) * np.log(1 - p)))
+    pred = (p >= cutoff).astype(int)
+    acc = float(np.mean(pred == y_t)) * 100
+    tp = int(((pred == 1) & (y_t == 1)).sum()); fp = int(((pred == 1) & (y_t == 0)).sum()); fn = int(((pred == 0) & (y_t == 1)).sum())
+    prec = tp / (tp + fp) if (tp + fp) else 0.0; rec = tp / (tp + fn) if (tp + fn) else 0.0
+    f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+    return acc, f1, logloss
 
 if __name__ == "__main__":
-    run_laboratory()
+    # 1) Dummy Prior Baseline
+    p_dum = np.full(len(y_te), float(y_tr.mean()))
+
+    # 2) Scaled Logistic Regression (Minimizes Cross-Entropy directly!)
+    Xb_tr = np.column_stack([np.ones(len(Z_tr)), Z_tr]); Xb_te = np.column_stack([np.ones(len(Z_te)), Z_te])
+    w = np.zeros(4)
+    for _ in range(500):
+        pr = 1.0 / (1.0 + np.exp(-np.clip(Xb_tr @ w, -20, 20)))
+        g = (Xb_tr.T @ (pr - y_tr)) / len(y_tr); g[1:] += 0.02 * w[1:]
+        w -= 0.25 * g
+    p_lr = 1.0 / (1.0 + np.exp(-np.clip(Xb_te @ w, -20, 20)))
+
+    # 3) Gaussian Naive Bayes (Independent Gaussian feature densities)
+    p1 = float(y_tr.mean()); m0, s0 = Z_tr[y_tr == 0].mean(0), Z_tr[y_tr == 0].std(0) + 1e-4; m1, s1 = Z_tr[y_tr == 1].mean(0), Z_tr[y_tr == 1].std(0) + 1e-4
+    ll0 = np.log(1 - p1) - 0.5 * np.sum(np.log(2 * np.pi * s0**2) + ((Z_te - m0) / s0)**2, axis=1)
+    ll1 = np.log(p1)     - 0.5 * np.sum(np.log(2 * np.pi * s1**2) + ((Z_te - m1) / s1)**2, axis=1)
+    mx = np.maximum(ll0, ll1)
+    p_nb = np.exp(ll1 - mx) / (np.exp(ll0 - mx) + np.exp(ll1 - mx))
+
+    # 4) Scaled KNN (k=11 captures curved x2^2 pocket!)
+    d = np.sqrt(((Z_te[:, None, :] - Z_tr[None, :, :]) ** 2).sum(axis=2))
+    p_knn = np.mean(y_tr[np.argsort(d, axis=1)[:, :11]], axis=1)
+
+    print("=" * 88)
+    print(f"TOPIC 5 LAB: MULTI-CLASSIFIER COMPARISON ({y_te.mean()*100:.1f}% Pos | Cutoff=0.35 tuned vs Log-Loss!)")
+    print("=" * 88)
+    for name, probs in [("Dummy Prior", p_dum), ("Logistic Regression (L2)", p_lr), ("Gaussian Naive Bayes", p_nb), ("Scaled KNN (k=11)", p_knn)]:
+        acc, f1, ll = eval_probs(y_te, probs, cutoff=0.35)
+        print(f"{name:26s} | Acc@0.35: {acc:5.1f}% | F1@0.35: {f1:.3f} | Test Log-Loss: {ll:.3f}")
+    print("=" * 88)

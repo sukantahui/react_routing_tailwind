@@ -1,0 +1,5 @@
+TOPIC 11 REVISION NOTE - EFFECT ON COEFFICIENTS
+1. Vector norm shrinks monotonically (||w||_2 in Ridge; ||w||_1 in Lasso) as penalty lambda increases.
+2. Individual correlated weights CAN temporarily shift up or flip noisy suppressor signs along trace!
+3. Ridge trace glides smoothly toward 0 without hitting exact zero; Lasso paths drop features strictly to 0.0 sequentially.
+4. Convert standardized weights back to original units via w_raw_j = w_scaled_j / std(X_j) after fitting.

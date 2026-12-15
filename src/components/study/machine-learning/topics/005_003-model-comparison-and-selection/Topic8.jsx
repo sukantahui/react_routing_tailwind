@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ComparisonTopicShell from "../../comparison/ComparisonTopicShell";
 import labCode from "./topic8_files/interpreting_model_performance_lab.py?raw";
 import noteText from "./topic8_files/topic8_note.txt?raw";
-import questions from "./topic8_files/topic8_questions.js";
+import { questions } from "./topic8_files/topic8_questions.js";
 
-const Topic8 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Model Comparison and Selection • Topic 8
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Interpreting model performance
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Interpreting model performance within the comprehensive framework of Model Comparison and Selection. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Interpreting model performance
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Model Comparison and Selection, interpreting model performance establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Interpreting model performance Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented interpreting model performance models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed interpreting model performance pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied interpreting model performance algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered interpreting model performance classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Interpreting model performance
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Interpreting model performance
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="interpreting_model_performance_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Interpreting model performance — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Interpreting model performance"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 8 Note"
-          downloadFileName="topic8_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Interpreting model performance in Model Comparison and Selection is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 8,
+  "title": "Interpreting model performance",
+  "badgeCategory": "Executive Readout • Error Analysis, Confusion Costs, Stability & Final Decision",
+  "heroSummary": "Interpreting model performance goes cleanly beyond ranking scalars—auditing **where** mistakes happen (`Confusion Matrix, OOF Error Slices, Residual Tails`), checking **statistical vs practical significance** (`Fold ± Std`, `Confidence Intervals`), verifying **Probability Calibration**, and weighing **Operational Constraints (`Latency, Auditability, Drift`)** before signing off a champion!",
+  "kpis": [
+    {
+      "label": "Error Forensics",
+      "value": "Worst 20 OOF Rows",
+      "sub": "Finds label bugs & biases"
+    },
+    {
+      "label": "Slice Audit",
+      "value": "Subgroup Parity",
+      "sub": "Rural vs Urban / Age tiers"
+    },
+    {
+      "label": "Significance",
+      "value": "Mean ± CI vs Noise",
+      "sub": "Ignore +/-0.2% mirage"
+    },
+    {
+      "label": "Release Check",
+      "value": "Cost + SLA + Rules",
+      "sub": "Holistic final go/no-go"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Does Interpreting Model Performance Mean After Benchmarks Finish?",
+      "body": "Raw numbers (`AUC = 0.89`, `RMSE = 4.2`) never explain *why* failures happen or *whether* a model is safe! Interpreting performance means dissecting OOF predictions through: 1) **Confusion / Error Matrix (`FP vs FN costs`)**; 2) **Subgroup Slice Auditing (`accuracy per region, age, product`)**; 3) **Inspection of Highest-Loss Individual Misses (`often uncovers dirty labels or missing features!`)**; 4) **Uncertainty (`CV ± Std`, binomial SE) & SLA Readiness**."
+    },
+    {
+      "heading": "Why Is 'Auditing the Top 20 Worst Out-Of-Fold Mistakes' the Highest-ROI Habit in ML?",
+      "body": "Looking manually at the 20 test/OOF rows where your champion felt `99%` confident yet missed spectacularly almost ALWAYS surfaces actionable breakthroughs (`broken currency commas, corrupted sensor units, swapped Yes/No codes in 1 clinic, or exact missing interaction variable!`)."
+    },
+    {
+      "heading": "How Do We Judge Whether a `+0.6%` Benchmark Gain Actually Deserves Deployment Complexity?",
+      "body": "Compute 1) **Confidence Width / Fold Std** (`if ± Std = 1.5%`, `+0.6%` sits well inside sampling variation); 2) **Dollar / Risk Impact** (`if +0.6% at 10M daily txns prevents ₹4Cr fraud -> huge ROI! vs 200 monthly forms -> irrelevant!`); 3) **Maintenance & Latency Overhead**."
+    },
+    {
+      "heading": "When Must a High-Scoring Model Still Fail Release Sign-Off?",
+      "body": "1) Severe failure on one protected or rural slice (`89% overall hiding 54% failure on District B!`); 2) Overconfident uncalibrated probabilities breaking downstream expected-value payouts; 3) Unexplainable opaque architecture violating strict regulatory policy; 4) Heavy degradation on Out-Of-Time latest month!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🩺",
+      "title": "Post-Game Film Review (`Inspect Worst Misses`)",
+      "text": "Athletes don't just stare at final scoreboard (`87%`); watching clips of their 10 worst plays immediately reveals exact blind spots fixable before the next tournament!"
+    },
+    {
+      "icon": "🔬",
+      "title": "Average Room Temperature Fallacy (`Error Slicing`)",
+      "text": "Having your head in an oven (`120°F`) and feet in ice (`20°F`) averages `70°F` comfort (`89% aggregate accuracy`)—Error Slicing exposes hidden localized collapses!"
+    },
+    {
+      "icon": "🚦",
+      "title": "Four-Light Release Gate (`Score · Stability · Slice · SLA`)",
+      "text": "Only turn Launch Green when Score beats Baseline, Fold Std stays tight, Subgroup slices hold above floors, AND Latency/Explainability meet SLA!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Diagnostic Lens",
+      "Questions Answered",
+      "Concrete Warning Red Flag"
+    ],
+    "rows": [
+      [
+        "Confusion / Cost Breakdown",
+        "Are misses False Positives or costly False Negatives?",
+        "High Accuracy (`92%`) paired with `40%` missed critical Positives (`low Recall`)"
+      ],
+      [
+        "Worst OOF Error Audit",
+        "Are errors irreducible overlaps OR broken data quirks?",
+        "`7/20` top errors share corrupted `-1` age or inverted branch tags!"
+      ],
+      [
+        "Subgroup Slice Telemetry",
+        "Does performance hold fairly across segments/regions/tiers?",
+        "`Urban = 94%` masking `Rural = 58%` failure!"
+      ],
+      [
+        "Confidence & Calibration",
+        "Do predicted `p = 0.80` actually verify positive ~80% of the time?",
+        "Sigmoidal extremes (`Log-Loss` spikes) or `+0.4%` CV tie framed falsely as breakthrough"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Error Analysis / Worst-Misses Review",
+      "definition": "Manual inspection of `15–30` out-of-fold examples incurring maximum loss (`|y - p_hat|` or `Log-Loss`) to categorize fixable vs irreducible causes.",
+      "relevance": "Routinely drives +5%–15% feature engineering breakthroughs faster than blind algorithm swapping!"
+    },
+    {
+      "term": "Slice-Based Evaluation (`Subgroup Parity`)",
+      "definition": "Stratifying final validation accuracy/F1/RMSE cleanly across demographic, geographic, and device cohorts.",
+      "relevance": "Prevents silent minority-group harm & localized product failure."
+    },
+    {
+      "term": "Statistical vs Practical Significance",
+      "definition": "Distinguishing mathematically detectable differences (`on 1M rows +0.05% can hit p<0.01`) from practically worthwhile business complexity.",
+      "relevance": "Protects engineering velocity from pointless micro-optimizations."
+    },
+    {
+      "term": "Deployment Readiness Matrix",
+      "definition": "Holistic sign-off combining Accuracy/AUC, Calibration, Worst-Slice floor, Latency ms, Explainability, and Drift resilience.",
+      "relevance": "Bridges Jupyter metrics cleanly to real production operations."
+    }
+  ],
+  "studioMode": "decision",
+  "formulas": [
+    {
+      "name": "Individual Sample Confidence Error Audit",
+      "equation": "Sample_Loss_i = -( y_i log(p_hat_i) + (1 - y_i) log(1 - p_hat_i) )  ->  Inspect Top-20 argmax(Sample_Loss)!",
+      "notes": "Sorting CV OOF rows by descending `Sample_Loss_i` spotlights worst mistakes instantly!"
+    },
+    {
+      "name": "95% Confidence Interval on Single Holdout Accuracy",
+      "equation": "CI_95 ≈ p_hat  ±  1.96 * sqrt( p_hat * (1 - p_hat) / N_test )",
+      "notes": "On `N_test=200` at `85%`, uncertainty equals `±4.9%` (`80.1% .. 89.9%`)—never fight over `0.5%` on tiny holdouts!"
+    },
+    {
+      "name": "Subgroup Worst-Slice Floor Gate",
+      "equation": "Deploy iff:  min_{segment g} Metric(Segment_g) >= Floor_SLA   (No collapsed cohort!)",
+      "notes": "Protects equitable quality across stores, clinics, and user devices."
+    },
+    {
+      "name": "Calibration Error Check (ECE Intuition)",
+      "equation": "ECE = Sum_{bin m} ( |B_m| / N ) * | Acc(B_m) - Avg_Confidence(B_m) |",
+      "notes": "Measures average absolute gap between predicted probability confidence and observed outcome frequency."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Hospital Triage Audit",
+      "title": "Inspecting Top-20 Worst OOF Misses Uncovered `°F` vs `°C` Mixing!",
+      "detail": "Sorting OOF Log-Loss revealed 14 worst misses shared `Temperature = 37` (`Celsius` inside a `98.6°F` hospital form!)—normalizing units jumped Test F1 `+9%` overnight!"
+    },
+    {
+      "location": "Bengaluru FinTech Loan Audit",
+      "title": "Slice Check Caught `Self-Employed` Tier Failing Silently (`64%` vs `91%` Salaried)",
+      "detail": "Overall `88%` looked stellar until slice inspection exposed massive under-coverage for self-employed bank statements (`re-weighted training + targeted features fixed cleanly!`)."
+    },
+    {
+      "location": "Chennai Ad Bidding Scale",
+      "title": "Statistical `p < 0.001` (`+0.08%` AUC) Rejected Under Complexity Check",
+      "detail": "On 2M ad logs, `+0.08%` passed `p<0.001` statistically yet demanded 15x RAM (`rejected by Practical Utility matrix`)."
+    },
+    {
+      "location": "Executive Policy Sign-Off",
+      "title": "Confidence Interval Framing Stopped Premature Model Churn",
+      "detail": "Showing `86.2% ± 3.1%` vs `85.5% ± 3.2%` visually proved both matched cleanly within `N=400` test uncertainty."
+    }
+  ],
+  "pitfalls": [
+    "Celebrating aggregate `90%` Accuracy without slicing cohorts by region, gender, tier, or age (`masking silent group failures!`).",
+    "Claiming `+0.5%` superiority on `N_test = 100` (`where 1.96 * SE already spans ±7%!`).",
+    "Ignoring `Top-K Worst OOF Misses` (`wasting weeks tuning hyperparameters instead of spotting dirty input units or inverted labels!`).",
+    "Treating Statistical Significance (`low p-value` on 10M rows) as identical to Business Worthiness."
+  ],
+  "bestPractices": [
+    "Always compute **`± 1.96 * SE`** (`or CV ± Std`) right next to every single Test accuracy reported.",
+    "Sort **OOF samples by largest Error (`|y - y_hat|` or `Log-Loss`)** and inspect top 20 manually in EVERY project!",
+    "Break metrics down cleanly across **Subgroup Slices** (`check min(slice_score)`) + **Confusion Matrix counts**.",
+    "Apply a **4-Light Release Check**: Score Lift + Stability/SE + Worst-Slice Parity + Operational Latency/Explainability."
+  ],
+  "hintPrompt": "Inside the Production Decision Matrix Studio below, toggle `Bank Credit Approval` -> `Ad-Click Engine` -> `Offline Fraud Batch Audit` to see how Latency, Auditability, and Accuracy criteria pick distinct final winners cleanly!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "With `N_test = 160` untouched samples and `Test Accuracy = 85.0%` (`1.96 * SE ≈ ±5.5%`), Model B (`ensemble`) scores `86.2%` vs Model A (`Logistic`) `85.0%`. How should you interpret that `+1.2%` edge?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Inside `±5.5%` binomial uncertainty (`86.2%` and `85.0%` overlap comfortably statistically—prefer faster/simpler Logistic unless larger CV/OOF proves consistent gains across folds!)."
+        },
+        {
+          "label": "B",
+          "text": "Mathematical proof that Model B is guaranteed strictly better permanently."
+        },
+        {
+          "label": "C",
+          "text": "Model A has `High Bias` requiring `5,000` tree ensembles."
+        },
+        {
+          "label": "D",
+          "text": "Test set accuracy uncertainty is `0.0%` regardless of `N`."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Understanding finite test confidence intervals prevents mistaking 2-sample random jitter for real algorithmic edge."
+    },
+    {
+      "id": 2,
+      "scenario": "Why does **Sorting CV OOF Rows by Highest Error** (`top 20 worst misses`) often unlock larger gains than running another 200 tuning combinations?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Exposes real concrete bugs (`corrupted sensor units, inverted CSV labels, missing edge scenarios, broken missing-value flags`) invisible inside overall average accuracy!"
+        },
+        {
+          "label": "B",
+          "text": "Because deleting those 20 hardest rows from `X_test` inflates Test Accuracy safely."
+        },
+        {
+          "label": "C",
+          "text": "Because Log-Loss equals `0.0` once top misses are printed."
+        },
+        {
+          "label": "D",
+          "text": "Because sorting permutes `X_train`."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Direct qualitative error analysis pinpoints high-leverage data fixes and missing features immediately."
+    }
+  ],
+  "labFileName": "interpreting_model_performance_lab.py",
+  "teacherNote": "An exceptional ML engineer treats metrics as **clues, never blind trophies**! Print your Confidence Intervals, inspect your **20 Worst OOF Misses** by hand, check **Worst Subgroup Slices**, and match operational latency & auditability before declaring a champion."
 };
 
-export default Topic8;
+export default function Topic8() {
+  return (
+    <ComparisonTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

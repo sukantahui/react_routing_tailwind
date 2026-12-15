@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd7_faq_1_def",
+    "question": "What batch size defines true Batch Gradient Descent?",
+    "answer": "B = N, meaning all 100% of training samples contribute to every single gradient update.",
+    "hint": "Full N."
+  },
+  {
+    "id": "gd7_faq_2_one_update",
+    "question": "How many parameter updates occur in one Epoch of Batch Gradient Descent?",
+    "answer": "Exactly 1 update per Epoch.",
+    "hint": "1 per epoch."
+  },
+  {
+    "id": "gd7_faq_3_smooth",
+    "question": "Why is the Batch GD loss curve smooth?",
+    "answer": "Because every gradient uses the identical entire dataset, introducing zero mini-batch sampling variance.",
+    "hint": "Zero variance."
+  },
+  {
+    "id": "gd7_faq_4_monotonic",
+    "question": "When is Batch GD guaranteed to decrease training loss monotonically on smooth convex L?",
+    "answer": "Whenever fixed learning rate 0 < eta <= 1/L (or < 2/L for quadratic).",
+    "hint": "Monotonic step."
+  },
+  {
+    "id": "gd7_faq_5_keras_trap",
+    "question": "Why do PyTorch/TensorFlow users often misunderstand the word 'Batch'?",
+    "answer": "Frameworks use 'batch_size' for mini-batches (e.g., 32/128), reserving 'Full-Batch' for true BGD (B = N).",
+    "hint": "Naming trap."
+  },
+  {
+    "id": "gd7_faq_6_redundant",
+    "question": "Why does Batch GD waste computation on massive redundant datasets like ImageNet?",
+    "answer": "Images 1,000,000 and 1,000 give near-identical average gradient estimates, yet BGD waits for all 1.28M before taking even 1 tiny step!",
+    "hint": "Redundancy."
+  },
+  {
+    "id": "gd7_faq_7_streaming",
+    "question": "Can Batch GD run directly on streaming real-time data?",
+    "answer": "No; full batch requires a static stored dataset of fixed size N.",
+    "hint": "Static N only."
+  },
+  {
+    "id": "gd7_faq_8_determ",
+    "question": "Is Batch GD deterministic given fixed initial weights?",
+    "answer": "Yes! Zero random shuffling or sample selection means identical runs reproduce bit-identical paths.",
+    "hint": "Deterministic."
+  },
+  {
+    "id": "gd7_faq_9_saddle",
+    "question": "Why can Batch GD get stuck more easily near exact saddle points than SGD?",
+    "answer": "Zero gradient variance provides no tiny sideways random perturbations to slip off saddle symmetry axes.",
+    "hint": "Saddle trap."
+  },
+  {
+    "id": "gd7_faq_10_vram",
+    "question": "How does memory scaling work in deep neural network Batch GD?",
+    "answer": "Activation tensors for ALL N samples must persist simultaneously for backprop -> O(N * Depth * Width) VRAM explosion!",
+    "hint": "Memory bottleneck."
+  },
+  {
+    "id": "gd7_faq_11_linesearch",
+    "question": "Why can you safely pair Line Search (Armijo backtracking) with Batch GD?",
+    "answer": "Because exact full-data objective J(w) evaluates true decrease cleanly without mini-batch random jitter!",
+    "hint": "Exact line search."
+  },
+  {
+    "id": "gd7_faq_12_no_ball",
+    "question": "Does Batch GD oscillate indefinitely around convex minimum w* like fixed-eta SGD?",
+    "answer": "No; gradient vanishes cleanly to 0 as w -> w*, making updates shrink naturally to zero.",
+    "hint": "Zero ball radius."
+  },
+  {
+    "id": "gd7_faq_13_small_fast",
+    "question": "On a tiny N = 200 tabular logistic problem, is Batch GD / L-BFGS fast?",
+    "answer": "Yes, often much faster and cleaner than noisy mini-batch SGD!",
+    "hint": "Small data winner."
+  },
+  {
+    "id": "gd7_faq_14_lbfgs",
+    "question": "What famous second-order family builds upon exact Batch GD gradients?",
+    "answer": "L-BFGS and Conjugate Gradient (scikit-learn's default small-data solvers!).",
+    "hint": "Quasi-Newton."
+  },
+  {
+    "id": "gd7_faq_15_complexity",
+    "question": "What is the time complexity of ONE full Batch GD step on N rows and P parameters?",
+    "answer": "O(N * P) compute before any weights change.",
+    "hint": "O(NP) step."
+  },
+  {
+    "id": "gd7_faq_16_compare_upd",
+    "question": "Compare 10 epochs of BGD vs SGD on N = 10,000 rows: update count?",
+    "answer": "BGD performs 10 updates; SGD (B=1) performs 100,000 updates!",
+    "hint": "10 vs 100,000."
+  },
+  {
+    "id": "gd7_faq_17_blas",
+    "question": "How does vectorization help Batch GD on moderate N?",
+    "answer": "CPU/GPU BLAS multiplies X^T * e in one optimized parallel operation rather than Python loops.",
+    "hint": "SIMD vector speed."
+  },
+  {
+    "id": "gd7_faq_18_overfit_check",
+    "question": "Why is testing whether Full Batch GD can reach ~0 loss on 10 examples a vital DL debugging trick?",
+    "answer": "If zero-noise BGD fails to overfit 10 rows, you immediately caught a gradient, shape, or label bug!",
+    "hint": "Sanity test."
+  },
+  {
+    "id": "gd7_faq_19_flat_minima",
+    "question": "Does Batch GD generalize strictly better than noisy SGD?",
+    "answer": "Surprisingly NO! Batch GD often settles into sharp narrow minima, whereas SGD/Mini-Batch noise biases toward wider flat minima that generalize better.",
+    "hint": "Flat minima insight."
+  },
+  {
+    "id": "gd7_faq_20_accum",
+    "question": "Can you simulate Full Batch GD on limited GPU memory?",
+    "answer": "Yes! Use Gradient Accumulation across N/B micro-batches, summing gradients before one update.",
+    "hint": "Accumulation."
+  },
+  {
+    "id": "gd7_faq_21_order",
+    "question": "In Gradient Descent, does changing row order of X alter Batch GD updates?",
+    "answer": "No; sum_{i=1}^N is commutative up to tiny floating-point rounding.",
+    "hint": "Order invariant."
+  },
+  {
+    "id": "gd7_faq_22_n1",
+    "question": "What happens in Batch GD if N = 1 (single sample dataset)?",
+    "answer": "Batch GD, Mini-Batch GD, and SGD mathematically collapse identically!",
+    "hint": "Degenerate N=1."
+  },
+  {
+    "id": "gd7_faq_23_needs_eta",
+    "question": "Does Batch GD eliminate the need for choosing learning rate eta?",
+    "answer": "No! Choosing eta > 2/L still causes explosive divergence.",
+    "hint": "Still needs eta."
+  },
+  {
+    "id": "gd7_faq_24_linear_rate",
+    "question": "What happens to Batch GD gradient norm ||grad J|| as it converges smoothly?",
+    "answer": "It approaches 0 exponentially (`linear convergence`) on strongly convex problems.",
+    "hint": "Vanishing grad."
+  },
+  {
+    "id": "gd7_faq_25_summary",
+    "question": "Summarize Batch GD in one diagnostic phrase.",
+    "answer": "Zero noise, exact empirical gradient, 1 update per epoch, heavy memory and slow initial progress on giant N.",
+    "hint": "Crisp summary."
+  }
+]

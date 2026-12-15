@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ComparisonTopicShell from "../../comparison/ComparisonTopicShell";
 import labCode from "./topic3_files/choosing_suitable_evaluation_metrics_lab.py?raw";
 import noteText from "./topic3_files/topic3_note.txt?raw";
-import questions from "./topic3_files/topic3_questions.js";
+import { questions } from "./topic3_files/topic3_questions.js";
 
-const Topic3 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Model Comparison and Selection • Topic 3
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Choosing suitable evaluation metrics
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Choosing suitable evaluation metrics within the comprehensive framework of Model Comparison and Selection. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Choosing suitable evaluation metrics
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Model Comparison and Selection, choosing suitable evaluation metrics establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Choosing suitable evaluation metrics Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented choosing suitable evaluation metrics models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed choosing suitable evaluation metrics pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied choosing suitable evaluation metrics algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered choosing suitable evaluation metrics classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Choosing suitable evaluation metrics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Choosing suitable evaluation metrics
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="choosing_suitable_evaluation_metrics_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Choosing suitable evaluation metrics — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Choosing suitable evaluation metrics"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 3 Note"
-          downloadFileName="topic3_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Choosing suitable evaluation metrics in Model Comparison and Selection is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 3,
+  "title": "Choosing suitable evaluation metrics",
+  "badgeCategory": "Metric Alignment • Precision/Recall, PR-AUC, F-Beta, RMSE/MAE & Log-Loss",
+  "heroSummary": "Selecting the wrong evaluation metric crowns the wrong champion model! Match metrics strictly to business cost asymmetries and class balance: Precision/Recall/PR-AUC for rare positives (`1% fraud/disease`), Cost-Weighted F2 when misses kill, `ROC-AUC + Log-Loss` for calibrated ranking, and `MAE + RMSE` when regression targets harbor outliers.",
+  "kpis": [
+    {
+      "label": "Skewed Positives",
+      "value": "PR-AUC & F1",
+      "sub": "Beats misleading Accuracy"
+    },
+    {
+      "label": "Costly Misses (FN)",
+      "value": "Recall / F2",
+      "sub": "Weights missed cases 2x+"
+    },
+    {
+      "label": "Costly Alarms (FP)",
+      "value": "Precision / F0.5",
+      "sub": "Spam / VIP auto-block guard"
+    },
+    {
+      "label": "Outlier Target",
+      "value": "MAE + Huber",
+      "sub": "Complements tail-heavy RMSE"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "Why Is Metric Selection Just as Important as Choosing the Algorithm?",
+      "body": "When optimizing `GridSearchCV(scoring=...)`, your model tuner ruthlessly maximizes whatever formula you supply! Passing `'accuracy'` on `98/2` fraud optimizes majority precision cleanly while missing `85%` of real frauds; passing `'recall'` alone predicts Positive on everything (`100% false-alarm overload!`)."
+    },
+    {
+      "heading": "How Do Accuracy, ROC-AUC, PR-AUC, F1, and Log-Loss Differ in Behavior?",
+      "body": "**Accuracy**: threshold-fixed, breaks on class skew. **ROC-AUC**: threshold-free TPR vs FPR ranking (`yet looks deceptively optimistic ~0.95 on 99/1 skew because huge True Negatives inflate small FPR!`). **PR-AUC**: Precision vs Recall (`completely ignores True Negatives, laser-focused on rare positive retrieval!`). **Log-Loss**: judges calibrated probability confidence directly."
+    },
+    {
+      "heading": "How Should Regression Choose Between MSE/RMSE, MAE, MAPE, and R²?",
+      "body": "**RMSE**: natural target units, punishes large outlier misses quadratically (`critical in flight safety / inventory stockouts`). **MAE**: median-typical rupee/hour miss (`robust to extreme luxury typos!`). **MAPE**: percentage error (`BREAKS with division by zero when y=0!`). **R²**: baseline-normalized fraction of variance explained."
+    },
+    {
+      "heading": "When Do Business Costs Demand Custom Thresholding (`F_beta` or Expected Profit)?",
+      "body": "Whenever `False Positive` (`Rs 50 SMS alert`) and `False Negative` (`Rs 40,000 fraud chargeback`) differ dramatically in monetary cost—define explicit **Expected Cost / F-Beta** (`beta=2` prioritizes Recall; `beta=0.5` prioritizes Precision) directly on OOF / Validation!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🎯",
+      "title": "Precision (Clean Aim) vs Recall (Wide Net)",
+      "text": "**Precision**: out of everyone flagged suspicious, how many genuinely cheated (`low false alarms`)? **Recall**: out of all actual cheats, how many did we catch (`low misses`)?"
+    },
+    {
+      "icon": "🧯",
+      "title": "Fire Alarm (`Recall`) vs Spam Filter (`Precision`)",
+      "text": "Smoke detectors tolerate occasional burnt-toast false alarms (`prioritize Recall/F2!`); corporate email filters must NEVER bury a job offer (`prioritize Precision/F0.5!`)."
+    },
+    {
+      "icon": "⚖️",
+      "title": "Why PR-AUC Beats ROC-AUC on 1-in-1,000 Needles",
+      "text": "ROC-AUC divides False Positives by `999` negatives (`tiny denominator illusion!`); PR-AUC divides True Positives by `TP + FP` (`immediately shows if 9 out of 10 alarms are junk!`)."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Problem Setting",
+      "Best Metric Choice",
+      "Avoid / Trap Metric",
+      "Key Reason"
+    ],
+    "rows": [
+      [
+        "Rare Positive Screening (`1%–5%` Fraud / Fault)",
+        "**PR-AUC** (`average_precision`), `F1`, minority `Recall`",
+        "Raw `Accuracy` & blind `ROC-AUC`",
+        "Accuracy hits `99%` doing nothing; ROC FPR stays flat over huge TN pool"
+      ],
+      [
+        "Medical Disease Detection (`Misses Very Costly`)",
+        "**`F2` Score + Recall @ Target Precision**",
+        "`Precision`-only or un-tuned `0.5` cutoff",
+        "False Negatives risk lives (`weight Recall higher` via `beta=2` & cutoff!)"
+      ],
+      [
+        "Autoblock Spam / Legal Sanctions (`FP Very Costly`)",
+        "**`Precision` / `F0.5` Score + Calibrated Prob**",
+        "`Recall`-only",
+        "Blocking clean CEOs causes massive disruption"
+      ],
+      [
+        "Continuous Target With Luxury/Typo Outliers",
+        "**`MAE` + `RMSE` side-by-side (`or Huber`)**",
+        "`MAPE` when zeros exist; `R2` alone",
+        "Squares blow up `RMSE`; `MAPE` divides by zero at `y=0`!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Precision vs Recall (`TP, FP, FN`)",
+      "definition": "`Precision = TP / (TP + FP)` (accuracy of positive flags); `Recall = TP / (TP + FN)` (completeness catching positives).",
+      "relevance": "Core inverse trade-off adjusted smoothly via decision threshold `tau`."
+    },
+    {
+      "term": "PR-AUC (`average_precision_score`)",
+      "definition": "Area under Precision–Recall curve (`baseline equals positive class base rate p, e.g. 0.02`, NOT `0.50`!).",
+      "relevance": "Gold standard ranking metric on heavily skewed minority classes."
+    },
+    {
+      "term": "F_beta Score (`F1, F2, F0.5`)",
+      "definition": "`(1 + beta^2) * P * R / (beta^2 * P + R)`: harmonic trade balancing Precision & Recall cleanly (`beta=2` emphasizes Recall 2x; `beta=0.5` favors Precision).",
+      "relevance": "Aligns single tuning criterion with asymmetric FP/FN costs cleanly."
+    },
+    {
+      "term": "Log-Loss (`Binary Cross-Entropy`)",
+      "definition": "`-mean( y log(p) + (1-y) log(1-p) )` measuring how closely predicted probabilities match empirical frequencies (`penalizes confident mistakes sharply!`).",
+      "relevance": "Mandatory whenever downstream rules multiply `p * loan_amount` (`Expected Loss`)."
+    }
+  ],
+  "studioMode": "metrics",
+  "formulas": [
+    {
+      "name": "Harmonic F1 vs General F-Beta",
+      "equation": "F_beta = (1 + beta^2) * (Prec * Rec) / ( (beta^2 * Prec) + Rec )   (F1: beta=1; F2: beta=2)",
+      "notes": "Harmonic mean punishes extreme imbalances (`Prec=1.0, Rec=0.01 -> F1 = 0.02`, unlike arithmetic average `0.505`!)."
+    },
+    {
+      "name": "Business Cost Objective Function",
+      "equation": "Expected_Cost = FP * Cost_FalseAlarm  +  FN * Cost_MissedFraud",
+      "notes": "Directly evaluate across thresholds `tau in [0.05..0.95]` on Validation OOF!"
+    },
+    {
+      "name": "ROC vs PR Baselines",
+      "equation": "Random ROC-AUC = 0.50 ALWAYS   |   Random PR-AUC = Positive_Rate p  (e.g. 0.02!)",
+      "notes": "Never confuse `PR-AUC = 0.45` on a `2%` fraud dataset (`22.5x random!`) as failing below `0.50`!"
+    },
+    {
+      "name": "MAPE Division Trap vs SMAPE",
+      "equation": "MAPE = mean(|y - y_hat| / |y|) * 100%  (crashes / inf when y=0! Use WAPE = Sum|e| / Sum|y|!)",
+      "notes": "Weighted Absolute Percentage Error (`WAPE`) handles sporadic `0`-unit store SKU days safely!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Bengaluru Fintech Payments",
+      "title": "Model A (`ROC-AUC 0.96, PR-AUC 0.14`) Lost to Model B (`ROC-AUC 0.94, PR-AUC 0.52`)",
+      "detail": "At 0.5% fraud skew, Model A threw thousands of False Alarms across clean users (`14% precision`), while Model B cleanly achieved `52% PR-AUC` (`catching real criminals accurately!`)."
+    },
+    {
+      "location": "Kolkata Supply Chain Forecast",
+      "title": "Zero-Sales Tuesday SKU Crashed MAPE to Infinity",
+      "detail": "Switching team metric from per-day `MAPE` to volume-weighted **`WAPE = Sum |err| / Sum y`** fixed infinite daily percentage alerts cleanly."
+    },
+    {
+      "location": "Medical Cancer Pre-Screen",
+      "title": "Swapping Threshold From `0.50 -> 0.18` Using `F2-Score` Saved Lives",
+      "detail": "Maximizing `F2` over CV OOF lifted cancer Recall from `68% -> 94%` while sending manageable confirmatory screenings."
+    },
+    {
+      "location": "Insurance Claim Pricing",
+      "title": "Switching Selection to `Log-Loss / Brier` Stopped Overpriced Extreme Bids",
+      "detail": "Accuracy-only ranking ignored bad calibration; switching `GridSearchCV(scoring='neg_log_loss')` aligned `predict_proba` with actual payout odds."
+    }
+  ],
+  "pitfalls": [
+    "Checking `Accuracy` alone on datasets exceeding `80/20` class imbalance.",
+    "Celebrating `ROC-AUC = 0.95` blindly on `0.5%` ultra-rare positives without checking **`PR-AUC` & `Precision @ Recall=80%`**.",
+    "Using `MAPE` on retail SKUs or targets that hit `0` (`explodes percentages to inf!`).",
+    "Tuning `GridSearchCV(scoring='accuracy')` when your real objective minimizes asymmetric false-negative costs (`pass make_scorer(fbeta_score, beta=2)` or custom profit scorer!)."
+  ],
+  "bestPractices": [
+    "Define ONE crisp **Single Primary Optimizing Metric** aligned with business ROI (`PR-AUC`, `F2`, `WAPE`, or `neg_log_loss`) alongside **2–3 Guardrail Metrics** (`Recall floor, Precision floor, Inference latency`).",
+    "Use **Weighted `WAPE` (`Sum |e| / Sum |y|`)** instead of raw `MAPE` whenever target can hit `0` or near-zero.",
+    "Report **`RMSE` + `MAE` + `R²`** together in Regression comparisons to inspect both typical accuracy & tail sensitivity.",
+    "Always decouple probability **model ranking (`Log-Loss / PR-AUC`)** from final **cutoff threshold optimization (`tau` via OOF business cost!)**."
+  ],
+  "hintPrompt": "Inside Topic 3's Metrics Selector Studio below, click through all 4 scenarios (`1% Credit Fraud`, `Luxury Outliers`, `Medical Screening`, `Balanced Spam`) to lock in exact metric selections & traps!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "On a `1%` fraud dataset (`990` Legit, `10` Fraud), Model A catches `9/10` frauds alongside `80` False Positives (`Prec = 9/89 = 10%`, `Acc = 91.9%`, `ROC-AUC = 0.95`). Model B catches `8/10` frauds alongside only **`8` False Positives** (`Prec = 8/16 = 50%`, `Acc = 99.0%`, `PR-AUC` triple Model A!). Why did `ROC-AUC` nearly fail to flag Model A's massive `10x` false-alarm flood?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because ROC-AUC puts `990` True Negatives inside the `FPR = FP / (FP + TN)` denominator (`80/990 = 8% vs 8/990 = 0.8%`), diluting a `10x` false-alarm flood that **`PR-AUC` (`Precision = TP/(TP+FP)`) catches instantly (`10% vs 50%`)**!"
+        },
+        {
+          "label": "B",
+          "text": "Because ROC-AUC ignores True Positives mathematically."
+        },
+        {
+          "label": "C",
+          "text": "Because Model A actually beat Model B in business precision."
+        },
+        {
+          "label": "D",
+          "text": "Because PR-AUC baseline starts at `0.50` always."
+        }
+      ],
+      "correct": "A",
+      "explanation": "True Negatives dominate `ROC` FPR denominators under rare-positive skew; Precision skips TN completely, exposing false-alarm ratios directly."
+    },
+    {
+      "id": 2,
+      "scenario": "Why does Harmonic Mean **`F1`** strictly refuse to flatter a model scoring **`Precision = 1.00, Recall = 0.02`** (`unlike Arithmetic Average = 0.51`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`2 * 1.00 * 0.02 / (1.00 + 0.02) = 0.039` (`harmonic mean pulls tightly toward whichever of Precision or Recall sits lowest, enforcing balanced performance!`)"
+        },
+        {
+          "label": "B",
+          "text": "Because F1 automatically divides by `accuracy_score`."
+        },
+        {
+          "label": "C",
+          "text": "Because F1 strictly checks `Recall` and ignores `Precision`."
+        },
+        {
+          "label": "D",
+          "text": "Because `0.02` turns negative inside F1."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Harmonic mean strongly penalizes trivial high-precision/zero-recall or zero-precision/all-recall hacks."
+    }
+  ],
+  "labFileName": "choosing_suitable_evaluation_metrics_lab.py",
+  "teacherNote": "Metric choice is policy design translated into math! Ask yourself ONE sharp question on every new project: *If Model X achieves 10/10 on my chosen metric, will my users & business actually be thrilled, OR did a blind spot slip past?*"
 };
 
-export default Topic3;
+export default function Topic3() {
+  return (
+    <ComparisonTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -1,0 +1,5 @@
+TOPIC 7 REVISION NOTE - L2 REGULARIZATION
+1. Adds smooth squared penalty lambda * sum(w_j^2) -> derivative 2*lambda*w_j (0 gradient at w_j = 0!).
+2. Dual constraint: minimize Loss(w) inside smooth Euclidean hypersphere ||w||_2^2 <= t (no sharp axis corners!).
+3. Equivalent to Weight Decay w <- (1 - 2*eta*lambda)*w - eta*grad under vanilla SGD.
+4. Rotationally invariant (||Qw||_2 == ||w||_2), strongly convex, and preserves small dense weights > 0.

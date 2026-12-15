@@ -1,0 +1,5 @@
+TOPIC 8 REVISION NOTE - DENSITY-BASED NEIGHBORHOOD
+1. Closed set N_eps(p) = { q : dist(p, q) <= eps } shapes local density checks.
+2. L2 (Circle, isotropic low-D) vs L1 (Diamond, always L1 >= L2!) vs Cosine (text direction) vs Haversine (Earth radians!).
+3. ALWAYS convert GPS to radians and divide eps_km / 6371.0 for Haversine Ball-Tree.
+4. Never allocate dense N x N matrices on large N—let KD-Tree/Ball-Tree prune in O(N log N).

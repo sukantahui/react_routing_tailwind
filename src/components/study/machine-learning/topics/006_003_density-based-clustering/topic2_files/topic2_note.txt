@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - EPSILON (eps)
+1. Closed radius threshold: dist(p, q) <= eps (inclusive of p itself!).
+2. Too small -> clusters shatter into -1 Noise; Too large -> distinct clusters + outliers merge into Cluster 0.
+3. ALWAYS StandardScaler mixed axes before picking eps.
+4. Plot sorted (MinPts - 1)-NN distances and select eps* right at the sharp upward Knee.

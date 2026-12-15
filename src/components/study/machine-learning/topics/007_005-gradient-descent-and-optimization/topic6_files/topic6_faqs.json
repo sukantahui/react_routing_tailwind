@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd6_faq_1_basic",
+    "question": "What is the basic Gradient Descent weight update rule?",
+    "answer": "w^(t+1) = w^(t) - eta * grad_w J(w^(t), b^(t)).",
+    "hint": "Vectorized core rule."
+  },
+  {
+    "id": "gd6_faq_2_bias",
+    "question": "How is the bias parameter b updated?",
+    "answer": "b^(t+1) = b^(t) - eta * dJ/db, shifting the decision surface vertically.",
+    "hint": "Intercept update."
+  },
+  {
+    "id": "gd6_faq_3_simultaneous",
+    "question": "Why must updates be simultaneous across all parameters?",
+    "answer": "Modifying w_1 before computing dJ/dw_2 evaluates the partial derivative at a shifted point instead of frozen w^(t).",
+    "hint": "Prevents drift."
+  },
+  {
+    "id": "gd6_faq_4_plus_sign",
+    "question": "What happens if you write + instead of - in the weight update?",
+    "answer": "It executes Gradient Ascent, maximizing cost J until parameters diverge cleanly to overflow/NaN.",
+    "hint": "Sign flip hazard."
+  },
+  {
+    "id": "gd6_faq_5_l2",
+    "question": "How does L2 regularization modify the weight update equation?",
+    "answer": "w <- (1 - eta * lambda) * w - eta * grad L_data, multiplying weights by a shrink factor < 1 each step.",
+    "hint": "Weight decay link."
+  },
+  {
+    "id": "gd6_faq_6_no_decay_bias",
+    "question": "Should bias parameters receive weight decay?",
+    "answer": "No; regularizing bias causes unnecessary baseline bias without preventing feature overfitting.",
+    "hint": "Bias exemption."
+  },
+  {
+    "id": "gd6_faq_7_clip",
+    "question": "What does gradient norm clipping do in a weight update?",
+    "answer": "If ||g||_2 > C, it rescales g <- g * (C / ||g||_2) before multiplying by learning rate eta.",
+    "hint": "Safety ceiling."
+  },
+  {
+    "id": "gd6_faq_8_clip_dir",
+    "question": "Does norm clipping change the direction of the weight update?",
+    "answer": "No; multiplying the whole vector by scalar (C / ||g||) preserves exact unit direction -grad J / ||grad J||.",
+    "hint": "Direction intact."
+  },
+  {
+    "id": "gd6_faq_9_coord_clip",
+    "question": "What is coordinate-wise gradient clipping vs global norm clipping?",
+    "answer": "Coordinate clipping clamps each g_i in [-c, c] (changing direction!), whereas global norm clipping preserves gradient orientation.",
+    "hint": "Vector integrity."
+  },
+  {
+    "id": "gd6_faq_10_ratio",
+    "question": "What is the Update-to-Weight ratio diagnostic?",
+    "answer": "||eta * grad|| / ||w||; values around ~1e-3 indicate healthy step magnitudes per iteration.",
+    "hint": "Tuning check."
+  },
+  {
+    "id": "gd6_faq_11_ratio_low",
+    "question": "What does an update ratio of 1e-6 usually indicate?",
+    "answer": "Learning rate eta is too tiny or gradients have vanished through saturated activations.",
+    "hint": "Too slow."
+  },
+  {
+    "id": "gd6_faq_12_ratio_high",
+    "question": "What does an update ratio > 0.1 usually warn about?",
+    "answer": "Excessively aggressive learning rate or gradient spikes risking overshoot and divergence.",
+    "hint": "Too hot."
+  },
+  {
+    "id": "gd6_faq_13_mse_mat",
+    "question": "For Linear Regression MSE/2, what is grad_w J cleanly in matrix form?",
+    "answer": "(1/N) * X^T * (X*w + b - y), yielding immediate vectorized gradient updates across all D weights.",
+    "hint": "Matrix grad."
+  },
+  {
+    "id": "gd6_faq_14_logreg_mat",
+    "question": "For Logistic Regression Binary Cross-Entropy, how does grad_w look?",
+    "answer": "Exact same clean structure: (1/N) * X^T * (sigma(X*w + b) - y)!",
+    "hint": "Clean shared form."
+  },
+  {
+    "id": "gd6_faq_15_zero_init",
+    "question": "Are parameters initialized to zero in deep neural networks before the first weight update?",
+    "answer": "No! Zero weights break symmetry so all hidden neurons produce identical gradients forever; use random variance-scaled init (He/Xavier).",
+    "hint": "Symmetry breaking."
+  },
+  {
+    "id": "gd6_faq_16_bias_zero",
+    "question": "Can you initialize bias b to 0?",
+    "answer": "Yes, initializing biases to 0 is standard because random weight matrices already break hidden neuron symmetry.",
+    "hint": "Bias init."
+  },
+  {
+    "id": "gd6_faq_17_momentum",
+    "question": "What is Momentum's modification to the vanilla weight update?",
+    "answer": "It keeps an exponentially weighted velocity buffer v <- beta*v + grad, then updates w <- w - eta*v.",
+    "hint": "Velocity step."
+  },
+  {
+    "id": "gd6_faq_18_fp16",
+    "question": "How does weight update precision behave in FP16 mixed precision training?",
+    "answer": "Master copies of weights are kept in FP32 while gradients run in FP16/BF16, preventing tiny updates eta*g from rounding to zero!",
+    "hint": "Precision detail."
+  },
+  {
+    "id": "gd6_faq_19_accum",
+    "question": "What is gradient accumulation across multiple micro-batches?",
+    "answer": "Summing gradients over K micro-batches into buffer g_acc before dividing by K and calling one synchronous weight update.",
+    "hint": "Simulates large batch."
+  },
+  {
+    "id": "gd6_faq_20_zero_feat",
+    "question": "If a feature x_j is identically 0 across the current mini-batch, how much does w_j update (without L2 decay)?",
+    "answer": "Zero! Because dJ/dw_j accumulates delta * x_j = 0 for every sample in the batch.",
+    "hint": "Inactive weight."
+  },
+  {
+    "id": "gd6_faq_21_zero_decay",
+    "question": "What if a feature is zero across a batch WITH weight decay active?",
+    "answer": "w_j still shrinks gently by (1 - eta*lambda) even when data gradient is zero!",
+    "hint": "Decay acts always."
+  },
+  {
+    "id": "gd6_faq_22_adamw",
+    "question": "What are AdamW vs L2 in Adam?",
+    "answer": "AdamW decouples weight decay from adaptive gradient division, whereas L2 in vanilla Adam gets diluted by running variance sqrt(v).",
+    "hint": "Decoupled decay."
+  },
+  {
+    "id": "gd6_faq_23_grad_check",
+    "question": "How do you verify custom weight gradient code analytically?",
+    "answer": "Compare analytical grad against centered finite differences (J(w + eps) - J(w - eps)) / (2*eps) with eps ~ 1e-5!",
+    "hint": "Gradient check."
+  },
+  {
+    "id": "gd6_faq_24_no_grad",
+    "question": "Why does weight update happen inside torch.no_grad() in frameworks?",
+    "answer": "Updating weights is a solver mutation, NOT a differentiable network operation to backpropagate through!",
+    "hint": "Autograd boundary."
+  },
+  {
+    "id": "gd6_faq_25_stop",
+    "question": "When should parameter updates stop?",
+    "answer": "When gradient norm falls below epsilon, validation loss starts rising (early stopping), or compute budget finishes.",
+    "hint": "Stopping rules."
+  }
+]

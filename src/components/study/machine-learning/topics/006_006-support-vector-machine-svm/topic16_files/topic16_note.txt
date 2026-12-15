@@ -1,0 +1,5 @@
+TOPIC 16 REVISION NOTE - WORKED EXAMPLE 2 (LINEAR SVM CLASSIFICATION)
+1. Fast 2-point shortest opposing bridge: w = 2*(x+ - x-) / ||x+ - x-||^2; b = -w^T * (x+ + x-)/2.
+2. Always verify ALL remaining points clear y_j(w^T x_j + b) >= 1 (if not, include violator in 3x3 active solve!).
+3. Drop any active candidate yielding negative alpha < 0 (KKT non-negativity gatekeeper).
+4. Unseen query x_new -> label = sign(w^T x_new + b); confidence clearance = |f(x_new)| / ||w||.

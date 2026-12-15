@@ -1,0 +1,5 @@
+TOPIC 8 REVISION NOTE - LIMITATIONS OF RVM
+1. Heavy Training Cost: Dense O(N^2) RAM & O(N^3) inversions prevent scaling beyond N ~ 5k-10k.
+2. Non-Convex Marginal Likelihood: EM optimization can trap in local maxima (init-sensitive).
+3. Bishop Far-OOD Paradox: Local RBF basis decay makes predictive variance shrink far out-of-distribution!
+4. Multi-Class Softmax K^3 blowup (mitigated via OvR); Laplace Gaussian skew on tiny skewed sets.

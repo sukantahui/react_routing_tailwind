@@ -1,0 +1,4 @@
+TOPIC 2 REVISION NOTE - ERROR PROPAGATION
+1. Reverse step: dA^(l) = delta^(l+1) @ W^(l+1).T; then delta^(l) = dA^(l) * f'(Z^(l)).
+2. ReLU zeros (Z <= 0) & forward Dropout masks cleanly block backward error flow identically.
+3. Monitor ||grad|| across layers: cure Vanishing with He/ReLU/Skips/Norm; cure Exploding with Gradient Clipping.

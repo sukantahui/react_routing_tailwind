@@ -1,0 +1,4 @@
+TOPIC 9 REVISION NOTE - MINI-BATCH GRADIENT DESCENT
+1. Mini-Batch (B = 32..256) averages B gradients, cutting variance cleanly by 1/B while saturating GPU cores.
+2. Total updates per epoch = ceil(N / B).
+3. Gradient Accumulation sums K micro-batch gradients and divides by K to simulate B_eff = K*B without OOM.

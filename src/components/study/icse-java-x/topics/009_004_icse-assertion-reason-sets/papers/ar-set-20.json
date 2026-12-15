@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-20",
+  "title": "ICSE Class X Assertion & Reason Question Set 20 — 2D Arrays (Matrices) & Full CISCE Grand Assertion-Reason Mix",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: 2D Arrays (Matrices) & Full CISCE Grand Assertion-Reason Mix. Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** In a `4 x 4` square matrix `int m[][]`, main (`left/primary`) diagonal elements satisfy `row == col` (`i == j`).\n**Reason (R):** Secondary (`right/anti`) diagonal elements satisfy `row + col == N - 1` (`i + j == 3` for size `4`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true diagonal index identities in ICSE 2D Matrix programs, without anti-diagonal identity explaining primary diagonal identity.",
+          "hint": "Check matrix `(0,0), (1,1)` vs `(0,3), (1,2)`!"
+        },
+        {
+          "q": "2. **Assertion (A):** In `int mat[][] = new int[3][5];`, `mat.length` equals `3` and `mat[0].length` equals `5`.\n**Reason (R):** Java implements 2D arrays as a 1D outer array of `row` references, each pointing to an inner `column` array.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and array-of-arrays layout explains `.length` vs `[0].length`!",
+          "hint": "Think of `mat` as `3` row pointers each holding length `5`."
+        },
+        {
+          "q": "3. **Assertion (A):** Transposing matrix `A` (`R x C`) exchanges rows and columns (`B[j][i] = A[i][j]`), creating a `C x R` matrix.\n**Reason (R):** Symmetric matrix checking tests `A[i][j] == A[j][i]` across square matrices (`A == A^T`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true matrix facts (`transpose` vs `symmetric check`), without symmetry definition causing `R x C -> C x R` transpose dimension swap.",
+          "hint": "Distinguish transpose vs symmetry."
+        },
+        {
+          "q": "4. **Assertion (A):** Row-wise summation of matrix `m` holds the row loop (`i`) outside and column loop (`j`) inside, resetting `rowSum = 0` at the start of each `i` iteration.\n**Reason (R):** Column-wise summation places column loop (`j`) outside and row loop (`i`) inside, resetting `colSum = 0` per column.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements accurately describe row-wise vs column-wise loop nesting.",
+          "hint": "Trace outer vs inner loops in 2D arrays."
+        },
+        {
+          "q": "5. **Assertion (A):** A class `Square` can simultaneously define BOTH `Square()` and `Square(int side)` cleanly.\n**Reason (R):** Constructors follow overloading rules: identical class name with distinct parameter signatures.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains Constructor Overloading cleanly.",
+          "hint": "Verify signature uniqueness of constructors."
+        },
+        {
+          "q": "6. **Assertion (A):** `Math.floor(-2.3) + Math.ceil(-2.3)` equals `-5.0`.\n**Reason (R):** `Math.floor(-2.3)` gives `-3.0`, and `Math.ceil(-2.3)` gives `-2.0` (`-3.0 + -2.0 = -5.0`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R evaluates each bound accurately.",
+          "hint": "Verify `-3.0` and `-2.0` on negative number line."
+        },
+        {
+          "q": "7. **Assertion (A):** `Character.isWhitespace('A')` returns `true`.\n**Reason (R):** `'A'` is an alphabetic character (`Character.isLetter('A') == true`), never whitespace (`isWhitespace` returns `false`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false. Reason (R) is true.",
+          "hint": "Check `'A'` classification."
+        },
+        {
+          "q": "8. **Assertion (A):** `String` comparison `\"ZEBRA\".compareTo(\"APPLE\") > 0` returns `true`.\n**Reason (R):** In ASCII ordering, `'Z'` (`90`) exceeds `'A'` (`65`), yielding `+25 > 0`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`90 - 65 = +25`) and R explains the exact positive return value.",
+          "hint": "Compare ASCII `'Z'` (`90`) and `'A'` (`65`)."
+        },
+        {
+          "q": "9. **Assertion (A):** A `static` method inside `class Demo` can directly modify non-static instance field `int count;` using `count++;` without an object.\n**Reason (R):** `static` methods lack a `this` object reference, permitting direct access strictly to `static` fields and local variables.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`non-static variable count cannot be referenced from a static context`). Reason (R) is true.",
+          "hint": "Review `static` method field access restrictions."
+        },
+        {
+          "q": "10. **Assertion (A):** Declaring instance data `private` while providing `public` getter/setter methods exemplifies Encapsulation and Data Hiding.\n**Reason (R):** Access specifiers (`private`, `public`) allow classes to shield internal state from invalid external mutations.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains how access specifiers realize Encapsulation.",
+          "hint": "Connect `private` fields + `public` methods."
+        },
+        {
+          "q": "11. **Assertion (A):** If `int x = 10; switch(x) { case 10: x += 5; case 20: x += 2; }`, final `x` equals `15`.\n**Reason (R):** Omitting `break` after `case 10:` triggers fall-through directly into `case 20:`, making final `x = 10 + 5 + 2 = 17`!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`final x is 17`). Reason (R) accurately traces fall-through.",
+          "hint": "Watch missing `break;` inside `case 10:`!"
+        },
+        {
+          "q": "12. **Assertion (A):** `Integer.parseInt(\"100\") + Double.parseDouble(\"2.5\")` evaluates cleanly to `102.5` (`double`).\n**Reason (R):** Adding primitive `int` (`100`) and primitive `double` (`2.5`) widens automatically to `double`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and widening numeric promotion explains the `double` result `102.5`.",
+          "hint": "Trace `int + double` promotion."
+        },
+        {
+          "q": "13. **Assertion (A):** In `do { System.out.print(\"*\"); } while (false);`, the asterisk `*` is printed `1` time.\n**Reason (R):** `while` loop is entry-controlled, whereas `do-while` tests its condition after executing the loop body.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and exit-controlled testing explains why `*` prints once despite `(false)`.",
+          "hint": "Compare `while(false)` (`0` times) vs `do {} while(false);` (`1` time)."
+        },
+        {
+          "q": "14. **Assertion (A):** `\"JAVA\".substring(1, 3)` returns `\"AVA\"`.\n**Reason (R):** `substring(1, 3)` extracts indices `1` and `2` only (`excluding index 3`), emitting `\"AV\"`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns \"AV\", not \"AVA\"`). Reason (R) is true.",
+          "hint": "Remember `endIndex` (`3`) is exclusive!"
+        },
+        {
+          "q": "15. **Assertion (A):** Passing primitive `double price` into a method modifying `price = 0;` does NOT alter the caller's variable.\n**Reason (R):** Java copies primitive argument values onto the callee stack (`Pass-by-Value`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why caller variable remains intact.",
+          "hint": "Recall Pass-by-Value on primitives."
+        },
+        {
+          "q": "16. **Assertion (A):** Array elements of type `double[]` default automatically to `0.0` upon creation via `new double[4]`.\n**Reason (R):** `String[]` arrays also default their uninitialized slots to `\"\"` (`empty string`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because uninitialized object array slots (`including String[]`) default to `null`, never `\"\"`!",
+          "hint": "Check default slot value in `new String[4]` (`null` vs `\"\"`)."
+        },
+        {
+          "q": "17. **Assertion (A):** Diagonal sum of a `3 x 3` matrix avoiding double-counting the center `(1, 1)` element sums `m[i][i]` plus `m[i][2 - i]` when `i != 2 - i`.\n**Reason (R):** In an odd-sized square matrix (`3 x 3, 5 x 5`), the center cell lies on BOTH main and secondary diagonals simultaneously!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and center overlap (`(1, 1)`) explains why `if (i != n - 1 - i)` avoids double-counting it!",
+          "hint": "Check center element `(1, 1)` in a `3 x 3` matrix!"
+        },
+        {
+          "q": "18. **Assertion (A):** `int a = 3, b = 4; double c = (a + b) / 2;` assigns exact `3.5` to `c`.\n**Reason (R):** `(a + b) / 2` divides `int 7` by `int 2` (`= 3`), assigning `3.0` to `c` unless `2.0` or `(double)` is used.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`assigns 3.0`). Reason (R) is true.",
+          "hint": "Spot integer division `7 / 2` before assigning to `double`!"
+        },
+        {
+          "q": "19. **Assertion (A):** Syntax, Runtime, and Logical errors correspond respectively to grammar violations, execution crashes, and flawed algorithm outputs.\n**Reason (R):** `Scanner.close()` prevents resource leaks once input reading finishes.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurately true without closing `Scanner` causing the 3 error classifications.",
+          "hint": "Check causal connection."
+        },
+        {
+          "q": "20. **Assertion (A):** In an ICSE Section A MCQ on Assertion (A) and Reason (R), option `(b)` is chosen whenever BOTH statements are true yet R fails to explain A.\n**Reason (R):** Students must test three checks sequentially: Truth of A, Truth of R, and Causal (`\"Because R...\"`) link before picking `(a)` vs `(b)`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and the 3-step Truth/Truth/Because method explains exactly how to distinguish `(a)` from `(b)` cleanly on board exams!",
+          "hint": "Master rule: Check A -> Check R -> Ask 'A happens BECAUSE R?'."
+        }
+      ]
+    }
+  ]
+}

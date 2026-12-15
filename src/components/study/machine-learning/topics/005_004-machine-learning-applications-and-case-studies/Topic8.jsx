@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ApplicationsTopicShell from "../../applications/ApplicationsTopicShell";
 import labCode from "./topic8_files/house_price_prediction_lab.py?raw";
 import noteText from "./topic8_files/topic8_note.txt?raw";
-import questions from "./topic8_files/topic8_questions.js";
+import { questions } from "./topic8_files/topic8_questions.js";
 
-const Topic8 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Applications and Case Studies • Topic 8
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            House price prediction
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore House price prediction within the comprehensive framework of Machine Learning Applications and Case Studies. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: House price prediction
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Applications and Case Studies, house price prediction establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive House price prediction Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented house price prediction models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed house price prediction pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied house price prediction algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered house price prediction classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for House price prediction
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for House price prediction
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="house_price_prediction_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="House price prediction — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="House price prediction"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 8 Note"
-          downloadFileName="topic8_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering House price prediction in Machine Learning Applications and Case Studies is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 8,
+  "title": "House price prediction",
+  "badgeCategory": "Case Study • Right-Skewed Regression, Log-Target, Geospatial Split & Error Bands",
+  "heroSummary": "House Price Prediction tackles classic **right-skewed tabular valuation**: handling ₹40L flats beside ₹12Cr bungalows via **`log1p(y)` target transforms**, preventing **post-sale price-per-sqft leakage**, enforcing **time/zone splits**, and certifying strictly on **raw rupee MAE & Median APE**.",
+  "kpis": [
+    {
+      "label": "Target Shape",
+      "value": "log1p(Price)",
+      "sub": "Handles 10x price skew cleanly"
+    },
+    {
+      "label": "Trap #1",
+      "value": "Price_per_Sqft",
+      "sub": "100% Target Leakage!"
+    },
+    {
+      "label": "Error Guard",
+      "value": "expm1 -> MAE/RMSE",
+      "sub": "Never score in log units!"
+    },
+    {
+      "label": "Split Rule",
+      "value": "Chronological + Zone",
+      "sub": "Inflation & locality shifts"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Makes Real-Estate Valuation Challenging for Naive Linear Models?",
+      "body": "Housing exhibits steep exponential **location premiums (`neighborhood × carpet_area`)**, **right-skewed luxury outliers**, **age/renovation steps**, and strict inflation trends across years.",
+      "bulletPoints": [
+        "Neighborhood median comps & metro proximity drive non-linear curves",
+        "Luxury villas pull raw OLS slopes unless predicting log1p(Price)",
+        "Time-of-sale macro rates shift market clearing levels continuously"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why Naive Features & Random Splits Produce Fake Real-Estate Accuracy",
+      "body": "Including `Price_per_sqft` or `Stamp_Duty_Paid` leaks the exact answer! And training via Random K-Fold across 2022–2025 lets 2024 neighbor comps predict 2023 sales backwards.",
+      "bulletPoints": [
+        "`Price_per_sqft` = Price / Area (`direct target algebra leak!`)",
+        "Comparing Ridge `log1p(RMSE) = 0.21` vs Raw GBDT `RMSE = ₹12L` compares apples to logs!",
+        "Reporting solely `RMSE` exaggerates rare penthouse errors over typical ₹60L flats (`add Median APE`)"
+      ]
+    },
+    {
+      "tag": "HOW",
+      "heading": "How TransformedTargetRegressor, Geospatial Neighbors & OOF MAE Align",
+      "body": "Fit linear/tree pipelines on `log1p(Price)`, invert strictly via `expm1()` before computing rupee **MAE**, **RMSE**, and **MdAPE (`Median Absolute Percentage Error <= 10%`)**, split chronologically."
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When Domain Comps (`K-Nearest Comparable Sales`) Rival Complex Ensembles",
+      "body": "In dense urban apartments (`identical 2BHK floorplans inside same tower`), spatial proximity + recency-weighted comparable sales (`KNN on lat/lon + sqft`) provides crystal-clear appraisal justifications."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Percentage Markup Thinking vs Fixed Flat Rupees",
+      "text": "Adding an extra bedroom adds **~18% value** whether in ₹40L suburbs or ₹4Cr city center—which is multiplicative (`log-scale linear`), NOT a fixed +₹8L everywhere!"
+    },
+    {
+      "title": "Never Appraise Using Stamp Duty Tax",
+      "text": "Stamp duty and brokerage fees derive directly AFTER sale price agreement—using them inside appraisal models is mathematical circular cheating."
+    }
+  ],
+  "comparisonTable": {
+    "title": "Real Estate Regression Comparison & Valuation Rules",
+    "headers": [
+      "Design Decision",
+      "Flawed Practice",
+      "Production AVM Standard"
+    ],
+    "rows": [
+      [
+        "Target Transform",
+        "Predict raw ₹ directly (skew blown up)",
+        "`log1p(Price)` -> invert via `expm1()` to score ₹"
+      ],
+      [
+        "Metrics",
+        "`R²` + uninverted log RMSE",
+        "Raw Rupee **MAE**, **RMSE**, & **Median APE (%)**"
+      ],
+      [
+        "Validation Split",
+        "Random 80/20 ignoring sale year",
+        "Chronological (`Train 2022-24 -> Test 2025`)"
+      ],
+      [
+        "Out-of-Fold Comps",
+        "Global `neighborhood_mean_price` on CSV",
+        "Pipeline Out-of-Fold smoothed Target Encoder"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "log1p / expm1 Pairing",
+      "definition": "Transforming y -> ln(1+y) during training so proportional % errors stabilize, then applying e^y - 1 for prediction.",
+      "relevance": "Stabilizes heavy luxury price tails."
+    },
+    {
+      "term": "Median APE (MdAPE)",
+      "definition": "Median of |y - yhat| / y across all test homes—immune to single mansion outliers.",
+      "relevance": "Standard automated valuation KPI (`Zillow-style`)."
+    },
+    {
+      "term": "AVM (Automated Valuation)",
+      "definition": "Software model estimating market property clearing prices cleanly from property specs & spatial comps.",
+      "relevance": "Powers bank mortgage collateral checks."
+    },
+    {
+      "term": "Proportional Error Heteroscedasticity",
+      "definition": "Error spread widening linearly with home price (`±10%` of ₹50L = ₹5L vs ±10% of ₹5Cr = ₹50L).",
+      "relevance": "Directly cured by log-target modeling."
+    }
+  ],
+  "studioMode": "cases",
+  "formulas": [
+    {
+      "name": "Multiplicative Log-Price Valuation",
+      "equation": "ln(Price) = b0 + b1*ln(SqFt) + b_loc + b2*Age  =>  Price_hat = exp(y_hat_log)",
+      "note": "Converts additive weights cleanly into % location/area multipliers."
+    },
+    {
+      "name": "Median Absolute Percentage Error (MdAPE)",
+      "equation": "MdAPE = median_i ( |Price_i - Price_hat_i| / Price_i )",
+      "note": "Tells homebuyers: 'Half of our appraisals land within ±7.8% of true closing price!'"
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "Kolkata & Salt Lake Residential Appraisal",
+      "title": "Removing Stamp-Duty & Uninverted Log Bugs in Mortgage Underwriting",
+      "detail": "Fixed legacy Ridge pipeline predicting `log(price)` alongside metro-distance interactions (`area * metro_walk_min`).",
+      "outcome": "Cut 2025 out-of-time Median APE cleanly from 14.2% down to 7.6%."
+    },
+    {
+      "domain": "Suburban Plot Pricing Platform",
+      "title": "Out-of-Fold Smoothed Pin-Code Encoding Prevented Rare-Pin Overfit",
+      "detail": "Direct one-hot on 180 rural pin codes overfit single-sale towns cleanly.",
+      "outcome": "Empirical-Bayes smoothed target encoding inside CV reduced validation RMSE 19%."
+    }
+  ],
+  "pitfalls": [
+    "Leaving `Price_per_Sqft`, `Tax_Paid`, or `Agent_Commission` inside predictor matrix X.",
+    "Evaluating `RMSE(log y)` against another candidate's `RMSE(raw Rupees)` directly.",
+    "Encoding locality mean prices across the full CSV before Cross-Validation splitting."
+  ],
+  "bestPractices": [
+    "Wrap `log1p/expm1` via `TransformedTargetRegressor` so scorers evaluate raw currency identically.",
+    "Split chronologically so macro price inflation never leaks backward.",
+    "Report **MAE**, **RMSE**, **MdAPE**, and **`% within ±10%`** together."
+  ],
+  "hintPrompt": "Check the Live Metrics Studio on `House Valuation` (`Topic 3/8`) to see why Log-Scale + Median APE + MAE protect against mansion outlier distortion!",
+  "diagnosticQuestions": [
+    {
+      "id": "t8_d1",
+      "scenario": "A housing regression team keeps `Listing_Tax_INR = 0.06 * Sale_Price` and achieves 99.7% R². What happened?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Target Leakage! Listing/stamp tax is computed directly from final sale price"
+        },
+        {
+          "label": "B",
+          "text": "Linear Regression discovered true spatial geometry"
+        },
+        {
+          "label": "C",
+          "text": "Gradient descent converged too slowly"
+        },
+        {
+          "label": "D",
+          "text": "OneHotEncoder scaled taxes logarithmically"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Any derived fee/tax proportional to final sale value leaks the exact answer."
+    },
+    {
+      "id": "t8_d2",
+      "scenario": "With Ridge trained on `y_log = np.log1p(price)`, what error occurs if you score `np.sqrt(mean((y_log - pred_log)**2))` against GBDT trained on raw `price`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Scale mismatch (`~0.2 log units vs ~800,000 INR`); must invert `expm1(pred_log)` before scoring raw rupee MAE/RMSE"
+        },
+        {
+          "label": "B",
+          "text": "No error—log RMSE equals INR RMSE"
+        },
+        {
+          "label": "C",
+          "text": "Expm1 increases overfitting"
+        },
+        {
+          "label": "D",
+          "text": "R-squared becomes negative only on GBDT"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Competing models must strictly be compared in identical raw currency units via expm1 inversion."
+    }
+  ],
+  "labFileName": "house_price_prediction_lab.py",
+  "teacherNote": "Real-estate values scale multiplicatively across neighborhoods (`log1p(y)`), shrink-test strictly forward in time, and report errors back in real rupee **MAE**, **RMSE**, and **Median APE (%)**!"
 };
 
-export default Topic8;
+export default function Topic8() {
+  return (
+    <ApplicationsTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

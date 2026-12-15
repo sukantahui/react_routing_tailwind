@@ -1,0 +1,5 @@
+TOPIC 10 REVISION NOTE - WORKED EXAMPLE 2
+1. Linear 2x1 - 3x2 + 6 = 0: w=[2,-3], intercepts (-3,0)&(0,2), dist = (w^T x+b)/sqrt(13).
+2. Orthogonal Counterfactual x_proj = x - [g(x)/||w||^2] w gives shortest boundary step.
+3. Ellipse x1^2 + 4x2^2 = 16 -> x1^2/16 + x2^2/4 = 1: semi-axes a=4, b=2; g < 0 inside.
+4. Local gradient [2x1, 8x2] spins around curve and shows 2x vertical sensitivity.

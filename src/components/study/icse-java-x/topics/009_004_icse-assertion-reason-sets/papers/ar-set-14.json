@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-14",
+  "title": "ICSE Class X Assertion & Reason Question Set 14 — Character Class Methods (java.lang.Character) & ASCII Ranges",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: Character Class Methods (java.lang.Character) & ASCII Ranges. Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** `Character.isLetter('k')` and `Character.isLetter('K')` both return `true`.\n**Reason (R):** `Character.isLetter(ch)` checks whether `ch` belongs to either uppercase (`A–Z`) or lowercase (`a–z`) letters.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains case-insensitive letter detection.",
+          "hint": "Compare `isLetter` vs `isUpperCase`."
+        },
+        {
+          "q": "2. **Assertion (A):** `Character.isDigit('5')` returns `true`, whereas `Character.isDigit(5)` returns `false`!\n**Reason (R):** Unquoted integer `5` passes Unicode/ASCII control character `\\u0005` (`NOT digit character '5' == 53`!).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`'5'` vs `5` is a notorious ICSE MCQ trap!) and R accurately explains why `isDigit(5)` returns `false`.",
+          "hint": "Notice single quotes `'5'` (`53`) vs integer literal `5`!"
+        },
+        {
+          "q": "3. **Assertion (A):** `Character.isLetterOrDigit('_')` returns `true` because `_` is valid in Java identifiers.\n**Reason (R):** `Character.isLetterOrDigit(ch)` returns `true` strictly for alphabetic letters and numeric digits (`rejecting underscores and punctuation`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns false for '_'`). Reason (R) is true.",
+          "hint": "Is underscore `_` a letter or digit?"
+        },
+        {
+          "q": "4. **Assertion (A):** `Character.isWhitespace(' ')` returns `true`, while `Character.isWhitespace('#')` returns `false`.\n**Reason (R):** Whitespace encompasses spaces, tabs `'\\t'`, and line breaks (`'\\n'`, `'\\r'`), excluding visible punctuation.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R clarifies whitespace boundaries.",
+          "hint": "Check space `' '` vs symbol `'#'`."
+        },
+        {
+          "q": "5. **Assertion (A):** `Character.isUpperCase('A')` returns `'A'` (`char`).\n**Reason (R):** All `Character.is...` validation methods strictly return primitive `boolean` (`true`/`false`), whereas `toUpperCase`/`toLowerCase` return `char`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns boolean true, NOT char 'A'`). Reason (R) cleanly states return types.",
+          "hint": "Distinguish `isUpperCase` (`boolean`) vs `toUpperCase` (`char`)."
+        },
+        {
+          "q": "6. **Assertion (A):** `Character.toUpperCase('a')` returns `'A'`, and `Character.toLowerCase('Z')` returns `'z'`.\n**Reason (R):** Both case-conversion methods expect a `char` argument and return a `char` result.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurately true (`output examples` vs `method signature contract`), without R causing the specific mappings.",
+          "hint": "Check return type and behavior of `toUpperCase` / `toLowerCase`."
+        },
+        {
+          "q": "7. **Assertion (A):** Calling `Character.toLowerCase('$')` throws an `IllegalArgumentException`.\n**Reason (R):** When given a digit or special character lacking case distinction (`'$'`, `'7'`, `' '`), `toLowerCase` returns that character unchanged.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns '$' silently`). Reason (R) is true.",
+          "hint": "Test `toLowerCase` on non-letter symbols."
+        },
+        {
+          "q": "8. **Assertion (A):** ASCII range for uppercase letters `'A'..'Z'` spans decimal values `65` to `90`.\n**Reason (R):** ASCII range for lowercase letters `'a'..'z'` spans decimal values `97` to `122`, and digits `'0'..'9'` span `48` to `57`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements accurately report classic CISCE ASCII code ranges (`A-Z`, `a-z`, `0-9`).",
+          "hint": "Verify all 3 mandatory ICSE ASCII ranges (`48-57`, `65-90`, `97-122`)."
+        },
+        {
+          "q": "9. **Assertion (A):** `Character.isLowerCase('9')` returns `true`.\n**Reason (R):** `'9'` is neither uppercase nor lowercase alphabetic character, so BOTH `isUpperCase('9')` and `isLowerCase('9')` return `false`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`digits have no case`). Reason (R) is true.",
+          "hint": "Do numeric digits qualify as lowercase?"
+        },
+        {
+          "q": "10. **Assertion (A):** To toggle case of letter `ch` (`upper <-> lower`), checking `Character.isUpperCase(ch) ? Character.toLowerCase(ch) : Character.toUpperCase(ch)` leaves digits/spaces unaffected.\n**Reason (R):** `toUpperCase` and `toLowerCase` return non-letter characters untouched cleanly.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why toggling without separate `if(isLetter)` guard still leaves digits/spaces safely unharmed!",
+          "hint": "Check ICSE `Toggle Case` string program logic."
+        },
+        {
+          "q": "11. **Assertion (A):** `Character.isAlphabetic('m')` is equivalent to `Character.isLetter('m')` for English alphabet checks.\n**Reason (R):** `Character.toUpperCase` mutates a `char` argument variable in place (`changing caller's ch automatically`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because `ch` passes by value and caller must assign `ch = Character.toUpperCase(ch);`.",
+          "hint": "Remember `char` is primitive (`pass-by-value`)."
+        },
+        {
+          "q": "12. **Assertion (A):** To check if `ch` is a special symbol (`neither letter, digit, nor whitespace`), `!Character.isLetterOrDigit(ch) && !Character.isWhitespace(ch)` works cleanly.\n**Reason (R):** Any character failing `isLetter`, `isDigit`, and `isWhitespace` falls into punctuation/symbol characters (`like '@', '#', '!'`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains how special characters are isolated in character-count programs.",
+          "hint": "Recall ICSE `Count vowels, digits, spaces, special symbols`."
+        },
+        {
+          "q": "13. **Assertion (A):** `Character.getNumericValue('7')` returns integer `7`, whereas `(int)'7'` returns integer `55`.\n**Reason (R):** Direct `(int)` casting yields the ASCII/Unicode code point (`55`), while `getNumericValue` parses digit value `7`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R distinguishes code-point cast from numeric-value conversion.",
+          "hint": "Compare `(int)'7'` vs `'7' - '0'`."
+        },
+        {
+          "q": "14. **Assertion (A):** Every method in `java.lang.Character` (`like isDigit, isLetter`) requires instantiating `Character c = new Character('a');` first.\n**Reason (R):** Utility classification methods in `Character` are declared `static` and called directly via `Character.methodName(ch)`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`static methods avoid creating wrapper objects`). Reason (R) is true.",
+          "hint": "Are `Character.isDigit` / `toUpperCase` static?"
+        },
+        {
+          "q": "15. **Assertion (A):** Writing `'a' > 'Z'` evaluates to `true` in Java.\n**Reason (R):** In ASCII/Unicode ordering, lowercase letters (`97–122`) hold higher integer codes than uppercase letters (`65–90`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`97 > 90`) and R explains character comparison ordering.",
+          "hint": "Compare ASCII values `'a' = 97` and `'Z' = 90`."
+        },
+        {
+          "q": "16. **Assertion (A):** In `Character.isWhitespace('\\t')`, `'\\t'` represents two separate characters `'\\'` and `'t'`.\n**Reason (R):** `'\\t'` is a single tab escape character literal stored in `2` bytes.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (escape sequences form single character tokens). Reason (R) is true.",
+          "hint": "What is the length of `\"\\t\"`?"
+        },
+        {
+          "q": "17. **Assertion (A):** `Character.isSpaceChar(' ')` returns `true` for standard space `' '`, while returning `false` for newline `'\\n'`.\n**Reason (R):** `Character.isWhitespace('\\n')` returns `true` because `isWhitespace` covers tabs and newlines alongside spaces.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurately true (`distinguishing isSpaceChar vs isWhitespace`).",
+          "hint": "Compare `isSpaceChar` vs broader `isWhitespace`."
+        },
+        {
+          "q": "18. **Assertion (A):** Checking if character `ch` is uppercase without library methods uses `(ch >= 'A' && ch <= 'Z')`.\n**Reason (R):** Character relational comparisons compare underlying integer Unicode values cleanly (`65 <= ch <= 90`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why range comparison on chars works identically to ASCII bounds.",
+          "hint": "Can you compare `char` with `>=` and `<=`?"
+        },
+        {
+          "q": "19. **Assertion (A):** Adding `'A' + 'B'` in Java outputs `\"AB\"`.\n**Reason (R):** `+` between two `char` operands performs numeric addition (`65 + 66 = 131`), NOT string concatenation!\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`prints 131, unless empty string \"\" precedes them`). Reason (R) is true.",
+          "hint": "Classic ICSE trap: `System.out.println('A' + 'B');` vs `\"\" + 'A' + 'B'`."
+        },
+        {
+          "q": "20. **Assertion (A):** `Character.isTitleCase` checks strictly whether a letter is a special Unicode titlecase character (`like 'ǅ'`), mostly returning `false` for ordinary ASCII capitals.\n**Reason (R):** `Character.isUpperCase` handles standard uppercase English letters `'A'..'Z'`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true independently (`specialized Unicode titlecase` vs `normal uppercase`).",
+          "hint": "Check standard `isUpperCase` behavior."
+        }
+      ]
+    }
+  ]
+}

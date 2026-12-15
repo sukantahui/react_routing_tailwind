@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd8_faq_1_def",
+    "question": "What is true Stochastic Gradient Descent (SGD)?",
+    "answer": "An optimizer updating weights after computing gradient on a single training sample (batch size B = 1).",
+    "hint": "B = 1 update."
+  },
+  {
+    "id": "gd8_faq_2_unbiased",
+    "question": "Is a single-sample gradient g_i equal to the true full gradient grad J?",
+    "answer": "Rarely! It has high variance, yet its uniform random expectation E_i[g_i] equals true grad J identically (unbiased!).",
+    "hint": "Unbiased mean."
+  },
+  {
+    "id": "gd8_faq_3_n_updates",
+    "question": "How many updates does SGD make in 1 epoch of N = 10,000 rows?",
+    "answer": "10,000 updates (`N` updates per epoch!).",
+    "hint": "N updates."
+  },
+  {
+    "id": "gd8_faq_4_shuffle",
+    "question": "Why is per-epoch random shuffling critical for SGD?",
+    "answer": "Without shuffling, sorted blocks (e.g., all negatives then all positives) bias consecutive steps violently away from optimum.",
+    "hint": "Prevents label bias."
+  },
+  {
+    "id": "gd8_faq_5_ball",
+    "question": "Why doesn't constant-learning-rate SGD ever settle completely at zero gradient?",
+    "answer": "Individual samples retain nonzero noise residuals even at optimal w*, forcing persistent random jitter around w*.",
+    "hint": "Variance floor."
+  },
+  {
+    "id": "gd8_faq_6_decay",
+    "question": "How do you shrink SGD's final oscillation noise ball around w*?",
+    "answer": "Decay the learning rate over time (Robbins-Monro schedules like 1/(1+kt), Step, or Cosine Annealing) or average iterates (Polyak averaging).",
+    "hint": "Decay eta_t."
+  },
+  {
+    "id": "gd8_faq_7_gpu_idle",
+    "question": "Why do pure B = 1 updates run sluggishly on modern GPUs?",
+    "answer": "Single rows cannot saturate thousands of parallel matrix ALU cores, spending most time in memory transfers and kernel overhead.",
+    "hint": "GPU underutilization."
+  },
+  {
+    "id": "gd8_faq_8_noise_perk",
+    "question": "Does SGD noise offer ANY surprising advantage over exact Batch GD?",
+    "answer": "Yes! Stochastic noise kicks parameters out of narrow sharp traps and plateaus, steering toward flat generalizing minima!",
+    "hint": "Escape + generalize."
+  },
+  {
+    "id": "gd8_faq_9_mem",
+    "question": "How much training memory does streaming B = 1 SGD require?",
+    "answer": "O(P) activation memory for 1 example, enabling training on infinite out-of-memory streams.",
+    "hint": "Tiny memory."
+  },
+  {
+    "id": "gd8_faq_10_polyak",
+    "question": "What is Polyak / Iterate Averaging in SGD?",
+    "answer": "Tracking a running average w_avg = (1/T) * sum w^(t) at the end of training, cutting final noise variance dramatically!",
+    "hint": "Variance cut."
+  },
+  {
+    "id": "gd8_faq_11_no_linesearch",
+    "question": "Why can you NOT trust single-step SGD loss checks for Armijo line search?",
+    "answer": "Because evaluating loss on 1 random example has giant noise unrelated to global improvement.",
+    "hint": "Line search fails."
+  },
+  {
+    "id": "gd8_faq_12_outlier",
+    "question": "What happens if SGD encounters an extreme outlier sample with huge ||x_i||?",
+    "answer": "A single massive gradient spike can violently blow up weights unless Gradient Clipping or normalized inputs are used.",
+    "hint": "Outlier sensitivity."
+  },
+  {
+    "id": "gd8_faq_13_robbins",
+    "question": "What are Robbins-Monro step conditions mathematically?",
+    "answer": "sum_{t=1}^inf eta_t = infinity (to travel any finite distance) and sum_{t=1}^inf eta_t^2 < infinity (to kill accumulated variance!).",
+    "hint": "Theoretical decay."
+  },
+  {
+    "id": "gd8_faq_14_sqrt_t",
+    "question": "Does eta_t = 0.1 / t^0.5 satisfy Robbins-Monro variance condition sum eta_t^2 < inf?",
+    "answer": "Technically sum (1/t) diverges slowly, though in finite training horizons 1/sqrt(t) is famous in convex online regret bounds!",
+    "hint": "Sublinear regret."
+  },
+  {
+    "id": "gd8_faq_15_sklearn_sgd",
+    "question": "How does sklearn's SGDClassifier implement SGD efficiently?",
+    "answer": "Via compiled Cython inner loops over individual sparse CSR matrix rows (`B = 1`) with online partial_fit support.",
+    "hint": "CPU Cython speed."
+  },
+  {
+    "id": "gd8_faq_16_pytorch_name",
+    "question": "When PyTorch optimizes `torch.optim.SGD(lr=0.01)` on DataLoader(batch_size=128), is that B=1?",
+    "answer": "No! PyTorch names the optimizer class `SGD` historically even though DataLoader feeds Mini-Batches (`B=128`)!",
+    "hint": "API naming."
+  },
+  {
+    "id": "gd8_faq_17_plot_loss",
+    "question": "What should you plot instead of raw per-iteration SGD loss?",
+    "answer": "Exponentially Smoothed Moving Loss or per-Epoch full validation loss so trends stay legible.",
+    "hint": "Smooth curves."
+  },
+  {
+    "id": "gd8_faq_18_var_100",
+    "question": "How does variance of gradient estimate shrink from B = 1 to B = 100?",
+    "answer": "Sampling variance divides cleanly by B (`sigma^2 / 100`, standard deviation drops `10x`!).",
+    "hint": "Variance 1/B."
+  },
+  {
+    "id": "gd8_faq_19_mom_sgd",
+    "question": "How does Momentum interact with single-sample SGD?",
+    "answer": "Velocity exponentially averages past random directions, preserving consistent true signal while smoothing per-sample noise!",
+    "hint": "Momentum smoothing."
+  },
+  {
+    "id": "gd8_faq_20_online",
+    "question": "Can you run true B = 1 SGD in Online Reinforcement / Click-Through systems?",
+    "answer": "Yes! Updating directly as each click/impression arrives (`partial_fit`) adapts continuously to concept drift.",
+    "hint": "Live adaptation."
+  },
+  {
+    "id": "gd8_faq_21_sgdr",
+    "question": "What is SGD with Restarts (SGDR)?",
+    "answer": "Cyclically resetting Cosine Learning Rate back up briefly to jump over suboptimal valleys before decaying again.",
+    "hint": "Cosine restarts."
+  },
+  {
+    "id": "gd8_faq_22_dups",
+    "question": "In SGD, if two rows are exact duplicates, does that double their effective gradient weight?",
+    "answer": "Yes; appearing twice per epoch increases their sample probability and gradient contribution by 2x.",
+    "hint": "Duplicate weighting."
+  },
+  {
+    "id": "gd8_faq_23_bn_b1",
+    "question": "Is BatchNorm compatible with true B = 1 SGD?",
+    "answer": "No! Batch statistics (mean/variance) over size B = 1 degenerate to 0 variance and corrupt normalization!",
+    "hint": "BatchNorm trap!"
+  },
+  {
+    "id": "gd8_faq_24_ln_gn",
+    "question": "What replacement normalizations work cleanly when B = 1?",
+    "answer": "LayerNorm, InstanceNorm, or GroupNorm, which compute statistics per sample across channels rather than across the batch.",
+    "hint": "Single-sample norm."
+  },
+  {
+    "id": "gd8_faq_25_recap",
+    "question": "Summarize SGD (B=1) concisely.",
+    "answer": "Maximum updates per epoch (`N`), minimal memory (`O(P)`), high variance requiring shuffling & LR decay, poor GPU utilization.",
+    "hint": "Compact recap."
+  }
+]

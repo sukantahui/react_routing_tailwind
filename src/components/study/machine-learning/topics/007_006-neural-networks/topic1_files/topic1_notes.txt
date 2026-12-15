@@ -1,0 +1,4 @@
+TOPIC 1 REVISION NOTE - WEIGHTS
+1. Weights multiply input features (W shape N_out x N_in -> N_in * N_out weights total).
+2. NEVER initialize hidden weights to 0 (permanent symmetry collapse!).
+3. Use He sqrt(2/n_in) for ReLU and Xavier sqrt(1/n_in) for Sigmoid/Tanh to keep deep layer variances stable near ~1.

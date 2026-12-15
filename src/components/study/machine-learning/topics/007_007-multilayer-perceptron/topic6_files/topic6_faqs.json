@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp6_faq_1_def",
+    "question": "What is the mathematical purpose of Loss Calculation inside an MLP?",
+    "answer": "Quantifying prediction discrepancy into a single scalar score J whose gradient steers parameter updates downward.",
+    "hint": "Scalar compass."
+  },
+  {
+    "id": "mlp6_faq_2_lse",
+    "question": "Why should classification MLPs compute loss directly from raw logits Z using fused LogSumExp?",
+    "answer": "Because exponentiating huge logits overflows Inf and rounding low probs to 0 causes log(0) NaN; LogSumExp eliminates both safely!",
+    "hint": "Numeric safety."
+  },
+  {
+    "id": "mlp6_faq_3_safe_bce",
+    "question": "Write the exact stable Binary Cross-Entropy expression directly from raw logit `z` and label `y`.",
+    "answer": "max(z, 0) - z * y + log(1 + exp(-|z|)) — note `-|z|` is always non-positive!",
+    "hint": "Safe BCE."
+  },
+  {
+    "id": "mlp6_faq_4_ce_vs_mse",
+    "question": "Why does Cross-Entropy outperform MSE for classification even though both drop when `p -> y`?",
+    "answer": "Cross-Entropy penalizes confident mistakes logarithmically (`-> +Inf`) AND keeps gradient `dL/dz = p - y` free of shrinking Sigmoid derivatives!",
+    "hint": "No vanish on errors."
+  },
+  {
+    "id": "mlp6_faq_5_frob",
+    "question": "What is Frobenius Norm Squared `||W||_F^2` in MLP L2 Regularization?",
+    "answer": "Exact sum of squares of EVERY weight element inside weight matrix W (`np.sum(W ** 2)`).",
+    "hint": "Matrix L2."
+  },
+  {
+    "id": "mlp6_faq_6_no_b",
+    "question": "Does MLP L2 Weight Decay sum over biases `b^(1), b^(2)`?",
+    "answer": "No! Best practice exempts biases cleanly so baseline thresholds aren't shrunk artificially.",
+    "hint": "Skip bias."
+  },
+  {
+    "id": "mlp6_faq_7_z5000",
+    "question": "Why does `Topic 6 Lab` test `z = +5000` with `y = 0` inside fused Binary BCE?",
+    "answer": "To verify no OverflowWarning triggers and exact gradient slope remains crisp ~+1.0 pushing logit straight down!",
+    "hint": "Stress test."
+  },
+  {
+    "id": "mlp6_faq_8_sum_trap",
+    "question": "What happens if you accidentally leave `reduction='sum'` on mini-batch loss (`B = 128`) without changing LR?",
+    "answer": "Scales loss and every weight gradient upward cleanly by `128x` (`often exploding into NaN immediately!` ).",
+    "hint": "Sum vs mean."
+  },
+  {
+    "id": "mlp6_faq_9_lbl_smooth",
+    "question": "What is Label Smoothing (`epsilon = 0.1`) in Multi-Class MLP Cross-Entropy?",
+    "answer": "Softening target one-hot `1.0 -> 0.90` and allocating `0.10 / (K-1)` across other classes to stop infinite overconfident weights.",
+    "hint": "Smooth targets."
+  },
+  {
+    "id": "mlp6_faq_10_huber",
+    "question": "When is Huber Loss cleanly superior to MSE on Continuous Regression MLPs?",
+    "answer": "When targets carry occasional noisy corrupted outlier spikes (`Huber slopes cap linearly instead of exploding error squared!` ).",
+    "hint": "Outlier shield."
+  },
+  {
+    "id": "mlp6_faq_11_track_sep",
+    "question": "Why track Data Loss (`CE/MSE`) AND Regularization Loss (`L2`) separately during training?",
+    "answer": "So you verify real predictive learning lowers Data Loss cleanly instead of merely shrinking weights.",
+    "hint": "Track split."
+  },
+  {
+    "id": "mlp6_faq_12_cls_wt",
+    "question": "How do you handle Class Imbalance (`98% Neg / 2% Pos`) directly inside Loss Calculation?",
+    "answer": "Pass per-class positive weight (`pos_weight` / `weight`) multiplying minority class error higher (`or tune output threshold tau* later!`).",
+    "hint": "Weighted CE."
+  },
+  {
+    "id": "mlp6_faq_13_ln4",
+    "question": "Verify arithmetic: for `K = 4` classes and uniform initial predictions `p = [0.25, 0.25, 0.25, 0.25]`, what equals Cross-Entropy?",
+    "answer": "-ln(0.25) = ln(4) = 1.3863!",
+    "hint": "Uniform ln(4)."
+  },
+  {
+    "id": "mlp6_faq_14_ce_25",
+    "question": "Suppose on Epoch 0 before any updates, your 4-class MLP prints Cross-Entropy = `25.4` instead of `~1.39`. Diagnosis?",
+    "answer": "Initial weights/inputs are vastly unscaled (`huge random logits > 20` saturating Softmax right on Step 0!).",
+    "hint": "Init too big!"
+  },
+  {
+    "id": "mlp6_faq_15_bce_steep",
+    "question": "Verify `y = 1, p_hat = 0.01`: compute BCE vs MSE.",
+    "answer": "BCE = -ln(0.01) = 4.605; MSE = (0.99)^2 = 0.980 (`BCE drives >4.5x steeper penalty for confident failure!`).",
+    "hint": "4.61 vs 0.98."
+  },
+  {
+    "id": "mlp6_faq_16_multilabel_bce",
+    "question": "In Multi-Label classification (`3` independent tags), should you sum or average the 3 tag BCE losses?",
+    "answer": "Average across BOTH batch `B` AND tag count `K` (`mean`) so effective step scales stay clean even if tag count changes.",
+    "hint": "Tag mean."
+  },
+  {
+    "id": "mlp6_faq_17_zero_inf",
+    "question": "What happens in pure NumPy if someone computes `-np.sum(Y_oh * np.log(P))` with `Y_oh = [0, 1, 0]` and `P = [0.1, 0.9, 0.0]`?",
+    "answer": "`0.0 * np.log(0.0)` evaluates cleanly in IEEE math to `0.0 * -Inf = NaN` (`CRASH!!`) unless using `np.log(P + 1e-15)` or indexing `P[y_idx]` directly!",
+    "hint": "0 * -Inf = NaN!"
+  },
+  {
+    "id": "mlp6_faq_18_ieee_nan",
+    "question": "Explain that golden Python bug again: why does `0.0 * np.log(0.0)` give `NaN` in NumPy?",
+    "answer": "In IEEE-754 floating point arithmetic, `0.0 * Infinity` is strictly indeterminate **`NaN`**, tainting summed Cross-Entropy instantly!",
+    "hint": "IEEE NaN rule."
+  },
+  {
+    "id": "mlp6_faq_19_idx_ce",
+    "question": "How does indexing `P[np.arange(B), y_idx]` bypass `0 * log(0)` cleanly AND run `K` times faster?",
+    "answer": "Evaluates `-np.log(...)` strictly on the single true class index `y_idx` (whose target weight is 1.0, skipping all zeroed rival columns!).",
+    "hint": "Index true."
+  },
+  {
+    "id": "mlp6_faq_20_multitask",
+    "question": "What loss belongs to Multi-Task MLPs predicting BOTH Continuous Score (`MSE`) + Class (`Cross-Entropy`) simultaneously?",
+    "answer": "Weighted linear combination `J = alpha * MSE + beta * CE + L2_reg` balanced cleanly so gradients match scale.",
+    "hint": "Multi-task loss."
+  },
+  {
+    "id": "mlp6_faq_21_mono",
+    "question": "Can you verify loss decrease step-by-step using `J_new < J_old` on Full-Batch non-stochastic steps?",
+    "answer": "Yes—with small safe learning rate eta <= 1/L_local, training full-batch loss must decrease monotonically every step initially.",
+    "hint": "Monotonic debug."
+  },
+  {
+    "id": "mlp6_faq_22_nll_ce",
+    "question": "In PyTorch, what differs between `nn.NLLLoss` and `nn.CrossEntropyLoss`?",
+    "answer": "`NLLLoss` expects already-computed `LogSoftmax` inputs, whereas `CrossEntropyLoss` fuses `LogSoftmax + NLLLoss` directly onto raw logits!",
+    "hint": "NLL vs CE."
+  },
+  {
+    "id": "mlp6_faq_23_lam_high",
+    "question": "What happens if `lambda` in L2 Weight Decay equals `100.0` on normal scaled tasks?",
+    "answer": "Over-regularization shrinks weights to near zero (`severe high-bias underfitting!` ).",
+    "hint": "Too much L2."
+  },
+  {
+    "id": "mlp6_faq_24_no_infer_loss",
+    "question": "Does Loss Calculation run during Inference deployment?",
+    "answer": "No—Loss evaluates ground-truth accuracy strictly during Training and Validation evaluation (`never available on live unlabeled production queries!` ).",
+    "hint": "Train/val only."
+  },
+  {
+    "id": "mlp6_faq_25_summary",
+    "question": "Summarize Loss Calculation best practices cleanly.",
+    "answer": "Use fused LogSumExp CE / Stable BCE directly on raw logits, average cleanly (`reduction='mean'`), and decay Weights W only (never biases b).",
+    "hint": "Core rules."
+  }
+]

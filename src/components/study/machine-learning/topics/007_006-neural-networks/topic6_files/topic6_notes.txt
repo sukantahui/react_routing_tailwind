@@ -1,0 +1,4 @@
+TOPIC 6 REVISION NOTE - NEURAL NETWORK ARCHITECTURE
+1. Network depth counts parameterized layers ONLY (Hidden + Output); excludes Input.
+2. Total Params = sum (n_{l-1} * n_l + n_l) across layers l = 1..L.
+3. Match inductive bias cleanly (MLPs for vectors, CNNs for grids, ResNet skips x + F(x) for >6 layer depth).

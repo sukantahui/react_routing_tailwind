@@ -1,0 +1,4 @@
+TOPIC 10 REVISION NOTE - NUMERICAL EXERCISES
+1. Ex A (Sigmoid+BCE): delta2 = p-y = -0.5 (no extra sigmoid deriv); delta1 = -0.5*2*0.25 = -0.25.
+2. Ex B (Dead ReLU): z1=-1.5 -> a1=0 & ReLU'=0 -> ONLY db2 = -1.0 updates.
+3. Ex C (Batch 2-2-1): dW = A.T @ delta with 1/B inside delta.

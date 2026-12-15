@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn3_faq_1_def",
+    "question": "What is the primary job of the Input Layer inside a Neural Network?",
+    "answer": "Receiving raw preprocessed numerical features x in R^D and presenting them directly into Layer 1's weights.",
+    "hint": "Entry port."
+  },
+  {
+    "id": "nn3_faq_2_zero_params",
+    "question": "Does the Input Layer hold trainable weights, biases, or activation functions?",
+    "answer": "No! Input nodes execute 0 math and contain 0 learnable parameters.",
+    "hint": "Zero parameters."
+  },
+  {
+    "id": "nn3_faq_3_depth",
+    "question": "Why is Input -> Hidden -> Output counted as a 2-Layer Network rather than a 3-Layer Network?",
+    "answer": "Standard ML depth counts only parameterized compute layers (Hidden + Output), excluding the zero-weight Input entry.",
+    "hint": "Depth counting."
+  },
+  {
+    "id": "nn3_faq_4_width_d",
+    "question": "What determines the exact number of nodes in the Input Layer?",
+    "answer": "The total feature dimension D after preprocessing (e.g., 784 pixels for 28x28 grayscale, or column count after One-Hot encoding).",
+    "hint": "Width = D."
+  },
+  {
+    "id": "nn3_faq_5_pixels",
+    "question": "Why must image pixel uint8 integers `[0..255]` be divided cleanly by `255.0` before input?",
+    "answer": "Large positive numbers saturate activations immediately and blow up initial Layer 1 dot products.",
+    "hint": "Scale pixels."
+  },
+  {
+    "id": "nn3_faq_6_nan",
+    "question": "What happens if ONE missing value (`NaN`) slips unnoticed into the Input Layer?",
+    "answer": "Multiplying or adding NaN infects every hidden activation, loss scalar, and parameter update immediately with NaN!",
+    "hint": "NaN infection."
+  },
+  {
+    "id": "nn3_faq_7_onehot",
+    "question": "Why convert unordered categories (`Cat, Dog, Bird`) to One-Hot vectors instead of `1, 2, 3`?",
+    "answer": "Scalar numbers impose false mathematical ordering (`Bird = 3 x Cat`) inside dot products w^T x.",
+    "hint": "Avoid fake order."
+  },
+  {
+    "id": "nn3_faq_8_embed",
+    "question": "When is a learned Embedding Table preferred over One-Hot encoding at the input?",
+    "answer": "High-cardinality vocabularies (`10,000–100,000` words or user IDs) where huge One-Hot vectors waste memory.",
+    "hint": "Embeddings."
+  },
+  {
+    "id": "nn3_faq_9_scaler",
+    "question": "Why must `StandardScaler` fit strictly on Training data and reuse identical constants on Test data?",
+    "answer": "Using test mean/std leaks validation statistics or shifts inference scale unpredictably on single predictions.",
+    "hint": "No leakage."
+  },
+  {
+    "id": "nn3_faq_10_img_shape",
+    "question": "What shape does an input tensor hold for a batch of 64 RGB 32x32 images BEFORE flattening?",
+    "answer": "(64, 3, 32, 32) in PyTorch (NCHW) or (64, 32, 32, 3) in Keras/TF (NHWC) — flattened to (64, 3072) for dense MLPs.",
+    "hint": "Batch tensors."
+  },
+  {
+    "id": "nn3_faq_11_batch_axis",
+    "question": "Can you pass a single sample `(D,)` vs mini-batch `(B, D)` into identical dense layers?",
+    "answer": "Frameworks broadcast/require explicit leading batch dim `(1, D)` so tensor shapes stay uniformly 2D `(B, D)`.",
+    "hint": "Batch axis 0."
+  },
+  {
+    "id": "nn3_faq_12_cnn_grid",
+    "question": "Why do Convolutional Neural Networks keep 2D spatial Grid Input instead of flattening to 1D vectors?",
+    "answer": "Flattening destroys adjacent pixel neighborhood topology that local 3x3 kernels detect efficiently.",
+    "hint": "Preserve 2D."
+  },
+  {
+    "id": "nn3_faq_13_schema",
+    "question": "What happens if you add new columns to production features later without retraining?",
+    "answer": "Input Layer width mismatch crashes matrix multiplication `X @ W1` immediately unless weights adapt.",
+    "hint": "Schema lock."
+  },
+  {
+    "id": "nn3_faq_14_log1p",
+    "question": "How should heavily skewed positive inputs (`House Price` or `Web Clicks 1..10^8`) be transformed before Z-score?",
+    "answer": "Apply `log1p(x)` first cleanly to compress multi-decade skew before standardizing.",
+    "hint": "Log transform."
+  },
+  {
+    "id": "nn3_faq_15_bin_flag",
+    "question": "Should binary 0/1 indicator flags inside tabular inputs also be Z-scored?",
+    "answer": "Optional; leaving 0/1 flags cleanly scaled inside [0, 1] already matches typical normalized numeric ranges safely.",
+    "hint": "Binary flags."
+  },
+  {
+    "id": "nn3_faq_16_cyclical",
+    "question": "Can cyclical inputs (`Hour of Day 0..23`, `Angle 0..360`) enter smoothly?",
+    "answer": "Yes! Encode using `[sin(2*pi*h/24), cos(2*pi*h/24)]` so `23:59` sits right next to `00:00` seamlessly!",
+    "hint": "Cyclical sin/cos."
+  },
+  {
+    "id": "nn3_faq_17_col_order",
+    "question": "Does shuffling feature COLUMNS order (`Age, Income` -> `Income, Age`) hurt a randomly initialized MLP if done consistently?",
+    "answer": "No (`dense weights are permutation-invariant across inputs!`), though Column order MUST stay locked fixed between train and test!",
+    "hint": "Consistent columns."
+  },
+  {
+    "id": "nn3_faq_18_collinear",
+    "question": "What happens if two input columns are exact linear duplicates (`Feet` AND `Meters`)?",
+    "answer": "Adds redundant collinear parameters without expanding expressivity (regularization splits weights evenly).",
+    "hint": "Collinear inputs."
+  },
+  {
+    "id": "nn3_faq_19_miss_mask",
+    "question": "Why is missingness indicator column (`is_missing = 1`) useful alongside median imputation?",
+    "answer": "Allows the network to learn when the very act of missing data carries predictive meaning (`missingness signal`)!",
+    "hint": "Missing mask."
+  },
+  {
+    "id": "nn3_faq_20_dtype",
+    "question": "What minimum precision float format typically enters neural nets?",
+    "answer": "FP32 standard (`float32`) or BF16/FP16 on modern GPU accelerators (`never uint8 directly!`).",
+    "hint": "Float input."
+  },
+  {
+    "id": "nn3_faq_21_seq",
+    "question": "Does a Recurrent / Transformer network treat time dimension differently at the Input Layer?",
+    "answer": "Yes; inputs retain sequential shape `(B, Seq_Len, Feature_Dim)` preserving step order.",
+    "hint": "Sequence shape."
+  },
+  {
+    "id": "nn3_faq_22_bn_in",
+    "question": "Can BatchNorm right at the Input Layer replace external StandardScaler?",
+    "answer": "It helps dynamically during training batches, though pre-normalizing data explicitly remains cleaner and deterministic.",
+    "hint": "Pre-norm better."
+  },
+  {
+    "id": "nn3_faq_23_asserts",
+    "question": "What diagnostic assertion belongs right before `model(X)` in pipelines?",
+    "answer": "Assert finite values (`np.isfinite(X).all()`), right shape `(B, D)`, and centered reasonable magnitude `abs(mean) < 5`.",
+    "hint": "Sanity guard."
+  },
+  {
+    "id": "nn3_faq_24_widths",
+    "question": "In a 1-hidden-layer MLP with D=10, H=20, K=3, list exact layer widths.",
+    "answer": "Input 10 -> Hidden 20 -> Output 3 (`2 parameterized weight matrices: 10x20 and 20x3`).",
+    "hint": "Width triplet."
+  },
+  {
+    "id": "nn3_faq_25_summary",
+    "question": "Summarize the Input Layer in 1 crisp rule.",
+    "answer": "Exact width D, zero weights/biases/activations, requiring clean Train-only numeric scaling & categorical encoding.",
+    "hint": "Concise summary."
+  }
+]

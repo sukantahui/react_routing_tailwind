@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - RVM FOR CLASSIFICATION
+1. Target encoding t in {0, 1} passed through logistic sigmoid y(x) = sigma(Phi w).
+2. Non-conjugate posterior solved by Newton-Raphson IRLS (Sigma = (Phi^T B Phi + A)^-1, B_ii = y(1-y)).
+3. No beta noise parameter exists! MacKay probit factor kappa(s^2) softens overconfident logits natively.
+4. Ultra-sparse prototype classifier outperforming SVC(probability=True) in size & calibration.

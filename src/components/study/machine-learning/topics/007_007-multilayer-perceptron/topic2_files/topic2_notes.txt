@@ -1,0 +1,4 @@
+TOPIC 2 REVISION NOTE - INPUT, HIDDEN & OUTPUT LAYERS
+1. Input: schema-fixed D nodes, 0 params, requires train-only scaling/encoding.
+2. Hidden: nonlinear feature-warping layers converting tangled inputs into linearly separable embeddings H.
+3. Output: task-fixed K nodes applying linear readout over H paired with Identity/Sigmoid/Softmax.

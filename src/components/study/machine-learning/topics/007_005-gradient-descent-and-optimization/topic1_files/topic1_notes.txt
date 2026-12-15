@@ -1,0 +1,4 @@
+TOPIC 1 REVISION NOTE - LOSS FUNCTION
+1. L(y_i, y_hat_i) measures per-sample penalty: MSE->Mean, MAE->Median, Huber->Robust Smooth.
+2. Huber grad = clip(e, -delta, +delta): settles cleanly like MSE near 0 & stops outlier blowups!
+3. Pair Cross-Entropy with logits/clipping to prevent log(0)=NaN; decay LR for MAE/Hinge.

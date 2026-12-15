@@ -1,0 +1,4 @@
+TOPIC 7 REVISION NOTE - BACKPROP TRAINING CYCLE
+1. Six strict stages: Zero Grad -> Forward (+Cache) -> Scalar Loss -> Backward -> Global Clip -> Optimizer Step.
+2. Micro-batch accumulation averages K backward sweeps cleanly before stepping.
+3. Verify wiring quickly with 1-batch overfit + live gradient norm logs.

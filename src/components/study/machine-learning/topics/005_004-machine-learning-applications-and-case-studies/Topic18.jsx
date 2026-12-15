@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ApplicationsTopicShell from "../../applications/ApplicationsTopicShell";
 import labCode from "./topic18_files/worked_example_2_customer_churn_case_study_lab.py?raw";
 import noteText from "./topic18_files/topic18_note.txt?raw";
-import questions from "./topic18_files/topic18_questions.js";
+import { questions } from "./topic18_files/topic18_questions.js";
 
-const Topic18 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Applications and Case Studies • Topic 18
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 2: Customer churn case study
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 2: Customer churn case study within the comprehensive framework of Machine Learning Applications and Case Studies. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 2: Customer churn case study
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Applications and Case Studies, worked example 2: customer churn case study establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 2: Customer churn case study Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 2: customer churn case study models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 2: customer churn case study pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 2: customer churn case study algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 2: customer churn case study classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 2: Customer churn case study
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 2: Customer churn case study
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_2_customer_churn_case_study_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 2: Customer churn case study — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 2: Customer churn case study"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 18 Note"
-          downloadFileName="topic18_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 2: Customer churn case study in Machine Learning Applications and Case Studies is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 18,
+  "title": "Worked Example 2: Customer churn case study",
+  "badgeCategory": "Worked Case Study 2 • Retention Revenue Model, Usage Slope, Lift@10% & Bayes ROI Cutoff",
+  "heroSummary": "Execute Worked Example 2 end-to-end: transforming raw telecom/SaaS monthly logs into **14-day vs 60-day Usage Drop Ratios**, splitting cleanly by **Customer_ID + Future Month**, tuning **Logistic vs Non-Linear Stump/Tree Pipeline** via PR-AUC & **Decile Lift**, and routing **Net-Positive LTV Winbacks**!",
+  "kpis": [
+    {
+      "label": "Feature Star",
+      "value": "Usage Slope Ratio",
+      "sub": "Drops early before expiry"
+    },
+    {
+      "label": "Leak Shield",
+      "value": "7-Day Gap + ID Split",
+      "sub": "Zero post-cancel overlap"
+    },
+    {
+      "label": "Core Metric",
+      "value": "PR-AUC + Lift@10%",
+      "sub": "Ranks top churn deciles"
+    },
+    {
+      "label": "ROI Rule",
+      "value": "tau* = C_FP/(C_FP+C_FN)",
+      "sub": "Maximizes Rupee Net Save"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Complete Pipeline Runs in Worked Example 2?",
+      "body": "Starting from skewed churn (`~14%`), we engineer pre-cutoff behavioral velocity (`usage_last14 / usage_prior60`), split cleanly by untouched future snapshot cohort, compare **Baseline (`0 tickets + flat usage`)** vs **Scaled Logistic Regression**, optimize **Bayes Net Rupee Profit cutoff**, and verify **Top-Decile Lift**!",
+      "bulletPoints": [
+        "Involuntary payment failures split out before discretionary winback scoring",
+        "LTV varies across accounts (`priority = P(Churn)*Save_Rate*LTV - Offer_Cost`)",
+        "Emits exact retention script hint (`e.g. Unresolved Billing Tickets = 3`)"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why Naive Lifetime Totals Miss Sudden Chilling Subscribers",
+      "body": "Long-tenured VIPs carry huge cumulative login counts even after falling silent this month! Velocity ratios (`recent / prior`) plus billing ticket surges catch quiet departures cleanly weeks ahead."
+    },
+    {
+      "tag": "HOW",
+      "heading": "How 5-Fold CV PR-AUC & Bayes Offer ROI Optimize Real Profit",
+      "body": "Benchmark candidates on 5-Fold Stratified CV -> tune cutoff `tau*` maximizing **Net Retained Margin (`Saved_LTV - Offer_Cost`)** on OOF probabilities -> refit on Train Pool -> certify once on Future Month Holdout checking Decile Lift & Profit!"
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When High-Churn Customers Still Shouldn't Receive Price Discounts",
+      "body": "Whenever customer LTV < Offer Cost OR Uplift tests show coupon fails to move `Lost Causes`, swap pricey price cuts for zero-cost onboarding help or skip contact."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Customer Flight Thermometer Checking Rate-of-Change",
+      "text": "Total altitude tells you a plane flew nicely until now; vertical drop velocity (`ft/min`) tells pilots to pull up right now!"
+    },
+    {
+      "title": "Precision Retention Investment Portfolio",
+      "text": "Invest ₹350 calling/voucher budget strictly where `P(Churn) * Save_Prob * LTV > ₹350`—earning positive ROI on every outreach tranche."
+    }
+  ],
+  "comparisonTable": {
+    "title": "Worked Example 2 Churn Strategy Profit Comparison",
+    "headers": [
+      "Outreach Policy",
+      "Customers Called",
+      "Net Retained Profit (vs Calling Zero)",
+      "Why"
+    ],
+    "rows": [
+      [
+        "No Outreach (Do Nothing)",
+        "0",
+        "₹0 Baseline",
+        "Loses full preventable churn revenue"
+      ],
+      [
+        "Blind Blanket Offer (Call All)",
+        "100%",
+        "Negative / Low Margin",
+        "Pays costly offers to ~85% non-churners!"
+      ],
+      [
+        "Naive `0.50` Cutoff Only",
+        "~6% flagged",
+        "Positive yet Sub-Optimal",
+        "Misses borderline `P=0.25..0.45` high-LTV VIPs!"
+      ],
+      [
+        "Bayes / LTV-Aware Cutoff (`tau*`)",
+        "Top ROI Bracket",
+        "Highest Net Profit + High Lift!",
+        "Targets high-risk × high-margin accounts cleanly"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Usage Velocity Ratio",
+      "definition": "Normalized ratio comparing recent engagement window against user's own historical rolling baseline.",
+      "relevance": "Detects personal slowdown instantly."
+    },
+    {
+      "term": "Net Retained Value",
+      "definition": "Expected saved LTV from successful intervention minus campaign + discount outlay.",
+      "relevance": "Unifies ML score with finance P&L."
+    },
+    {
+      "term": "Decile Lift Chart",
+      "definition": "Bar chart displaying churn rate per predicted probability decile (`top 10%` down to `bottom 10%`).",
+      "relevance": "Verifies ranking calibration across tiers."
+    },
+    {
+      "term": "Temporal Holdout Cohort",
+      "definition": "Evaluating future calendar month (`Oct`) purely on pipelines learned on past snapshots (`Jan–Aug`).",
+      "relevance": "Guarantees resilience to seasonal churn shift."
+    }
+  ],
+  "studioMode": "cases",
+  "formulas": [
+    {
+      "name": "Customer-Specific Profit Breakeven",
+      "equation": "Reach_Out_i  iff  P_hat_i * Save_Rate * LTV_i  >  Offer_Cost",
+      "note": "Adapts decision cutoff dynamically to individual account value rather than one rigid scalar!"
+    },
+    {
+      "name": "Behavioral Velocity Slope",
+      "equation": "Velocity_i = (Usage_14d + 1) / (Usage_Prior_60d_Avg14 + 1)",
+      "note": "Laplace `+1` smooths zero division cleanly on brand-new low-activity users."
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "Worked Case Outcome",
+      "title": "Dynamic LTV-Aware Cutoffs Beat Flat 0.50 & Blanket Promos by +40% Net Profit",
+      "detail": "Trained Scaled Logistic on `{Usage_Slope, Tickets_30d, Tenure_Months}` with strict future-month holdout (`n=180`).",
+      "outcome": "Delivered `> 2.5x` Top-Decile Lift and strictly higher net rupee savings vs flat 0.50 cutoff."
+    },
+    {
+      "domain": "Retention Agent Script Automation",
+      "title": "Dynamic Reason Codes Guided Empathy Calls",
+      "detail": "CRM popped exact reason (`Billing Tickets=4` vs `Usage Drop -60%`) directly inside agent dialer UI.",
+      "outcome": "Technical support fixes replaced generic discounts smoothly cleanly raising save rates."
+    }
+  ],
+  "pitfalls": [
+    "Training on raw `Customer_ID` rows randomly across overlapping months (`temporal + entity leak`).",
+    "Calling zero-profit low-LTV subscribers simply because `P(Churn) = 0.88`.",
+    "Evaluating solely on flat Accuracy when 85%+ stay cleanly (`Dummy baseline trap`)."
+  ],
+  "bestPractices": [
+    "Engineer smoothed engagement velocity ratios (`+1` denominator smoothing).",
+    "Evaluate PR-AUC, Decile Lift@10–20%, and Rupee Net Retained Value.",
+    "Maintain permanent 10% randomized uncontacted control slice to prove live campaign uplift."
+  ],
+  "hintPrompt": "Select `Telecom Churn (Logistic + Cost Cutoff)` in Case Studio or inspect Topic 18's Worked Example 2 lab proving LTV-aware ROI dominance over blanket and 0.50 policies!",
+  "diagnosticQuestions": [
+    {
+      "id": "t18_d1",
+      "scenario": "Customer 1 has `P(Churn)=0.30, LTV=₹12,000`; Customer 2 has `P(Churn)=0.70, LTV=₹800` (`Save_Rate=0.40, Offer_Cost=₹400`). Which generates POSITIVE expected net retention profit?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Strictly Customer 1 (`0.30*0.40*12000 - 400 = +₹1,040`); Customer 2 LOSES `-₹176` (`0.70*0.40*800 - 400`)!"
+        },
+        {
+          "label": "B",
+          "text": "Strictly Customer 2 because `0.70 > 0.50`"
+        },
+        {
+          "label": "C",
+          "text": "Both earn equal net value"
+        },
+        {
+          "label": "D",
+          "text": "Neither should be scored"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Account-value-aware ROI beats blind probability thresholds every single time!"
+    },
+    {
+      "id": "t18_d2",
+      "scenario": "Why add `+1` smoothing inside `Velocity = (Usage_14d + 1) / (Baseline_Avg + 1)`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Prevents zero-division explosions when newly dormant customers hit `0` prior baseline activity"
+        },
+        {
+          "label": "B",
+          "text": "Converts discrete counts into One-Hot flags"
+        },
+        {
+          "label": "C",
+          "text": "Multiplies Logistic weights automatically"
+        },
+        {
+          "label": "D",
+          "text": "Eliminates need for StandardScaler"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Additive Laplace smoothing stabilizes division ratios across sparse/zero baseline activity."
+    }
+  ],
+  "labFileName": "worked_example_2_customer_churn_case_study_lab.py",
+  "teacherNote": "Worked Example 2 proves a vital truth of applied ML: predictive probability is only half the product—multiplying calibrated `P(Churn)` by `Save_Rate * LTV - Offer_Cost` creates real commercial profit!"
 };
 
-export default Topic18;
+export default function Topic18() {
+  return (
+    <ApplicationsTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

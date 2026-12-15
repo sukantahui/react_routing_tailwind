@@ -1,0 +1,2382 @@
+[
+  {
+    "id": "ml_006_004_perceptron_q1",
+    "topic": "Perceptron concept",
+    "question": "Who introduced the trainable Perceptron algorithm and Mark I neural architecture in 1957?",
+    "options": [
+      "Geoffrey Hinton",
+      "Marvin Minsky",
+      "Frank Rosenblatt",
+      "Donald Hebb"
+    ],
+    "answerIndex": 2,
+    "explanation": "Frank Rosenblatt developed the Perceptron in 1957 at the Cornell Aeronautical Laboratory.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q2",
+    "topic": "Perceptron concept",
+    "question": "What class of problems does a single-layer Rosenblatt Perceptron natively solve cleanly?",
+    "options": [
+      "Non-convex concentric clusterings",
+      "Linearly separable binary classification tasks",
+      "Continuous house-price regression",
+      "Multi-class XOR parity puzzles"
+    ],
+    "answerIndex": 1,
+    "explanation": "A single Perceptron separates R^d with one affine hyperplane w·x + b = 0, solving linearly separable binary tasks.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q3",
+    "topic": "Perceptron concept",
+    "question": "How did Rosenblatt's Perceptron fundamentally advance over the 1943 McCulloch-Pitts neuron?",
+    "options": [
+      "It introduced continuous real weights and an automatic mistake-driven iterative learning rule",
+      "It used ReLU hidden layers with backpropagation",
+      "It operated strictly with hand-wired +/-1 unweighted synapses",
+      "It solved non-linear XOR with one neuron"
+    ],
+    "answerIndex": 0,
+    "explanation": "McCulloch-Pitts had fixed hand-chosen thresholds and no learning algorithm; Rosenblatt added trainable weights from mistakes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q4",
+    "topic": "Perceptron concept",
+    "question": "Convert the firing rule `sum(w_i * x_i) >= theta` cleanly into modern bias form `sum(w_i * x_i) + b >= 0`.",
+    "options": [
+      "b = +theta",
+      "b = 1 / theta",
+      "b = theta^2",
+      "b = -theta"
+    ],
+    "answerIndex": 3,
+    "explanation": "Moving threshold theta to the left-hand side shifts inequality to w·x - theta >= 0, setting b = -theta.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q5",
+    "topic": "Perceptron concept",
+    "question": "Among the 4 two-input gates AND, OR, NAND, and XOR, which gate CANNOT be realized by any single Perceptron?",
+    "options": [
+      "AND",
+      "OR",
+      "XOR",
+      "NAND"
+    ],
+    "answerIndex": 2,
+    "explanation": "AND, OR, and NAND are linearly separable; XOR places positive and negative classes on intersecting diagonals.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q6",
+    "topic": "Perceptron concept",
+    "question": "If ALL weights and bias `(w, b)` of a fitted Perceptron are multiplied by positive constant `+10`, how do predictions change?",
+    "options": [
+      "All predictions invert cleanly (`0 <-> 1`)",
+      "Zero predictions change (`sign(10z) == sign(z)` everywhere)",
+      "The separating line moves 10x further from the origin",
+      "Noise points get flagged as `-1`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Step threshold predictions are invariant under positive scalar multiplication of the entire affine vector (w, b).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q7",
+    "topic": "Perceptron concept",
+    "question": "Which parameter count accurately counts total trainable scalars in ONE Perceptron taking `d = 20` input features?",
+    "options": [
+      "21 scalars (20 feature weights + 1 scalar bias)",
+      "20 scalars (bias is constant zero)",
+      "40 scalars",
+      "400 scalars"
+    ],
+    "answerIndex": 0,
+    "explanation": "Each feature contributes one weight plus one shared bias offset = d + 1 learnable scalars.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q8",
+    "topic": "Perceptron concept",
+    "question": "Compare standard Perceptron training loss conceptually against Logistic Regression.",
+    "options": [
+      "Perceptron always maximizes Euclidean margin while Logistic Regression does not",
+      "Perceptron outputs calibrated probabilities natively while Logistic Regression emits {0,1}",
+      "Both require exact second-order matrix inversions",
+      "Perceptron stops at zero mistakes (`step threshold loss max(0, -y*z)`), whereas Logistic Regression optimizes smooth log-loss probabilities across all samples"
+    ],
+    "answerIndex": 3,
+    "explanation": "Perceptron optimizes zero-error feasibility via discrete mistakes; Logistic Regression smooths probabilities via cross-entropy.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q9",
+    "topic": "Perceptron concept",
+    "question": "What happens when `(w, b)` of a Perceptron are negated (`w <- -w, b <- -b`)?",
+    "options": [
+      "The decision boundary rotates 90 degrees clockwise",
+      "Both classes collapse permanently into Class 1",
+      "The boundary location stays identical while Class 0 and Class 1 predictions swap cleanly",
+      "The boundary turns into a closed circle"
+    ],
+    "answerIndex": 2,
+    "explanation": "Flipping signs of both w and b swaps open half-space sides across the unchanged boundary plane.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q10",
+    "topic": "Perceptron concept",
+    "question": "Give one valid `(w1, w2, b)` tuple realizing the binary `NOR` gate (`(0,0)->1, all others -> 0`).",
+    "options": [
+      "w = [1.0, 1.0], b = -1.5",
+      "w = [-1.0, -1.0], b = +0.5",
+      "w = [-1.0, -1.0], b = +1.5",
+      "w = [1.0, -1.0], b = -0.5"
+    ],
+    "answerIndex": 1,
+    "explanation": "At (0,0), z = +0.5 -> 1; at (0,1), (1,0), z = -0.5 -> 0; at (1,1), z = -1.5 -> 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q11",
+    "topic": "Artificial neuron",
+    "question": "In an artificial neuron, which biological structure maps directly to the trainable weight `w_i`?",
+    "options": [
+      "Axon myelin sheath",
+      "Nucleus DNA",
+      "Neuronal cytoplasm volume",
+      "Synapse (synaptic connection gain)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Synapses amplify or suppress incoming dendritic currents just like signed scalar weights w_i.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q12",
+    "topic": "Artificial neuron",
+    "question": "Which mathematical operation corresponds directly to the **cell body (soma)** integrating incoming currents?",
+    "options": [
+      "Heaviside thresholding phi(z)",
+      "One-Hot categorical splitting",
+      "Affine linear summation z = sum(w_i * x_i) + b",
+      "Sorting sample distances"
+    ],
+    "answerIndex": 2,
+    "explanation": "The soma sums weighted excitatory and inhibitory potentials together with baseline bias before firing.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q13",
+    "topic": "Artificial neuron",
+    "question": "What computational role does a **negative weight (`w_j < 0`)** play inside an artificial neuron?",
+    "options": [
+      "Automatic bias normalizer",
+      "Inhibitory veto weight that suppresses firing whenever feature x_j is positive",
+      "Noise filter returning `-1` clusters",
+      "Positive amplification proportional to x_j"
+    ],
+    "answerIndex": 1,
+    "explanation": "Negative weights mimic inhibitory biological synapses, driving net sum z downward when x_j increases.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q14",
+    "topic": "Artificial neuron",
+    "question": "If you stack 10 artificial neural layers WITHOUT any non-linear activation (`phi(z) = z` everywhere), what hypothesis class does the 10-layer stack span?",
+    "options": [
+      "Strictly a single equivalent linear transformation W_eff x + b_eff (no extra expressive power)",
+      "Universal smooth curve approximation",
+      "XOR and arbitrary polygons cleanly",
+      "Exponentially rich spline partitions"
+    ],
+    "answerIndex": 0,
+    "explanation": "Composing affine linear matrices yields another affine linear matrix; non-linearity after each layer is essential for depth.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q15",
+    "topic": "Artificial neuron",
+    "question": "Distinguish **pre-activation (`z`)** from **activation (`a`)** cleanly inside one artificial neuron.",
+    "options": [
+      "Pre-activation applies ReLU while activation computes weights",
+      "Activation is always strictly smaller than pre-activation",
+      "Both denote identical scalar weights",
+      "Pre-activation z = w·x + b is the unbounded affine sum; activation a = phi(z) is the post-nonlinearity output"
+    ],
+    "answerIndex": 3,
+    "explanation": "Every artificial neuron runs linear combiner z first, then nonlinear activation a = phi(z).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q16",
+    "topic": "Artificial neuron",
+    "question": "What does setting weight `w_k = 0.0` effectively do to input line `x_k`?",
+    "options": [
+      "Forces all outputs to become 0.0",
+      "Triggers division by zero during inference",
+      "Disconnects/ignores feature x_k completely from neuron outputs",
+      "Turns feature x_k into an extra bias offset"
+    ],
+    "answerIndex": 2,
+    "explanation": "Zero multiplier eliminates x_k from w·x + b so changes in x_k have zero impact.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q17",
+    "topic": "Artificial neuron",
+    "question": "Why can't biological brains literally implement standard backpropagation (`the Weight Transport Problem`)?",
+    "options": [
+      "Real brains lack sodium and potassium ions",
+      "Biological synapses are unidirectional, lacking physical symmetric transpose backward wiring for error gradients",
+      "Biological dendrites only carry integer bits",
+      "Real neurons lack any threshold mechanism"
+    ],
+    "answerIndex": 1,
+    "explanation": "Backpropagation multiplies errors by W^T, which requires reverse channels sharing exact forward synaptic weights.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q18",
+    "topic": "Artificial neuron",
+    "question": "Does a standard feedforward Perceptron neuron possess internal state memory across independent inputs `x^(t)` and `x^(t+1)`?",
+    "options": [
+      "No; feedforward neurons are stateless functions depending solely on the current input vector",
+      "Yes; output always averages prior predictions automatically",
+      "Yes; weights overwrite themselves dynamically during test inference",
+      "Only if bias `b` is negative"
+    ],
+    "answerIndex": 0,
+    "explanation": "Temporal state across sequences requires recurrent connections (RNN/LSTM) or attention.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q19",
+    "topic": "Artificial neuron",
+    "question": "What happens inside an artificial neuron if all inputs `x = [1, 0]` encounter veto weights `w = [1, -3], b = -0.5` vs `x = [1, 1]`?",
+    "options": [
+      "Both fire 1",
+      "Both stay 0",
+      "`[1, 0]` outputs 0 while `[1, 1]` fires 1",
+      "`[1, 0]` fires 1 (`z = +0.5`); `[1, 1]` is silenced cleanly to 0 (`z = -2.5`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Inhibitory gain -3 overwhelms excitatory +1 whenever x_2 activates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q20",
+    "topic": "Artificial neuron",
+    "question": "If a hidden dense layer contains `32` parallel artificial neurons taking `10`-dimensional features, how many total learnable parameters exist?",
+    "options": [
+      "320 parameters",
+      "42 parameters",
+      "352 parameters (`32 * 10` weights + `32` biases)",
+      "321 parameters"
+    ],
+    "answerIndex": 2,
+    "explanation": "Each of the 32 units owns 10 input weights plus 1 individual scalar bias: 32*(10+1) = 352.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q21",
+    "topic": "Inputs and features",
+    "question": "What is the homogeneous / augmented coordinate trick `x_aug = [1, x_1, ..., x_d]` used for?",
+    "options": [
+      "Converting classification problems into regression",
+      "Eliminating the need to standardize mixed units",
+      "Increasing VC dimension by adding random noise",
+      "Absorbing bias `b` uniformly as weight `w_0` so net score becomes a pure dot product `w_aug · x_aug`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Setting constant coordinate x_0 = 1 lets bias participate uniformly inside vector update w_aug += eta * e * x_aug.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q22",
+    "topic": "Inputs and features",
+    "question": "Why is centering & standardizing continuous features (`StandardScaler` on training data) critical for Perceptron speed?",
+    "options": [
+      "Standardization makes non-separable XOR curves linear automatically",
+      "Perceptrons raise ValueError on raw features above 100",
+      "It reduces data radius `R = max ||x||_2`, cutting Novikoff's convergence ceiling `(R / gamma)^2` and balancing update scales across axes",
+      "Standardization eliminates the bias parameter permanently"
+    ],
+    "answerIndex": 2,
+    "explanation": "Unscaled offset coordinates blow up R^2 and skew component-wise step sizes eta * e * x_j.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q23",
+    "topic": "Inputs and features",
+    "question": "Wait: If you standardize inputs `[x_1, x_2]` using `StandardScaler`, why must you NEVER include the constant column `x_0 = 1` inside `StandardScaler`?",
+    "options": [
+      "Because `1` becomes negative infinity",
+      "Constant column `[1, 1, ..., 1]` has zero standard deviation (`std = 0`), collapsing/zeroing bias!",
+      "Because StandardScaler sorts columns alphabetically",
+      "Only because numpy disallows odd column counts"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always apply scalers strictly to actual input features before adding/handling bias.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q24",
+    "topic": "Inputs and features",
+    "question": "Which single engineered interaction feature lifts 2D `XOR` into a 3D representation `[x_1, x_2, x_3]` that a single Perceptron solves 100% cleanly?",
+    "options": [
+      "x_3 = x_1 * x_2",
+      "x_3 = x_1 + x_2",
+      "x_3 = x_1 - x_2",
+      "x_3 = 10.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "z = x_1 + x_2 - 2*(x_1*x_2) - 0.5 cleanly gives -0.5 for (0,0) and (1,1), and +0.5 for (0,1) and (1,0).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q25",
+    "topic": "Inputs and features",
+    "question": "Why must nominal categorical features (`City = {Kolkata, Delhi, Mumbai}`) be **One-Hot encoded** instead of encoded as `1, 2, 3` before feeding a Perceptron?",
+    "options": [
+      "Strings automatically work inside dot products without encoding",
+      "One-Hot reduces dimensionality down to 1",
+      "Integer encodings always cause division by zero",
+      "Integer codes imply false linear rank order (`Mumbai = 3 * Kolkata`), forcing invalid multiplicative effects in `w · x`"
+    ],
+    "answerIndex": 3,
+    "explanation": "One-Hot puts each category on its own independent orthogonal axis with its own weight w_c.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q26",
+    "topic": "Inputs and features",
+    "question": "What happens during an online Perceptron update when input coordinate `x_k == 0` for a misclassified sample?",
+    "options": [
+      "Weight w_k resets cleanly to zero",
+      "The entire sample is discarded without updating bias",
+      "Weight `w_k` receives zero modification (`Delta w_k = eta * e * 0 = 0`), accelerating sparse NLP updates",
+      "Bias stops updating on that row"
+    ],
+    "answerIndex": 2,
+    "explanation": "Zero coordinates skip multiplying/mutating inactive feature weights.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q27",
+    "topic": "Inputs and features",
+    "question": "Shifting an already linearly separable dataset by `+[1000, 1000]` leaves its separating geometry invariant—why does Perceptron convergence slow dramatically anyway?",
+    "options": [
+      "Because bias b turns into NaN above 1,000",
+      "Origin offset explodes input vector norm `||x||_2 -> R ~ 1414`, inflating `(R / gamma)^2` steps massively while bias moves slowly at scale `1`",
+      "Because translations flip class labels",
+      "Because Perceptron only fits vectors inside [0, 1]"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always mean-center data around zero before online Perceptron loops.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q28",
+    "topic": "Inputs and features",
+    "question": "When must `StandardScaler.fit()` be called in a proper ML workflow?",
+    "options": [
+      "Strictly on `X_train` only (`then .transform()` applied to validation and test splits)",
+      "On concatenated `X_train + X_test` before splitting",
+      "Separately fit on `X_test` directly",
+      "Only after Perceptron finishes all epochs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Fitting scalers on test records leaks held-out mean/variance into training geometry.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q29",
+    "topic": "Inputs and features",
+    "question": "Two columns are strictly collinear (`x_2 = 5 * x_1`). How does adding `x_2` affect a Perceptron's decision surface capacity?",
+    "options": [
+      "Unlocks parabolic decision curves",
+      "Doubles VC dimension permanently",
+      "Causes XOR to separate cleanly",
+      "Zero extra boundary capacity; `w_1 x_1 + w_2(5 x_1)` reduces back to a single 1D slope `(w_1 + 5w_2) x_1`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Linear combinations of existing columns add redundant coordinates without bending hyperplanes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q30",
+    "topic": "Inputs and features",
+    "question": "Check the augmented dot product `w_aug · x_aug` for `w = [2, -3], b = 4, x = [5, 2]` (`where x_aug = [1, 5, 2]`).",
+    "options": [
+      "+18",
+      "+2",
+      "4*1 + 2*5 + (-3)*2 = 4 + 10 - 6 = +8",
+      "-4"
+    ],
+    "answerIndex": 2,
+    "explanation": "Explicit bias b=4 sits cleanly at index 0 paired with x_0=1, summing identically to 2*5 - 3*2 + 4 = 8.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q31",
+    "topic": "Weights",
+    "question": "What exact geometric relation holds between Perceptron weight vector `w` and separating hyperplane `w·x + b = 0`?",
+    "options": [
+      "Weight vector w lies strictly parallel along the separating line",
+      "Weight vector w is strictly orthogonal (perpendicular, 90 degrees) to the hyperplane, pointing toward Class 1 (`w·x + b >= 0`)",
+      "Weight vector w always sits at origin (0, 0)",
+      "Weight vector w points toward negative Class 0 (`< 0`)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Subtracting any two points on the boundary confirms w · (x_A - x_B) = 0, proving perpendicularity toward the positive side.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q32",
+    "topic": "Weights",
+    "question": "Write the exact formula for shortest Euclidean distance from point `x` to boundary `w·x + b = 0`.",
+    "options": [
+      "|w · x + b| / ||w||_2",
+      "|w · x + b|",
+      "|w · x + b| / ||w||_2^2",
+      "|b| / sum(|w_i|)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Projecting onto unit normal `w / ||w||_2` yields perpendicular Euclidean distance `|w·x + b| / ||w||_2`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q33",
+    "topic": "Weights",
+    "question": "In 2D (`w_1 x_1 + w_2 x_2 + b = 0`, with `w_2 != 0`), what is the exact slope and `x_2`-intercept of the separating line?",
+    "options": [
+      "Slope = w_1 / w_2 ; intercept = b / w_2",
+      "Slope = -w_2 / w_1 ; intercept = -b / w_1",
+      "Slope = w_1 * w_2 ; intercept = b",
+      "Slope = -w_1 / w_2 ; x_2-intercept = -b / w_2"
+    ],
+    "answerIndex": 3,
+    "explanation": "Isolating x_2 directly gives x_2 = -(w_1/w_2) x_1 - b/w_2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q34",
+    "topic": "Weights",
+    "question": "If weight `w_2 = 0` while `w_1 = 2, b = -6`, how does the 2D decision boundary look geometrically?",
+    "options": [
+      "A horizontal line x_2 = 3.0",
+      "A 45-degree diagonal through origin",
+      "A strictly vertical line x_1 = 3.0 completely insensitive to feature x_2",
+      "No boundary can exist when w_2 = 0"
+    ],
+    "answerIndex": 2,
+    "explanation": "2*x_1 + 0*x_2 - 6 = 0 reduces strictly to vertical threshold x_1 = 3.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q35",
+    "topic": "Weights",
+    "question": "Why is all-zero initialization (`w = [0, ..., 0]`) completely valid for a single-layer Perceptron yet broken for multi-layer hidden MLPs?",
+    "options": [
+      "Single-layer Perceptrons require non-zero random init too (`never use 0`)",
+      "A single Perceptron breaks zero symmetry immediately per differing feature values `eta*e*x_i`, whereas multi-layer hidden units receive identical gradients and stay locked forever",
+      "Zero initialization causes division by zero in dot products",
+      "MLPs automatically break symmetry via bias alone without random weights"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hidden MLP layers need random Xavier/He weights to break symmetry across parallel units.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q36",
+    "topic": "Weights",
+    "question": "Suppose you double weight vector `w <- 2 * w` WITHOUT changing `b` (`b != 0`). What happens to the boundary?",
+    "options": [
+      "The boundary line translates halfway closer to the origin (`-b / ||2w||` halves!)",
+      "The boundary stays 100% unchanged",
+      "Only prediction probabilities double",
+      "The boundary rotates 45 degrees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Scale invariance holds ONLY when BOTH w AND b scale by the exact same positive constant c!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q37",
+    "topic": "Weights",
+    "question": "On an **unstandardized** dataset (`x_1` in miles `[0..1]`, `x_2` in pennies `[0..1,000,000]`), why can raw weight magnitude `|w_1| > |w_2|` mislead importance rankings?",
+    "options": [
+      "Because Perceptron weights are bounded inside [-1, +1]",
+      "Because dot products ignore units completely",
+      "Large inputs force `w_2` to be negative automatically",
+      "`w_2` shrinks ~1,000,000x merely to normalize huge coordinate units rather than reflecting lower importance"
+    ],
+    "answerIndex": 3,
+    "explanation": "Only compare feature weight magnitudes after standardizing all columns to unit variance.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q38",
+    "topic": "Weights",
+    "question": "What does **Averaged Perceptron (`Freund & Schapire`)** do with weights collected across training steps?",
+    "options": [
+      "Deletes negative weights cleanly",
+      "Doubles weights every epoch",
+      "Uses the running average of weights across all iterations instead of only the final step, smoothing noisy late jitter",
+      "Resets weights randomly after every mistake"
+    ],
+    "answerIndex": 2,
+    "explanation": "Weight survival averaging significantly improves test generalization on noisy boundaries.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q39",
+    "topic": "Weights",
+    "question": "Given `w = [3, 4], b = -10`, compute shortest distance from `(0, 0)` to `3x_1 + 4x_2 - 10 = 0`.",
+    "options": [
+      "10.0",
+      "2.0 (`|-10| / sqrt(3^2 + 4^2) = 10 / 5`)",
+      "0.4",
+      "5.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "3-4-5 norm equals 5; |-10| / 5 = 2.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q40",
+    "topic": "Weights",
+    "question": "When comparing two trained Perceptrons `(w_A, b_A)` and `(w_B, b_B)`, what does `Cosine Similarity(w_A, w_B) = +1.0` verify?",
+    "options": [
+      "Both boundaries are strictly parallel with matching positive half-space orientation (up to parallel shift by b)",
+      "Both boundaries intersect orthogonally at 90 degrees",
+      "Both boundaries predict opposite classes everywhere",
+      "Both models share identical bias b"
+    ],
+    "answerIndex": 0,
+    "explanation": "Cosine 1.0 means w_B = c * w_A for positive scalar c > 0, giving identical normal direction.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q41",
+    "topic": "Bias",
+    "question": "What geometric restriction locks any Perceptron trained with `b = 0` (`fit_intercept=False`)?",
+    "options": [
+      "Its separating hyperplane MUST pass straight through the origin `(0, 0)`",
+      "Its weights must all equal zero",
+      "Its boundary becomes strictly vertical",
+      "It can only accept binary inputs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without additive b, w·0 = 0 always forces origin (0,0) onto the boundary plane.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q42",
+    "topic": "Bias",
+    "question": "Holding `w = [1, 1]` fixed, changing ONLY `b` from `-1.5` to `-0.5` transforms which logic gate directly into which?",
+    "options": [
+      "Turns AND into XOR",
+      "Turns OR into NAND",
+      "Turns NAND into XOR",
+      "Turns AND (`b = -1.5`) directly into OR (`b = -0.5`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Lowering threshold from 1.5 (`needs both 1`) down to 0.5 (`needs >= 1 active`) switches AND to OR using identical w=[1,1].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q43",
+    "topic": "Bias",
+    "question": "If you disable bias (`b = 0`) on 1D points `x = [1, 2, 4, 5]` with labels `[0, 0, 1, 1]`, what maximum accuracy is possible?",
+    "options": [
+      "100%",
+      "75%",
+      "50% (`0` and `1` sit both on the `x > 0` side, so zero cut at `x = 0` separates them!)",
+      "25%"
+    ],
+    "answerIndex": 2,
+    "explanation": "Zero-bias w*x assigns identical sign to all positive coordinates; bias b=-3.0 is required to shift cutoff to x=3.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q44",
+    "topic": "Bias",
+    "question": "When `x = [0, 0, ..., 0]` is fed to a Perceptron, which parameter SOLELY determines predicted label `ŷ`?",
+    "options": [
+      "Sum of all weights w_i",
+      "Bias `b` (`1` if `b >= 0`, else `0`)",
+      "Learning rate eta",
+      "Max weight norm"
+    ],
+    "answerIndex": 1,
+    "explanation": "w · 0 = 0 leaves strictly z(0) = b.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q45",
+    "topic": "Bias",
+    "question": "Suppose a fraud Perceptron stays fixed at learned weights `w`, and engineers raise bias `b` from `-2.0` up to `-0.5`. How do **Precision** and **Recall** shift?",
+    "options": [
+      "Fires `1` more readily -> **Higher Recall**, generally **Lower Precision**",
+      "Fires `1` less often -> Higher Precision, Lower Recall",
+      "Neither Precision nor Recall changes",
+      "Turns negative labels into `-1` clusters"
+    ],
+    "answerIndex": 0,
+    "explanation": "Larger bias widens the positive half-space without retraining weights.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q46",
+    "topic": "Bias",
+    "question": "Why is L2 weight regularization (`penalty='l2'`) normally NOT applied to bias `b`?",
+    "options": [
+      "Differentiating `b^2` produces infinity",
+      "Bias `b` is always integer",
+      "Weights stay constant if bias isn't regularized",
+      "Shrinking `b^2 -> 0` pulls boundaries artificially back toward origin `(0, 0)`, causing systematic underfitting on off-center classes"
+    ],
+    "answerIndex": 3,
+    "explanation": "Penalizing offset shifts harms global shift invariance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q47",
+    "topic": "Bias",
+    "question": "Solve for exact bias `b` so line `2x_1 - 5x_2 + b = 0` passes cleanly through point `(3, 2)`.",
+    "options": [
+      "b = -4.0",
+      "b = +16.0",
+      "b = +4.0 (`2(3) - 5(2) + b = -4 + b = 0 -> b = +4`)",
+      "b = 0.0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Plugging (3,2) into 2(3) - 5(2) + b = 0 gives -4 + b = 0 -> b = +4.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q48",
+    "topic": "Bias",
+    "question": "Wait: In a dense layer with `50` input dimensions and `20` output neurons, how many bias parameters exist?",
+    "options": [
+      "50 biases",
+      "20 biases (`one per output neuron`)",
+      "1,000 biases",
+      "70 biases"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bias belongs strictly per neuron unit, independent of incoming synapse count.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q49",
+    "topic": "Bias",
+    "question": "Write the exact bias update formula under binary `{0, 1}` targets.",
+    "options": [
+      "b_new = b_old + eta * (y - y_hat)",
+      "b_new = b_old + eta * (y - y_hat) * w_1",
+      "b_new = b_old - eta * y",
+      "b_new = b_old * eta"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bias pairs implicitly with constant virtual input x_0 = 1.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q50",
+    "topic": "Bias",
+    "question": "Verify which scikit-learn `Perceptron` flag disables bias learning (`forcing plane through origin`).",
+    "options": [
+      "bias=None",
+      "center_origin=True",
+      "no_threshold=True",
+      "fit_intercept=False"
+    ],
+    "answerIndex": 3,
+    "explanation": "`fit_intercept=True` enables bias `intercept_`; `False` locks `b = 0`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q51",
+    "topic": "Activation",
+    "question": "What activation function does Rosenblatt's canonical 1957 Perceptron apply to `z = w·x + b`?",
+    "options": [
+      "Heaviside Step (or Bipolar Sign) function",
+      "ReLU max(0, z)",
+      "Softmax exponentiation",
+      "Gaussian RBF radial kernel"
+    ],
+    "answerIndex": 0,
+    "explanation": "Canonical Perceptrons fire discrete thresholded outputs via Step (`{0, 1}`) or Sign (`{-1, +1}`).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q52",
+    "topic": "Activation",
+    "question": "Why does the Heaviside Step function break multi-layer neural backpropagation?",
+    "options": [
+      "Because step outputs exceed floating-point precision",
+      "Because Step requires matrix inversion",
+      "Because Step makes every layer output strictly negative",
+      "Its derivative `phi'(z)` equals `0` everywhere except `z = 0` (`undefined spike`), stopping gradient flow to earlier hidden layers"
+    ],
+    "answerIndex": 3,
+    "explanation": "Zero local derivative zeroes out downstream chain-rule updates across hidden weights.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q53",
+    "topic": "Activation",
+    "question": "Wait: Why can a single-layer Perceptron STILL train cleanly despite using discontinuous Step activation?",
+    "options": [
+      "Because Step's derivative equals +1 on positive inputs",
+      "Because Perceptron only evaluates on integer grid features",
+      "Rosenblatt's update rule multiplies `(y - y_hat) * x` directly without ever needing derivative `phi'(z)`!",
+      "Because bias smooths the derivative continuously"
+    ],
+    "answerIndex": 2,
+    "explanation": "Error-driven updates bypass calculus differentiation completely in 1-layer discrete classification.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q54",
+    "topic": "Activation",
+    "question": "State the exact linear conversion transforming binary `{0, 1}` Step output into Bipolar `{-1, +1}` output.",
+    "options": [
+      "bipolar = step - 1",
+      "bipolar = 2 * step - 1",
+      "bipolar = 1 - 2 * step",
+      "bipolar = step / 2"
+    ],
+    "answerIndex": 1,
+    "explanation": "0 maps to 2(0)-1 = -1; 1 maps to 2(1)-1 = +1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q55",
+    "topic": "Activation",
+    "question": "As sharpness parameter `k -> +infinity` inside Logistic Sigmoid `1 / (1 + exp(-k * z))`, what activation does it recover (`z != 0`)?",
+    "options": [
+      "Heaviside Step `{0, 1}`",
+      "Tanh `(-1, +1)`",
+      "ReLU `max(0, z)`",
+      "Linear identity `z`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Large gain collapses the Sigmoid transition band tightly onto z = 0, matching Step(z).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q56",
+    "topic": "Activation",
+    "question": "How did **ADALINE (Widrow-Hoff 1960)** differ from Rosenblatt's Perceptron regarding activation in training updates?",
+    "options": [
+      "Adaline trained strictly with unsupervised clustering",
+      "Adaline used random weights without updating",
+      "Adaline replaced inputs with binary hashes",
+      "Adaline fed continuous linear pre-activation `z` directly into MSE update `(y - z)`, applying threshold ONLY at final test prediction"
+    ],
+    "answerIndex": 3,
+    "explanation": "Pre-threshold MSE gradient descent gave Adaline a smooth quadratic loss landscape.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q57",
+    "topic": "Activation",
+    "question": "Compute outputs of Heaviside Step `{0, 1}`, Bipolar `{-1, +1}`, and ReLU for `z = -2.5`.",
+    "options": [
+      "Step: 1 ; Bipolar: +1 ; ReLU: -2.5",
+      "Step: -1 ; Bipolar: 0 ; ReLU: 2.5",
+      "Step: 0 ; Bipolar: -1 ; ReLU: 0.0",
+      "Step: 0 ; Bipolar: -1 ; ReLU: -2.5"
+    ],
+    "answerIndex": 2,
+    "explanation": "For negative z < 0, Step returns 0, Bipolar returns -1, and ReLU max(0, z) clamps at 0.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q58",
+    "topic": "Activation",
+    "question": "Can a **single** artificial neuron solve `XOR` merely by switching its step activation to smooth **Sigmoid (`1/(1+e^-z)`)** or **ReLU**?",
+    "options": [
+      "Yes; Sigmoid curves boundaries automatically inside 1 unit",
+      "NO! Any monotonic single-neuron function `phi(w·x + b)` still cuts only along a single flat hyperplane `w·x + b = const`!",
+      "Yes; ReLU bends lines into circles even in 1 unit",
+      "Yes, once learning rate increases above 1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Curving boundaries requires combining MULTIPLE hidden non-linear neurons in a subsequent layer.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q59",
+    "topic": "Activation",
+    "question": "Which pair of common activations satisfies `phi(0) == 0`?",
+    "options": [
+      "Tanh(0) = 0 and ReLU(0) = 0",
+      "Sigmoid(0) and Step(0)",
+      "Step(0) and Tanh(0)",
+      "Sigmoid(0) and ReLU(0)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sigmoid(0) = 0.5 and Step(0) = 1, whereas both Tanh and ReLU cross exact origin (0, 0).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q60",
+    "topic": "Activation",
+    "question": "Explain **Dead ReLU** vs. **Saturated Sigmoid** concisely.",
+    "options": [
+      "Both occur only when weights stay positive",
+      "Dead ReLU outputs infinity; Saturated Sigmoid jumps discontinuously",
+      "Both accelerate deep gradient descent cleanly",
+      "Dead ReLU (`z <= 0`) outputs fixed 0 with zero slope; Saturated Sigmoid (`|z| >> 1`) flattens near 0/1 with vanishing slope `~0`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Flat regions of either activation halt gradient updates when inputs get trapped there.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q61",
+    "topic": "Perceptron output",
+    "question": "What does `model.decision_function(X)` return vs. `model.predict(X)` in scikit-learn's `Perceptron`?",
+    "options": [
+      "`decision_function` returns calibrated probabilities inside (0, 1)",
+      "`decision_function` returns signed raw affine scores `z = w·x + b`; `predict` returns discrete predicted class labels",
+      "`predict` returns Euclidean margin distances",
+      "Both return identical integer arrays"
+    ],
+    "answerIndex": 1,
+    "explanation": "Keeping raw continuous z scores unlocks ranking, threshold tuning, ROC-AUC, and multiclass argmax.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q62",
+    "topic": "Perceptron output",
+    "question": "How does **One-vs-Rest (`OvR`)** multiclass Perceptron resolve collisions when BOTH Class 1 (`z_1 = +0.5`) and Class 2 (`z_2 = +4.2`) output binary step `1`?",
+    "options": [
+      "Picks `argmax_k (w_k · x + b_k)` -> selects **Class 2 (`+4.2`)** cleanly",
+      "Outputs `-1 Noise` whenever two binary classifiers fire 1",
+      "Randomly picks between colliding 1s",
+      "Averages Class ID 1 and 2 into 1.5"
+    ],
+    "answerIndex": 0,
+    "explanation": "Continuous OvR argmax compares signed margin magnitudes unambiguously across all K detectors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q63",
+    "topic": "Perceptron output",
+    "question": "Wait: What happens in 3-class `OvR` when all three raw decision scores are negative: `z = [-2.1, -0.4, -5.0]`?",
+    "options": [
+      "Returns `-1 Unknown` automatically",
+      "Throws ValueError because no hyperplane crossed 0",
+      "Picks Class 2 (`-5.0`) by absolute value",
+      "Selects Class 1 (`-0.4`), because `argmax` still picks the highest signed score cleanly"
+    ],
+    "answerIndex": 3,
+    "explanation": "`argmax([-2.1, -0.4, -5.0]) = 1` selects whichever half-space boundary the point sits closest to exceeding.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q64",
+    "topic": "Perceptron output",
+    "question": "Why must you compute `z / ||w||_2` rather than inspecting raw `z` alone when comparing boundary distance between Model A (`||w_A|| = 10`) and Model B (`||w_B|| = 1`)?",
+    "options": [
+      "Raw `z` always lies between -1 and +1",
+      "Dividing by `||w||` converts scores into exact Softmax probabilities",
+      "Weight norm `||w||` inflates raw `z` proportionally; dividing by `||w||_2` recovers scale-invariant Euclidean units",
+      "Weight norm `||w||` is always equal across models"
+    ],
+    "answerIndex": 2,
+    "explanation": "Signed geometric distance to hyperplane equals (w·x + b) / ||w||_2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q65",
+    "topic": "Perceptron output",
+    "question": "What error happens if a teammate calls `Perceptron().predict_proba(X_test)` in scikit-learn?",
+    "options": [
+      "Returns exact log-odds softmax vectors cleanly",
+      "Raises `AttributeError`—vanilla Perceptron has no `predict_proba` without post-hoc calibration (`CalibratedClassifierCV`) or LogisticRegression",
+      "Outputs Euclidean distances inside `[0, 1]`",
+      "Automatically calls Logistic Regression behind the scenes"
+    ],
+    "answerIndex": 1,
+    "explanation": "Wrap inside `CalibratedClassifierCV` or use `LogisticRegression` whenever true probabilities are required.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q66",
+    "topic": "Perceptron output",
+    "question": "How many out of all `16` possible 2-input boolean logic functions (`{0,1}^2 -> {0,1}`) can a single Perceptron produce cleanly?",
+    "options": [
+      "14 out of 16 (`only XOR and XNOR fail!`)",
+      "Only 4 (AND, OR, NAND, NOR)",
+      "All 16 functions",
+      "8 out of 16 functions"
+    ],
+    "answerIndex": 0,
+    "explanation": "Only the two opposing-diagonal parity truth tables (XOR and XNOR) defeat a single 2D cut.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q67",
+    "topic": "Perceptron output",
+    "question": "When computing `roc_auc_score`, why should you pass `model.decision_function(X)` rather than `model.predict(X)`?",
+    "options": [
+      "`predict` rejects negative labels",
+      "`decision_function` forces accuracy to 100%",
+      "`roc_auc_score` cannot run on integers",
+      "Continuous decision scores allow sweeping all thresholds along the full ROC curve instead of evaluating one binary cutoff"
+    ],
+    "answerIndex": 3,
+    "explanation": "Threshold-independent ranking metrics require continuous confidence scores.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q68",
+    "topic": "Perceptron output",
+    "question": "In confusion matrix terms, a **False Negative** (`y = 1`, `y_hat = 0`) triggers what error sign `e = y - y_hat`?",
+    "options": [
+      "`e = -1`",
+      "`e = 0`",
+      "`e = +1` (pushes `w` and `b` toward Class 1)",
+      "`e = +2` in `{0, 1}` labels"
+    ],
+    "answerIndex": 2,
+    "explanation": "Target 1 minus prediction 0 = +1, elevating future score z.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q69",
+    "topic": "Perceptron output",
+    "question": "If you want fewer False Positives on an already-trained spam Perceptron (`higher Precision`) WITHOUT retraining `w`, how do you adjust threshold `tau` on `z >= tau`?",
+    "options": [
+      "Lower threshold negative (`z >= -1.0`)",
+      "Raise threshold strictly positive (`e.g. z >= +1.0` instead of `0.0`)",
+      "Negate all weights `w`",
+      "Multiply `w` and `b` equally by 10"
+    ],
+    "answerIndex": 1,
+    "explanation": "Requiring higher positive logit z eliminates borderline false alarms.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q70",
+    "topic": "Perceptron output",
+    "question": "Under closed convention (`z >= 0 -> 1`), what does a point sitting right ON the hyperplane (`z = 0.0`) output?",
+    "options": [
+      "1 (or +1 in bipolar)",
+      "0",
+      "-1 Noise",
+      "Undefined NaN"
+    ],
+    "answerIndex": 0,
+    "explanation": "Closed inequality `>= 0` assigns exact boundary ties to the positive class.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q71",
+    "topic": "Perceptron learning rule",
+    "question": "Write Rosenblatt's exact online Perceptron parameter updates on error `e = y - y_hat` (`with y, y_hat in {0, 1}`).",
+    "options": [
+      "w <- w - eta * (y - y_hat) * x ; b <- b - eta * (y - y_hat)",
+      "w <- w + eta * y * x regardless of y_hat",
+      "w <- w + eta * (y - y_hat) * x ; b <- b + eta * (y - y_hat)",
+      "w <- w + eta * (y - z) * x^2"
+    ],
+    "answerIndex": 2,
+    "explanation": "Target minus prediction adds `eta * x` on false negatives (+1) and subtracts `eta * x` on false positives (-1).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q72",
+    "topic": "Perceptron learning rule",
+    "question": "When predicted `y_hat == y` (`correct classification`), how much does Rosenblatt's rule alter `(w, b)`?",
+    "options": [
+      "Halves weights smoothly",
+      "Zero (`Delta w = 0, Delta b = 0`) — correctly classified points trigger no update",
+      "Updates `w` slightly to widen margin",
+      "Updates bias `b` only"
+    ],
+    "answerIndex": 1,
+    "explanation": "Perceptron learning is strictly mistake-driven.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q73",
+    "topic": "Perceptron learning rule",
+    "question": "After applying `w_new = w + eta*e*x` and `b_new = b + eta*e`, what exact algebraic identity equals `z_new(x) - z_old(x)`?",
+    "options": [
+      "eta * e * (||x||^2 + 1)",
+      "eta * e * ||x||",
+      "eta * (||x||^2 - 1)",
+      "Zero always"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because ||x||^2 + 1 >= 1 strictly, z moves strictly in the sign of error e (`fixing the mistake direction!`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q74",
+    "topic": "Perceptron learning rule",
+    "question": "What error condition triggers an update under **Bipolar `y in {-1, +1}`** notation?",
+    "options": [
+      "`y * (w·x + b) > 0`",
+      "`w·x + b == 1`",
+      "`y == 0`",
+      "`y * (w·x + b) <= 0`, updating `w <- w + eta * y * x` and `b <- b + eta * y`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Opposite signs or boundary hit yield non-positive product `y*z <= 0`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q75",
+    "topic": "Perceptron learning rule",
+    "question": "Surprising Theorem: Starting strictly from **`w = 0, b = 0`**, how does changing positive learning rate `eta` (`e.g. 0.01 vs 5.0`) affect the binary Perceptron's prediction sequence on fixed row order?",
+    "options": [
+      "`eta = 5.0` converges 500x faster from zero init",
+      "`eta = 0.01` cannot learn `OR` gates",
+      "Prediction sequence & mistake counts remain **100% identical**; weights scale strictly proportionally by `eta`",
+      "`eta = 5.0` diverges exponentially even on separable data"
+    ],
+    "answerIndex": 2,
+    "explanation": "From zero init, every step is linear in `eta > 0`, leaving sign(z) completely unaffected!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q76",
+    "topic": "Perceptron learning rule",
+    "question": "Suppose you accidentally swap `(y - y_hat)` backward into **`(y_hat - y)`**. What happens during training?",
+    "options": [
+      "Converges smoothly to opposite class names",
+      "Score shifts AWAY from true targets (`gradient ascent on error`), causing classification accuracy to collapse wildly",
+      "Bias shrinks gently toward zero",
+      "No impact whenever `eta = 1.0`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Error sign reversal moves `z` opposite to desired target `y`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q77",
+    "topic": "Perceptron learning rule",
+    "question": "Check arithmetic: `w = [2.0, -1.0], b = 0.5, x = [1.0, 4.0], y = 1, eta = 0.5`. Compute `(w_new, b_new)`.",
+    "options": [
+      "`z = 2 - 4 + 0.5 = -1.5 -> y_hat = 0 (e = +1)` -> **`w_new = [2.5, 1.0], b_new = +1.0`**",
+      "`w_new = [1.5, -3.0], b_new = 0.0`",
+      "`w_new = [2.0, -1.0], b_new = 0.5`",
+      "`w_new = [3.0, 3.0], b_new = +1.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "False negative triggers e=+1 -> add 0.5*[1, 4] = [0.5, 2.0] to w and +0.5 to b.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q78",
+    "topic": "Perceptron learning rule",
+    "question": "Wait: Using `w_new = [2.5, 1.0], b_new = +1.0` above (`from z_old = -1.5`), check `z_new` on `x = [1, 4]` and verify `Delta z`!",
+    "options": [
+      "`z_new = +1.5`",
+      "`z_new = -0.5`",
+      "`Delta z = +2.5`",
+      "`z_new = 2.5 + 4.0 + 1.0 = +7.5`; `Delta z = +9.0` matches `0.5*(1)*(1+16+1) = +9.0`!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Exact checksum verification catches any manual weight typo!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q79",
+    "topic": "Perceptron learning rule",
+    "question": "What distinguishes the **Margin Perceptron** update rule from standard Rosenblatt zero-threshold updates?",
+    "options": [
+      "Margin Perceptron ignores misclassified points completely",
+      "Margin Perceptron uses `tau = -10` to speed overfitting",
+      "Margin Perceptron updates even on narrow correct points (`0 <= y*z < tau`), forcing wider separating corridor safety",
+      "Margin Perceptron deletes `b` permanently"
+    ],
+    "answerIndex": 2,
+    "explanation": "Margin updates push boundaries comfortably away from boundary samples instead of stopping at zero.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q80",
+    "topic": "Perceptron learning rule",
+    "question": "What is the time complexity of ONE single online Perceptron weight update vector operation in `d` dimensions?",
+    "options": [
+      "O(n^2)",
+      "O(d) scalar operations (`independent of total training rows n`)",
+      "O(d^3)",
+      "O(n log n)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Adding eta*e*x iterates linearly over the d coordinates (or O(nnz) for sparse vectors).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q81",
+    "topic": "Training process",
+    "question": "What defines one complete **Epoch** in Perceptron training?",
+    "options": [
+      "One full pass evaluating and updating weights across every sample in the training dataset",
+      "A single update triggered by one misclassified sample",
+      "Initializing `w = 0, b = 0` before reading data",
+      "Predicting on held-out test records once"
+    ],
+    "answerIndex": 0,
+    "explanation": "An epoch sweeps all N training samples once; multiple epochs typically run until zero errors or max_iter.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q82",
+    "topic": "Training process",
+    "question": "Why is shuffling sample row order (`shuffle=True`) before every epoch important during online Perceptron training?",
+    "options": [
+      "Shuffling lowers dimensionality d cleanly",
+      "Shuffling guarantees non-separable XOR splits converge",
+      "Shuffling converts binary weights into probabilities",
+      "Sorted class blocks (`all 0s followed by all 1s`) create severe cyclic oscillations; shuffling balances opposing corrections evenly"
+    ],
+    "answerIndex": 3,
+    "explanation": "Breaking block sort bias prevents weights from drifting violently toward one entire class before seeing the other.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q83",
+    "topic": "Training process",
+    "question": "What condition triggers clean **early convergence stopping** inside a separable Perceptron training loop?",
+    "options": [
+      "Reaching exactly 1 mistake on the final row",
+      "Running strictly `1` epoch on `1,000` rows",
+      "Completing an entire full epoch with **zero mistakes (`epoch_errors == 0`)**",
+      "Checking `||w|| > 100`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Because updates trigger only on mistakes, a 0-error epoch guarantees weights will never change on any future sweep.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q84",
+    "topic": "Training process",
+    "question": "Why MUST every Perceptron training loop enforce a `max_iter` safeguard instead of `while mistakes > 0:`?",
+    "options": [
+      "`mistakes == 0` crashes division in Python",
+      "Non-separable or noisy datasets NEVER reach 0 mistakes (`causing an infinite hang without max_iter`)",
+      "Separable data also loops infinitely unless stopped",
+      "`max_iter` automatically normalizes test inputs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Even 1 mislabeled overlapping sample traps uncapped `while errors > 0` loops forever.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q85",
+    "topic": "Training process",
+    "question": "According to **Novikoff's Theorem**, if margin `gamma = 0.5` and max radius `R = 3.0`, what is the maximum number of mistakes across ALL epochs?",
+    "options": [
+      "36 mistakes (`(3.0 / 0.5)^2 = 6^2`)",
+      "6 mistakes",
+      "12 mistakes",
+      "900 mistakes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Novikoff guarantees total mistakes <= (R / gamma)^2 independently of dataset size n!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q86",
+    "topic": "Training process",
+    "question": "Does Novikoff's mistake upper bound `(R / gamma)^2` grow when dataset sample count `n` grows from `1,000` to `1,000,000` (`keeping R and gamma constant`)?",
+    "options": [
+      "Yes; grows quadratically `O(n^2)`",
+      "Yes; grows exponentially `O(2^n)`",
+      "Yes; equals `n / 2`",
+      "No! The bound depends purely on geometry (`R` and `gamma`), NOT directly on total sample count `n`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Mistake finiteness is purely geometric in R and gamma—even on massive separable streams.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q87",
+    "topic": "Training process",
+    "question": "Explain how the **Pocket Algorithm** improves vanilla Perceptron when training on noisy overlapping cohorts.",
+    "options": [
+      "It shrinks learning rate to zero after Sample 1",
+      "It deletes mislabeled samples dynamically from CSV",
+      "It saves a copy `(w_best, b_best)` in a 'pocket' whenever current epoch error beats all earlier records, avoiding poor late-tick termination",
+      "It adds a second hidden ReLU layer automatically"
+    ],
+    "answerIndex": 2,
+    "explanation": "Because overlapping noise makes weights bounce at end of epochs, Pocket safely preserves the best observed boundary.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q88",
+    "topic": "Training process",
+    "question": "How does **Batch Perceptron** differ from **Online Perceptron** per epoch?",
+    "options": [
+      "Batch updates weights before reading any features",
+      "Batch accumulates all mistake vectors across the whole epoch first and applies ONE summed weight update per epoch (`deterministic order`)",
+      "Batch skips bias updates cleanly",
+      "Batch cannot converge on AND gates"
+    ],
+    "answerIndex": 1,
+    "explanation": "Online updates immediately per mistake; Batch waits for the full pass sum, eliminating row-order effects.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q89",
+    "topic": "Training process",
+    "question": "Which scikit-learn `Perceptron` method supports out-of-core **streaming incremental chunks**?",
+    "options": [
+      "`model.partial_fit(X_chunk, y_chunk, classes=[0, 1])`",
+      "`model.transform_fit()`",
+      "`model.batch_epoch()`",
+      "`model.append_train()`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`partial_fit` updates existing weights on incoming chunks without resetting prior parameters (`passing classes on call 1`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q90",
+    "topic": "Training process",
+    "question": "Wait: Does `errors_per_epoch` on a separable dataset ALWAYS decrease strictly every epoch (`e.g. never goes 8 -> 10 -> 0`)?",
+    "options": [
+      "Yes; mistakes MUST decrease strictly by >= 1 every single epoch",
+      "No; errors always grow until hitting max_iter",
+      "Only if `eta = 1.0`",
+      "No! Momentary slight upward bumps (`8 -> 10 -> 3 -> 0`) can occur as fixing one edge shifts another temporarily before converging cleanly"
+    ],
+    "answerIndex": 3,
+    "explanation": "Total mistakes remain bounded by (R/gamma)^2 while single-epoch error counts can fluctuate mildly mid-training.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q91",
+    "topic": "Decision boundary",
+    "question": "In a `3`-dimensional feature space (`x in R^3`), what geometric surface is `{ x : w·x + b = 0 }`?",
+    "options": [
+      "A 1D curved helix",
+      "A 3D closed sphere",
+      "A single isolated point",
+      "A flat `2`-dimensional plane"
+    ],
+    "answerIndex": 3,
+    "explanation": "In R^d, one linear constraint reduces degrees of freedom by 1, forming a flat (d-1)-hyperplane.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q92",
+    "topic": "Decision boundary",
+    "question": "What mathematical property holds for BOTH open classification regions (`{z > 0}` and `{z < 0}`) created by any Perceptron?",
+    "options": [
+      "Both regions are hollow circular rings",
+      "Only the positive region is convex",
+      "Both half-space regions are strictly **convex sets**",
+      "Neither region contains midpoints of its elements"
+    ],
+    "answerIndex": 2,
+    "explanation": "Linear inequalities preserve convex combinations t*u + (1-t)*v automatically.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q93",
+    "topic": "Decision boundary",
+    "question": "Calculate both 2D axis intercepts cleanly for Perceptron hyperplane `4*x_1 - 2*x_2 + 8 = 0`.",
+    "options": [
+      "`(+2, 0)` and `(0, -4)`",
+      "`(-2, 0)` and `(0, +4)` (`x_1 = -8/4 = -2`, `x_2 = -8/(-2) = +4`)",
+      "`(+4, 0)` and `(0, -2)`",
+      "`(-8, 0)` and `(0, +8)`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Remember intercepts equal `-b/w_1` and `-b/w_2` carefully!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q94",
+    "topic": "Decision boundary",
+    "question": "Test whether `(3, 2)` and origin `(0, 0)` lie on the SAME or OPPOSITE sides of `3*x_1 - 5*x_2 + 2 = 0`.",
+    "options": [
+      "SAME positive side (`z(0,0) = +2 > 0`, `z(3,2) = 9 - 10 + 2 = +1 > 0` -> both Class 1)",
+      "OPPOSITE sides",
+      "(3, 2) lies strictly ON the boundary line",
+      "Origin lies in Class 0 while (3, 2) lies in Class 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Identical positive z signs place both points inside the same half-space.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q95",
+    "topic": "Decision boundary",
+    "question": "Why is a Perceptron's converged decision boundary **NOT unique** on linearly separable clouds?",
+    "options": [
+      "Because Perceptrons use curved polynomial boundaries",
+      "Because bias b changes randomly at test time",
+      "Because step functions depend on sample index during inference",
+      "Perceptron halts immediately upon finding ANY zero-error plane inside the open corridor (`different scan orders yield different valid tilts`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Unlike max-margin SVMs, vanilla Perceptrons have no margin-centering objective.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q96",
+    "topic": "Decision boundary",
+    "question": "What is the exact Euclidean width of the parallel safety band lying between `w·x + b = +1` and `w·x + b = -1`?",
+    "options": [
+      "1 / ||w||_2",
+      "2 * ||w||_2",
+      "2 / ||w||_2",
+      "1 / (2 * ||w||_2)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Half-margin from center plane z=0 to z=+1 equals 1 / ||w||_2, so full corridor width = 2 / ||w||_2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q97",
+    "topic": "Decision boundary",
+    "question": "How does a `3`-class **One-vs-Rest (`OvR`)** linear classifier partition 2D space geometrically?",
+    "options": [
+      "Into overlapping curved concentric circles",
+      "Into a **convex polygonal tessellation** (`straight pairwise tie hyperplanes (w_i - w_j)·x + (b_i - b_j) = 0`)",
+      "Into XOR diagonal grids",
+      "Into axis-aligned rectangles strictly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Equating two affine logits produces straight separating rays bounding convex cells.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q98",
+    "topic": "Decision boundary",
+    "question": "How can a **2-layer MLP (`ReLU/Step hidden units`)** carve out a **closed triangular island** surrounded completely by negative points?",
+    "options": [
+      "Use `3` hidden neurons drawing `3` inward-facing half-space fences, then `1` output `AND` unit requiring all `3` fences active simultaneously",
+      "Stack 3 purely linear identity layers without non-linearity",
+      "Use 1 single Perceptron with `eta = 10`",
+      "Zero out bias parameters on all hidden units"
+    ],
+    "answerIndex": 0,
+    "explanation": "Intersecting d+1 linear half-spaces builds any bounded d-dimensional simplex.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q99",
+    "topic": "Decision boundary",
+    "question": "In Python plotting code for 2D `w_1 x_1 + w_2 x_2 + b = 0`, what edge-case check prevents crashing with `ZeroDivisionError`?",
+    "options": [
+      "Ignoring bias `b` when computing `x_2`",
+      "Setting `w_1 = w_2` arbitrarily",
+      "Dividing by `b` instead of `w_2`",
+      "Checking `if abs(w_2) < 1e-9` and drawing vertical line `x_1 = -b / w_1` directly"
+    ],
+    "answerIndex": 3,
+    "explanation": "Pure vertical feature boundaries have `w_2 == 0`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q100",
+    "topic": "Decision boundary",
+    "question": "Which parameter controls **ONLY boundary slope/orientation** (`never parallel origin shift`), and which controls **ONLY parallel shift**?",
+    "options": [
+      "Bias `b` controls slope; Weights `w` control parallel shift",
+      "Learning rate `eta` sets slope at inference",
+      "Weights `w` control slope/angle; Bias `b` controls parallel shift away from origin",
+      "Neither parameter affects slope"
+    ],
+    "answerIndex": 2,
+    "explanation": "Angles trace normal vector w, whereas b translates plane cleanly along -w.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q101",
+    "topic": "Linearly separable data",
+    "question": "Which **Convex Hull** geometric theorem defines linear separability cleanly for two finite point sets `C_0` and `C_1`?",
+    "options": [
+      "Linearly separable iff both clusters have equal sample sizes",
+      "Linearly separable iff their sample centroids are equidistant from origin",
+      "Linearly separable iff all inputs are strictly positive",
+      "Linearly separable iff their Convex Hulls are strictly disjoint (`CH(C_0) intersect CH(C_1) = empty`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Two tight rubber bands enclosing C_0 and C_1 must not touch or overlap anywhere.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q102",
+    "topic": "Linearly separable data",
+    "question": "Prove quickly why `XOR` (`(0,0),(1,1)->0` vs `(0,1),(1,0)->1`) violates the Convex Hull Separation condition.",
+    "options": [
+      "XOR points lie infinitely far apart",
+      "XOR uses 3 features instead of 2",
+      "Midpoint `0.5*(0,0)+0.5*(1,1) = (0.5, 0.5)` equals `0.5*(0,1)+0.5*(1,0) = (0.5, 0.5)`, so `(0.5, 0.5)` lies inside BOTH convex hulls",
+      "Both positive XOR corners share identical coordinates"
+    ],
+    "answerIndex": 2,
+    "explanation": "Intersecting convex hulls share a common interior point that cannot simultaneously evaluate `< 0` and `>= 0`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q103",
+    "topic": "Linearly separable data",
+    "question": "What is the exact **VC-Dimension** of a binary Perceptron with bias in `d`-dimensional Euclidean space `R^d`?",
+    "options": [
+      "`d`",
+      "`d + 1`",
+      "`2 * d`",
+      "`2^d`"
+    ],
+    "answerIndex": 1,
+    "explanation": "In 2D (d=2), VC_dim = 3: ANY 3 non-collinear points shatter all 2^3 = 8 labelings, while 4-point XOR fails.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q104",
+    "topic": "Linearly separable data",
+    "question": "Wait: Are the 1D interleaved points `x = [-2, 0, +2]` with labels `[0, 1, 0]` (`A-B-A sandwich`) linearly separable in 1D?",
+    "options": [
+      "No (`CH(0) = [-2, +2]` contains `0` inside it`); lifting to `[x, x^2]` makes them cleanly linearly separable!",
+      "Yes, in 1D using bias `b = 0`",
+      "No, and even polynomial `[x, x^2]` still cannot separate them",
+      "Yes, with `w = +10`"
+    ],
+    "answerIndex": 0,
+    "explanation": "In 2D `(x, x^2)`, `[(-2,4), (0,0), (2,4)]` separates easily with `x^2 < 2`!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q105",
+    "topic": "Linearly separable data",
+    "question": "What overfitting warning does **Cover's Theorem / VC-Dimension** highlight when `d >= n` (`say 50 patients with 200 features`)?",
+    "options": [
+      "Perceptron becomes unable to train whenever `d > n`",
+      "Training accuracy drops strictly below 50% when `d > n`",
+      "Bias automatically equals zero when `d > n`",
+      "Almost any arbitrary random noise binary labeling becomes linearly separable cleanly (`100%` train accuracy with zero real predictive skill!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "High feature-to-sample ratios inflate spurious separability—always verify on held-out test/CV folds!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q106",
+    "topic": "Linearly separable data",
+    "question": "Does applying an orthogonal **PCA rotation** (keeping ALL `d` coordinates without reduction) make `XOR` linearly separable?",
+    "options": [
+      "Yes; PCA bends diagonal crosses apart",
+      "Yes, once standardized first",
+      "No! Linear invertible transformations (`A*x`) merely rotate/stretch straight lines and preserve non-separability identically",
+      "Yes, when `b = 0`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Only *non-linear* transforms (like `x_1 * x_2` or hidden activations) change linear separability!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q107",
+    "topic": "Linearly separable data",
+    "question": "Is the `3`-input **Majority Vote** boolean function (`outputs 1 iff at least 2 of 3 bits equal 1`) linearly separable?",
+    "options": [
+      "No; 3-bit majority fails like parity",
+      "Yes! (`w = [1, 1, 1], b = -1.5` separates all 8 binary vertices 100% cleanly)",
+      "Only if a 2-layer MLP is used",
+      "Only when `b = +1.5`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Any `k-of-N` threshold gate is cleanly separable (`b = -(k - 0.5)`), unlike odd/even Parity!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q108",
+    "topic": "Linearly separable data",
+    "question": "Can ONE depth-1 **Decision Stump** (`single axis-aligned split x_j >= t`) solve EVERY 2D linearly separable dataset (`like x_1 + x_2 >= 1` OR gate)?",
+    "options": [
+      "No! Even simple 2D `AND` and `OR` require **diagonal cuts** (`only 1 Perceptron`), whereas a single axis split achieves at most `75%` on `AND/OR`!",
+      "Yes; 1 Decision Stump separates all linear planes cleanly",
+      "No, only because Decision Trees cannot use continuous numbers",
+      "Yes, whenever features are normalized"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear weight combinations handle oblique cuts naturally in 1 unit; trees need multi-depth axis staircases.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q109",
+    "topic": "Linearly separable data",
+    "question": "In 1D, Class `0` occupies `[-4, -2]` and Class `1` occupies `[+4, +6]`. What is the widest achievable separating **margin `gamma`**?",
+    "options": [
+      "`gamma = 6.0`",
+      "`gamma = 1.0`",
+      "`gamma = 2.0`",
+      "`gamma = 3.0` (gap between `-2` and `+4` has width `6.0`; centered hyperplane at `x = +1.0` leaves `3.0` on each side!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Optimal boundary bisects the closest opposing interval [-2, +4] cleanly at midpoint +1.0 (`margin = 6/2 = 3.0`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q110",
+    "topic": "Linearly separable data",
+    "question": "What happens to strict linear separability if TWO samples sit at identical coordinates `x` yet carry opposing labels (`y = 0` and `y = 1`)?",
+    "options": [
+      "Perceptron adds an extra dimension automatically",
+      "Bias shifts to separate identical coordinates",
+      "Strict separation becomes impossible for ANY classifier (`Bayes contradiction at point x`)",
+      "Margin doubles cleanly"
+    ],
+    "answerIndex": 2,
+    "explanation": "No deterministic function f(x) can simultaneously map identical input x to both 0 and 1.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q111",
+    "topic": "Limitations of the Perceptron",
+    "question": "Who co-authored the landmark 1969 book *Perceptrons* formally proving single-layer linear limits such as parity/XOR?",
+    "options": [
+      "Frank Rosenblatt and Bernard Widrow",
+      "Geoffrey Hinton and Yann LeCun",
+      "Vladimir Vapnik and Alexey Chervonenkis",
+      "Marvin Minsky and Seymour Papert"
+    ],
+    "answerIndex": 3,
+    "explanation": "Minsky & Papert's 1969 geometric monograph highlighted single-layer XOR/connectedness limits cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q112",
+    "topic": "Limitations of the Perceptron",
+    "question": "Which classic **2-Layer Perceptron (`1 Hidden Layer + 1 Output`)** network solves `XOR` with 100% precision?",
+    "options": [
+      "Hidden units `h_1 = Identity` and `h_2 = Identity` fed into `OR`",
+      "Output `XOR` fed back into `AND` without hidden non-linearity",
+      "Hidden units `h_1 = OR(x_1, x_2)` and `h_2 = NAND(x_1, x_2)`, combined by output `AND(h_1, h_2)`",
+      "Three parallel `AND` units averaged evenly"
+    ],
+    "answerIndex": 2,
+    "explanation": "OR(x) AND NAND(x) equals XOR cleanly across all four corners.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q113",
+    "topic": "Limitations of the Perceptron",
+    "question": "In that 2-layer XOR solution (`h_1 = OR`, `h_2 = NAND`), onto which identical hidden `(h_1, h_2)` point do BOTH `(0, 1)` and `(1, 0)` map?",
+    "options": [
+      "`(0, 0)`",
+      "`(1, 1)` (`clearly separated from (0,0)->(0,1) and (1,1)->(1,0)` so output `AND` splits `(1,1)` trivially!)",
+      "`(0, 1)`",
+      "`(1, 0)`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mapping both true-XOR inputs onto `(1, 1)` resolves diagonal intersection in hidden feature space!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q114",
+    "topic": "Limitations of the Perceptron",
+    "question": "Wait: How does **Kernel Perceptron** (`or RBF SVM`) overcome single-layer non-linearity WITHOUT stacking deep hidden layers?",
+    "options": [
+      "Computes dot products in an implicit high-dimensional non-linear kernel space `K(x_i, x_j)` (`where Cover's theorem separates curved rings!`), casting curved planes back to 2D",
+      "Simply increases learning rate `eta` to 100",
+      "Deletes negative training rows automatically",
+      "Applies Step activation twice sequentially"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dual kernelization embeds quadratic/RBF curvature linearly in lifted feature space.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q115",
+    "topic": "Limitations of the Perceptron",
+    "question": "Suppose two classes overlap cleanly across `10%` of borderline customers. Which limitation defeats vanilla `Perceptron` vs. `LogisticRegression`?",
+    "options": [
+      "Logistic Regression ignores bias terms",
+      "Vanilla Perceptron cannot handle continuous floats",
+      "Logistic Regression strictly beats MLP on XOR without features",
+      "Vanilla Perceptron never converges (`weights bounce perpetually and lack probability scores`); Logistic Regression minimizes convex Log-Loss smoothly"
+    ],
+    "answerIndex": 3,
+    "explanation": "Smooth cross-entropy handles uncertain overlap smoothly and outputs calibrated probabilities.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q116",
+    "topic": "Limitations of the Perceptron",
+    "question": "Why did **Rumelhart, Hinton & Williams (1986)** need smooth Sigmoid activations instead of Rosenblatt's Heaviside Step to train multi-layer `XOR` networks via Backpropagation?",
+    "options": [
+      "Step functions cannot run on 1986 CPUs",
+      "Sigmoid turns 2D points into 3D automatically without weights",
+      "Step activation has derivative `0` almost everywhere (`blocking credit assignment gradients to hidden weights`), whereas Sigmoid gives smooth non-zero slopes",
+      "Backpropagation requires output range to be unbounded (-inf, +inf)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Differentiable activations unlock multi-layer chain-rule gradient credit assignment.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q117",
+    "topic": "Limitations of the Perceptron",
+    "question": "Contrast a single Perceptron vs. a depth-2 Decision Tree specifically on **2D XOR**.",
+    "options": [
+      "Single Perceptron solves XOR while Decision Tree fails",
+      "Depth-2 Decision Tree splits `x_1` then `x_2` (`100%` XOR accuracy); single Perceptron fails (`<= 75%` max)",
+      "Both fail XOR completely",
+      "Decision Tree needs infinite depth for XOR"
+    ],
+    "answerIndex": 1,
+    "explanation": "Axis-aligned tree splits handle XOR parity cleanly in depth 2!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q118",
+    "topic": "Limitations of the Perceptron",
+    "question": "If a single Perceptron tries separating `3` alternating stripes `[Class 0 | Class 1 | Class 0]` in 2D (`parallel boundaries!`), why does it still fail?",
+    "options": [
+      "Bounding a middle strip (`Class 1`) on BOTH sides needs **two** parallel hyperplanes (`minimum 2 hidden Perceptrons`), even though every edge is straight!",
+      "Because Perceptrons only allow vertical lines",
+      "Because bias cannot exceed 1.0",
+      "Only because 3 stripes mean 3 classes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Enclosed slabs require two facing half-space bounds.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q119",
+    "topic": "Limitations of the Perceptron",
+    "question": "How many hidden neurons (`minimum`) using step activations are required in Layer 1 (`feeding 1 output neuron`) to solve 2D XOR cleanly?",
+    "options": [
+      "1 hidden neuron",
+      "4 hidden neurons",
+      "0 hidden neurons",
+      "2 hidden neurons"
+    ],
+    "answerIndex": 3,
+    "explanation": "Two cuts (`OR` & `NAND`, or `x1*~x2` & `~x1*x2`) suffice minimally.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q120",
+    "topic": "Limitations of the Perceptron",
+    "question": "Why does **unbalanced `99:1` class imbalance** hurt a naive Perceptron if unaddressed?",
+    "options": [
+      "Perceptron divides counts internally by 99",
+      "Perceptron always guesses the minority class",
+      "Majority class steps dominate updates unless rare-class mistake weights (`class_weight='balanced'`) amplify minority error steps",
+      "Weights turn complex-valued under imbalance"
+    ],
+    "answerIndex": 2,
+    "explanation": "Higher mistake weights for rare positive hits compensate for skewed update frequency.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q121",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Given `w = [0.6, -0.8, 0.5], b = -0.3`, classify sample `S = [2.0, 0.5, 1.0]` (`compute z and step ŷ`).",
+    "options": [
+      "`z = +1.6` -> `ŷ = 1`",
+      "`z = -0.4` -> `ŷ = 0`",
+      "`z = 0.0` -> `ŷ = 0`",
+      "`z = 1.2 - 0.4 + 0.5 - 0.3 = +1.0` -> **`ŷ = 1`**"
+    ],
+    "answerIndex": 3,
+    "explanation": "Sum products 0.6*2 - 0.8*0.5 + 0.5*1 = 1.3, then add bias (-0.3) -> +1.0 >= 0 -> Class 1.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q122",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Using the exact same parameters (`w = [0.6, -0.8, 0.5], b = -0.3`), evaluate `S2 = [1.0, 2.0, 1.0]`.",
+    "options": [
+      "`z = +0.8` -> `ŷ = 1`",
+      "`z = -0.2` -> `ŷ = 0`",
+      "`z = 0.6 - 1.6 + 0.5 - 0.3 = -0.8` -> **`ŷ = 0`** (`-1` bipolar)",
+      "`z = +1.4` -> `ŷ = 1`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Negative second weight -0.8 * 2.0 = -1.6 drags net sum negative to -0.8.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q123",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Evaluate `S3 = [1.0, 1.0, 1.0]` cleanly under `w = [0.6, -0.8, 0.5], b = -0.3` (`closed step >= 0`).",
+    "options": [
+      "`z = +0.6` -> `ŷ = 1`",
+      "`z = 0.6 - 0.8 + 0.5 - 0.3 = 0.0` -> Exact boundary hit -> **`ŷ = 1`** (`distance = 0.000`)",
+      "`z = 0.0` -> `ŷ = 0`",
+      "`z = -0.6` -> `ŷ = 0`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Closed convention `z >= 0` assigns exact boundary hits (`0.0`) to Class 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q124",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Compute Euclidean norm `||w||_2` and perpendicular boundary distance of `S1` (`z = +1.0`) for `w = [0.6, -0.8, 0.5]`.",
+    "options": [
+      "`||w||_2 = sqrt(1.25) ~= 1.118` ; `dist = +1.0 / 1.118 ~= +0.894`",
+      "`||w||_2 = 0.3` ; `dist = +3.33`",
+      "`||w||_2 = 1.9` ; `dist = +0.526`",
+      "`dist = +1.000`"
+    ],
+    "answerIndex": 0,
+    "explanation": "0.36 + 0.64 + 0.25 = 1.25; sqrt(1.25) ~= 1.118; distance = z / ||w||.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q125",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "If you plug `S4 = [0.0, 0.0, 0.0]` into ANY Perceptron `(w, b)`, what immediate sanity check must hold?",
+    "options": [
+      "Must always equal `0.0`",
+      "Must equal `w_1`",
+      "Must equal `+||w||`",
+      "`z([0,...,0])` MUST equal exact bias **`b`** (`-0.3 -> Class 0`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Origin annihilates w·x, immediately exposing any bias sign mistake.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q126",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Notice `S1 = [2.0, 0.5, 1.0]` gave `z = +1.0` (`b = -0.3`). If all features of `S1` halve cleanly (`[1.0, 0.25, 0.5]`), why does `z` become `+0.35` instead of `+0.50`?",
+    "options": [
+      "Because ReLU clamps negatives",
+      "Because negative weight `-0.8` doubles when features halve",
+      "Because additive bias `b = -0.3` does NOT scale by `0.5` (`w·(0.5 x) + b = 0.5*(1.3) - 0.3 = +0.35`)",
+      "Rounding error only (`exact formula gives +0.50`)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Affine mappings `w·x + b` with nonzero `b` are NOT homogeneous in input scaling.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q127",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Using `w = [0.6, -0.8, 0.5], b = -0.3`, find what value of `sigmoid(z)` corresponds to boundary hit `S3` (`z = 0.0`) vs `S1` (`z = +1.0`).",
+    "options": [
+      "`0.00` and `1.00`",
+      "`sigmoid(0.0) = 0.50` (`indifference`) ; `sigmoid(1.0) ~= 0.731`",
+      "`1.00` and `0.50`",
+      "`0.25` and `0.90`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sigmoid(0) = 1 / (1 + 1) = 0.5, matching step cutoff z = 0 cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q128",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Between two points `P` (`z = +1.2`, `||w|| = 2`) and `Q` (`z = -1.5`, `||w|| = 2`), which point sits **geometrically closer** to the separating boundary?",
+    "options": [
+      "**`P`** (`distance = |+1.2|/2 = 0.60 < 0.75 = |-1.5|/2`)",
+      "`Q` (`-1.5 < +1.2`)",
+      "Equidistant (`both 0.5`)",
+      "Cannot compare across opposite sides"
+    ],
+    "answerIndex": 0,
+    "explanation": "Always compare **absolute value `|z| / ||w||`** regardless of positive vs. negative side.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q129",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "If floating-point rounding returns `z = -2e-16` instead of `0.0` at `S3 = [1, 1, 1]` (`float64 subtraction drift`), what does `z >= 0` output?",
+    "options": [
+      "Always `1` regardless of float precision",
+      "`NaN`",
+      "`+2`",
+      "`0` (`tiny negative float drift flips boundary ties from 1 to 0`!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Boundary points have zero noise tolerance; tiny IEEE-754 rounding errors flip `0.0 -> -2e-16 -> False`.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q130",
+    "topic": "Worked Example 1: Perceptron classification",
+    "question": "Which vectorized NumPy expression evaluates net scores across a batch matrix `X` of shape `(100, 3)` against `w` of shape `(3,)` and scalar `b`?",
+    "options": [
+      "`Z = w @ X + b`",
+      "`Z = X * w + b` (elementwise shape error / broadcast)",
+      "`Z = X @ w + b`",
+      "`Z = np.sum(X, axis=0) + b`"
+    ],
+    "answerIndex": 2,
+    "explanation": "`(100, 3) @ (3,)` contracts feature dimension 3 cleanly into `(100,)` scores.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q131",
+    "topic": "Worked Example 2: Weight update",
+    "question": "In Worked Example 2 (`OR` gate: `(0,0)->0, (0,1)->1, (1,0)->1, (1,1)->1`, `init w=[0,0], b=0, eta=0.5`), what happens at Epoch 1 Row 1 `(0,0), y=0`?",
+    "options": [
+      "Both weights drop to `[-0.5, -0.5]`",
+      "`z = 0.0 -> ŷ = 1`, mistake `e = -1` -> **`w` stays `[0.0, 0.0]`, bias drops to `b = -0.5`**",
+      "Predicted `ŷ = 0` cleanly (`0` updates!)",
+      "Bias rises to `+0.5`"
+    ],
+    "answerIndex": 1,
+    "explanation": "All-zero input `[0, 0]` scales `Δw` to `[0, 0]`, modifying only bias `b`!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q132",
+    "topic": "Worked Example 2: Weight update",
+    "question": "Continuing Epoch 1 Row 2 `(0, 1), y = 1` from `w = [0.0, 0.0], b = -0.5` (`eta = 0.5`), compute `[w_new, b_new]`.",
+    "options": [
+      "`z = -0.5 -> ŷ = 0 (e = +1)` -> **`w = [0.0, 0.5], b = 0.0`**",
+      "`w = [0.5, 0.0], b = 0.0`",
+      "`w = [0.0, 0.5], b = -1.0`",
+      "No update occurs (`z >= 0`)"
+    ],
+    "answerIndex": 0,
+    "explanation": "False negative on `(0, 1)` increases ONLY `w_2` (+0.5) and restores bias b (`-0.5 + 0.5 = 0.0`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q133",
+    "topic": "Worked Example 2: Weight update",
+    "question": "Why did Epoch 1 Row 3 `(1, 0), y = 1` trigger **ZERO updates (`w_1` stayed `0.0`)** in that trace?",
+    "options": [
+      "Because `x_2 = 0` skips Row 3 updates automatically",
+      "Because `1 * 0.5 = +0.5` on `x_1`",
+      "Because Perceptron skips every odd row",
+      "Because right after Row 2 updated `b = 0.0`, `z(1, 0) = 0*1 + 0.5*0 + 0.0 = 0.0 >= 0` already hit `ŷ = 1` accidentally!"
+    ],
+    "answerIndex": 3,
+    "explanation": "That transient pass got caught cleanly in Epoch 2 once Row 1 lowered `b` to `-0.5`, prompting `w_1 = 0.5`!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q134",
+    "topic": "Worked Example 2: Weight update",
+    "question": "How many total mistake updates occurred across Epochs 1..4 of that `OR` trace (`w=[0,0], b=0, eta=0.5`) before reaching `0` epoch errors?",
+    "options": [
+      "4 updates (`1` epoch only)",
+      "16 updates",
+      "5 updates total (`Ep1: 2, Ep2: 2, Ep3: 1, Ep4: 0`) converging at `w = [0.5, 0.5], b = -0.5`",
+      "12 updates"
+    ],
+    "answerIndex": 2,
+    "explanation": "Epoch 3's Row 1 lowered `b` to `-0.5` and Epoch 4 confirmed all 4 rows cleanly pass with 0 updates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q135",
+    "topic": "Worked Example 2: Weight update",
+    "question": "Suppose you forget to carry over `(w, b)` cleanly between epochs and accidentally reset `w = [0, 0], b = 0` at Epoch 2 start. What happens?",
+    "options": [
+      "Converges twice as fast cleanly",
+      "Epoch 2 repeats Epoch 1 identically forever (`never converges!`)",
+      "Bias automatically doubles to compensate",
+      "Only affects Row 4"
+    ],
+    "answerIndex": 1,
+    "explanation": "Parameters must persist across successive epochs like an iterative accumulator.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q136",
+    "topic": "Worked Example 2: Weight update",
+    "question": "At `w = [0.5, 0.5], b = -0.5` (`final converged OR gate`), verify `z` on `(0,0)`, `(0,1)`, `(1,0)`, `(1,1)` cleanly.",
+    "options": [
+      "`-0.5 (0)`, `0.0 (1)`, `0.0 (1)`, `+0.5 (1)` -> Exact `[0, 1, 1, 1]`",
+      "`0.0, +0.5, +0.5, +1.0`",
+      "`-0.5, -0.5, -0.5, +0.5`",
+      "`-1.0, 0.0, 0.0, +1.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "All 4 truth-table conditions pass under `z >= 0 -> 1`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q137",
+    "topic": "Worked Example 2: Weight update",
+    "question": "If **strict** step `z > 0` (`instead of z >= 0`) were enforced on `(0,1)` and `(1,0)`, would `[0.5, 0.5], -0.5` still pass with `0` mistakes?",
+    "options": [
+      "Yes; strict `>` gives identical results on `z = 0.0`",
+      "Only `(1, 1)` would fail under strict `>`",
+      "Strict `>` causes infinite cycling on `OR`",
+      "No! Both `(0, 1)` and `(1, 0)` hit `z = 0.0`, which under strict `>` predicts `0`, pushing weights once more to establish strictly positive margin!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Strict `>` simply pushes the boundary slightly further away from `(0,1)` and `(1,0)` so zero points rest on the fence.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q138",
+    "topic": "Worked Example 2: Weight update",
+    "question": "In **Batch Perceptron** (`computing errors on all 4 OR rows together BEFORE updating`), what are ALL updates after Epoch 1 starting at `w = [0, 0], b = 0` (`z >= 0 -> 1`)?",
+    "options": [
+      "`Δw = [1.0, 1.0], Δb = +0.5`",
+      "`Δw = [0.5, 0.5], Δb = -0.5`",
+      "Initial `z = 0 -> [1, 1, 1, 1]` catches ONLY Row 1 `(0,0)` wrong (`e = -1`) -> **`Δw = [0, 0], Δb = -0.5`**!",
+      "Zero updates on Epoch 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Because all 4 rows start evaluated against stale `z=0`, R2..R4 already predict `1`, leaving only R1's bias step.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q139",
+    "topic": "Worked Example 2: Weight update",
+    "question": "When manually updating `w_new = w_old + eta * e * x`, why MUST `z` be computed BEFORE changing `w` or `b` on that row?",
+    "options": [
+      "Because Python forbids editing arrays inside loops",
+      "Mutating `w` or `b` mid-sample corrupts `y_hat` and triggers inconsistent partial updates on the same row",
+      "Because `z` only exists after updates finish",
+      "To keep `e` strictly equal to 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Evaluate z -> threshold y_hat -> compute e -> update (w, b) atomically per sample.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q140",
+    "topic": "Worked Example 2: Weight update",
+    "question": "What simple verification step confirms ANY hand-computed weight-update exam trace reached true convergence?",
+    "options": [
+      "Re-evaluate `w_final · x + b_final` across EVERY training sample and confirm 100% (`0` errors left!)",
+      "Check whether `||w|| == 1.0`",
+      "Check whether bias equals `-learning_rate`",
+      "Verify first sample updated at least once"
+    ],
+    "answerIndex": 0,
+    "explanation": "Full zero-error sweep on final parameters verifies correctness immediately.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q141",
+    "topic": "Numerical Exercises",
+    "question": "Convert threshold rule `5*x_1 - 2*x_2 + 3*x_3 >= 9.0` cleanly into weight-bias form `[w, b]`.",
+    "options": [
+      "`w = [5, -2, 3]`, `b = +9.0`",
+      "`w = [-5, 2, -3]`, `b = +9.0`",
+      "`w = [5, 2, 3]`, `b = -9.0`",
+      "`w = [5, -2, 3]`, `b = -9.0`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Subtract threshold 9.0 cleanly so z >= 0 matches original inequality.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q142",
+    "topic": "Numerical Exercises",
+    "question": "Calculate shortest Euclidean distance from point `P = (5, 2)` to hyperplane `5*x_1 + 12*x_2 - 23 = 0`.",
+    "options": [
+      "`26.0`",
+      "`13.0`",
+      "`2.0` (`|25 + 24 - 23| / 13 = 26 / 13`)",
+      "`1.53`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Pythagorean norm sqrt(5^2 + 12^2) = 13; numerator |5*5 + 12*2 - 23| = 26 -> 26 / 13 = 2.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q143",
+    "topic": "Numerical Exercises",
+    "question": "Compute updated `[w_new, b_new]` for `w = [1, 2], b = -3, x = [2, 1], y = 0, eta = 0.5` (`{0,1}` labels).",
+    "options": [
+      "`w_new = [2.0, 2.5], b_new = -2.5`",
+      "`w_new = [0.0, 1.5], b_new = -3.5` (`z = +1 >= 0 -> e = -1`)",
+      "`w_new = [1.0, 2.0], b_new = -3.0`",
+      "`w_new = [0.5, 1.5], b_new = -3.5`"
+    ],
+    "answerIndex": 1,
+    "explanation": "z = 2 + 2 - 3 = +1 -> false positive (e = -1) -> subtract 0.5*[2, 1] and 0.5.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q144",
+    "topic": "Numerical Exercises",
+    "question": "Given Bipolar sample `x = [-1, 2], y = -1`, current `w = [1, -1], b = 0, eta = 0.5`, check `w_new` cleanly (`watch out for mistake check!`).",
+    "options": [
+      "`w_new = [1, -1], b_new = 0` (`z = -1 - 2 = -3 < 0` ALREADY matches `y = -1`, so **ZERO update!**)",
+      "`w_new = [1.5, -2.0], b_new = -0.5`",
+      "`w_new = [0.5, 0.0], b_new = -0.5`",
+      "`w_new = [2.0, -3.0], b_new = -1.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "ALWAYS test `y * z <= 0` BEFORE adding `eta * y * x`—here (-1)*(-3) = +3 > 0 (already correct!).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q145",
+    "topic": "Numerical Exercises",
+    "question": "In 1D, Class `0` sits at `{-5, -2}` and Class `1` sits at `{+6, +10}`. Find the centered max-margin boundary and margin `gamma`.",
+    "options": [
+      "Boundary at `x = 0.0`, margin `2.0`",
+      "Boundary at `x = +2.0`, margin `8.0`",
+      "Boundary at `x = +4.0`, margin `2.0`",
+      "Boundary at `x = +2.0` (`w = 1, b = -2.0`), margin **`gamma = 4.0`**"
+    ],
+    "answerIndex": 3,
+    "explanation": "Closest gap [-2 .. +6] has width 8.0; midpoint +2.0 yields exact half-width margin 4.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q146",
+    "topic": "Numerical Exercises",
+    "question": "Unnormalized weights `w = [3, 4], b = 0` give minimum `y_i (w·x_i) = +15` across points with max radius `R = 6`. Compute true **Novikoff bound `(R / gamma)^2`**!",
+    "options": [
+      "`(6 / 15)^2 = 0.16`",
+      "`(6 / 5)^2 = 1.44`",
+      "`4.0` (`true unit margin gamma = 15 / 5 = 3.0 -> (6 / 3.0)^2 = 2^2 = 4`)",
+      "`225`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Normalize raw margin 15 by ||w|| = sqrt(9+16) = 5 first to get true Euclidean margin gamma = 3.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q147",
+    "topic": "Numerical Exercises",
+    "question": "Compute exact slope `m` and `x_2`-intercept of `3*x_1 - 6*x_2 + 18 = 0`.",
+    "options": [
+      "Slope `m = -0.5`; `x_2`-intercept `= -3.0`",
+      "Slope `m = +0.5`; `x_2`-intercept `= +3.0`",
+      "Slope `m = +2.0`; `x_2`-intercept `= +6.0`",
+      "Slope `m = -2.0`; `x_2`-intercept `= +3.0`"
+    ],
+    "answerIndex": 1,
+    "explanation": "6*x_2 = 3*x_1 + 18 -> x_2 = 0.5*x_1 + 3.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q148",
+    "topic": "Numerical Exercises",
+    "question": "Find exact **homogeneous augmented radius `||x_aug||_2`** for vector `x = [2, 2]` (`x_aug = [1, 2, 2]`).",
+    "options": [
+      "`3.0` (`sqrt(1^2 + 2^2 + 2^2) = sqrt(9)`)",
+      "`sqrt(8) ~= 2.828`",
+      "`5.0`",
+      "`2.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Don't forget x_0 = 1 contributes +1^2 inside the norm square!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q149",
+    "topic": "Numerical Exercises",
+    "question": "Verify whether `w = [1, 1], b = -1` and `w = [3, 3], b = -2` describe identical decision boundaries.",
+    "options": [
+      "Yes, because weights scale cleanly by 3",
+      "Yes, because both predict (0,0) as 0",
+      "No, because slopes differ",
+      "No! First boundary passes through `(1, 0), (0, 1)`; second satisfies `x_1 + x_2 = 2/3` (`closer to origin!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Both have parallel slope -1, yet bias didn't scale by 3 (-1*3 = -3 != -2), shifting the line.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q150",
+    "topic": "Numerical Exercises",
+    "question": "Calculate exact score change `z_new - z_old` after updating `x = [3, 4]` cleanly on mistake `e = -1` with `eta = 0.2`.",
+    "options": [
+      "`-5.0`",
+      "`+5.2`",
+      "`-5.2` (`0.2 * (-1) * (3^2 + 4^2 + 1) = -0.2 * 26 = -5.2`)",
+      "`-1.4`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Use checksum formula `eta * e * (||x||^2 + 1)`.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q151",
+    "topic": "Practice Problems",
+    "question": "Construct clean `(w, b)` for a **4-input `>= 3` threshold gate** (`fires 1 iff at least 3 of 4 bits equal 1`) with half-unit margin.",
+    "options": [
+      "`w = [1, 1, 1, 1], b = -3.5`",
+      "`w = [1, 1, 1, 1], b = -1.5`",
+      "`w = [1, 1, 1, 1], b = -2.0`",
+      "`w = [1, 1, 1, 1], b = -2.5`"
+    ],
+    "answerIndex": 3,
+    "explanation": "General k-of-N gate sets `w = [1,...,1]` and `b = -(k - 0.5) = -2.5`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q152",
+    "topic": "Practice Problems",
+    "question": "Design `(w_1, w_2, w_3, b)` implementing **`x_1 AND NOT(x_2 OR x_3)`** (`fires 1 ONLY at [1, 0, 0]`).",
+    "options": [
+      "`w = [1, 1, -1], b = -1.5`",
+      "`w = [-1, 1, 1], b = +0.5`",
+      "`w = [1, -1, -1], b = -0.5`",
+      "`w = [1, -1, -1], b = +0.5`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Only [1, 0, 0] clears `1 - 0.5 = +0.5 >= 0`; turning either x_2 or x_3 on reduces z <= -0.5.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q153",
+    "topic": "Practice Problems",
+    "question": "How do you lift an **off-center** disk `(x_1 - 2)^2 + (x_2 + 1)^2 <= 9` into a feature space cleanly solvable by ONE linear Perceptron?",
+    "options": [
+      "Feed `[x_1^2, x_2^2]` alone without linear coordinates",
+      "Expand quadratics -> feed `[x_1, x_2, x_1^2, x_2^2]` (`because expanding yields linear terms -4x_1 + 2x_2 alongside squared terms!`)",
+      "Use only `x_1 * x_2`",
+      "Standardize `[x_1, x_2]` only"
+    ],
+    "answerIndex": 1,
+    "explanation": "Expanding `(x_1 - 2)^2` requires linear term `x_1` in addition to `x_1^2` unless centered at (2, -1) first!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q154",
+    "topic": "Practice Problems",
+    "question": "Your custom training loop accuracy drops from `70%` down to `0%` cleanly while weights flip sign (`w` points opposite to true targets). Spot the bug!",
+    "options": [
+      "Error sign reversed (`wrote (y_hat - y) instead of (y - y_hat)` inside `w += eta * error * x`!)",
+      "Missing `shuffle=True` in Epoch 1",
+      "StandardScaler normalized mean to 0",
+      "Missing step >= 0 on z = 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Reversed error sign ascends mistake error until predictions invert completely.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q155",
+    "topic": "Practice Problems",
+    "question": "A colleague sees `coef_ = [0.8, 0.00002]` for `[YearsEducation, AnnualSalaryINR]` on unscaled inputs and removes Salary as 'irrelevant'. Why is this wrong?",
+    "options": [
+      "Salary weight must be negative always",
+      "Perceptron discards large numbers automatically",
+      "YearsEducation should be One-Hot encoded into 100 columns",
+      "Raw Salary runs in `10^5-10^6` scale, forcing tiny `0.00002` weights (`0.00002 * 500,000 = 10.0 >> 0.8 * 16`!). Scale inputs first!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Never judge feature importance from raw weights on unscaled features.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q156",
+    "topic": "Practice Problems",
+    "question": "Why did a `while errors > 0:` Perceptron hang forever on `Iris Versicolor vs Virginica` (`100%` CPU freeze)?",
+    "options": [
+      "Because Iris has 4 features instead of 2",
+      "Because Setosa has too many duplicates",
+      "Versicolor and Virginica overlap slightly along petal borders (`non-separable`), so `errors == 0` never occurs (`add max_iter + Pocket!`)",
+      "Because `eta = 0.1` is too small"
+    ],
+    "answerIndex": 2,
+    "explanation": "Real noisy cohorts generally overlap slightly; always bound epoch count cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q157",
+    "topic": "Practice Problems",
+    "question": "Compare `sklearn Perceptron` vs a 2D `DecisionTreeClassifier(max_depth=1)` on solving `AND` (`[(0,0),(0,1),(1,0)->0, (1,1)->1]`).",
+    "options": [
+      "Both get 100%",
+      "1 Perceptron solves `AND` cleanly (`100%`), whereas a depth-1 Decision Stump gets stuck at `75%` (`cuts 1 axis only!`)",
+      "Decision Stump gets 100% while Perceptron gets 75%",
+      "Both get 50%"
+    ],
+    "answerIndex": 1,
+    "explanation": "Perceptron combines x_1 and x_2 obliquely in 1 unit; 1 stump can only inspect a single feature.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q158",
+    "topic": "Practice Problems",
+    "question": "When streaming online mini-batches with `Perceptron().partial_fit()`, what argument is mandatory on the very first call?",
+    "options": [
+      "`classes=[...]` (listing ALL target class labels even if missing from the first small batch)",
+      "`shuffle=True`",
+      "`max_iter=100`",
+      "`kernel='rbf'`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`classes` establishes output dimensions upfront when partial batches omit rare classes.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q159",
+    "topic": "Practice Problems",
+    "question": "If you want `Perceptron` in scikit-learn to add gentle weight-norm decay preventing large norms (`||w||`) on sparse text, which flags do you set?",
+    "options": [
+      "`margin='svm', c=1.0`",
+      "`decay='cosine'`",
+      "`fit_intercept=False`",
+      "`penalty='l2', alpha=1e-4`"
+    ],
+    "answerIndex": 3,
+    "explanation": "`penalty='l2'` applies multiplicative shrinkage scaled by `alpha` on updates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q160",
+    "topic": "Practice Problems",
+    "question": "Does a single linear Perceptron output `-1 Noise` for extreme outlier `x = [5000, 5000]`?",
+    "options": [
+      "Yes; points beyond R = 10 automatically emit `-1`",
+      "Yes; `decision_function` returns `NaN`",
+      "No; extreme points inside positive half-space trigger `1` with huge confidence `z`, unlike DBSCAN density rejection",
+      "Only if `eta > 1`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Linear half-spaces span all of R^d without rejecting out-of-distribution extremes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q161",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Connect **Weights (`w`), Bias (`b`), Activation (`φ`), & Learning Rule (`Δw`)** cleanly across one complete inference-and-update cycle.",
+    "options": [
+      "Forward updates weights BEFORE computing `z`, then resets `b = 0` per sample",
+      "Forward takes Sigmoid derivative `φ'(z)` inside a 1-layer mistake loop",
+      "Bias tilts plane slope while weights shift parallel origin intercept",
+      "Forward computes `z = w·x + b` then `ŷ = step(z)`; if `y != ŷ`, adjust `w <- w + η(y - ŷ)x` and `b <- b + η(y - ŷ)`, raising or lowering future `z` monotonically by `η e (||x||² + 1)`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Core loop couples affine half-space scoring with mistake-driven geometric shift.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q162",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Which two upgrades transform Rosenblatt's 1957 Perceptron (`AND/OR only`) into modern Deep Neural Networks (`solving XOR, vision, NLP`)?",
+    "options": [
+      "1) Removing bias `b = 0`; 2) Doubling learning rate `eta = 10`",
+      "1) Freezing all hidden weights to 0; 2) Keeping hard Step activation everywhere",
+      "1) Stacking **hidden layers** with 2) **differentiable non-linear activations (`ReLU, GELU, Sigmoid`)** trained cleanly via **Backpropagation**",
+      "1) Converting features into sorted integer IDs; 2) Removing shuffling"
+    ],
+    "answerIndex": 2,
+    "explanation": "Hidden depth + differentiable non-linearities overcome both linear XOR prison and step zero-derivative blocks.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q163",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Compare how **Perceptron**, **Logistic Regression**, and **Linear SVM** choose hyperplanes on the SAME linearly separable 2D corridor.",
+    "options": [
+      "All three converge to the exact identical numerical `(w, b)`",
+      "Perceptron halts at the **first zero-error plane** (`scan-order dependent`); SVM chooses the **unique widest centered margin plane**; Logistic Regression fits **smooth log-odds** (`growing ||w|| unless L2-regularized`)",
+      "Only Perceptron finds non-linear circles",
+      "SVM oscillates indefinitely on linearly separable clouds"
+    ],
+    "answerIndex": 1,
+    "explanation": "All three use linear boundaries w·x + b = 0, differing solely in loss objective and stopping criteria.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q164",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Dataset has `n = 25` samples in `d = 40` noisy features (`randomly assigned binary labels 0/1`). What happens if you fit an unregularized `Perceptron`, and why?",
+    "options": [
+      "Achieves **~100% training accuracy** purely via high-D geometry (`n < d + 1 = 41` VC dimension!), yet predicts **~50% coin-flip accuracy on test data** (`severe overfitting`!)",
+      "Achieves 0% training accuracy because `d > n` crashes",
+      "Achieves 100% test accuracy by Cover's Theorem",
+      "Converges only when `b = 0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Whenever samples <= VC_dim (`d+1`), even pure noise shatters cleanly—always benchmark on unseen test splits!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q165",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: When a dataset exhibits concentric circles (`inner ring Class 1 vs outer ring Class 0`), contrast how **Feature Engineering** vs **Hidden Layer Architecture** solves it.",
+    "options": [
+      "Apply PCA without removing components",
+      "Increase `max_iter` to 1,000,000 on raw `[x_1, x_2]`",
+      "Use `fit_intercept=False`",
+      "Either lift input vector cleanly to `[x_1^2, x_2^2]` for 1 Perceptron (`explicit kernel lift`), OR stack a **2-Layer MLP (`>=3 hidden ReLU/Sigmoid units`)** encapsulating the inner polygon automatically from raw `[x_1, x_2]`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Manual radial features or learned hidden representations both eliminate non-linear ring barriers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q166",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: During a manual trace (`init w=[0,0], b=0`), a student computes 12 updates with `eta = 0.1`, while another runs with `eta = 1.0` on identical row order. Compare their final accuracy & margins.",
+    "options": [
+      "`eta = 1.0` converges 10x faster in 1.2 updates",
+      "`eta = 0.1` yields 10x wider geometric margin",
+      "Both trigger the **EXACT same 12 updates** on identical rows, reach identical accuracy everywhere, and have identical **Euclidean margins `z / ||w||`** (`weights simply scale 10x!`)",
+      "`eta = 1.0` diverges on linearly separable data"
+    ],
+    "answerIndex": 2,
+    "explanation": "Zero-initialization leaves trajectory & normalized margin completely scale-invariant to eta > 0!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_004_perceptron_q167",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Notice `||x_aug||_2` radius `R` vs unit margin `gamma` in `(R / gamma)^2`: if you **multiply all feature values `x` by 100**, does Novikoff's mistake ceiling explode by `10,000` (`100^2`)?",
+    "options": [
+      "Always multiplies mistakes strictly by 10,000",
+      "Mostly no (`only bias ratio x_0 = 1 shrinks relatively!`) because widening all coordinates by 100 ALSO scales separating corridor margin `gamma` by ~100 (`canceling cleanly in R / gamma`)—it is **UNCENTERED mean offsets** (`x + 1000`) or unequal axis scales that wreck `(R / gamma)^2`!",
+      "Shrinks mistakes to zero immediately",
+      "Breaks linear separability"
+    ],
+    "answerIndex": 1,
+    "explanation": "Geometric ratio R / gamma stays scale-invariant under uniform stretch of origin-centered features, unlike extreme origin shifts (`x + 1000`)!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q168",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: A single Perceptron outputs `[w, b]` predicting loan approval (`+1`). How can a bank interpret weights & safeguard edge decisions responsibly?",
+    "options": [
+      "Standardize inputs -> audit positive/negative weight signs for policy compliance -> calibrate raw `z` probabilities (`CalibratedClassifierCV / LogReg`) instead of shipping brittle hard binary jumps near `z = 0`",
+      "Train uncapped loop without scaling -> ship raw hard threshold `0/1`",
+      "Force `w_2 = 0` arbitrarily",
+      "Ignore bias term completely"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear weights excel in auditability when paired with proper scaling & calibrated risk probabilities.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_004_perceptron_q169",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: Why is the single Perceptron considered the **bridge** between **classical geometry** and **Deep Learning**?",
+    "options": [
+      "Because Perceptrons use decision tree entropy",
+      "Because Perceptrons perform unsupervised k-means clustering",
+      "Because Perceptrons require zero training data",
+      "It pairs a literal Euclidean separating hyperplane (`linear algebra`) with iterative mistake-driven credit adjustment (`learning`), forming the atomic neuron inside all deep networks"
+    ],
+    "answerIndex": 3,
+    "explanation": "Understanding one Perceptron explains linear models, SVM margins, and every single neuron in modern deep nets!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_004_perceptron_q170",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesis: What complete **5-Point Debugging Playbook** rescues a failing custom Perceptron implementation?",
+    "options": [
+      "Only raise learning rate `eta` to 500",
+      "Swap rows to alphabetical order and freeze `shuffle=False`",
+      "1) Align `{0,1}` vs `{-1,+1}` labels; 2) Verify `y - y_hat` sign; 3) Include bias `b` update + `StandardScaler(train)`; 4) Enable `shuffle=True` + `max_iter` / Pocket; 5) Check `mistakes_per_epoch` (`if flat plateau -> lift features or switch to MLP/SVM`)",
+      "Remove bias completely and disable `max_iter`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Systematic verification isolates coding sign bugs from geometric non-separability cleanly.",
+    "level": "Intermediate"
+  }
+]

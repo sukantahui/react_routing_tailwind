@@ -1,77 +1,45 @@
-"""
-=============================================================================
-TOPIC 1: BASELINE MODEL
-Module: Model Comparison and Selection (Slug: 005_003-model-comparison-and-selection)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Baseline model.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 1 Lab: Exposing the 94% Accuracy Mirage Using Tier-0 Dummy & Tier-1 Baselines!
+rng = np.random.default_rng(202)
+N = 500
+# Skewed 94% Safe / 6% Rare Failure Dataset!
+X = rng.normal(0, 1, size=(N, 3))
+score = 1.6 * X[:, 0] - 1.2 * X[:, 1] + rng.normal(0, 0.7, N)
+# Top ~6% flagged positive failure (threshold shifted sharply)
+y = (score > np.percentile(score, 94)).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_tr, y_tr, X_te, y_te = X[:350], y[:350], X[350:], y[350:]
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Baseline model in Model Comparison and Selection.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Baseline model",
-            "module": "Model Comparison and Selection",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("BASELINE MODEL")
-    print("Module: Model Comparison and Selection")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def metrics(y_true, y_pred):
+    acc = float(np.mean(y_pred == y_true)) * 100
+    tp = int(((y_pred == 1) & (y_true == 1)).sum())
+    fp = int(((y_pred == 1) & (y_true == 0)).sum())
+    fn = int(((y_pred == 0) & (y_true == 1)).sum())
+    prec = tp / (tp + fp) if (tp + fp) else 0.0
+    rec  = tp / (tp + fn) if (tp + fn) else 0.0
+    f1   = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+    return acc, prec, rec, f1
 
 if __name__ == "__main__":
-    run_laboratory()
+    # 1) Tier-0 Dummy Majority Baseline (Predicts 0 ALWAYS!)
+    maj = int(np.mean(y_tr) >= 0.5)
+    dummy_pred = np.full_like(y_te, maj)
+
+    # 2) Tier-1 Simple Weighted Logistic Baseline with Balanced Threshold
+    Xb_tr = np.column_stack([np.ones(len(X_tr)), X_tr])
+    Xb_te = np.column_stack([np.ones(len(X_te)), X_te])
+    w = np.zeros(4)
+    pos_w = np.where(y_tr == 1, 10.0, 1.0)  # Upweight minority class cleanly!
+    for _ in range(500):
+        p = 1.0 / (1.0 + np.exp(-np.clip(Xb_tr @ w, -20, 20)))
+        w -= 0.15 * (Xb_tr.T @ (pos_w * (p - y_tr))) / pos_w.sum()
+    t1_pred = (1.0 / (1.0 + np.exp(-np.clip(Xb_te @ w, -20, 20))) >= 0.55).astype(int)
+
+    print("=" * 84)
+    print(f"TOPIC 1 LAB: BASELINE REALITY CHECK ON SKEWED {y_te.mean()*100:.1f}% POSITIVE TEST DATA (n={len(y_te)})")
+    print("=" * 84)
+    for name, pr in [("Tier 0: Dummy Majority Baseline", dummy_pred), ("Tier 1: Weighted Logistic Baseline", t1_pred)]:
+        acc, prec, rec, f1 = metrics(y_te, pr)
+        print(f"{name:36s} | Acc: {acc:5.1f}% | Prec: {prec:.2f} | Rec: {rec:.2f} | F1: {f1:.2f}")
+    print("=" * 84)

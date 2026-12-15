@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-18",
+  "title": "ICSE Class X Assertion & Reason Question Set 18 — String Class II (indexOf, lastIndexOf, substring, replace, trim, startsWith, endsWith)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: String Class II (indexOf, lastIndexOf, substring, replace, trim, startsWith, endsWith). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** `\"MALAYALAM\".indexOf('A')` returns `1`, while `\"MALAYALAM\".lastIndexOf('A')` returns `7`.\n**Reason (R):** `indexOf` searches forward from index `0` for the first occurrence, whereas `lastIndexOf` scans backward for the final occurrence.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`M(0) A(1) L(2) A(3) Y(4) A(5) L(6) A(7) M(8)`) and R explains both indices.",
+          "hint": "Verify every character index of `\"MALAYALAM\"`."
+        },
+        {
+          "q": "2. **Assertion (A):** `\"PROGRAMMING\".indexOf('Z')` throws `StringIndexOutOfBoundsException` because `'Z'` is absent.\n**Reason (R):** When a requested character or substring is not found, `indexOf` and `lastIndexOf` cleanly return `-1` without throwing an exception.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns -1`). Reason (R) is true.",
+          "hint": "What does `indexOf` return when absent?"
+        },
+        {
+          "q": "3. **Assertion (A):** `\"COMPUTER\".substring(3)` returns `\"PUTER\"`.\n**Reason (R):** Single-argument `substring(beginIndex)` extracts characters from `beginIndex` all the way to the end of the string (`index length() - 1`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`C(0) O(1) M(2) P(3) U(4) T(5) E(6) R(7) -> from 3 is PUTER`).",
+          "hint": "Recall 1-argument `substring(start)` vs 2-argument `substring(start, end)`."
+        },
+        {
+          "q": "4. **Assertion (A):** `\"MISSISSIPPI\".replace('S', 'P')` changes only the very first `'S'` into `'P'`.\n**Reason (R):** `String.replace(oldChar, newChar)` replaces EVERY matching occurrence throughout the string and returns the new `String`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`replaces all 'S' occurrences cleanly, emitting \"MIPPIPPIPPI\"`). Reason (R) is true.",
+          "hint": "Does `.replace('S', 'P')` replace one `'S'` or all `'S'`s?"
+        },
+        {
+          "q": "5. **Assertion (A):** `\"   ICSE  JAVA   \".trim()` removes ALL spaces, producing `\"ICSEJAVA\"`.\n**Reason (R):** `.trim()` strips leading and trailing whitespace ONLY (`keeping internal spaces intact -> \"ICSE  JAVA\"`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`internal spaces stay untouched`). Reason (R) is true.",
+          "hint": "Remember `.trim()` trims ONLY ends (`leading & trailing`), not interior spaces!"
+        },
+        {
+          "q": "6. **Assertion (A):** `\"SUBMARINE\".substring(3, 3)` returns empty string `\"\"` (`length 0`).\n**Reason (R):** In `substring(start, end)`, the number of extracted characters equals `end - start` (`3 - 3 = 0`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and `end - start == 0` explains empty string output cleanly without error!",
+          "hint": "Compute `end - start`."
+        },
+        {
+          "q": "7. **Assertion (A):** `\"DETERMINE\".substring(5, 2)` reverses indices cleanly and emits `\"RET\"`.\n**Reason (R):** Passing `beginIndex > endIndex` (`5 > 2`) throws `StringIndexOutOfBoundsException` at runtime.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`never reverses—crashes!`). Reason (R) is true.",
+          "hint": "Must `start <= end` hold in `substring(start, end)`?"
+        },
+        {
+          "q": "8. **Assertion (A):** `\"JAVA\".startsWith(\"JA\")` returns `true`, while `\"JAVA\".startsWith(\"ja\")` returns `false`.\n**Reason (R):** `startsWith()` and `endsWith()` perform strictly case-sensitive prefix/suffix matching.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and case-sensitivity explains why `\"ja\"` returns `false`.",
+          "hint": "Check case sensitivity of `startsWith` and `endsWith`."
+        },
+        {
+          "q": "9. **Assertion (A):** Checking if file name `f` is a Java source file (`\"Demo.java\"`) cleanly uses `f.endsWith(\".java\")`.\n**Reason (R):** `f.indexOf(\".java\") >= 0` returns `true` for `\"Demo.java.txt\"` too (`matching inside, not strictly suffix!`), whereas `endsWith` checks exact trailing ending.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why `endsWith` beats `indexOf` for suffix validation.",
+          "hint": "Contrast `contains/indexOf` vs `endsWith`."
+        },
+        {
+          "q": "10. **Assertion (A):** `\"BANANA\".indexOf(\"NA\", 3)` begins searching from index `3` onward and returns `4`.\n**Reason (R):** Two-argument `indexOf(str, fromIndex)` skips earlier matches before `fromIndex` (`finding the next occurrence at index 4`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`B(0) A(1) N(2) A(3) N(4) A(5)` -> skipping index 2 `'NA'`, next `'NA'` begins at index `4`!).",
+          "hint": "Trace `fromIndex = 3` in `\"B-A-N-A-N-A\"`."
+        },
+        {
+          "q": "11. **Assertion (A):** `\"JAVA\".concat(null)` returns `\"JAVAnull\"` cleanly just like `\"JAVA\" + null`.\n**Reason (R):** `String.concat()` requires a non-null `String` argument (`throwing NullPointerException on null`), whereas `+` safely appends `\"null\"`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`\"JAVA\".concat(null)` throws `NullPointerException`!). Reason (R) is true.",
+          "hint": "Subtle ICSE/interview contrast between `.concat()` and `+`!"
+        },
+        {
+          "q": "12. **Assertion (A):** `\"ICSE\".isEmpty()` returns `false`, whereas `\"\".isEmpty()` returns `true`.\n**Reason (R):** `isEmpty()` returns `true` iff `.length() == 0`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and length-zero definition explains both checks.",
+          "hint": "Does `\" \".isEmpty()` return `true` or `false`?"
+        },
+        {
+          "q": "13. **Assertion (A):** `\" \".isEmpty()` (`one space`) returns `true`.\n**Reason (R):** `\" \".length()` equals `1` (`not 0`), so `isEmpty()` returns `false` (`use .trim().isEmpty() to reject blank spaces`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false. Reason (R) is true.",
+          "hint": "Count characters in `\" \"`."
+        },
+        {
+          "q": "14. **Assertion (A):** `\"APPLE\".substring(1, 5)` compiles and executes cleanly (`yielding \"PPLE\"`) even though valid character indices stop at `4`!\n**Reason (R):** Exclusive upper bound `endIndex = 5` permits `endIndex == length()` (`0..4` extracted cleanly without out-of-bounds error!).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and exclusive `endIndex == length()` validity explains why `substring(1, 5)` succeeds on a 5-letter string!",
+          "hint": "Notice `endIndex` CAN equal `s.length()` (`exclusive`!)."
+        },
+        {
+          "q": "15. **Assertion (A):** In Pig Latin translation of `\"TROUBLE\"`, finding the first vowel `'O'` at index `2` splits via `w.substring(2) + w.substring(0, 2) + \"AY\"`.\n**Reason (R):** `substring(idx)` extracts from first vowel onward, while `substring(0, idx)` captures the leading consonant cluster.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`\"OUBLETRAY\"`) and R explains ICSE Pig Latin substring slicing cleanly.",
+          "hint": "Recall ICSE `Pig Latin` algorithm."
+        },
+        {
+          "q": "16. **Assertion (A):** `\"HELLO\".replace(\"EL\", \"XX\")` throws an error because `.replace` accepts only single `char` parameters, never `String` sequences.\n**Reason (R):** `String.replace` is overloaded for both `replace(char, char)` AND `replace(CharSequence, CharSequence)` (`returning \"HXXLO\"` cleanly).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`Java supports both char and String replacement`). Reason (R) is true.",
+          "hint": "Check `.replace` overloads in Java."
+        },
+        {
+          "q": "17. **Assertion (A):** Counting frequency of `'E'` in string `s` can subtract lengths: `s.length() - s.replace(\"E\", \"\").length()`.\n**Reason (R):** Deleting every `'E'` via `replace(\"E\", \"\")` shrinks string length by exact count of `'E'` occurrences.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains that neat length-difference trick!",
+          "hint": "Try it mentally on `\"TREE\"`: `4 - 2 = 2`!"
+        },
+        {
+          "q": "18. **Assertion (A):** `\"abc\".contains(\"bc\")` returns integer index `1`.\n**Reason (R):** `String.contains()` returns a `boolean` (`true`/`false`), whereas `indexOf()` returns the starting `int` index (`or -1`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`returns boolean true`). Reason (R) is true.",
+          "hint": "Distinguish `contains` (`boolean`) vs `indexOf` (`int`)."
+        },
+        {
+          "q": "19. **Assertion (A):** `\"2027\".charAt(0) + \"2027\".charAt(1)` evaluates to integer `98` (`50 + 48`).\n**Reason (R):** Adding two `char` return values from `charAt()` performs integer ASCII addition (`'2' = 50` plus `'0' = 48` equals `98`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`'2'` is `50` and `'0'` is `48`, yielding integer `98`, NOT string `\"20\"`!) and R explains `char + char` widening to `int`.",
+          "hint": "Remember `'0' = 48, '1' = 49, '2' = 50` and `char + char` yields `int`!"
+        },
+        {
+          "q": "20. **Assertion (A):** `\"CODE\".substring(4)` throws `StringIndexOutOfBoundsException`.\n**Reason (R):** `substring(length())` is explicitly valid in Java and returns empty string `\"\"` (`only > length() throws`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`\"CODE\".substring(4)` returns `\"\"` safely!). Reason (R) is true.",
+          "hint": "Test boundary `beginIndex == s.length()` on `substring`!"
+        }
+      ]
+    }
+  ]
+}

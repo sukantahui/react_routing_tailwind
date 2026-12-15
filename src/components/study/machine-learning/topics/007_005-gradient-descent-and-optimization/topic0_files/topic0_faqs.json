@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd0_faq_1_def",
+    "question": "What is Optimization in Machine Learning?",
+    "answer": "Searching parameter space theta in R^P iteratively or analytically to minimize an objective function J(theta).",
+    "hint": "Core training engine."
+  },
+  {
+    "id": "gd0_faq_2_conv",
+    "question": "When is a critical point grad J == 0 guaranteed to be a global minimum?",
+    "answer": "Strictly when J(theta) is a convex function across its entire domain (`e.g. OLS, Ridge, Logistic, Hinge SVM`).",
+    "hint": "Convexity sufficiency."
+  },
+  {
+    "id": "gd0_faq_3_saddle",
+    "question": "What differentiates a Saddle Point from a Local Minimum?",
+    "answer": "At a saddle point grad J = 0, yet curvature curves UP along some directions and DOWN along opposing directions (`mixed Hessian eigenvalues`).",
+    "hint": "Mixed curvature."
+  },
+  {
+    "id": "gd0_faq_4_highd",
+    "question": "Why are Saddle Points much more common than Local Minima in Million-Parameter Neural Nets?",
+    "answer": "Having all 1,000,000 random Hessian curvature signs simultaneously turn positive is exponentially unlikely (`(1/2)^P`).",
+    "hint": "High-D probability."
+  },
+  {
+    "id": "gd0_faq_5_kappa",
+    "question": "What is the Condition Number kappa of a quadratic terrain?",
+    "answer": "Ratio lambda_max / lambda_min of maximum to minimum Hessian curvature eigenvalues.",
+    "hint": "Ravine elongation."
+  },
+  {
+    "id": "gd0_faq_6_zigzag",
+    "question": "How does a large Condition Number kappa = 100,000 affect plain Gradient Descent?",
+    "answer": "Forces tiny learning rates along steep cliff walls while sliding glacially slowly along the shallow valley axis (`severe zig-zagging`).",
+    "hint": "Zig-zag slowdown."
+  },
+  {
+    "id": "gd0_faq_7_std",
+    "question": "What single preprocessing fix shrinks Condition Number dramatic magnitudes immediately?",
+    "answer": "Standardizing input columns (`zero mean, unit variance`) before optimization!",
+    "hint": "Standardization fix."
+  },
+  {
+    "id": "gd0_faq_8_no_cf",
+    "question": "Why can't Closed-Form Normal Equations solve Logistic Regression or Neural Networks?",
+    "answer": "Nonlinear Sigmoid/Softmax/ReLU derivatives yield coupled transcendental equations with zero exact algebraic inverse.",
+    "hint": "No closed form."
+  },
+  {
+    "id": "gd0_faq_9_1st_2nd",
+    "question": "Compare First-Order vs Second-Order Optimization costs cleanly.",
+    "answer": "First-Order evaluates O(P) gradients; Second-Order requires O(P^2) memory and O(P^3) exact Hessian inversion.",
+    "hint": "Memory scalability."
+  },
+  {
+    "id": "gd0_faq_10_lbfgs",
+    "question": "What is L-BFGS?",
+    "answer": "Quasi-Newton low-memory optimizer estimating inverse Hessian curvature cleanly from m recent gradient pairs (`O(m * P)` RAM).",
+    "hint": "Smart quasi-Newton."
+  },
+  {
+    "id": "gd0_faq_11_zero_ord",
+    "question": "Why do Random Search / Bayesian Optimization fail directly on 10,000 neural weights?",
+    "answer": "Without gradient directions, derivative-free search suffers Curse of Dimensionality exponentially in P.",
+    "hint": "Derivative-free limit."
+  },
+  {
+    "id": "gd0_faq_12_gen",
+    "question": "Does zero training gradient GUARANTEE zero generalization test error?",
+    "answer": "No—perfectly fitting training noise can still overfit test data without regularization and validation stops.",
+    "hint": "Train vs test gap."
+  },
+  {
+    "id": "gd0_faq_13_mom",
+    "question": "Can Momentum escape flat or saddle plateaus?",
+    "answer": "Yes—accumulated velocity carries parameters cleanly across shallow saddle zones where raw instantaneous gradient approaches zero.",
+    "hint": "Momentum escape."
+  },
+  {
+    "id": "gd0_faq_14_strict",
+    "question": "What does Strictly Convex guarantee vs merely Convex?",
+    "answer": "Strictly convex (`H > 0`) guarantees ONE unique minimum point `theta*`; flat convex allows an infinite flat line/plane of tied minima.",
+    "hint": "Unique vs tied valley."
+  },
+  {
+    "id": "gd0_faq_15_tax",
+    "question": "Give three classic convex ML problems and two non-convex ones.",
+    "answer": "Convex: OLS Ridge, Logistic Regression, Linear Hinge SVM. Non-Convex: Deep MLPs, K-Means inertia (`with centroids permuting`).",
+    "hint": "Model taxonomy."
+  },
+  {
+    "id": "gd0_faq_16_loc_glob",
+    "question": "What is Global Minimum vs Local Minimum?",
+    "answer": "Global is lowest height across all R^P; Local is lowest strictly inside a small local neighborhood.",
+    "hint": "Scope distinction."
+  },
+  {
+    "id": "gd0_faq_17_flat",
+    "question": "Why do researchers visualize 2D slices of deep neural loss surfaces?",
+    "answer": "Reveals sharp narrow spikes (`bad generalization`) vs broad flat basins (`robust generalization`).",
+    "hint": "Basin flatness."
+  },
+  {
+    "id": "gd0_faq_18_noise",
+    "question": "How does Weight Perturbation / Noise injection help non-convex optimization?",
+    "answer": "Stochastic mini-batch noise nudges weights off saddle ridges cleanly onto downhill escape slopes.",
+    "hint": "SGD escape noise."
+  },
+  {
+    "id": "gd0_faq_19_subg",
+    "question": "What happens if a function is non-differentiable at kinks (`like Hinge / ReLU`)?",
+    "answer": "Subgradient descent chooses valid subgradient slopes seamlessly across measure-zero edges.",
+    "hint": "Subgradient use."
+  },
+  {
+    "id": "gd0_faq_20_asc",
+    "question": "Can Gradient Ascent maximize Likelihood cleanly using a minimizer API?",
+    "answer": "Yes—simply minimize Negative Log-Likelihood `-ell(theta)` identically!",
+    "hint": "Flip sign trick."
+  },
+  {
+    "id": "gd0_faq_21_sym",
+    "question": "What stops GD dead even at kappa = 1 if initialized exactly at a symmetry saddle point (`e.g. W = 0 in multi-layer ReLU/Tanh`)?",
+    "answer": "Zero symmetric weights generate zero break gradients (`always break symmetry via small random init!`).",
+    "hint": "Symmetry breaking."
+  },
+  {
+    "id": "gd0_faq_22_l2_pd",
+    "question": "Does L2 Ridge regularization make non-strictly convex flat collinear OLS strictly convex?",
+    "answer": "Yes! Adding `lambda I` boosts every zero Hessian eigenvalue strictly above `lambda > 0`, making `kappa` finite and solution unique!",
+    "hint": "Positive definite repair."
+  },
+  {
+    "id": "gd0_faq_23_surr",
+    "question": "Why optimize Surrogate Losses (`Cross-Entropy / Hinge`) instead of discrete accuracy counts?",
+    "answer": "Accuracy counts form flat staircase steps with zero gradient everywhere; surrogates supply smooth continuous downhill guides.",
+    "hint": "Smooth surrogates."
+  },
+  {
+    "id": "gd0_faq_24_t1_prev",
+    "question": "Topic 1 focuses cleanly on the Loss Function `L(y, y_hat)` itself—how do Loss Function vs Objective Function differ?",
+    "answer": "Loss measures single-sample prediction mismatch, while Objective adds average losses + regularization + constraints across the full model!",
+    "hint": "Loss vs Objective preview."
+  },
+  {
+    "id": "gd0_faq_25_lab_chk",
+    "question": "Check quickly: in `Topic 0 Lab`, by roughly how many steps did Feature Standardization beat unscaled GD?",
+    "answer": "Standardized GD converged cleanly in `< 10` steps while raw unscaled lagged cleanly `> 100+` steps!",
+    "hint": "Empirical speed gain."
+  }
+]

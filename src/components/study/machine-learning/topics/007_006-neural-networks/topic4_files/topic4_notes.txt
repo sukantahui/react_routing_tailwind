@@ -1,0 +1,4 @@
+TOPIC 4 REVISION NOTE - HIDDEN LAYER
+1. Hidden layers extract nonlinear intermediate representations h = f(W*h_prev + b).
+2. Without nonlinear activations (ReLU/Tanh), ANY number of hidden layers collapses to 1 flat matrix.
+3. Hidden depth folds complex non-linear rings/XOR into spaces where the final Output Layer draws one straight cut.

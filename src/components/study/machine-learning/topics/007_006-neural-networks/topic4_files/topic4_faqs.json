@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn4_faq_1_def",
+    "question": "Why are Hidden Layers called 'hidden'?",
+    "answer": "Because unlike Input features and Output labels, hidden activations have no directly provided ground-truth values in the dataset.",
+    "hint": "Latent units."
+  },
+  {
+    "id": "nn4_faq_2_collapse",
+    "question": "What happens mathematically if all Hidden Layers use f(z) = z (Linear Identity)?",
+    "answer": "Product of linear matrices W_L ... W_1 x reduces identically to ONE single matrix multiplication, zeroing all depth benefits!",
+    "hint": "Linear collapse."
+  },
+  {
+    "id": "nn4_faq_3_uat",
+    "question": "What does the Universal Approximation Theorem guarantee conceptually?",
+    "answer": "A single wide enough nonlinear hidden layer can approximate any continuous function on bounded domains to arbitrary accuracy.",
+    "hint": "1-layer theory."
+  },
+  {
+    "id": "nn4_faq_4_depth_win",
+    "question": "If 1 hidden layer works in theory, why use Deep Neural Networks (`multiple hidden layers`)?",
+    "answer": "Deep hierarchical layers share reused sub-features (`edges -> parts -> objects`), achieving identical complexity with exponentially fewer neurons!",
+    "hint": "Depth efficiency."
+  },
+  {
+    "id": "nn4_faq_5_relu_def",
+    "question": "Which activation is the undisputed modern default for Hidden Layers?",
+    "answer": "ReLU (max(0, z)) in MLPs/CNNs, and GELU / SiLU in modern Transformers.",
+    "hint": "ReLU/GELU default."
+  },
+  {
+    "id": "nn4_faq_6_no_sig_hid",
+    "question": "Why isn't Sigmoid typically used inside deep Hidden Layers today?",
+    "answer": "Sigmoid squashes derivatives <= 0.25 and saturates at tails, causing Vanishing Gradients across deep stacks.",
+    "hint": "Sigmoid vanish."
+  },
+  {
+    "id": "nn4_faq_7_narrow",
+    "question": "What happens visually when Hidden Width (`H`) is set cleanly too narrow (`e.g. H = 1` hidden unit)?",
+    "answer": "Forces all rich features through a 1D informational bottleneck line, severely underfitting complex datasets!",
+    "hint": "Bottleneck."
+  },
+  {
+    "id": "nn4_faq_8_wide_overfit",
+    "question": "Does wider hidden width ALWAYS guarantee better generalization?",
+    "answer": "No! Excessive oversized width on small datasets allows pure memorization overfitting unless regularized.",
+    "hint": "Width overfit."
+  },
+  {
+    "id": "nn4_faq_9_autoenc",
+    "question": "What happens inside an Autoencoder's intentional narrow center Hidden Layer (`e.g. 784 -> 16 -> 784`)?",
+    "answer": "The tiny 16-neuron bottleneck forces unsupervised dimensionality reduction compressing essential signal patterns!",
+    "hint": "Autoencoder latent."
+  },
+  {
+    "id": "nn4_faq_10_cnn_hier",
+    "question": "Why can Hidden Layers in CNNs visualize edges in Layer 1 and faces/wheels in Layer 4?",
+    "answer": "Stacked receptive fields compose simple spatial filters progressively into global semantic parts.",
+    "hint": "Feature hierarchy."
+  },
+  {
+    "id": "nn4_faq_11_shape_design",
+    "question": "Do Hidden Layers always share uniform width (e.g., 128-128-128) or pyramid tapering (256-128-64)?",
+    "answer": "Both work! Pyramid tapering gradually funnels dimensionality cleanly down toward task targets, while uniform width simplifies ResNet residual additions.",
+    "hint": "Tapering vs equal."
+  },
+  {
+    "id": "nn4_faq_12_resnet",
+    "question": "What stops gradients cleanly from vanishing across 50+ stacked Hidden Layers?",
+    "answer": "Residual Skip Connections (`h + f(W h + b)`) combined with Normalization (`LayerNorm / BatchNorm`).",
+    "hint": "ResNet skips."
+  },
+  {
+    "id": "nn4_faq_13_fold",
+    "question": "How do Hidden Layers turn XOR / Concentric Rings into linearly separable points?",
+    "answer": "By applying multiple intersecting hyperplanes + ReLU bends so tangled clusters project to separable corners in H-dimensional hidden coordinates.",
+    "hint": "Space folding."
+  },
+  {
+    "id": "nn4_faq_14_dropout",
+    "question": "Can two distinct hidden neurons within the SAME layer learn identical redundant detectors if unregularized?",
+    "answer": "Yes occasionally, though Dropout randomly silences neurons during training to break hidden co-adaptation!",
+    "hint": "Dropout diversity."
+  },
+  {
+    "id": "nn4_faq_15_same_act",
+    "question": "Should all hidden layers use the exact same activation function?",
+    "answer": "Usually yes for simplicity (`ReLU / GELU`), unlike the Output Layer which changes strictly based on Regression vs Classification.",
+    "hint": "Uniform hidden."
+  },
+  {
+    "id": "nn4_faq_16_h_shape",
+    "question": "What shape does activation matrix H^(1) hold for batch size B = 32 and Hidden width 64?",
+    "answer": "(32, 64) — 32 sample rows, each described by 64 learned latent coordinates.",
+    "hint": "Batch H shape."
+  },
+  {
+    "id": "nn4_faq_17_param_ex",
+    "question": "If 1-Hidden-Layer MLP has D=10 inputs, H=50 hidden neurons, K=3 outputs, how many total parameters exist?",
+    "answer": "(10*50 + 50) + (50*3 + 3) = 550 + 153 = 703 parameters.",
+    "hint": "Param count."
+  },
+  {
+    "id": "nn4_faq_18_no_argmax",
+    "question": "Why shouldn't Hidden Layer outputs pass through Argmax during training?",
+    "answer": "Argmax outputs discrete steps with ZERO gradient everywhere, halting backpropagation dead!",
+    "hint": "Non-diff Argmax."
+  },
+  {
+    "id": "nn4_faq_19_inspect",
+    "question": "How do you inspect what a Hidden Layer learned qualitatively on tabular data?",
+    "answer": "Visualize correlation / t-SNE / PCA of hidden activation vectors colored by target class labels.",
+    "hint": "Latent probe."
+  },
+  {
+    "id": "nn4_faq_20_xgb_tab",
+    "question": "When do Neural Network Hidden Layers typically lose to Gradient Boosted Trees (XGBoost/LightGBM)?",
+    "answer": "Small-to-medium clean tabular datasets (`< 10,000 rows`) where axis-aligned tree splits naturally beat smooth continuous hidden nets.",
+    "hint": "Tabular trees."
+  },
+  {
+    "id": "nn4_faq_21_iter_scale",
+    "question": "Can you add Hidden Layers incrementally cleanly after initial baseline succeeds?",
+    "answer": "Yes! Best engineering workflow: verify 0-hidden baseline -> 1 compact hidden layer -> scale depth + regularization cleanly if underfitting!",
+    "hint": "Iterative scaling."
+  },
+  {
+    "id": "nn4_faq_22_dead_hid",
+    "question": "What happens if hidden layer bias stays stuck negative cleanly (`Dead ReLU = 0` for all data)?",
+    "answer": "Dead neurons transmit zero signal forward and zero error backward, behaving as deleted weights.",
+    "hint": "Dead hidden."
+  },
+  {
+    "id": "nn4_faq_23_sklearn_mlp",
+    "question": "What does `hidden_layer_sizes=(100, 50)` mean in `sklearn.neural_network.MLPClassifier`?",
+    "answer": "Two hidden layers: Hidden 1 with 100 neurons, Hidden 2 with 50 neurons (automatically adding Input & Output widths from X, y!).",
+    "hint": "sklearn API."
+  },
+  {
+    "id": "nn4_faq_24_latency",
+    "question": "How does Width vs Depth impact inference speed?",
+    "answer": "Width parallelizes horizontally across GPU cores efficiently, whereas serial Depth forces strict layer-by-layer sequential memory roundtrips.",
+    "hint": "GPU parallelism."
+  },
+  {
+    "id": "nn4_faq_25_summary",
+    "question": "Summarize the Hidden Layer role cleanly in 1 line.",
+    "answer": "Nonlinear feature-bending stages converting tangled raw inputs into linearly separable representations for the Output head.",
+    "hint": "Core takeaway."
+  }
+]

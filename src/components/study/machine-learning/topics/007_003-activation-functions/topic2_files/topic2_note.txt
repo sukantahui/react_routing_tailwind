@@ -1,0 +1,4 @@
+TOPIC 2 REVISION NOTE - SIGMOID FUNCTION
+1. sigma(z) = 1 / (1 + exp(-z)) maps R strictly onto (0, 1); sigma(0) = 0.50.
+2. Derivative sigma'(z) = sigma(z)(1 - sigma(z)) peaks at 0.25 -> vanishes deeply + non-zero-centered.
+3. NEVER pair output Sigmoid with MSE; pair with BCE so p(1-p) cancels cleanly to grad = p - y.

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp1_faq_1_shorthand",
+    "question": "What does architecture shorthand `[100, 256, 128, 10]` specify cleanly?",
+    "answer": "Input width 100, Hidden 1 width 256, Hidden 2 width 128, and Output width 10 (Depth = 3 weighted layers).",
+    "hint": "Notation."
+  },
+  {
+    "id": "mlp1_faq_2_flops",
+    "question": "Roughly how many Forward floating-point multiply-add ops (`FLOPs`) happen per sample through an MLP with `W` total weights?",
+    "answer": "Approximately `2 * W` FLOPs (`1 multiply + 1 add per weight connection`).",
+    "hint": "2 * W FLOPs."
+  },
+  {
+    "id": "mlp1_faq_3_trf_4x",
+    "question": "Why do Transformer FFN layers use `4x` Expand-Contract MLP topology (`d -> 4d -> d`)?",
+    "answer": "Temporarily lifting embeddings into 4x wider space lets sparse ReLU/GELU detect rich combinations before compressing smoothly back to residual dimension `d`.",
+    "hint": "Transformer 4x."
+  },
+  {
+    "id": "mlp1_faq_4_ffn_wt",
+    "question": "Calculate exact weights (`excluding bias`) in 1 Transformer `4x` FFN block with `d = 768`.",
+    "answer": "768*3072 + 3072*768 = 8 * 768^2 = 4,718,592 weights!",
+    "hint": "8*d^2 formula."
+  },
+  {
+    "id": "mlp1_faq_5_pyramid",
+    "question": "Why do Pyramid architectures (`512 -> 256 -> 128 -> 10`) taper progressively downward?",
+    "answer": "Gradually distills noisy high-D input features into compact discriminative concepts with bounded weights.",
+    "hint": "Pyramid taper."
+  },
+  {
+    "id": "mlp1_faq_6_uniform_skip",
+    "question": "Why do Uniform architectures (`256 -> 256 -> 256`) work so cleanly with Residual Skip Connections?",
+    "answer": "Identical incoming and outgoing width `(B, 256)` allows direct element-wise addition `h + F(h)` without extra projection matrices!",
+    "hint": "Skip match."
+  },
+  {
+    "id": "mlp1_faq_7_bottleneck",
+    "question": "What happens if a classifier hidden width shrinks abruptly down (`128 -> 2 -> 128 -> 10`)?",
+    "answer": "Severe Information Bottleneck forces all 10 classes through a cramped 2D plane before output separation.",
+    "hint": "Bottleneck crash."
+  },
+  {
+    "id": "mlp1_faq_8_ae_bn",
+    "question": "When IS a very narrow bottleneck (`e.g. width = 2 or 8`) intentionally desirable?",
+    "answer": "Inside Autoencoders / Dimensionality Reducers meant to compress inputs for visualization or denoising!",
+    "hint": "Intentional AE."
+  },
+  {
+    "id": "mlp1_faq_9_depth_cliff",
+    "question": "At roughly what plain MLP depth (`without Residual Skips or Norm`) does optimization start degrading noticeably?",
+    "answer": "Beyond ~5 to 10 sequential dense layers due to vanishing/exploding Jacobian chains (`cured cleanly by ResSkips + LN/BN!` ).",
+    "hint": "Depth cliff ~6."
+  },
+  {
+    "id": "mlp1_faq_10_wide_deep",
+    "question": "Compare Wide-Shallow (`1 hidden x 1024`) vs Narrow-Deep (`4 hidden x 256`) at roughly comparable parameter count.",
+    "answer": "Deeper hierarchical networks represent complex compositional curves exponentially more parameter-efficiently (`up to 2^L pieces`).",
+    "hint": "Compositional depth."
+  },
+  {
+    "id": "mlp1_faq_11_pre_ln",
+    "question": "What is Pre-Norm vs Post-Norm Residual MLP ordering?",
+    "answer": "Pre-Norm (`h + F(LayerNorm(h))`) keeps the residual highway purely linear and stabilizes gradients far better at extreme depth without aggressive warmup!",
+    "hint": "Pre-LN stable."
+  },
+  {
+    "id": "mlp1_faq_12_proj_skip",
+    "question": "How do Skip Connections work cleanly if layer input width `n_1 = 256` differs from output width `n_2 = 128`?",
+    "answer": "Add a lightweight linear projection `W_proj (256, 128)` along the shortcut branch (`x @ W_proj + F(x)`).",
+    "hint": "Projected skip."
+  },
+  {
+    "id": "mlp1_faq_13_adam_ram",
+    "question": "How much memory (`RAM`) does a `1,000,000`-parameter MLP hold just for its FP32 weights (excluding optimizer Adam state)?",
+    "answer": "~4 MB for weights alone (`AdamW adds +8 MB for m & v states + 4 MB grads -> ~16 MB total!` ).",
+    "hint": "Adam state 4x!"
+  },
+  {
+    "id": "mlp1_faq_14_tied_ae",
+    "question": "What is Weight Tying across Autoencoder Encoder `[784, 128]` and Decoder `[128, 784]`?",
+    "answer": "Reusing exact transpose `W_enc.T` as `W_dec` cleanly cuts total parameters nearly in half and acts as a tight regularizer!",
+    "hint": "Tied AE."
+  },
+  {
+    "id": "mlp1_faq_15_order_asym",
+    "question": "Does shuffling layer order (`moving larger width before smaller width`) keep parameter counts equal?",
+    "answer": "Almost never! Wait: `100->256->64->10` = `25.8k + 16.4k + 650 = 42.9k`, whereas `100->64->256->10` = `6.4k + 16.6k + 2.57k = 25.6k` — early large input fan-out dominates!",
+    "hint": "Fan-out asymmetry."
+  },
+  {
+    "id": "mlp1_faq_16_mixer",
+    "question": "Why does an `MLP-Mixer` (`Tolstikhin et al.`) match CNNs/ViTs cleanly using pure MLPs?",
+    "answer": "Alternates Token-Mixing MLPs across spatial patches and Channel-Mixing MLPs across features cleanly with Pre-Norm skips!",
+    "hint": "MLP-Mixer."
+  },
+  {
+    "id": "mlp1_faq_17_p_vs_n",
+    "question": "What rule-of-thumb links Sample Count `N` to safe MLP capacity?",
+    "answer": "Avoid massive `P >> 10*N` without strong Dropout/Weight Decay/Early Stopping to prevent trivial data memorization.",
+    "hint": "P vs N balance."
+  },
+  {
+    "id": "mlp1_faq_18_mem_bound",
+    "question": "How does `Batch Size` interact with MLP Latency vs Throughput on GPUs?",
+    "answer": "Large batches (`64–256`) saturate parallel matrix units (`high throughput`); tiny `B = 1` runs memory-bandwidth bound on dense layers!",
+    "hint": "Compute vs Mem."
+  },
+  {
+    "id": "mlp1_faq_19_cnn_head",
+    "question": "Can you mix Convolutional early layers with an MLP Classifier Head at the top?",
+    "answer": "YES! Virtually all classical CNNs (`ResNet, VGG`) run Convolutional backbones followed by Global Average Pooling + `1–2` MLP classification layers!",
+    "hint": "CNN + MLP Head."
+  },
+  {
+    "id": "mlp1_faq_20_empty_hid",
+    "question": "What happens if `MLPClassifier(hidden_layer_sizes=())` (`empty tuple`) runs in scikit-learn?",
+    "answer": "Creates a 0-hidden-layer linear/logistic classifier (`strictly 1 weight layer`).",
+    "hint": "Empty tuple."
+  },
+  {
+    "id": "mlp1_faq_21_headroom",
+    "question": "Why should final hidden width stay >= 2x output classes `K` cleanly?",
+    "answer": "Provides ample linear basis coordinates so final Output hyperplanes separate all `K` classes comfortably.",
+    "hint": "Output headroom."
+  },
+  {
+    "id": "mlp1_faq_22_bn_nobias",
+    "question": "If `BatchNorm` wraps hidden layers (`Linear -> BN -> ReLU`), what happens to layer biases inside `Linear`?",
+    "answer": "Disable `bias=False` on `Linear` right before `BN` since BatchNorm subtracts batch mean and supplies learned `beta`.",
+    "hint": "BN no bias."
+  },
+  {
+    "id": "mlp1_faq_23_struct_prune",
+    "question": "What is Depthwise vs Dense MLP pruning?",
+    "answer": "Zeroing minor individual weights (`unstructured sparsity`) vs deleting entire narrow neurons (`structured pruning` directly shrinks hidden width `H`!).",
+    "hint": "Structured prune."
+  },
+  {
+    "id": "mlp1_faq_24_ex_127",
+    "question": "Check quick arithmetic: `[5, 10, 5, 2]` total params (with biases)?",
+    "answer": "(5*10+10) + (10*5+5) + (5*2+2) = 60 + 55 + 12 = 127 total.",
+    "hint": "Check 127."
+  },
+  {
+    "id": "mlp1_faq_25_summary",
+    "question": "Summarize solid MLP Architecture rules concisely.",
+    "answer": "Start compact, protect against rank bottlenecks, use Funnel or Pre-Norm ResSkips, and size parameters thoughtfully against dataset size.",
+    "hint": "Compact guide."
+  }
+]

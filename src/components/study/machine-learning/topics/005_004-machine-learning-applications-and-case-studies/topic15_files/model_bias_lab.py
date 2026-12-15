@@ -1,77 +1,42 @@
-"""
-=============================================================================
-TOPIC 15: MODEL BIAS
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Model bias.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 15 Lab: Model Majority-Loss Dominance vs Inverse-Group Reweighting Fix
+rng = np.random.default_rng(115)
+# Majority Group A (n=360, linear slope +2.0*x + 0.0) vs Minority Group B (n=40, shifted boundary!)
+xA = rng.normal(0, 1, 360); yA = (2.0 * xA > 0.0).astype(int)
+xB = rng.normal(0, 1, 40);  yB = (2.0 * xB + 1.8 > 0.0).astype(int)  # Lower positive threshold for Group B!
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+is_B = np.concatenate([np.zeros(360), np.ones(40)])
+X = np.column_stack([np.ones(400), np.concatenate([xA, xB]), is_B])
+y = np.concatenate([yA, yB])
 
-class Topic15LabEngine:
-    """
-    Simulation engine for Model bias in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def fit_weighted_logreg(weights, l2=0.05):
+    w = np.zeros(3)
+    for _ in range(700):
+        p = 1.0 / (1.0 + np.exp(-np.clip(X @ w, -20, 20)))
+        grad = (X.T @ (weights * (p - y))) / np.sum(weights) + l2 * np.array([0.0, w[1], w[2]])
+        w -= 0.25 * grad
+    return w
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Model bias",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Model 1: Unweighted naive Logistic + heavy L2 crushes Group B's intercept shift!
+w_naive = fit_weighted_logreg(np.ones(400), l2=0.40)
+# Model 2: Inverse-Group Reweighting gives Group B equal optimization voice + modest L2!
+grp_weights = np.where(is_B == 1, 360.0 / 40.0, 1.0)
+w_fair = fit_weighted_logreg(grp_weights, l2=0.02)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 15)")
-    print("MODEL BIAS")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic15LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Evaluate on held-out balanced Test Cohort (200 A + 200 B)
+xAt = rng.normal(0, 1, 200); yAt = (2.0 * xAt > 0.0).astype(int)
+xBt = rng.normal(0, 1, 200); yBt = (2.0 * xBt + 1.8 > 0.0).astype(int)
+XB_test = np.column_stack([np.ones(200), xBt, np.ones(200)])
 
-if __name__ == "__main__":
-    run_laboratory()
+def tpr(w, Xm, ym):
+    pred = (1.0 / (1.0 + np.exp(-(Xm @ w))) >= 0.50).astype(int)
+    return float(np.mean(pred[ym == 1]))
+
+tpr_B_naive = tpr(w_naive, XB_test, yBt)
+tpr_B_fair = tpr(w_fair, XB_test, yBt)
+
+assert tpr_B_fair > tpr_B_naive + 0.05
+print(f"Majority-Dominated Model Minority Weight w[is_B]={w_naive[2]:.2f} -> Group B Test TPR = {tpr_B_naive:.2%}")
+print(f"Reweighted Balanced Model Minority Weight w[is_B]={w_fair[2]:.2f} -> Group B Test TPR = {tpr_B_fair:.2%} | PASS")
+

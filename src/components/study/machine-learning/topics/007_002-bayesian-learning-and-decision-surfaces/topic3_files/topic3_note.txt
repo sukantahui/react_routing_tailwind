@@ -1,0 +1,5 @@
+TOPIC 3 REVISION NOTE - POSTERIOR PROBABILITY
+1. Posterior P(H|D) = P(D|H)P(H)/P(D): reconciles Prior belief with Likelihood evidence.
+2. Gaussian Precision law: tau_post = tau_0 + N * tau_obs; mean is precision-weighted average.
+3. Sequential updating equals joint batch inference identically.
+4. Never swap P(A|B) and P(B|A): base rate P(H) governs true post-test odds.

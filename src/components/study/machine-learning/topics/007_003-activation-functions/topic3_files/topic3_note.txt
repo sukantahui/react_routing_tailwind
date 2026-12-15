@@ -1,0 +1,4 @@
+TOPIC 3 REVISION NOTE - TANH FUNCTION
+1. tanh(z) = 2*sigma(2z) - 1 maps R smoothly onto (-1, +1) with odd symmetry around 0.
+2. Derivative 1 - tanh^2(z) peaks at 1.0 (4x Sigmoid) and eliminates zig-zag positive bias.
+3. Essential for RNN/LSTM bounds, GAN [-1,1] pixels, and RL control; still vanishes deeply at |z|>4.

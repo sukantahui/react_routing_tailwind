@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ComparisonTopicShell from "../../comparison/ComparisonTopicShell";
 import labCode from "./topic12_files/practice_problems_lab.py?raw";
 import noteText from "./topic12_files/topic12_note.txt?raw";
-import questions from "./topic12_files/topic12_questions.js";
+import { questions } from "./topic12_files/topic12_questions.js";
 
-const Topic12 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Model Comparison and Selection • Topic 12
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Practice Problems
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Practice Problems within the comprehensive framework of Model Comparison and Selection. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Practice Problems
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Model Comparison and Selection, practice problems establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Practice Problems Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented practice problems models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed practice problems pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied practice problems algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered practice problems classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Practice Problems
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Practice Problems
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="practice_problems_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Practice Problems — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Practice Problems"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 12 Note"
-          downloadFileName="topic12_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Practice Problems in Model Comparison and Selection is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 12,
+  "title": "Practice Problems",
+  "badgeCategory": "Applied Problem Set • Metrics, Math, Bayes Thresholds & Pipeline Audits",
+  "heroSummary": "Test your end-to-end Model Comparison & Selection fluency across five quantitative and debugging problems: computing **Bayes Cost Cutoffs (`tau*`)**, resolving **PR-AUC vs ROC-AUC skew traps**, counting **Random vs Grid Search budgets**, catching **Log-Target comparison & Scaler bugs**, and executing full verified NumPy assertions!",
+  "kpis": [
+    {
+      "label": "Problem 1",
+      "value": "Bayes Cutoff tau*",
+      "sub": "FP vs FN cost ratio"
+    },
+    {
+      "label": "Problem 2",
+      "value": "Random Search Math",
+      "sub": "95% hit probability n>=60"
+    },
+    {
+      "label": "Problem 3",
+      "value": "Metric / Scale Trap",
+      "sub": "Log(y) vs Rupee RMSE"
+    },
+    {
+      "label": "Problem 4",
+      "value": "1-SE & Paired Check",
+      "sub": "Objective winner triage"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Core Skills Do Segment 5 Final Practice Problems Cement?",
+      "body": "Bringing together Validation, Bias-Variance, Metrics, Parameter/Hyperparameter differentiation, Grid vs Random budgets, Calibration, and Final Selection into fast accurate mental math & Python assertions!"
+    },
+    {
+      "heading": "Why Practice Translating Confusion Costs Directly Into Cutoff Math?",
+      "body": "Interviewers love asking: *'Missing a disease costs ₹50,000, a re-test costs ₹2,000, your model outputs calibrated probability 0.08—flag or clear?'* Knowing exact `tau* = 2000 / (2000 + 50000) = 0.0385` immediately yields **Flag cleanly (`0.08 > 0.0385`)** in 3 seconds!"
+    },
+    {
+      "heading": "How Do You Audit Broken Multi-Model Comparison Scripts Within 10 Seconds?",
+      "body": "Scan strictly top-to-bottom for 5 fatal bugs: 1) `fit_transform(X_all)` pre-split leak; 2) Unscaled KNN/Logistic vs scaled; 3) `roc_auc_score(y, pred)` (`hard labels` instead of `predict_proba[:, 1]`); 4) Comparing `log_RMSE` vs `raw_RMSE`; 5) Picking winners off `X_test` or `X_train` instead of shared CV!"
+    },
+    {
+      "heading": "When Have You Fully Mastered Module `005_003`?",
+      "body": "When every problem inside `practice_problems_lab.py` makes total intuitive sense AND you smoothly choose the right metric, fair Pipeline, tuning strategy, and Pareto winner on unseen datasets!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "💵",
+      "title": "Bayes Cutoff Is Just Expected Break-Even Odds",
+      "text": "When `Flag Cost = FP` and `Miss Cost = FN`, expected loss flips right where `p * FN = (1 - p) * FP` -> solving cleanly gives `p* = FP / (FP + FN)`!"
+    },
+    {
+      "icon": "🐛",
+      "title": "Five-Bug Code Review Radar",
+      "text": "Pre-split scaling, unscaled KNN, hard-label AUC, `log(y)` vs raw RMSE comparison, and Test-set peeking account for 90% of broken ML benchmarks!"
+    },
+    {
+      "icon": "🧮",
+      "title": "Fast Budget Arithmetic (`n=60` Rule)",
+      "text": "Remember `1 - 0.95^60 = 95.4%` (`Random Search top-5% guarantee`) and `N_fits = Grid * K + 1`."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Problem Archetype",
+      "Key Formula / Rule",
+      "Verified Example Calculation"
+    ],
+    "rows": [
+      [
+        "Asymmetric Bayes Threshold",
+        "`tau* = Cost_FP / (Cost_FP + Cost_FN)`",
+        "`FP=₹500, FN=₹4,500 -> tau* = 500/5000 = 0.10`!"
+      ],
+      [
+        "Random Search Hit Rate (`top 5%`)",
+        "`P = 1 - (0.95)^n`",
+        "`n = 60 -> 95.4%` (`independent of dimensions!`)"
+      ],
+      [
+        "F-Beta Weighted Harmonic",
+        "`(1+beta^2)*P*R / (beta^2*P + R)`",
+        "`Prec=0.40, Rec=0.80, beta=2 -> F2 = 0.667`!"
+      ],
+      [
+        "RMSE/MAE Tail Outlier Check",
+        "`Ratio = Test_RMSE / Test_MAE`",
+        "Normal noise `≈ 1.25`; spike `2.4` exposes extreme outlier blunders!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Bayes Break-Even Cutoff (`tau*`)",
+      "definition": "`Cost_FP / (Cost_FP + Cost_FN)` separating optimal positive vs negative decisions for calibrated models.",
+      "relevance": "Turns probabilities directly into net profit-maximizing decisions."
+    },
+    {
+      "term": "Zero-Leak Hard-Label AUC Bug",
+      "definition": "Passing binary `.predict()` (`0/1`) into `roc_auc_score` instead of `.predict_proba()[:, 1]`.",
+      "relevance": "Destroys probability curve resolution quietly without error warnings."
+    },
+    {
+      "term": "Pareto Tie-Breaking Protocol",
+      "definition": "Choosing simpler/faster candidate whenever `CV_best - CV_candidate <= SE_best`.",
+      "relevance": "Consistent mathematical defense against noisy over-complex models."
+    },
+    {
+      "term": "Uniform Physical Scale Check",
+      "definition": "Back-transforming log/normalized targets strictly before comparing candidate `RMSE / MAE`.",
+      "relevance": "Prevents fake victory from compressed log error units."
+    }
+  ],
+  "studioMode": "decision",
+  "formulas": [
+    {
+      "name": "Bayes Optimal Cutoff Derivation",
+      "equation": "Flag Positive iff:  E[Loss|Neg] > E[Loss|Pos]  =>  p*FN > (1-p)*FP  =>  p > FP / (FP + FN)",
+      "notes": "Applies directly whenever `predict_proba` is well-calibrated!"
+    },
+    {
+      "name": "1-SE Decision Threshold Math",
+      "equation": "Pick simplest model m with:  Mean_CV(m) >= Mean_CV(best) - Std_CV(best) / sqrt(K)",
+      "notes": "For errors (`RMSE`), flip inequality: `Mean_RMSE(m) <= Mean_RMSE(best) + Std(best)/sqrt(K)`!"
+    },
+    {
+      "name": "Weighted F2 Computation",
+      "equation": "F2 = 5 * Prec * Rec / (4 * Prec + Rec)   (weights Recall 4x relative to Precision weight 1!)",
+      "notes": "Weights `beta^2 = 4` vs `1`."
+    },
+    {
+      "name": "RandomizedSearch Dimension-Free Rule",
+      "equation": "n_trials >= ceil( ln(1 - target_conf) / ln(1 - region_frac) )   (95% on 5% -> 59 trials!)",
+      "notes": "`59–60` draws universally suffices regardless of feature count."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Practice Drill 1 (`Hospital Alert Triage Cost`)",
+      "title": "Using `tau* = 2,000 / 52,000 = 0.0385` Saved Critical Cases",
+      "detail": "Calibrated patient risk `0.09` looked safe under `0.50` default (`missed crisis!`), yet triggered instant secondary screening under exact `tau*`!"
+    },
+    {
+      "location": "Practice Drill 2 (`Hard vs Prob ROC-AUC Bug`)",
+      "title": "Switching `.predict()` -> `.predict_proba()[:, 1]` Revealed True Model Edge (`0.72 -> 0.91`)",
+      "detail": "Fixed broken comparison script immediately cleanly verified in Python lab below."
+    },
+    {
+      "location": "Practice Drill 3 (`1-SE Direction on RMSE!`)",
+      "title": "Flipped Sign Trap: Minimizing RMSE Adds `+ SE` (`Not Subtracting -SE!`)",
+      "detail": "Checking upper bound `Best_RMSE + SE` cleanly selected lean Linear Ridge (`RMSE 3.92`) within `SE=0.25` of complex Ensemble (`3.75`)."
+    },
+    {
+      "location": "Practice Drill 4 (`Search Budget Sizing`)",
+      "title": "Proved Why `RandomizedSearch(60)` Beat `GridSearch(4^5 = 1024)` by `17x` Speed",
+      "detail": "Verified `95.4%` top-5% capture probability inside `practice_problems_lab.py`."
+    }
+  ],
+  "pitfalls": [
+    "Subtracting `SE` from lowest **RMSE** (`error metric!`) instead of **adding `+ SE`** (`since lower RMSE is better, tie corridor goes UP to Best_RMSE + SE!`).",
+    "Forgetting `Calibrated Probabilities` assumption inside Bayes cutoff `tau* = FP / (FP + FN)` (`naive Naive Bayes needs Platt/Isotonic calibration beforehand!`).",
+    "Passing `.predict()` binary outputs into `roc_auc_score` or `average_precision_score` (`PR-AUC`).",
+    "Evaluating `Scaled Logistic`, `Scaled KNN`, and `CART` on different random split seeds."
+  ],
+  "bestPractices": [
+    "Always verify **polarity (`+ SE` for lower-is-better errors; `- SE` for higher-is-better scores)**!",
+    "Double-check probability calibration (`Log-Loss / Reliability diagram`) prior to applying `tau* = FP / (FP + FN)`.",
+    "Always audit `scoring`, `predict_proba[:, 1]`, shared CV `folds`, and original target units cleanly before accepting leaderboard outputs.",
+    "Execute `practice_problems_lab.py` and confirm all 5 programmatic verification checks pass cleanly."
+  ],
+  "hintPrompt": "Inside `practice_problems_lab.py` below, examine ALL 5 verified drills covering Bayes Cutoff math, F2 calculation, `1-SE` direction for RMSE vs Accuracy, RandomizedSearch `n>=60` hit proof, and `predict` vs `predict_proba` AUC bug!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A bank finds approving a bad loan (**`False Negative`** if positive class = `'Default'`) loses `₹45,000`, while rejecting/verifying a good customer (**`False Positive`**) loses `₹5,000` net fee. Given a **calibrated** Logistic probability `P(Default)`, what optimal threshold **`tau*`** flags Default?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**`0.10`** (`5,000 / (5,000 + 45,000) = 0.10` — flag whenever `P(Default) >= 10%`!)"
+        },
+        {
+          "label": "B",
+          "text": "`0.50` (`always equal split`)"
+        },
+        {
+          "label": "C",
+          "text": "`0.90` (`45,000 / 50,000`)"
+        },
+        {
+          "label": "D",
+          "text": "`0.111` (`5,000 / 45,000`)"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Bayes break-even equates expected loss `p * 45,000 = (1 - p) * 5,000`, yielding `p* = 5,000 / 50,000 = 0.10`!"
+    },
+    {
+      "id": 2,
+      "scenario": "On **5-Fold CV Regression RMSE**, Champion Ensemble scores **`4.10 ± 0.45`** (`SE = 0.45 / sqrt(5) ≈ 0.20`), while simple Ridge scores **`4.24 ± 0.22`**. How does the **1-SE Occam Rule** evaluate Ridge cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because lower RMSE is better, the 1-SE tie band extends UP to `4.10 + 0.20 = 4.30`! Since `4.24 <= 4.30`, **simple Ridge sits cleanly inside `1 SE` and wins selection!**"
+        },
+        {
+          "label": "B",
+          "text": "Subtract `0.20` (`4.10 - 0.20 = 3.90`)—so `4.24` loses!"
+        },
+        {
+          "label": "C",
+          "text": "Add `0.45` strictly to Ridge."
+        },
+        {
+          "label": "D",
+          "text": "1-SE Rule only works on Classification Accuracy, never Regression."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Watch polarity: for error metrics (`RMSE / MAE / LogLoss`), the parsimony tolerance window goes upward (`best + SE`)."
+    }
+  ],
+  "labFileName": "practice_problems_lab.py",
+  "teacherNote": "Mastering these 5 quantitative drills turns Model Comparison from hand-wavy guesswork into crisp, mathematically defensible engineering—every cutoff, metric, tie-break, and search budget works out cleanly to exact numbers!"
 };
 
-export default Topic12;
+export default function Topic12() {
+  return (
+    <ComparisonTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

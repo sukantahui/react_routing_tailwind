@@ -1,0 +1,5 @@
+TOPIC 1 REVISION NOTE - ARTIFICIAL NEURON
+1. Biology Map: Dendrites=inputs x_i, Synapses=weights w_i, Threshold=-b, Soma=Sum z, Axon=phi(z).
+2. Excitatory (w_i > 0) excites firing; Inhibitory (w_i < 0) vetoes firing; w_i = 0 ignores feature.
+3. Two stages everywhere in Deep Learning: (1) z = w.x + b, (2) a = phi(z).
+4. Without non-linear activation phi(z), stacked linear layers collapse into ONE linear map.

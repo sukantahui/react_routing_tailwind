@@ -1,77 +1,30 @@
-"""
-=============================================================================
-TOPIC 0: PROBLEM DEFINITION
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Problem definition.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 0 Lab: Problem Definition Audit — Asymmetric Cost Charter & Baseline Utility Floor
+rng = np.random.default_rng(10)
+n = 300
+# Simulated simple screening problem where missing positive costs 9x false alarm (tau* = 0.10!)
+c_fp, c_fn = 100.0, 900.0
+tau_star = c_fp / (c_fp + c_fn)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Calibrated probability predictions where y_true matches true conditional risk P(Y=1|x)
+x_lat = rng.normal(-2.0, 1.4, n)
+score = 1.0 / (1.0 + np.exp(-x_lat))
+y_true = (rng.uniform(0, 1, n) < score).astype(int)
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Problem definition in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def charter_loss(threshold):
+    pred = (score >= threshold).astype(int)
+    fp = int(np.sum((pred == 1) & (y_true == 0)))
+    fn = int(np.sum((pred == 0) & (y_true == 1)))
+    return fp, fn, float(fp * c_fp + fn * c_fn)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Problem definition",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+fp_all0, fn_all0, loss_dummy = charter_loss(1.01)  # Majority Dummy (all 0s)
+fp_50, fn_50, loss_naive50 = charter_loss(0.50)    # Unaligned 0.50 accuracy default
+fp_opt, fn_opt, loss_opt = charter_loss(tau_star)  # Cost-chartered Bayes tau* = 0.10!
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("PROBLEM DEFINITION")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+assert loss_opt < loss_naive50 and loss_opt < loss_dummy
+print(f"Problem Charter: Target Base={y_true.mean():.1%} | C_FP={c_fp:.0f}, C_FN={c_fn:.0f} -> Optimal tau*={tau_star:.2f}")
+print(f"  Majority Dummy (All 0): FP={fp_all0}, FN={fn_all0} -> Loss = Rs {loss_dummy:,.0f}")
+print(f"  Naive 0.50 Cutoff     : FP={fp_50}, FN={fn_50} -> Loss = Rs {loss_naive50:,.0f}")
+print(f"  Charter Bayes tau*    : FP={fp_opt}, FN={fn_opt} -> Loss = Rs {loss_opt:,.0f} | PASS")
 
-if __name__ == "__main__":
-    run_laboratory()

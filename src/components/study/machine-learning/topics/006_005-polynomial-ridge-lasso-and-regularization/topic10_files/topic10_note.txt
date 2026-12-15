@@ -1,0 +1,5 @@
+TOPIC 10 REVISION NOTE - REGULARIZATION PARAMETER
+1. lambda=0 -> OLS (high variance); lambda -> inf -> w=0 (high bias constant mean y_bar).
+2. Search log-spaced grids (np.logspace(-4, 4, 33)) — never trust endpoint winners without widening bounds!
+3. Know sklearn conventions: Ridge/Lasso alpha = STRENGTH (bigger alpha = simpler); SVC/LogReg C = 1/alpha (smaller C = simpler!).
+4. Optimal lambda* sits cleanly at minimum Validation / CV Error interior.

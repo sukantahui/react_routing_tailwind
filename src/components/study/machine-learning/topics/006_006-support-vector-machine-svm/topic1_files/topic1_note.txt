@@ -1,0 +1,5 @@
+TOPIC 1 REVISION NOTE - HYPERPLANE
+1. Flat (P - 1)-D subspace separating R^P: w^T x + b = 0.
+2. Weight vector w is strictly orthogonal (90 deg) to the plane; b controls origin shift |b|/||w||.
+3. Exact signed Euclidean distance: r = (w^T x + b) / ||w||.
+4. Scaling (k*w, k*b) for k > 0 changes algebraic value by k yet keeps geometric plane & distance invariant.

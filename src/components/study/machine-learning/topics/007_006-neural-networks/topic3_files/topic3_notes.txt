@@ -1,0 +1,4 @@
+TOPIC 3 REVISION NOTE - INPUT LAYER
+1. Width equals exact preprocessed feature count D; holds ZERO weights, ZERO biases, ZERO activations.
+2. Standardize numeric columns strictly using Train-only (mu, std); encode unordered categories One-Hot/Embedding.
+3. Never allow raw NaNs or mismatched inference column counts.

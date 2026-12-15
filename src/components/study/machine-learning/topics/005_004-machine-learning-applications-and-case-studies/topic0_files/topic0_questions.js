@@ -1,279 +1,234 @@
 /**
  * Topic 0: Real-world Machine Learning workflow
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #1)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "Why is Business Framing Phase 1 of every ML project?",
+    "shortAnswer": "Because optimizing wrong targets or ignoring asymmetric error costs renders 99% model accuracy useless.",
+    "explanation": "Because optimizing wrong targets or ignoring asymmetric error costs renders 99% model accuracy useless.",
+    "hint": "Define target and KPI cost matrix upfront.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"Cost = FP*C_fp + FN*C_fn\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #2)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "What is Observation Point Cutoff?",
+    "shortAnswer": "Strict historical timestamp at which prediction occurs in live operations.",
+    "explanation": "Strict historical timestamp at which prediction occurs in live operations.",
+    "hint": "Prevents post-decision label leakage.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"cutoff_date < outcome_date\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #3)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "How does Training-Serving Skew arise?",
+    "shortAnswer": "Offline training computes mean/encoders differently from online API code.",
+    "explanation": "Offline training computes mean/encoders differently from online API code.",
+    "hint": "Wrap transforms in atomic Pipelines.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"joblib.dump(pipeline)\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #4)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "Why use Shadow Deployment before user rollout?",
+    "shortAnswer": "Scores live requests quietly without taking real actions while auditing latency and parity.",
+    "explanation": "Scores live requests quietly without taking real actions while auditing latency and parity.",
+    "hint": "Zero user risk verification.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"Live_P == Batch_P\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #5)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "What PSI value signals severe covariate shift?",
+    "shortAnswer": "PSI > 0.25 signals significant feature distribution drift from training.",
+    "explanation": "PSI > 0.25 signals significant feature distribution drift from training.",
+    "hint": "Triggers retrain audit.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"sum((L-T)*ln(L/T))\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #6)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "When should simple heuristics beat ML?",
+    "shortAnswer": "When N < 300, rules suffice cleanly, or delayed labels forbid feedback.",
+    "explanation": "When N < 300, rules suffice cleanly, or delayed labels forbid feedback.",
+    "hint": "Avoid unnecessary maintenance cost.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"if x > threshold: flag\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #7)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "Why keep a simple Naive/Rule Baseline forever?",
+    "shortAnswer": "Serves as health floor and instant circuit breaker if ML pipeline crashes.",
+    "explanation": "Serves as health floor and instant circuit breaker if ML pipeline crashes.",
+    "hint": "Protects SLAs during outages.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"fallback_rule(row)\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #8)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
+    "question": "Why does random split fail daily logs?",
+    "shortAnswer": "Sequential autocorrelation leaks near-identical neighboring timestamps into validation.",
+    "explanation": "Sequential autocorrelation leaks near-identical neighboring timestamps into validation.",
+    "hint": "Use TimeSeriesSplit or cutoff dates.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"max(train_dt) < min(test_dt)\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #9)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is a Data Contract?",
+    "shortAnswer": "Versioned schema constraint guaranteeing column types, units, and null bounds.",
+    "explanation": "Versioned schema constraint guaranteeing column types, units, and null bounds.",
+    "hint": "Catches silent broken joins.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"assert df['age'].between(0,120)\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #10)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What separates Validation from Test in production?",
+    "shortAnswer": "Validation tunes hyperparameters & cutoff tau*; Test is untouched once.",
+    "explanation": "Validation tunes hyperparameters & cutoff tau*; Test is untouched once.",
+    "hint": "Prevents optimistic reporting.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"tune(X_val) -> certify(X_test)\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #11)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why use Canary Rollout (5% -> 25% -> 100%)?",
+    "shortAnswer": "Limits blast radius if unforeseen edge latency or calibration bugs emerge.",
+    "explanation": "Limits blast radius if unforeseen edge latency or calibration bugs emerge.",
+    "hint": "Safe progressive traffic shift.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"route_percent = 0.05\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #12)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Concept Drift vs Covariate Drift?",
+    "shortAnswer": "Covariate shifts P(X); Concept drift alters underlying P(Y|X) rules.",
+    "explanation": "Covariate shifts P(X); Concept drift alters underlying P(Y|X) rules.",
+    "hint": "Concept drift breaks even clean calibration.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"P_live(y|x) != P_train(y|x)\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #13)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why monitor subgroup slices continuously?",
+    "shortAnswer": "Global accuracy hides collapsing errors in one city or age cohort.",
+    "explanation": "Global accuracy hides collapsing errors in one city or age cohort.",
+    "hint": "Fairness + operational safety.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"f1_per_region\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #14)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do Pipelines block preprocessing leakage?",
+    "shortAnswer": "Imputer/Scaler call .fit_transform strictly on train fold inside CV.",
+    "explanation": "Imputer/Scaler call .fit_transform strictly on train fold inside CV.",
+    "hint": "Unbiased OOF metrics.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"pipe.fit(X_tr, y_tr)\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #15)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What belongs in a Model Card?",
+    "shortAnswer": "Intended domain, excluded uses, training dates, metrics, fairness slices, & cutoff.",
+    "explanation": "Intended domain, excluded uses, training dates, metrics, fairness slices, & cutoff.",
+    "hint": "Auditable institutional memory.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"model_card.md\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #16)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why log inference inputs alongside scores?",
+    "shortAnswer": "Enables retroactive debugging and ground-truth backfilling when outcomes arrive.",
+    "explanation": "Enables retroactive debugging and ground-truth backfilling when outcomes arrive.",
+    "hint": "Closes telemetry loop.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"log(req_id, feats, p)\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #17)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why is probability calibration critical for expected value?",
+    "shortAnswer": "Expected Cost = p * LGD requires p to represent empirical risk frequency.",
+    "explanation": "Expected Cost = p * LGD requires p to represent empirical risk frequency.",
+    "hint": "Check Brier / Log-Loss.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"CalibratedClassifierCV\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #18)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do delayed labels complicate monitoring?",
+    "shortAnswer": "Loan default takes 90+ days; monitor feature PSI immediately in the interim.",
+    "explanation": "Loan default takes 90+ days; monitor feature PSI immediately in the interim.",
+    "hint": "Leading indicator vs lagging KPI.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"psi_weekly + bad_rate_90d\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #19)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is an ML Circuit Breaker?",
+    "shortAnswer": "Automated safety gate switching traffic to rule engine if latency or PSI spikes.",
+    "explanation": "Automated safety gate switching traffic to rule engine if latency or PSI spikes.",
+    "hint": "Maintains uptime guarantees.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"if psi > 0.4: use_fallback()\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #20)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why test inference with NaN/unknown categories?",
+    "shortAnswer": "Live client payloads frequently drop fields or emit unseen categories.",
+    "explanation": "Live client payloads frequently drop fields or emit unseen categories.",
+    "hint": "Handle handle_unknown='ignore' & imputers.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"SimpleImputer + OHE\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #21)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What determines hard API timeout SLA?",
+    "shortAnswer": "Upstream user interface budget (e.g., <20ms ad bid vs nightly batch job).",
+    "explanation": "Upstream user interface budget (e.g., <20ms ad bid vs nightly batch job).",
+    "hint": "Constrains model complexity early.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"p99_latency_ms < SLA\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #22)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why decouple training schedule from retrain triggers?",
+    "shortAnswer": "Calendar retraining wastes compute if stable or reacts too late to sudden shock.",
+    "explanation": "Calendar retraining wastes compute if stable or reacts too late to sudden shock.",
+    "hint": "Combine scheduled + PSI/perf triggers.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"trigger_on(psi > 0.25)\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #23)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What makes labels noisy in real companies?",
+    "shortAnswer": "Human manual tags vary across reviewers and miss undetected fraud.",
+    "explanation": "Human manual tags vary across reviewers and miss undetected fraud.",
+    "hint": "Audit label provenance carefully.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"inter_annotator_kappa\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #24)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do A/B tests validate live business lift?",
+    "shortAnswer": "Compare Random Control vs ML-treated cohorts over real profit metrics.",
+    "explanation": "Compare Random Control vs ML-treated cohorts over real profit metrics.",
+    "hint": "Offline AUC is proxy only.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"uplift = conv_T - conv_C\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #25)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #26)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #27)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #28)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #29)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Real-world Machine Learning workflow: What is a critical conceptual principle of Real-world Machine Learning workflow (Concept #30)?",
-    "shortAnswer": "Essential principle of Real-world Machine Learning workflow covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Real-world Machine Learning workflow (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Real-world Machine Learning workflow operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Real-world Machine Learning workflow (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is the #1 rule of production ML maintainability?",
+    "shortAnswer": "Simplest well-calibrated model meeting SLA within 1 SE beats fragile ensembles.",
+    "explanation": "Simplest well-calibrated model meeting SLA within 1 SE beats fragile ensembles.",
+    "hint": "Reduces debugging & debt.",
+    "level": "Advanced",
+    "codeExample": "# Topic 0: Real-world Machine Learning workflow\n# Key Takeaway Check\nrule_check = \"1-SE parsimony rule\""
   }
 ];
 

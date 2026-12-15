@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - ACTIVATION
+1. Step phi(z) = 1 if z >= 0 else 0 (Bipolar: +1/-1, identity: bipolar = 2*step - 1).
+2. Step derivative is 0 for all z != 0, preventing multi-layer chain-rule backprop.
+3. Sigmoid(k*z) = 1 / (1 + e^(-k*z)) approaches Heaviside Step cleanly as k -> infinity.
+4. Modern hidden MLP layers use ReLU(z) = max(0, z) to avoid vanishing gradients.

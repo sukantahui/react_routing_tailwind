@@ -1,0 +1,5 @@
+TOPIC 7 REVISION NOTE - SOFT-MARGIN CONCEPT
+1. Slack variables xi_i >= 0 allow controlled violations: y_i(w^T x_i + b) >= 1 - xi_i.
+2. Exact zones: xi=0 (outside gutter), 0 < xi < 1 (correct inside gutter), xi > 1 (misclassified!).
+3. Minimizing 0.5 ||w||^2 + C sum(xi_i) is 100% identical to L2 + Hinge Loss min 0.5 ||w||^2 + C sum max(0, 1 - y_i f_i).
+4. Dual keeps exact same objective while strictly boxing 0 <= alpha_i <= C.

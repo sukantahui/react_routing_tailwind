@@ -1,279 +1,234 @@
 /**
  * Topic 9: Spam detection
- * 30 Assessment Questions (Moderate to Expert)
+ * 25 Domain Viva, Exam & Interview Questions
  * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
  */
 
-const questions = [
+export const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #1)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "Why prioritize Precision (`F_0.5`) over Recall in inbox spam filtering?",
+    "shortAnswer": "Blocking an interview, invoice, or OTP causes severe real loss (`C_FP >> C_FN`), while 1 spam email is minor.",
+    "explanation": "Blocking an interview, invoice, or OTP causes severe real loss (`C_FP >> C_FN`), while 1 spam email is minor.",
+    "hint": "Set high probability threshold tau*.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"tau* = C_fp/(C_fp+C_fn)\""
   },
   {
     "id": 2,
-    "question": "Question 2 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #2)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "How does global TF-IDF outside Pipeline leak information?",
+    "shortAnswer": "IDF computes `log(N/df)` across all rows—including test documents' rare words.",
+    "explanation": "IDF computes `log(N/df)` across all rows—including test documents' rare words.",
+    "hint": "Fit Tfidf strictly inside train folds.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"Pipeline(Tfidf, Logistic)\""
   },
   {
     "id": 3,
-    "question": "Question 3 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #3)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "Why is Laplace smoothing (`alpha=1.0`) essential in Multinomial Naive Bayes?",
+    "shortAnswer": "Without smoothing, one unseen word in a test email gives P=0, wiping out the entire score!",
+    "explanation": "Without smoothing, one unseen word in a test email gives P=0, wiping out the entire score!",
+    "hint": "Adds pseudocount alpha > 0.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"(count + a)/(tot + a*V)\""
   },
   {
     "id": 4,
-    "question": "Question 4 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #4)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "How do character n-grams defeat leetspeak spam (`w1n cr3dit`)?",
+    "shortAnswer": "Breaks misspelled words into overlapping 3–5 letter chunks (`win`, `cr3`, `dit`) retaining statistical matches.",
+    "explanation": "Breaks misspelled words into overlapping 3–5 letter chunks (`win`, `cr3`, `dit`) retaining statistical matches.",
+    "hint": "Combine word + char TF-IDF.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"analyzer='char_wb'\""
   },
   {
     "id": 5,
-    "question": "Question 5 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #5)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "Why does TF-IDF + L2 Logistic Regression often outperform Naive Bayes on calibration?",
+    "shortAnswer": "Naive Bayes multiplies correlated phrases (`win + prize + urgent`) naively pushing predictions to extremes 0.00/0.99.",
+    "explanation": "Naive Bayes multiplies correlated phrases (`win + prize + urgent`) naively pushing predictions to extremes 0.00/0.99.",
+    "hint": "Use calibrated Logistic Regression.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"log_loss_logreg < nb\""
   },
   {
     "id": 6,
-    "question": "Question 6 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #6)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "Why check `sublinear_tf=True` on long spam emails?",
+    "shortAnswer": "Limits repeated keyword stuffing (`free free free free x50`) via `1 + log(tf)`.",
+    "explanation": "Limits repeated keyword stuffing (`free free free free x50`) via `1 + log(tf)`.",
+    "hint": "Dampens keyword repetition tricks.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"sublinear_tf=True\""
   },
   {
     "id": 7,
-    "question": "Question 7 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #7)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "What two-stage UI mitigation balances medium-confidence borderline scores (`0.55..0.85`)?",
+    "shortAnswer": "Route `>0.90` directly to Spam, `0.55..0.85` to Promotions/Warning banner, leaving real inbox clean.",
+    "explanation": "Route `>0.90` directly to Spam, `0.55..0.85` to Promotions/Warning banner, leaving real inbox clean.",
+    "hint": "Three-zone triage protects FP=0.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"clean / warn / quarantine\""
   },
   {
     "id": 8,
-    "question": "Question 8 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #8)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
+    "question": "Why should URL & Sender Domain Authentication (`SPF/DKIM/DMARC`) complement NLP?",
+    "shortAnswer": "Body text alone can mimic bank notices cleanly; domain mismatch exposes phishing instantaneously.",
+    "explanation": "Body text alone can mimic bank notices cleanly; domain mismatch exposes phishing instantaneously.",
+    "hint": "Combine metadata + text features.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"domain_age + spf_fail\""
   },
   {
     "id": 9,
-    "question": "Question 9 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #9)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid random shuffling across reply-thread emails?",
+    "shortAnswer": "Reply chains copy earlier subject lines and quoted text across train and validation.",
+    "explanation": "Reply chains copy earlier subject lines and quoted text across train and validation.",
+    "hint": "Split chronologically or by Thread_ID.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"GroupKFold(Thread_ID)\""
   },
   {
     "id": 10,
-    "question": "Question 10 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #10)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Spam detection (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why does Stopword Removal occasionally hurt spam accuracy?",
+    "shortAnswer": "Phrases like `'you won'`, `'for free'`, `'to claim'` rely on short prepositions—check CV before dropping stopwords!",
+    "explanation": "Phrases like `'you won'`, `'for free'`, `'to claim'` rely on short prepositions—check CV before dropping stopwords!",
+    "hint": "Validate stopword impact empirically.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"cv_check(stop_words)\""
   },
   {
     "id": 11,
-    "question": "Question 11 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #11)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How fast is linear/NB scoring over 20,000-word sparse TF-IDF?",
+    "shortAnswer": "Sparse dot products evaluate only active words present in a single email (`O(nnz)` — under 0.5ms!).",
+    "explanation": "Sparse dot products evaluate only active words present in a single email (`O(nnz)` — under 0.5ms!).",
+    "hint": "Real-time mail-server ready.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"O(words_in_email)\""
   },
   {
     "id": 12,
-    "question": "Question 12 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #12)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What causes Vocabulary Drift (`out-of-vocabulary growth`) in spam models?",
+    "shortAnswer": "Spammers coin brand-new crypto/phish templates monthly while legit tech jargon evolves.",
+    "explanation": "Spammers coin brand-new crypto/phish templates monthly while legit tech jargon evolves.",
+    "hint": "Track OOV word fraction monthly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"oov_rate + rolling_retrain\""
   },
   {
     "id": 13,
-    "question": "Question 13 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #13)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect Confusion Matrix False Positives carefully?",
+    "shortAnswer": "Often exposes legitimate marketing receipts (`'50% off order confirmation'`) sharing words with phishing!",
+    "explanation": "Often exposes legitimate marketing receipts (`'50% off order confirmation'`) sharing words with phishing!",
+    "hint": "Add negative merchant examples cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"inspect_fp_emails\""
   },
   {
     "id": 14,
-    "question": "Question 14 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #14)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why convert NB probability computation cleanly into Log-Space?",
+    "shortAnswer": "Multiplying 500 small probabilities (`1e-4^500`) underflows IEEE floats cleanly to zero!",
+    "explanation": "Multiplying 500 small probabilities (`1e-4^500`) underflows IEEE floats cleanly to zero!",
+    "hint": "Sum log-probabilities + LogSumExp.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"sum(log_p) + log_prior\""
   },
   {
     "id": 15,
-    "question": "Question 15 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #15)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Hash Vectorizer (`HashingVectorizer`) used for?",
+    "shortAnswer": "Fixed-memory streaming text pipelines when dictionaries explode past millions of unique spam URLs.",
+    "explanation": "Fixed-memory streaming text pipelines when dictionaries explode past millions of unique spam URLs.",
+    "hint": "Low RAM fixed sparse slots.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"n_features=2**18\""
   },
   {
     "id": 16,
-    "question": "Question 16 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #16)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do user `'Report Spam'` & `'Not Spam'` clicks train models safely?",
+    "shortAnswer": "Weight verified manual un-spam clicks heavily to fix recurring false positive receipts rapidly.",
+    "explanation": "Weight verified manual un-spam clicks heavily to fix recurring false positive receipts rapidly.",
+    "hint": "Active human feedback loop.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"human_unspam_weight\""
   },
   {
     "id": 17,
-    "question": "Question 17 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #17)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why strip HTML tags & decode base64/punycode before tokenization?",
+    "shortAnswer": "Raw HTML boilerplate (`<table>, font color`) hides text or fools naive whitespace splitters.",
+    "explanation": "Raw HTML boilerplate (`<table>, font color`) hides text or fools naive whitespace splitters.",
+    "hint": "Canonical text normalization upfront.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"clean_html + unicode_norm\""
   },
   {
     "id": 18,
-    "question": "Question 18 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #18)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why does Multinomial NB beat Gaussian NB on text?",
+    "shortAnswer": "Word counts are non-negative discrete counts (`sparse multinomial`), never symmetric bell curves.",
+    "explanation": "Word counts are non-negative discrete counts (`sparse multinomial`), never symmetric bell curves.",
+    "hint": "Use MultinomialNB or ComplementNB.",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"MultinomialNB\""
   },
   {
     "id": 19,
-    "question": "Question 19 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #19)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Complement Naive Bayes (`ComplementNB`)?",
+    "shortAnswer": "Estimates weights using words from ALL OTHER classes, stabilizing imbalanced datasets (`e.g. 5% spam`).",
+    "explanation": "Estimates weights using words from ALL OTHER classes, stabilizing imbalanced datasets (`e.g. 5% spam`).",
+    "hint": "Strong baseline on skewed text.",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"ComplementNB\""
   },
   {
     "id": 20,
-    "question": "Question 20 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #20)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why verify latency when considering heavy LLM / Transformer embeddings on email gateways?",
+    "shortAnswer": "Large transformers add 50–200ms GPU cost per mail; distill fast rules + TF-IDF first-pass cascade!",
+    "explanation": "Large transformers add 50–200ms GPU cost per mail; distill fast rules + TF-IDF first-pass cascade!",
+    "hint": "Tiered cascade (`TF-IDF -> deep`).",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"cascade_sla\""
   },
   {
     "id": 21,
-    "question": "Question 21 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #21)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can unsupervised topic clustering identify emerging scam waves?",
+    "shortAnswer": "Yes—clustering unhandled user-reported spam discovers fresh lottery/phish templates rapidly.",
+    "explanation": "Yes—clustering unhandled user-reported spam discovers fresh lottery/phish templates rapidly.",
+    "hint": "Guides rapid label curation.",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"cluster_new_reports\""
   },
   {
     "id": 22,
-    "question": "Question 22 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #22)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Spam detection (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why guard against poisoning attacks on collaborative `'Report Spam'` buttons?",
+    "shortAnswer": "Competitors mass-flagging valid business newsletters shouldn't auto-poison weights (`require consensus + reputation`).",
+    "explanation": "Competitors mass-flagging valid business newsletters shouldn't auto-poison weights (`require consensus + reputation`).",
+    "hint": "Audit user label trust scores.",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"reporter_reputation\""
   },
   {
     "id": 23,
-    "question": "Question 23 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #23)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why keep `max_df=0.95` and `min_df=3` inside `TfidfVectorizer`?",
+    "shortAnswer": "Drops meaningless 1-time random URLs (`min_df=3`) and universal boilerplate (`max_df=0.95`) shrinking model size cleanly.",
+    "explanation": "Drops meaningless 1-time random URLs (`min_df=3`) and universal boilerplate (`max_df=0.95`) shrinking model size cleanly.",
+    "hint": "Reduces dimensionality & variance.",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"min_df=3, max_df=0.95\""
   },
   {
     "id": 24,
-    "question": "Question 24 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #24)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should evaluation check SMS vs Corporate Email separately?",
+    "shortAnswer": "SMS relies heavily on short links & urgency (`avg 18 words`); Email carries headers & long threads.",
+    "explanation": "SMS relies heavily on short links & urgency (`avg 18 words`); Email carries headers & long threads.",
+    "hint": "Evaluate slices independently.",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"slice_by_channel\""
   },
   {
     "id": 25,
-    "question": "Question 25 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #25)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #26)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #27)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #28)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #29)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Spam detection: What is a critical conceptual principle of Spam detection (Concept #30)?",
-    "shortAnswer": "Essential principle of Spam detection covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Spam detection (Machine Learning Applications and Case Studies), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Spam detection operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Spam detection (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize Spam Detection engineering:",
+    "shortAnswer": "Pipeline-isolated TF-IDF (word + char) + Calibrated NB/LogReg + High-Precision cutoff (`F_0.5`).",
+    "explanation": "Pipeline-isolated TF-IDF (word + char) + Calibrated NB/LogReg + High-Precision cutoff (`F_0.5`).",
+    "hint": "Protect real emails fiercely.",
+    "level": "Advanced",
+    "codeExample": "# Topic 9: Spam detection\n# Key Takeaway Check\nrule_check = \"F_0.5 + Pipeline\""
   }
 ];
 

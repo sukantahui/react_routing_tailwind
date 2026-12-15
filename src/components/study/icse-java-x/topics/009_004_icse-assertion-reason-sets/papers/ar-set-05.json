@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-05",
+  "title": "ICSE Class X Assertion & Reason Question Set 5 — Tokens, Data Types, Literals & Unicode/ASCII",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: Tokens, Data Types, Literals & Unicode/ASCII. Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** Tokens are the smallest individual meaningful units in a Java program.\n**Reason (R):** Keywords, identifiers, literals, punctuators, and operators are the five categories of Java tokens.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and listing the five token families explains what constitutes tokens in Java syntax.",
+          "hint": "Recall the 5 ICSE token categories."
+        },
+        {
+          "q": "2. **Assertion (A):** Identifier names in Java may begin with a digit (`0–9`), such as `int 1score = 90;`.\n**Reason (R):** Java identifiers must start with a letter (`A–Z`/`a–z`), underscore `_`, or currency symbol `$`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`1score` fails compilation). Reason (R) accurately states the first-character rule.",
+          "hint": "Check valid identifier starting characters."
+        },
+        {
+          "q": "3. **Assertion (A):** Reserved keywords such as `class`, `static`, and `void` cannot be used as variable names.\n**Reason (R):** Keywords hold predefined special meaning fixed by the Java language specification.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and Reason (R) explains why keywords cannot be reassigned as identifiers.",
+          "hint": "Why is `int return = 5;` illegal?"
+        },
+        {
+          "q": "4. **Assertion (A):** The literal `true` can be assigned cleanly to an `int` variable (`int flag = true;`).\n**Reason (R):** Java's `boolean` type (`true`/`false`) is completely distinct and incompatible with numeric integer types.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`true` cannot convert to `1` in Java unlike C/C++). Reason (R) is true.",
+          "hint": "Is `boolean` numeric in Java?"
+        },
+        {
+          "q": "5. **Assertion (A):** Assigning `float f = 3.14;` without an `f` suffix causes a compilation error in Java.\n**Reason (R):** Floating-point literals with decimal points (`3.14`) default to `64`-bit `double` in Java.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and `double` default prevents silent `64`-bit to `32`-bit narrowing unless suffixed with `3.14f`.",
+          "hint": "Notice `3.14` vs `3.14f`."
+        },
+        {
+          "q": "6. **Assertion (A):** The primitive types `byte`, `short`, `int`, and `long` represent signed integers of sizes `1`, `2`, `4`, and `8` bytes respectively.\n**Reason (R):** Every primitive integer type in Java maintains fixed platform-independent storage sizes across OS architectures.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are true (`sizes 1,2,4,8 bytes` and `platform independence`), though fixed portability doesn't cause the specific byte progression itself.",
+          "hint": "Check Java's Write Once Run Anywhere size guarantee."
+        },
+        {
+          "q": "7. **Assertion (A):** Adding `32` to `'A'` (`65`) converts it to lowercase `'a'` (`97`).\n**Reason (R):** Uppercase (`'A'..'Z' = 65..90`) and lowercase (`'a'..'z' = 97..122`) ASCII letters are separated by a uniform offset of `32`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and the consistent `32`-unit offset explains why `'A' + 32 == 'a'`.",
+          "hint": "Check `'a' - 'A'`."
+        },
+        {
+          "q": "8. **Assertion (A):** A `char` literal is enclosed inside single quotes (`'X'`), whereas a `String` literal uses double quotes (`\"X\"`).\n**Reason (R):** `'X'` is a primitive `16`-bit character, while `\"X\"` is a reference object of class `String`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why single vs double quotes denote fundamentally different types.",
+          "hint": "Distinguish `'X'` vs `\"X\"`."
+        },
+        {
+          "q": "9. **Assertion (A):** The escape sequence `'\\\\'` prints a single literal backslash character `\\`.\n**Reason (R):** Inside Java string/char literals, backslash `\\` acts as the escape introducer requiring doubling to display literally.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains why doubling `\\` emits one backslash.",
+          "hint": "Trace `System.out.print(\"C:\\\\Java\");`."
+        },
+        {
+          "q": "10. **Assertion (A):** Unicode escape sequences and ASCII digits obey consecutive codes `'0' = 48` through `'9' = 57`.\n**Reason (R):** Subtracting `'0'` from digit character `'7'` (`'7' - '0'`) produces integer `7` cleanly.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are accurately true (`sequential digit codes` vs `subtracting base '0' yields integer`), while `'7' - '0' = 7` is an application rather than the cause of `'0' == 48`.",
+          "hint": "Notice `'7' - '0' = 55 - 48 = 7`."
+        },
+        {
+          "q": "11. **Assertion (A):** Writing `long pop = 9000000000;` without an `L` suffix fails to compile even though `long` holds up to `9e18`.\n**Reason (R):** Un-suffixed integer literals (`9000000000`) are parsed as `32`-bit `int`, whose max is `2,147,483,647`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and `int` literal parsing explains why `L` is mandatory (`9000000000L`).",
+          "hint": "Check integer literal default type."
+        },
+        {
+          "q": "12. **Assertion (A):** A variable declared as `boolean done;` inside a class defaults to `true` automatically.\n**Reason (R):** Default value for `boolean` instance variables in Java is `false`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`defaults to false, never true`). Reason (R) is true.",
+          "hint": "Recall all primitive default values in Java."
+        },
+        {
+          "q": "13. **Assertion (A):** Every composite/reference variable (like `String` or arrays) holds default value `null` as an uninitialized instance field.\n**Reason (R):** `0.0` is the default value of `int` instance variables.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because `int` defaults to `0` (`0.0` is for `float`/`double`).",
+          "hint": "Distinguish `int` (`0`) vs `double` (`0.0`)."
+        },
+        {
+          "q": "14. **Assertion (A):** Underscores are permitted inside numeric literals for readability, such as `1_00_000`.\n**Reason (R):** Java ignores underscores between digits cleanly without altering the numeric value.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`Java 7+` numeric underscores) and R explains why `1_00_000` equals `100000`.",
+          "hint": "Recall Java numeric readability separators."
+        },
+        {
+          "q": "15. **Assertion (A):** `null` is a valid string literal equivalent to empty string `\"\"`.\n**Reason (R):** `\"\"` represents a real `String` object of length `0`, whereas `null` indicates no object reference exists.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`\"\".length()` is `0`, while `null.length()` throws `NullPointerException`). Reason (R) is true.",
+          "hint": "Can you call `.length()` on `null`?"
+        },
+        {
+          "q": "16. **Assertion (A):** `'A' + 1` in Java evaluates to integer `66` (`int`), not `'B'` (`char`).\n**Reason (R):** Arithmetic operations on `char` values automatically promote operands to `int` in Java.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and binary numeric promotion (`char -> int`) explains why casting `(char)('A' + 1)` is needed for `'B'`.",
+          "hint": "Remember arithmetic promotes `byte`/`short`/`char` to `int`."
+        },
+        {
+          "q": "17. **Assertion (A):** `String` is a primitive data type in Java like `int` and `double`.\n**Reason (R):** `String` is a non-primitive reference class defined inside `java.lang`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`notice uppercase S`). Reason (R) is true.",
+          "hint": "Count Java's 8 primitive types."
+        },
+        {
+          "q": "18. **Assertion (A):** The value of character `'\\t'` moves output cursor to the next tab stop horizontally.\n**Reason (R):** Hexadecimal literals in Java begin with prefix `0x` (`e.g. 0x1A = 26`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements are independently true token facts; hex prefix doesn't explain tab escape behaviour.",
+          "hint": "Check causal link."
+        },
+        {
+          "q": "19. **Assertion (A):** `int $rate = 5;` and `int _tax = 2;` are both valid Java variable declarations.\n**Reason (R):** Keywords `int` and `double` occupy fixed `4` bytes and `8` bytes respectively.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are independently true Java statements, though byte widths do not explain valid `$`/`_` identifier rules.",
+          "hint": "Check identifier start rules and primitive sizes."
+        },
+        {
+          "q": "20. **Assertion (A):** All `8` primitive data types in Java are signed numeric types storing negative and positive values.\n**Reason (R):** `char` is an unsigned `16`-bit type (`0` to `65535`), and `boolean` is non-numeric (`true`/`false`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false because `char` is unsigned and `boolean` isn't numeric. Reason (R) accurately explains the exception.",
+          "hint": "Can `char` store `-5`?"
+        }
+      ]
+    }
+  ]
+}

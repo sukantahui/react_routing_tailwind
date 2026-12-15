@@ -1,77 +1,26 @@
-"""
-=============================================================================
-TOPIC 14: PROJECT PRESENTATION
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Project presentation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 14 Lab: 5-Minute Presentation Time Budget & Slide Density Validator
+slides = [
+    {"id": 1, "title": "Loan Default Loss Cuts +3.8L via Bayes PD*", "sec": 45, "words": 26, "font_pt": 24},
+    {"id": 2, "title": "Origination Cutoff & Zero Post-Grant Leaks",  "sec": 45, "words": 30, "font_pt": 20},
+    {"id": 3, "title": "Temporal Split + Atomic Pipeline Integrity", "sec": 45, "words": 28, "font_pt": 20},
+    {"id": 4, "title": "5-Fold CV Showdown: LogReg Ties Inside 1-SE", "sec": 55, "words": 24, "font_pt": 22},
+    {"id": 5, "title": "Sealed Test Profit & Reason Codes Output",    "sec": 50, "words": 27, "font_pt": 22},
+    {"id": 6, "title": "Error Audit, DI=0.89 Fairness & PSI Monitor", "sec": 40, "words": 29, "font_pt": 20},
+    {"id": 7, "title": "Scope Boundaries & Emergency Fallback Rule",  "sec": 20, "words": 22, "font_pt": 22},
+]
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+total_sec = sum(s["sec"] for s in slides)
+max_words = max(s["words"] for s in slides)
+min_font = min(s["font_pt"] for s in slides)
+results_pct = float(sum(s["sec"] for s in slides[3:6]) / total_sec)
 
-class Topic14LabEngine:
-    """
-    Simulation engine for Project presentation in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+assert total_sec == 300        # Exact 5-minute 300s target!
+assert max_words <= 35         # Clean glanceable slides!
+assert min_font >= 18          # Projector legible!
+assert results_pct >= 0.45     # Nearly half time on Core Eval/Impact/Ethics!
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Project presentation",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+print(f"7-Slide 5-Min Deck Validated: Total={total_sec}s, MaxWords/Slide={max_words}, MinFont={min_font}pt")
+print(f"Time Share on Selection/Evaluation/Errors/Ethics = {results_pct:.1%} (>=45% Core Impact) | PASS")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 14)")
-    print("PROJECT PRESENTATION")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic14LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()

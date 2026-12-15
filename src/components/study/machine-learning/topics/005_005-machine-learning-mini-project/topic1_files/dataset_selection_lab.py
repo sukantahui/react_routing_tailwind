@@ -1,77 +1,19 @@
-"""
-=============================================================================
-TOPIC 1: DATASET SELECTION
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Dataset selection.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 1 Lab: Quantitative Dataset Selection Audit — Effective Minority Power & Fold SE
+rng = np.random.default_rng(1)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def check_dataset_power(name, n_total, n_pos, k_folds=5):
+    pos_per_fold = n_pos / k_folds
+    # Binomial SE approximation on Minority Recall across one validation fold
+    approx_se = np.sqrt(0.75 * 0.25 / max(1.0, pos_per_fold))
+    verdict = "STRONG POWER" if pos_per_fold >= 25 else "HIGH NOISE RISK (Too Few Positives!)"
+    print(f"{name:28s}: N={n_total:5d}, Pos={n_pos:3d} ({n_pos/n_total:5.1%}) | Pos/Fold={pos_per_fold:5.1f} -> Approx Fold SE=±{approx_se:.1%} | {verdict}")
+    return pos_per_fold, approx_se
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Dataset selection in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+pf_alpha, se_alpha = check_dataset_power("Alpha (50k rows, 15 pos)", 50000, 15)
+pf_beta, se_beta = check_dataset_power("Beta  (4k rows, 420 pos)", 4000, 420)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Dataset selection",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+assert se_alpha > 0.20 and se_beta < 0.06
+print("Rule confirmed: Effective minority sample count governs CV statistical precision! PASS")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("DATASET SELECTION")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()

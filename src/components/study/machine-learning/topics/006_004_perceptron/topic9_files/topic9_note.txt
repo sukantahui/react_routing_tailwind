@@ -1,0 +1,5 @@
+TOPIC 9 REVISION NOTE - DECISION BOUNDARY
+1. Boundary {x : w.x + b = 0} is a flat (d-1)-hyperplane splitting R^d into 2 convex half-spaces.
+2. Sketch 2D lines easily via intercepts (-b/w1, 0) & (0, -b/w2); guard against vertical w2 = 0!
+3. Two shuffled Perceptron runs can converge to different valid hyperplanes inside the separating gap.
+4. Unlike Max-Margin SVM, Perceptron stops at the FIRST valid line (may graze close to one class).

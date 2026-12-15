@@ -1,0 +1,5 @@
+TOPIC 8 REVISION NOTE - COMPARISON OF ACTIVATION FUNCTIONS
+1. Sigmoid (0,1) max d=0.25 -> vanishes deeply (0.25^10); use for binary/gate heads.
+2. Tanh (-1,1) max d=1.0 -> zero-centered; best for RNNs, RL control, & PINN 2nd-derivatives.
+3. ReLU [0,+inf) slope 1 (z>0) -> ultra-fast, cures upper vanishing; watch Dying ReLU (Leaky/GELU).
+4. Softmax (0,1)^K -> normalized sum-to-1 exclusive class distribution (subtract max(z)!).

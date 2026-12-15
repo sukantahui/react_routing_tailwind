@@ -1,0 +1,5 @@
+TOPIC 7 REVISION NOTE - PERCEPTRON LEARNING RULE
+1. Update: w <- w + eta*(y - y_hat)*x, b <- b + eta*(y - y_hat). Only modifies when y != y_hat.
+2. Exact score improvement proof: z_new - z_old = eta * e * (||x||^2 + 1) always matches e's sign.
+3. Watch error sign strictly: Target - Prediction (y - y_hat), NEVER (y_hat - y)!
+4. Zero-Init Surprise: starting at (w=0, b=0), any learning rate eta > 0 traces exact same mistake path!

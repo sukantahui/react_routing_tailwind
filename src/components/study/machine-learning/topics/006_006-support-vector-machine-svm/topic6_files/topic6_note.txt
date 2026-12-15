@@ -1,0 +1,5 @@
+TOPIC 6 REVISION NOTE - HARD-MARGIN CONCEPT
+1. Enforces y_i(w^T x_i + b) >= 1 strictly for ALL samples (equivalent to C -> infinity).
+2. Exists iff convex hulls of +1 and -1 classes are 100% disjoint.
+3. Fatal weakness 1: Completely infeasible on any overlapping/noisy dataset.
+4. Fatal weakness 2: Single borderline outlier severely collapses & tilts entire margin width.

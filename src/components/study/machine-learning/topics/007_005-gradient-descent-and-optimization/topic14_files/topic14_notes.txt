@@ -1,0 +1,4 @@
+TOPIC 14 REVISION NOTE - WORKED EXAMPLE 2 (LR COMPARISON)
+1. J(w) = (w - 1)^2 has L=2, exact optimum eta*=0.5, critical cutoff 2/L=1.0.
+2. At w0=4.0: eta=0.1 steps +0.8x smoothly to 2.2288; eta=0.9 flips -0.8x (4 -> -1.4 -> 2.92 -> -0.536 -> 2.2288).
+3. At eta=1.1, multiplier -1.2 explodes w^(4) = 7.2208 (J jumps 9.0 -> 38.70!).

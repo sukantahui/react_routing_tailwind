@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn10_faq_1_def",
+    "question": "What is the final Prediction step in a neural network?",
+    "answer": "Translating Output layer logits z^(L) cleanly into continuous predictions, calibrated probabilities, or discrete class indices.",
+    "hint": "Terminal step."
+  },
+  {
+    "id": "nn10_faq_2_argmax_eq",
+    "question": "Why is `argmax(softmax(z))` mathematically guaranteed identical to `argmax(z)`?",
+    "answer": "Exponential function exp() is strictly monotonic increasing, preserving order across all K class logits!",
+    "hint": "Monotonic order."
+  },
+  {
+    "id": "nn10_faq_3_need_sm",
+    "question": "When MUST you compute Softmax instead of skipping straight to `argmax(z)`?",
+    "answer": "Whenever probability confidence values (`0.92 vs 0.51`), log-loss metrics, or low-confidence abstention thresholds are required!",
+    "hint": "Need confidences."
+  },
+  {
+    "id": "nn10_faq_4_z0",
+    "question": "Why is binary decision threshold `p >= 0.50` equivalent to raw logit test `z >= 0`?",
+    "answer": "Because Sigmoid satisfies sigma(0) = 0.5 strictly monotonically (`p >= 0.5 <=> z >= 0`).",
+    "hint": "Logit threshold."
+  },
+  {
+    "id": "nn10_faq_5_bayes_tau",
+    "question": "If a False Negative costs $9,000 and a False Positive costs $1,000, what optimal Bayes threshold tau* minimizes expected cost?",
+    "answer": "C_FP / (C_FP + C_FN) = 1000 / 10000 = 0.10 (`predict positive whenever p >= 10%`!).",
+    "hint": "Bayes cutoff."
+  },
+  {
+    "id": "nn10_faq_6_no_retrain",
+    "question": "Does lowering binary threshold tau from 0.50 to 0.20 require retraining neural network weights?",
+    "answer": "Never! Same trained network probabilities evaluate immediately under any updated cutoff tau.",
+    "hint": "Zero retrain."
+  },
+  {
+    "id": "nn10_faq_7_pr_shift",
+    "question": "How does changing tau downward (`0.50 -> 0.20`) usually shift Precision vs Recall?",
+    "answer": "Raises Recall (catches more positives!) typically while trading off some Precision (more false positives).",
+    "hint": "PR tradeoff."
+  },
+  {
+    "id": "nn10_faq_8_inv_y",
+    "question": "How does Regression prediction differ if target `y` was normalized (`z-scored`) during training?",
+    "answer": "Must apply inverse scale **`y_hat = y_norm * std_y + mean_y`** before reporting real-world units!",
+    "hint": "Inverse target."
+  },
+  {
+    "id": "nn10_faq_9_temp_scale",
+    "question": "Why can deep Softmax classifiers suffer overconfidence (`99.5%` confidence despite `10%` error rate)?",
+    "answer": "Cross-Entropy keeps pushing weights outward cleanly after classes separate, inflating logit scales (`fix via Validation Temperature Scaling T > 1`).",
+    "hint": "Calibration fix."
+  },
+  {
+    "id": "nn10_faq_10_t_scale",
+    "question": "What is Temperature Scaling (`softmax(z / T)`)?",
+    "answer": "Dividing final logits by tuned scalar T > 1 post-training to soften overconfident probabilities without lowering argmax accuracy!",
+    "hint": "Calibrate T."
+  },
+  {
+    "id": "nn10_faq_11_bundle",
+    "question": "Why must an exact frozen Scaler / Encoder object always bundle alongside trained model weights for prediction?",
+    "answer": "New incoming queries lack batch context and must transform using original training means, standard deviations, and vocabulary maps.",
+    "hint": "Artifact bundle."
+  },
+  {
+    "id": "nn10_faq_12_multi_label",
+    "question": "In Multi-Label prediction (`Tags: [Action, Comedy, SciFi]`), what happens if ALL 3 independent Sigmoids score `[0.82, 0.74, 0.10]`?",
+    "answer": "Predict BOTH `Action` and `Comedy` cleanly (`each compared against its threshold tau_k`, NOT mutually exclusive argmax!).",
+    "hint": "Multi-tag win."
+  },
+  {
+    "id": "nn10_faq_13_top_k",
+    "question": "What is Top-K Accuracy (e.g. Top-5 ImageNet Prediction)?",
+    "answer": "Checking whether true label sits inside the top K highest output logits rather than strictly Top-1.",
+    "hint": "Top-5 readout."
+  },
+  {
+    "id": "nn10_faq_14_abstain",
+    "question": "How do you implement an 'Uncertain / Defer to Human' Abstention Rule in production?",
+    "answer": "Check `max(softmax(z)) < min_confidence` (or high Entropy `-sum p log p`) and route borderline cases to manual review!",
+    "hint": "Reject option."
+  },
+  {
+    "id": "nn10_faq_15_mc_drop",
+    "question": "Does Monte Carlo Dropout (`running eval with Dropout ON across 20 passes`) improve prediction uncertainty?",
+    "answer": "Yes—averaging variance across stochastic forward masks gives practical epistemic uncertainty estimates!",
+    "hint": "MC Dropout."
+  },
+  {
+    "id": "nn10_faq_16_determ",
+    "question": "Why verify Prediction Bit-Determinism before deploying to production?",
+    "answer": "Ensuring `predict(x) == predict(x)` identically catches forgotten `.eval()` modes or accidental random Dropout leaks!",
+    "hint": "Determinism test."
+  },
+  {
+    "id": "nn10_faq_17_ood",
+    "question": "Can raw Neural Regression predict wildly crazy extrapolation values far outside the training input domain?",
+    "answer": "Yes! Especially ReLU networks extrapolate linearly outside observed bounds—monitor Out-Of-Distribution (OOD) inputs!",
+    "hint": "OOD danger."
+  },
+  {
+    "id": "nn10_faq_18_ensemble",
+    "question": "What is Ensemble Prediction (`Bagging NNs`)?",
+    "answer": "Averaging output probabilities `0.5*(P_model1 + P_model2)` across distinct random seeds/architectures to cut prediction variance cleanly!",
+    "hint": "Ensemble win."
+  },
+  {
+    "id": "nn10_faq_19_pr_roc",
+    "question": "How does Precision-Recall AUC differ from ROC-AUC when judging rare-event predictions (`0.1% fraud`)?",
+    "answer": "PR-AUC stays brutally honest about False Positives on extreme class skew, whereas ROC-AUC can look deceptively near ~0.98!",
+    "hint": "PR vs ROC."
+  },
+  {
+    "id": "nn10_faq_20_all_zero",
+    "question": "If a classification model learns cleanly yet predicts ONLY the majority class `[0, 0, 0, ...]` at `tau = 0.50`, inspect what first:",
+    "answer": "Check class imbalance & actual probability range (`e.g. model outputting p in [0.01..0.35] needs tau tuning or class-weighted BCE!`).",
+    "hint": "Imbalance check."
+  },
+  {
+    "id": "nn10_faq_21_axis_bug",
+    "question": "Why use `argmax(..., axis=-1)` on batches rather than `argmax()` without axis?",
+    "answer": "Omitting `axis=1` flattens the whole `(B, K)` matrix into ONE global integer index instead of one predicted label per sample row!",
+    "hint": "Axis=-1 bug!"
+  },
+  {
+    "id": "nn10_faq_22_onnx",
+    "question": "What format typically serializes trained prediction artifacts cleanly in production?",
+    "answer": "ONNX / TorchScript / SafeTensors alongside JSON preprocessing metadata (`mu, sd, class_names, threshold`).",
+    "hint": "Deploy formats."
+  },
+  {
+    "id": "nn10_faq_23_latency",
+    "question": "How fast should a single MLP forward prediction typically run on CPU?",
+    "answer": "Sub-millisecond (`microseconds`) once weights are loaded cleanly without autograd overhead.",
+    "hint": "Low latency."
+  },
+  {
+    "id": "nn10_faq_24_log_odds",
+    "question": "Can a single Sigmoid prediction `p = 0.73` also tell us log-odds directly?",
+    "answer": "Yes—`log(p / (1 - p)) = z` recovers the exact signed logit score (`z = +1.0` for `p=0.7311`)!",
+    "hint": "Inverse logit."
+  },
+  {
+    "id": "nn10_faq_25_checklist",
+    "question": "Summarize Prediction best practices in one checklist.",
+    "answer": "Run `eval() + no_grad()`, apply identical saved preprocessing, tune asymmetric thresholds `tau`, and check probability calibration!",
+    "hint": "Deploy checklist."
+  }
+]

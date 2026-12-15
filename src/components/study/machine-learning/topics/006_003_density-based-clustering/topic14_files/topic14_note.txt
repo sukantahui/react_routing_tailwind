@@ -1,0 +1,5 @@
+TOPIC 14 REVISION NOTE - DBSCAN PRACTICE PROBLEMS
+1. Compass Star (`eps=1.05, MinPts=5`): Origin=Core (5), Arms=Border (2 < 5, arm-to-arm 1.414 > 1.05) -> 1 Core can exist alone!
+2. Shared Border splits order-dependently WITHOUT merging separate Core groups.
+3. Haversine GPS: convert coordinates via np.radians() & eps = km / 6371.0088.
+4. Always compute K via len(set(labels)-{-1}) and pair Filtered Silhouette with Coverage %!

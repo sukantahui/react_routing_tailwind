@@ -1,77 +1,35 @@
-"""
-=============================================================================
-TOPIC 12: VISUALISATION OF RESULTS
-Module: Machine Learning Mini Project (Slug: 005_005-machine-learning-mini-project)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Visualisation of results.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 12 Lab: Numeric Coordinates for Key ML Evaluation Charts (Calibration Curve + Cumulative Gain + Error Bins)
+rng = np.random.default_rng(1212)
+n = 1000
+x_lat = rng.normal(-1.8, 2.2, n)
+p_model = 1.0 / (1.0 + np.exp(-x_lat))
+y_t = (rng.uniform(0, 1, n) < p_model).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# 1. Reliability / Calibration Curve (5 probability quintile bins)
+edges = np.linspace(0.0, 1.0, 6)
+print("CHART 1 - RELIABILITY CALIBRATION DATA (Predicted Mean vs Empirical True Rate):")
+cal_errors = []
+for i in range(5):
+    m = (p_model >= edges[i]) & (p_model < edges[i + 1] + (0.01 if i == 4 else 0.0))
+    if np.any(m):
+        xp, yp = float(np.mean(p_model[m])), float(np.mean(y_t[m]))
+        cal_errors.append(abs(xp - yp))
+        print(f"  Bin [{edges[i]:.1f}..{edges[i+1]:.1f}] (n={m.sum():3d}): Pred={xp:.3f} vs Empirical={yp:.3f} | Gap={yp-xp:+.3f}")
 
-class Topic12LabEngine:
-    """
-    Simulation engine for Visualisation of results in Machine Learning Mini Project.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# 2. Cumulative Gain Chart coordinates (Top 10%, 20%, 30%, 50%, 100%)
+order = np.argsort(-p_model)
+tot_pos = max(1, int(y_t.sum()))
+print("CHART 2 - CUMULATIVE GAIN LIFT POINTS:")
+gains = {}
+for pct in [0.10, 0.20, 0.30, 0.50, 1.00]:
+    k = int(pct * n)
+    gain = float(np.sum(y_t[order[:k]]) / tot_pos)
+    gains[pct] = gain
+    bar = "#" * int(gain * 24)
+    print(f"  Top {int(pct*100):3d}% Scored -> Captures {gain:5.1%} Positives (vs Random {int(pct*100):3d}%) [{bar:24s}]")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Visualisation of results",
-            "module": "Machine Learning Mini Project",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+assert gains[0.20] > 0.50 and np.mean(cal_errors) < 0.15
+print("Visualization summary tables ready cleanly without misleading axes! PASS")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 12)")
-    print("VISUALISATION OF RESULTS")
-    print("Module: Machine Learning Mini Project")
-    print("=" * 80)
-    
-    lab = Topic12LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()

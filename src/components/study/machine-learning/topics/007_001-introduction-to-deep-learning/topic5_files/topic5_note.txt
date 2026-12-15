@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - APPLICATIONS OF DEEP LEARNING
+1. Matches neural inductive bias to input domain: Pixels->CNN/ViT, Tokens->Transformers, Graphs->GNN/AlphaFold.
+2. Weight-sharing 2D Convolutions cut HD image Layer-1 params >200,000x vs naive MLPs while granting shift invariance.
+3. Production pipelines pair DL encoders + vector RAG / tracking + calibration safety guardrails.
+4. Skip scratch DL when pretrained models (Whisper, CLIP, ResNet, LLMs) or tabular GBDTs fit cleanly.

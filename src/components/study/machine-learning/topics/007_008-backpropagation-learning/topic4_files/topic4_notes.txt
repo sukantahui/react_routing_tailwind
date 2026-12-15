@@ -1,0 +1,4 @@
+TOPIC 4 REVISION NOTE - GRADIENT CALCULATION
+1. dW^(l) = A^(l-1).T @ dZ^(l) + lam*W^(l); db^(l) = np.sum(dZ^(l), axis=0).
+2. NEVER call np.mean(dZ) when dZ already holds /B normalization (causes B-fold bias under-update!).
+3. Apply Global Norm Gradient Clipping jointly across ALL tensors before stepping weights.

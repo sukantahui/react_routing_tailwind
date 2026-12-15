@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - LIKELIHOOD
+1. L(theta|D) = P(D|theta) fixes data D and varies hypothesis theta.
+2. Integral of L(theta|D) over theta generally != 1; Likelihood is NOT a PDF over theta!
+3. Always compute log-likelihood ell(theta) = sum ln P(x_i | theta) to stop float64 underflow.
+4. Curvature scales linearly with N -> sharpens Posterior automatically with more data.

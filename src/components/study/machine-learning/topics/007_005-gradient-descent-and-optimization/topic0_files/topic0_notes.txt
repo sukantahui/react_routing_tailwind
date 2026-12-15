@@ -1,0 +1,4 @@
+TOPIC 0 REVISION NOTE - OPTIMIZATION CONCEPT
+1. Formulate training strictly as theta* = argmin J(theta); iterative 1st-order GD scales O(P).
+2. Convex landscapes guarantee 1 unique global valley; Deep Nets face high-D Saddle Points.
+3. Standardizing features shrinks condition number kappa violently, stopping ravine zig-zags!

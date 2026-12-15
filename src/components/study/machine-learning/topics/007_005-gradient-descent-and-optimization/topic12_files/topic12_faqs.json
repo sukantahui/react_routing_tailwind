@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd12_faq_1_four_reg",
+    "question": "What are the 4 canonical behaviors observed when sweeping learning rate eta?",
+    "answer": "Crawl (too small), Clean Fast Convergence (optimal ~1/L), Damped Overshoot Oscillation (1/L < eta < 2/L), and Divergent Explosion (eta > 2/L).",
+    "hint": "Four regimes."
+  },
+  {
+    "id": "gd12_faq_2_too_tiny",
+    "question": "Why does tiny learning rate eta = 1e-6 hurt beyond just wasting wall-clock time?",
+    "answer": "It often stalls trapped inside shallow noisy plateaus or early poor basins before training finishes.",
+    "hint": "Under-exploration."
+  },
+  {
+    "id": "gd12_faq_3_overshoot",
+    "question": "What causes training loss to bounce sharply up and down (`sawtooth`) while still trending lower?",
+    "answer": "eta lies inside the damped overshoot interval 1/L < eta < 2/L: weights hop past valley center each step yet land slightly closer.",
+    "hint": "Damped ringing."
+  },
+  {
+    "id": "gd12_faq_4_diverge",
+    "question": "How do you visually diagnose eta > 2/L in a training curve?",
+    "answer": "Loss doubles or grows exponentially over consecutive epochs, terminating rapidly in Overflow / NaN.",
+    "hint": "Exponential blowup."
+  },
+  {
+    "id": "gd12_faq_5_log_grid",
+    "question": "Why should hyperparameters for eta ALWAYS be searched on a log scale?",
+    "answer": "Sensitivity behaves multiplicatively (x3, x10), so probing 0.001, 0.003, 0.01, 0.03 covers far more ground cleanly than linear grids.",
+    "hint": "Log search."
+  },
+  {
+    "id": "gd12_faq_6_lr_finder",
+    "question": "What is Leslie Smith's Learning Rate Range Test?",
+    "answer": "Running a quick single sweep while multiplying eta exponentially each mini-batch and plotting loss vs log(eta) to pick eta just before divergence.",
+    "hint": "LR Finder."
+  },
+  {
+    "id": "gd12_faq_7_b_eta",
+    "question": "Why can increasing batch size B safely allow raising eta?",
+    "answer": "Lower gradient variance gives cleaner gradient estimates, stabilizing slightly larger steps (with initial Warmup).",
+    "hint": "Batch-LR link."
+  },
+  {
+    "id": "gd12_faq_8_scale_trap",
+    "question": "Why does unscaled input feature `Age [20..70]` vs `Income [20,000..200,000]` break single eta?",
+    "answer": "Income's huge square curvature dominates L_max -> forces tiny eta -> Age barely moves at all!",
+    "hint": "Scale conflict."
+  },
+  {
+    "id": "gd12_faq_9_plateau",
+    "question": "How does ReduceLROnPlateau work dynamically?",
+    "answer": "Monitors validation loss; after P plateau epochs, shrinks eta <- eta * factor (typically 0.5 or 0.1).",
+    "hint": "Adaptive decay."
+  },
+  {
+    "id": "gd12_faq_10_adam_scale",
+    "question": "What happens if you use SGD's typical eta = 0.1 inside Adam / AdamW?",
+    "answer": "Usually explodes wildly! Adam divides by running gradient RMS so its natural healthy range sits near 1e-4 to 3e-3.",
+    "hint": "Optimizer scales."
+  },
+  {
+    "id": "gd12_faq_11_quad3",
+    "question": "For J(w) = 3 * w^2, what is curvature a = d^2J/dw^2, exact 1-step hit eta*, and divergence threshold?",
+    "answer": "d^2J/dw^2 = 6; exact 1-step hit at eta = 1/6; diverges whenever eta > 2/6 = 1/3!",
+    "hint": "Worked boundary."
+  },
+  {
+    "id": "gd12_faq_12_late_blowup",
+    "question": "Why can training loss drop initially with slightly high eta, THEN explode into NaN later?",
+    "answer": "Moving into a sharper non-convex region increases local curvature L_local until current fixed eta crosses 2 / L_local!",
+    "hint": "Local curvature jump."
+  },
+  {
+    "id": "gd12_faq_13_clip_eta",
+    "question": "Can Gradient Clipping compensate if eta is 100x too big?",
+    "answer": "No; clipping stabilizes giant spikes temporarily, yet constant oversized steps still bounce aimlessly unless eta itself drops.",
+    "hint": "Clipping limit."
+  },
+  {
+    "id": "gd12_faq_14_finetune",
+    "question": "In transfer learning / fine-tuning pretrained models, why use 10x smaller eta?",
+    "answer": "Pretrained representations sit inside an already-good minimum; large eta destroys learned filters immediately.",
+    "hint": "Fine-tune caution."
+  },
+  {
+    "id": "gd12_faq_15_diff_lr",
+    "question": "What is Differential (Layer-wise) Learning Rates?",
+    "answer": "Applying tiny eta (e.g. 1e-5) to early frozen/pretrained backbone layers and larger eta (1e-3) to fresh randomly initialized classifier heads!",
+    "hint": "Layer rates."
+  },
+  {
+    "id": "gd12_faq_16_one_shot",
+    "question": "What happens on Step 1 at exact eta = 1 / a for 1D J(w) = 0.5*a*w^2?",
+    "answer": "w^(1) = (1 - (1/a)*a)*w^(0) = 0 — jumps straight onto global minimum in literally ONE step!",
+    "hint": "One-shot quadratic."
+  },
+  {
+    "id": "gd12_faq_17_sum_loss",
+    "question": "How does forgetting `reduction='mean'` (`summing batch loss`) corrupt tuned eta?",
+    "answer": "Summing instead of averaging multiplies gradient and effective eta cleanly by batch size B (`64x` larger jump!).",
+    "hint": "Sum vs mean trap."
+  },
+  {
+    "id": "gd12_faq_18_mini_jitter",
+    "question": "Does a jagged Mini-Batch loss curve automatically prove eta is too large?",
+    "answer": "Not necessarily! Evaluate full validation loss over epochs; single-batch jitter comes mostly from small B variance.",
+    "hint": "Batch vs LR check."
+  },
+  {
+    "id": "gd12_faq_19_clr",
+    "question": "What is Cyclical Learning Rate (CLR)?",
+    "answer": "Bounding eta smoothly oscillating between min_lr and max_lr to traverse saddle plateaus repeatedly without manual tuning.",
+    "hint": "Cyclical LR."
+  },
+  {
+    "id": "gd12_faq_20_nan_reload",
+    "question": "When weights explode to NaN mid-epoch, can lowering eta recover them in place?",
+    "answer": "No! Once IEEE floats hit NaN, `NaN - eta*g == NaN` forever—reload last clean checkpoint first!",
+    "hint": "NaN irreversible."
+  },
+  {
+    "id": "gd12_faq_21_rms_mask",
+    "question": "How do adaptive optimizers (RMSProp / Adam) mask poor feature scaling?",
+    "answer": "Dividing per-coordinate by sqrt(EMA(g^2)) effectively gives each coordinate its own custom adaptive step scaling!",
+    "hint": "Coordinate steps."
+  },
+  {
+    "id": "gd12_faq_22_early_freeze",
+    "question": "What happens if eta_min decays too early (`halfway through Epoch 1`)?",
+    "answer": "Weights freeze before exploring far across landscape (`premature convergence`).",
+    "hint": "Premature decay."
+  },
+  {
+    "id": "gd12_faq_23_wd_cos",
+    "question": "How does Weight Decay interact with Learning Rate in Cosine schedules?",
+    "answer": "In decoupled AdamW, shrinkage factor (1 - eta_t * wd) shrinks alongside eta_t naturally during late cooling!",
+    "hint": "Coupled schedule."
+  },
+  {
+    "id": "gd12_faq_24_debug_eta",
+    "question": "What single symptom immediately separates too-small eta from code bugs on a 5-row overfit check?",
+    "answer": "Too-small eta still decreases loss steadily (albeit tiny increments like -0.001/step), whereas gradient bugs often push loss UP or keep it locked identically fixed.",
+    "hint": "Diagnostics."
+  },
+  {
+    "id": "gd12_faq_25_summary",
+    "question": "Summarize optimal Learning Rate strategy in one line.",
+    "answer": "Log-sweep `1e-5..1.0` to bracket `1/L`, avoid `>2/L` blowups, and pair Warmup + Cosine/Plateau decay to settle cleanly.",
+    "hint": "Action rule."
+  }
+]

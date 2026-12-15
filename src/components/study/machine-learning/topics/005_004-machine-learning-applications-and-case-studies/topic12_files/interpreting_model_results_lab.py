@@ -1,77 +1,37 @@
-"""
-=============================================================================
-TOPIC 12: INTERPRETING MODEL RESULTS
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Interpreting model results.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 12 Lab: Held-Out Permutation Importance, Spurious Noise Detection & Local Attribution Audit
+rng = np.random.default_rng(77)
+n = 300
+x_sig1 = rng.normal(0, 1, n)           # True dominant feature
+x_sig2 = rng.normal(0, 1, n)           # Moderate feature
+x_noise_id = rng.uniform(0, 1000, n)   # Pure random ID noise trap!
+y = 3.2 * x_sig1 + 1.4 * x_sig2 + rng.normal(0, 0.5, n)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X = np.column_stack([np.ones(n), x_sig1, x_sig2, x_noise_id])
+X_tr, X_te = X[:200], X[200:]
+y_tr, y_te = y[:200], y[200:]
 
-class Topic12LabEngine:
-    """
-    Simulation engine for Interpreting model results in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+beta, *_ = np.linalg.lstsq(X_tr, y_tr, rcond=None)
+base_mse = float(np.mean((y_te - X_te @ beta) ** 2))
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Interpreting model results",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Validation Permutation Importance (measure MSE jump when shuffling each feature column!)
+perm_drops = {}
+names = ["sig1", "sig2", "noise_id"]
+for j, name in enumerate(names, start=1):
+    Xp = X_te.copy()
+    Xp[:, j] = rng.permutation(Xp[:, j])
+    mse_p = float(np.mean((y_te - Xp @ beta) ** 2))
+    perm_drops[name] = mse_p - base_mse
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 12)")
-    print("INTERPRETING MODEL RESULTS")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic12LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Local additive contribution check for Test sample #0
+contribs = X_te[0, 1:] * beta[1:]
+recon = float(beta[0] + np.sum(contribs))
+assert abs(recon - float(X_te[0] @ beta)) < 1e-9
+assert perm_drops["sig1"] > perm_drops["sig2"] > abs(perm_drops["noise_id"]) + 0.5
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Validation Baseline MSE = {base_mse:.4f}")
+for k, v in perm_drops.items():
+    print(f"  Perm Importance MSE Jump ({k:8s}): {v:+.4f}")
+print(f"Row 0 Local Contributions [sig1, sig2, id] = {np.round(contribs, 3)} | Sum+Bias == Pred ({recon:.3f}) | PASS")
+

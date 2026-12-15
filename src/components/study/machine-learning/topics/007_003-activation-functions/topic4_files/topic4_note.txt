@@ -1,0 +1,5 @@
+TOPIC 4 REVISION NOTE - RELU FUNCTION
+1. ReLU(z) = max(0, z): range [0, +inf), derivative exact 1.0 for z > 0 (stops upper saturation).
+2. Zeroes negative values -> ~50% sparse outputs + ultra-fast hardware comparison.
+3. Requires Kaiming He Init (Var=2/n_in) to compensate 50% variance clamping.
+4. Watch Dying ReLU (stuck <=0 forever); cure with moderate LR, BatchNorm, or Leaky/GELU.

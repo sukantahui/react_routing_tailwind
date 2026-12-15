@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "ml_007_002_bs_q1",
+    "topic": "Bayesian learning concept",
+    "question": "What distinguishes Bayesian learning fundamentally from MLE point estimation?",
+    "options": [
+      "It maintains a posterior probability distribution P(h | D) over hypotheses and averages predictions",
+      "It discards training likelihood terms completely",
+      "It constrains all classifiers to linear planes",
+      "It requires strictly unsupervised clusters"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bayesian inference models parameter uncertainty via P(h | D) instead of choosing one fixed theta*.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q2",
+    "topic": "Bayesian learning concept",
+    "question": "Which uncertainty decreases smoothly toward zero as independent training samples N -> infinity?",
+    "options": [
+      "Epistemic model uncertainty",
+      "Aleatoric intrinsic sensor noise",
+      "Hardware floating-point rounding",
+      " Irreducible label flips"
+    ],
+    "answerIndex": 0,
+    "explanation": "Epistemic uncertainty reflects finite data ignorance and shrinks with N, unlike irreducible aleatoric scatter.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q3",
+    "topic": "Bayesian learning concept",
+    "question": "What does Posterior Predictive Integration compute for unseen x*?",
+    "options": [
+      "Single prediction using only the prior mean",
+      "integral P(y* | x*, theta) P(theta | D) dtheta averaged over posterior belief",
+      "Unnormalized raw likelihood squared",
+      "Only the widest training sample outlier"
+    ],
+    "answerIndex": 1,
+    "explanation": "Predictive integration marginalizes across all plausible parameter values weighted by P(theta | D).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q4",
+    "topic": "Bayesian learning concept",
+    "question": "What principle states you must never assign strict P(h) = 0 to a logically possible hypothesis?",
+    "options": [
+      "Cover's Theorem",
+      "Cromwell's Rule",
+      "Vapnik-Chervonenkis Bound",
+      "Jensen's Inequality"
+    ],
+    "answerIndex": 1,
+    "explanation": "Because 0 * Likelihood = 0 forever, finite data can never rescue a dogmatic zero prior.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q5",
+    "topic": "Bayesian learning concept",
+    "question": "Why does Evidence P(D | M) act naturally as Bayesian Occam's Razor?",
+    "options": [
+      "Overly complex models spread total probability mass across too many possible datasets, lowering P(D | M)",
+      "Simple models always have higher training MSE",
+      "Evidence doubles the number of free weights",
+      "Complex models yield negative prior probabilities"
+    ],
+    "answerIndex": 0,
+    "explanation": "Unit total probability across expansive output volume leaves lower height on moderate actual observations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q6",
+    "topic": "Bayesian learning concept",
+    "question": "How does Bayesian Model Averaging (BMA) differ from cross-validated single-model selection?",
+    "options": [
+      "BMA throws away lower-scoring hypotheses",
+      "BMA weights predictions across candidate hypotheses proportionally to P(h | D)",
+      "BMA requires k-means initialization",
+      "BMA refuses to use priors"
+    ],
+    "answerIndex": 1,
+    "explanation": "Averaging across weighted models preserves calibration and avoids brittle winner-take-all choices.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q7",
+    "topic": "Bayesian learning concept",
+    "question": "At N = 4 consecutive Heads (Beta(1,1) prior), what does MLE predict vs Bayes Predictive Mean?",
+    "options": [
+      "MLE = 0.50 vs Bayes = 1.00",
+      "MLE = 1.000 (0% Tails!) vs Bayes = 5/6 (0.833)",
+      "Both predict exact 0.50",
+      "MLE = 0.80 vs Bayes = 0.20"
+    ],
+    "answerIndex": 1,
+    "explanation": "Beta(1,1) + 4 Heads -> Beta(5,1) with mean 5/(5+1) = 0.833, resisting extreme MLE certainty.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q8",
+    "topic": "Bayesian learning concept",
+    "question": "How does MAP estimation compare to Full Bayesian Inference?",
+    "options": [
+      "MAP integrates full tail density whereas Full Bayes picks one mode",
+      "MAP picks one single peak point argmax P(theta | D), ignoring posterior spread",
+      "MAP cannot incorporate any priors",
+      "Full Bayes discards data likelihood"
+    ],
+    "answerIndex": 1,
+    "explanation": "MAP is a regularized point mode while Full Bayes retains the entire density curve.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q9",
+    "topic": "Bayesian learning concept",
+    "question": "Which deterministic local approximation fits a Gaussian around theta_MAP using negative Hessian curvature?",
+    "options": [
+      "Gibbs Sampling",
+      "Laplace Approximation",
+      "K-Means Clustering",
+      "PCA Whitening"
+    ],
+    "answerIndex": 1,
+    "explanation": "Laplace Approximation matches peak mode and second-order curvature via inverse negative log-posterior Hessian.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_002_bs_q10",
+    "topic": "Bayesian learning concept",
+    "question": "What happens in Variational Inference (VI) when exact posterior integration is intractable?",
+    "options": [
+      "Optimizes a simpler tractable q(theta) maximizing ELBO (minimizing KL toward exact posterior)",
+      "Replaces all priors with exact zero",
+      "Drops Bayes denominator permanently",
+      "Converts classification into PCA"
+    ],
+    "answerIndex": 0,
+    "explanation": "Variational Inference turns intractable integration into fast optimization of ELBO.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_002_bs_q11",
+    "topic": "Prior probability",
+    "question": "What does the Prior probability P(h) quantify?",
+    "options": [
+      "Updated certainty after seeing the test holdout",
+      "Initial plausibility across hypotheses strictly BEFORE observing sample dataset D",
+      "Unnormalized test error rate",
+      "Training batch gradient magnitude"
+    ],
+    "answerIndex": 1,
+    "explanation": "Priors express domain rates and parameter smoothness expectations prior to data collection.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q12",
+    "topic": "Prior probability",
+    "question": "Placing a zero-mean isotropic Gaussian prior w ~ N(0, sigma_w^2 I) turns MAP regression into which regularizer?",
+    "options": [
+      "L1 Lasso sparsity",
+      "L2 Ridge regression penalty",
+      "Unregularized Ordinary Least Squares",
+      "Stepwise forward pruning"
+    ],
+    "answerIndex": 1,
+    "explanation": "-ln N(0, sigma_w^2 I) produces quadratic L2 penalty proportional to ||w||_2^2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q13",
+    "topic": "Prior probability",
+    "question": "Placing a zero-mean Laplace prior over regression weights yields which MAP objective penalty?",
+    "options": [
+      "L2 Ridge",
+      "L1 Lasso (||w||_1)",
+      "Cosine annealing",
+      "Quadratic determinant"
+    ],
+    "answerIndex": 1,
+    "explanation": "Laplace negative log density equals |w|/b, producing sparse L1 regularization.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q14",
+    "topic": "Prior probability",
+    "question": "In Beta(alpha_0, beta_0), what does alpha_0 + beta_0 measure intuitively?",
+    "options": [
+      "Maximum possible class count",
+      "Effective sample size (pseudo-count strength) resisting incoming data",
+      "Validation error",
+      "Number of neural hidden layers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Larger alpha_0 + beta_0 reflects stronger pre-existing pseudo-observations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q15",
+    "topic": "Prior probability",
+    "question": "What mathematical property defines a Conjugate Prior?",
+    "options": [
+      "Its integral over parameter space is infinite",
+      "Multiplying Prior * Likelihood produces a Posterior inside the exact same distribution family",
+      "It must equal a uniform flat distribution strictly",
+      "It ignores class prevalence"
+    ],
+    "answerIndex": 1,
+    "explanation": "Conjugacy yields closed-form parameter algebra (e.g., Beta-Binomial, Dirichlet-Multinomial, Gaussian-Gaussian).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q16",
+    "topic": "Prior probability",
+    "question": "Which prior corresponds cleanly to Flat Uniform(0, 1) over Bernoulli probability p?",
+    "options": [
+      "Beta(1, 1)",
+      "Beta(50, 50)",
+      "Gaussian(0, 0.01)",
+      "Gamma(10, 10)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Beta(1, 1) density is constant 1 on [0, 1], representing zero bias toward Heads or Tails.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q17",
+    "topic": "Prior probability",
+    "question": "Why does unregularized MLE secretly act like choosing an improper flat prior on (-inf, +inf)?",
+    "options": [
+      "Flat constant cancels out in argmax, treating extreme weight +10^9 identically plausible as +0.5",
+      "MLE forces zero weights automatically",
+      "MLE computes marginal integrals",
+      "Flat priors require zero variance"
+    ],
+    "answerIndex": 0,
+    "explanation": "Omitting priors gives infinite uniform weight across all magnitudes, risking wild small-N explosion.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q18",
+    "topic": "Prior probability",
+    "question": "Before applying an isotropic Gaussian prior N(0, I) to tabular features, what preprocessing prevents biased penalties?",
+    "options": [
+      "Standardizing features (zero mean, unit variance)",
+      "Duplicating target labels",
+      "Sorting rows alphabetically",
+      "Applying SMOTE twice"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without scaling, huge-magnitude small-slope units escape penalty compared to small-unit large-slope variables.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q19",
+    "topic": "Prior probability",
+    "question": "Which distribution acts as the conjugate prior for K-class Multinomial category frequencies?",
+    "options": [
+      "Beta",
+      "Dirichlet(alpha_1, ..., alpha_K)",
+      "Laplace",
+      "Poisson"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dirichlet generalizes Beta cleanly onto the K-dimensional probability simplex.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q20",
+    "topic": "Prior probability",
+    "question": "What is Empirical Bayes (Type-II Maximum Likelihood)?",
+    "options": [
+      "Setting prior parameters strictly to 0.50",
+      "Estimating prior hyperparameters directly from data by maximizing Marginal Likelihood P(D | alpha)",
+      "Running 100x k-NN cross-validation",
+      "Deleting outliers manually"
+    ],
+    "answerIndex": 1,
+    "explanation": "Empirical Bayes tunes prior precision/spread straight from Evidence P(D | alpha), as in RVM ARD.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_002_bs_q21",
+    "topic": "Likelihood",
+    "question": "In Likelihood L(theta | D) = P(D | theta), which quantity varies while the other stays frozen?",
+    "options": [
+      "Data D varies freely while theta stays frozen",
+      "Parameter theta varies freely while observed dataset D stays fixed",
+      "Both theta and D remain completely constant",
+      "Only normalizing Evidence P(D) varies"
+    ],
+    "answerIndex": 1,
+    "explanation": "Likelihood treats fixed observations D as given evidence to evaluate competing parameter values theta.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q22",
+    "topic": "Likelihood",
+    "question": "Does the integral of Likelihood L(theta | D) across all theta equal 1.0?",
+    "options": [
+      "Always 1.0 by Bayes' Rule",
+      "No—Likelihood is NOT a probability distribution over theta (e.g., integral_0^1 theta^3 dtheta = 0.25)",
+      "Yes whenever N > 30",
+      "Only under Gaussian noise"
+    ],
+    "answerIndex": 1,
+    "explanation": "P(D | theta) sums/integrates to 1 over datasets D, NOT over parameters theta.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q23",
+    "topic": "Likelihood",
+    "question": "Why do ML algorithms evaluate Log-Likelihood sum_i ln P(x_i | theta) instead of raw product prod_i P(x_i | theta)?",
+    "options": [
+      "Logs raise variance intentionally",
+      "Products across large N underflow IEEE float64 directly to 0.0, whereas log sums stay finite and exact",
+      "Logs automatically zero out weak parameters",
+      "Logarithms alter argmax optimum"
+    ],
+    "answerIndex": 1,
+    "explanation": "Summing logarithms prevents numerical underflow while preserving identical monotonic argmax optima.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q24",
+    "topic": "Likelihood",
+    "question": "Maximizing IID Gaussian Log-Likelihood with linear predictor w^T x equates directly to minimizing:",
+    "options": [
+      "L1 absolute norm",
+      "Mean Squared Error (Least Squares)",
+      "Hinge loss",
+      "K-Means inertia"
+    ],
+    "answerIndex": 1,
+    "explanation": "-ln exp(-(y - y_hat)^2 / 2sigma^2) reduces directly to squared error regression loss.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q25",
+    "topic": "Likelihood",
+    "question": "What does maximizing Bernoulli Log-Likelihood over {0, 1} labels minimize identically?",
+    "options": [
+      "Binary Cross-Entropy (Log Loss)",
+      "Huber regression loss",
+      "Zero-One perceptron error count",
+      "Mahalanobis determinant"
+    ],
+    "answerIndex": 0,
+    "explanation": "Negative Bernoulli log-likelihood equals -[y ln p + (1-y) ln(1-p)], standard Binary Cross-Entropy.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q26",
+    "topic": "Likelihood",
+    "question": "What does high curvature (steep negative second derivative) around the MLE peak indicate?",
+    "options": [
+      "Low sample size N = 2",
+      "High Fisher Information and tightly localized parameter certainty",
+      "Non-identifiable flat collinearity",
+      "Zero prior influence"
+    ],
+    "answerIndex": 1,
+    "explanation": "Steeper curvature scales precision inversely lowering asymptotic variance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q27",
+    "topic": "Likelihood",
+    "question": "What occurs on perfectly collinear inputs (x_2 = 2*x_1) in pure likelihood optimization?",
+    "options": [
+      "Flat non-identifiable likelihood ridge where infinitely many (w_1, w_2) yield identical likelihood",
+      "Instant strict uniqueness",
+      "Underflow to NaN automatically",
+      "Linear surfaces fold into circles"
+    ],
+    "answerIndex": 0,
+    "explanation": "Flat likelihood ridges require Priors or constraints to select a bounded unique parameter solution.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q28",
+    "topic": "Likelihood",
+    "question": "In Likelihood Ratios L(H_1 | D) / L(H_0 | D), what happens to arbitrary positive constants scaling L?",
+    "options": [
+      "They distort posterior odds exponentially",
+      "They cancel completely cleanly in the ratio",
+      "They double prior weights",
+      "They break Bayes' rule"
+    ],
+    "answerIndex": 1,
+    "explanation": "Only relative ratios across hypotheses carry evidential weight inside Likelihood.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q29",
+    "topic": "Likelihood",
+    "question": "Can continuous Gaussian probability density f(x | mu, sd) cleanly exceed 1.0 as a likelihood factor?",
+    "options": [
+      "No, densities never exceed 1.0",
+      "Yes—tall narrow distributions (tiny sd) routinely exceed 1.0 per unit width while integrating to 1.0",
+      "Only for negative means",
+      "Only after log transformation"
+    ],
+    "answerIndex": 1,
+    "explanation": "Probability densities measure mass per unit interval rather than direct probabilities.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q30",
+    "topic": "Likelihood",
+    "question": "How does sample size N scale the Log-Likelihood relative to a fixed Prior?",
+    "options": [
+      "Log-Prior scales O(N) while Log-Likelihood stays O(1)",
+      "Log-Likelihood grows O(N) while Log-Prior stays O(1), letting sufficient data dominate mild priors",
+      "Both remain strictly O(1)",
+      "Evidence cancels Likelihood as N grows"
+    ],
+    "answerIndex": 1,
+    "explanation": "Summing N log terms scales linear in N, overcoming fixed O(1) prior regularization asymptotically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q31",
+    "topic": "Posterior probability",
+    "question": "Write Bayes' Theorem updating Prior P(H) with Evidence P(D) and Likelihood P(D | H).",
+    "options": [
+      "P(H | D) = P(H) * P(D) / P(D | H)",
+      "P(H | D) = [ P(D | H) * P(H) ] / P(D)",
+      "P(H | D) = P(D | H) + P(H) - P(D)",
+      "P(H | D) = P(D | H) / P(H)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Posterior = (Likelihood * Prior) / Marginal Evidence P(D).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q32",
+    "topic": "Posterior probability",
+    "question": "In 1D Conjugate Gaussian inference (prior precision tau_0, noise variance sigma^2, N samples), what is posterior precision tau_post?",
+    "options": [
+      "tau_0 - N * sigma^2",
+      "tau_0 + N / sigma^2 (precisions add!)",
+      "1 / (tau_0 + sigma^2)",
+      "tau_0 * N"
+    ],
+    "answerIndex": 1,
+    "explanation": "Inverse variances (precisions) add linearly, shrinking posterior variance monotonically with N.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q33",
+    "topic": "Posterior probability",
+    "question": "If Batch 1 updates Prior -> Posterior_1, and Batch 2 arrives using Posterior_1 as its Prior, how does the final result compare to joint batch training?",
+    "options": [
+      "Identical 100% mathematically under IID likelihood",
+      "Sequential updating always loses 50% accuracy",
+      "Only matches when batches have identical sizes",
+      "Order swaps mean and variance"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bayesian sequential recursion multiplies P(D2|H) * P(D1|H) * P(H), identical to full joint updating.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q34",
+    "topic": "Posterior probability",
+    "question": "Equating P(Alarm | Fire) = 0.99 directly with P(Fire | Alarm) = 0.99 commits which named fallacy?",
+    "options": [
+      "Cover's Fallacy",
+      "Inverse / Prosecutor's Fallacy (omitting base rate P(Fire))",
+      "Occam's Bias",
+      "Cromwell's Paradox"
+    ],
+    "answerIndex": 1,
+    "explanation": "Swapping P(Evidence | H) with P(H | Evidence) ignores class base rates P(H) and false-alarm rates.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q35",
+    "topic": "Posterior probability",
+    "question": "Given Beta(6, 2) skewed posterior, which point summary gives the tallest peak mode vs balanced expected value?",
+    "options": [
+      "Both equal 0.75",
+      "MAP mode = 5/6 (0.833) sits above Posterior Mean = 6/8 (0.750)",
+      "Mean exceeds MAP",
+      "Median sits above 0.90"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mean is pulled slightly inward toward the longer left tail relative to Beta's mode (a-1)/(a+b-2).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q36",
+    "topic": "Posterior probability",
+    "question": "Which posterior summary strictly minimizes expected Squared Error (y - y_hat)^2?",
+    "options": [
+      "Posterior Mode (MAP)",
+      "Posterior Mean E[theta | D]",
+      "Prior Mode",
+      "Maximum Likelihood"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mean minimizes expected squared deviation across any posterior density.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q37",
+    "topic": "Posterior probability",
+    "question": "Which posterior summary strictly minimizes expected L1 Absolute Error |y - y_hat|?",
+    "options": [
+      "Posterior Median",
+      "Posterior Mean",
+      "Posterior Maximum",
+      "Harmonic Mean"
+    ],
+    "answerIndex": 0,
+    "explanation": "Splitting probability mass 50/50 at the median minimizes expected absolute deviations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q38",
+    "topic": "Posterior probability",
+    "question": "In Odds form, Posterior Odds = ?",
+    "options": [
+      "Prior Odds + Likelihood Ratio",
+      "Prior Odds * Likelihood Ratio [P(D|H1)/P(D|H0)]",
+      "Prior Odds / Evidence P(D)",
+      "Marginal Evidence * Prior Odds"
+    ],
+    "answerIndex": 1,
+    "explanation": "Denominator P(D) cancels cleanly when dividing P(H1|D) by P(H0|D).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q39",
+    "topic": "Posterior probability",
+    "question": "Why does a 95% Bayesian Credible Interval differ conceptually from a Frequentist Confidence Interval?",
+    "options": [
+      "Credible interval states direct probability 95% that theta lies inside [a, b] given observed D",
+      "Credible interval never shrinks with more samples",
+      "Confidence interval uses priors",
+      "They use opposite logarithms"
+    ],
+    "answerIndex": 0,
+    "explanation": "Treating theta as random conditioned on fixed data D yields direct parameter probability intervals.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q40",
+    "topic": "Posterior probability",
+    "question": "How does Dirichlet(alpha) update after observing category counts (n_1, ..., n_K)?",
+    "options": [
+      "alpha_k_post = alpha_k * n_k",
+      "alpha_k_post = alpha_k + n_k (pseudo-counts add cleanly!)",
+      "alpha_k_post = ln(alpha_k + n_k)",
+      "alpha_k_post stays fixed at alpha_k"
+    ],
+    "answerIndex": 1,
+    "explanation": "Conjugate Multinomial likelihood exponents combine additively onto Dirichlet exponents.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q41",
+    "topic": "Bayesian decision concept",
+    "question": "What core objective defines Bayesian Decision Theory?",
+    "options": [
+      "Maximize prior entropy strictly",
+      "Choose action alpha_i minimizing Conditional Expected Posterior Risk R(alpha_i | x)",
+      "Threshold every problem at exact 0.50",
+      "Minimize training loss ignoring business costs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Optimal decisions minimize sum_j L(alpha_i, omega_j) P(omega_j | x).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q42",
+    "topic": "Bayesian decision concept",
+    "question": "When is classifying by maximum posterior argmax_k P(C_k | x) strictly optimal?",
+    "options": [
+      "Always for every domain",
+      "Strictly under symmetric 0-1 error loss (all misclassifications cost equal 1, correct calls 0)",
+      "Only when classes are nonlinear",
+      "Only when P(C_1) = 0.01"
+    ],
+    "answerIndex": 1,
+    "explanation": "Equal error costs reduce expected risk minimization directly to picking highest posterior class.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q43",
+    "topic": "Bayesian decision concept",
+    "question": "With zero loss on correct calls, L_FP = $5 and L_FN = $45, what exact cutoff p* triggers Class 1?",
+    "options": [
+      "p* = 0.50",
+      "p* = 5 / (5 + 45) = 0.10",
+      "p* = 45 / 50 = 0.90",
+      "p* = 5 / 45 = 0.111"
+    ],
+    "answerIndex": 1,
+    "explanation": "Comparing L_FP*(1 - p) < L_FN*p solves to p > L_FP / (L_FP + L_FN) = 5 / 50 = 0.10.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q44",
+    "topic": "Bayesian decision concept",
+    "question": "What is the Bayes Error Rate R*?",
+    "options": [
+      "Syntax crash rate in MCMC samplers",
+      "Irreducible minimum expected error achievable by ANY classifier due to feature density overlap",
+      "Maximum validation variance across folds",
+      "Training loss on 1 batch"
+    ],
+    "answerIndex": 1,
+    "explanation": "Wherever P(x|C_0) and P(x|C_1) both exceed zero, no classifier can eliminate overlap error R*.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q45",
+    "topic": "Bayesian decision concept",
+    "question": "Adding a Reject/Abstain option costing lambda_r = 0.20 (vs misclassification 1.0) triggers abstention whenever:",
+    "options": [
+      "max_k P(C_k | x) < 1 - 0.20 = 0.80",
+      "max_k P(C_k | x) > 0.80",
+      "P(C_1 | x) == 0.0",
+      "All features exceed 1.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Expected classification error (1 - max P) exceeds Reject penalty lambda_r precisely when max P < 1 - lambda_r.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q46",
+    "topic": "Bayesian decision concept",
+    "question": "Why should you calibrate classifier outputs BEFORE plugging P(C_1 | x) into L_FP / (L_FP + L_FN)?",
+    "options": [
+      "Cost threshold algebra relies on true posterior odds; uncalibrated scores (like raw SVM margins) place cutoffs in the wrong place",
+      "Calibration drops accuracy below 50%",
+      "SVMs lack weights",
+      "Calibration forces linear hyperplanes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Uncalibrated probabilities bias L_FP / (L_FP + L_FN) toward overly conservative or reckless triggers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q47",
+    "topic": "Bayesian decision concept",
+    "question": "If fraud chargeback costs $400 while blocking a good customer annoys for $15, what is R(Allow) vs R(Block) at P(Fraud)=0.08?",
+    "options": [
+      "R(Allow) = $13.80 < R(Block) = $32.00 -> Allow",
+      "R(Allow) = 400*0.08 = $32.00 > R(Block) = 15*0.92 = $13.80 -> Block wins!",
+      "Both cost exact $200",
+      "Block never beats Allow under 50%"
+    ],
+    "answerIndex": 1,
+    "explanation": "$13.80 expected false block cost beats $32.00 expected chargeback risk even at 8% fraud probability.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q48",
+    "topic": "Bayesian decision concept",
+    "question": "Can adding deeper neural architectures lower the Bayes Error Rate R* of a fixed sensor dataset?",
+    "options": [
+      "Yes, infinitely deep networks achieve R* = 0 always",
+      "No—R* is fixed by overlapping p(x, y); only better informative features can lower R*",
+      "Only by raising dropout to 0.9",
+      "Yes when changing 0-1 cutoff"
+    ],
+    "answerIndex": 1,
+    "explanation": "Only adding new discriminative features reduces true density overlap between classes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q49",
+    "topic": "Bayesian decision concept",
+    "question": "Why is separating calibrated probability modeling from business loss matrices practically valuable?",
+    "options": [
+      "Stakeholders can adjust decision thresholds instantly when financial fraud/medical stakes change without retraining models",
+      "Models no longer require any training set",
+      "Eliminates covariance estimation cleanly",
+      "Turns QDA into linear trees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Inference models true world odds; the risk layer adapts operational decisions independently.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q50",
+    "topic": "Bayesian decision concept",
+    "question": "What happens to optimal cutoff L_FP/(L_FP + L_FN) if every entry in loss matrix L is scaled by 10x?",
+    "options": [
+      "Threshold multiplies by 10x",
+      "Decision boundary remains 100% unchanged due to ratio scale invariance",
+      "Threshold inverts to 1 - p*",
+      "Abstain triggers everywhere"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplying all losses by positive scalar c > 0 preserves argmin action rankings cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q51",
+    "topic": "Decision surfaces",
+    "question": "Inside a D-dimensional feature space R^D, what geometric dimension does one scalar decision surface g_1(x) - g_0(x) = 0 occupy?",
+    "options": [
+      "Full D-dimensional volume",
+      "(D - 1)-dimensional hypersurface",
+      "Strictly 0D single dot always",
+      "D + 1 dimensions"
+    ],
+    "answerIndex": 1,
+    "explanation": "Enforcing one continuous constraint g(x) = 0 reduces degrees of freedom from D down to D - 1.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q52",
+    "topic": "Decision surfaces",
+    "question": "Why does applying natural log ln(g_k(x)) to positive Bayes discriminants leave the boundary 100% identical?",
+    "options": [
+      "ln() is strictly monotonically increasing, preserving argmax order everywhere",
+      "ln() converts all curves into linear planes",
+      "ln() drops class priors cleanly",
+      "ln() forces Sigma_1 == Sigma_2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Any strictly increasing transformation f keeps g_i > g_j invariant across all inputs x.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q53",
+    "topic": "Decision surfaces",
+    "question": "Which direction does the spatial gradient grad_x g(x_0) point right on smooth surface g(x_0) = 0?",
+    "options": [
+      "Tangent parallel along the boundary surface",
+      "Strictly perpendicular (orthogonal) toward higher positive g(x) values",
+      "Directly toward the origin (0,0)",
+      "Always vertical along x_2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Steepest ascent of level-set scalar fields sits strictly orthogonal to g = const contours.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q54",
+    "topic": "Decision surfaces",
+    "question": "Can you transform all discriminants via f(z) = z^2 cleanly without moving boundaries?",
+    "options": [
+      "Yes, squaring preserves positive signs",
+      "No—squaring is non-monotonic on negative scores and flips rankings cleanly wrong!",
+      "Only in 2D space",
+      "Only with L2 priors"
+    ],
+    "answerIndex": 1,
+    "explanation": "E.g., -5 becomes +25 beating +2 (+4) cleanly wrong—only strictly increasing transforms preserve boundaries!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q55",
+    "topic": "Decision surfaces",
+    "question": "Why does Bayes discriminant drop the normalizing evidence denominator P(x) safely?",
+    "options": [
+      "P(x) is strictly constant positive shared across all competing classes k at query x",
+      "P(x) = 0 on all boundaries",
+      "P(x) equals 1.0 everywhere",
+      "Denominator changes orientation w"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing every g_k by the same positive scalar leaves argmax_k untouched.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q56",
+    "topic": "Decision surfaces",
+    "question": "What does plotting iso-contours g(x) = -2.2 and g(x) = +2.2 around g(x) = 0 expose in logistic log-odds?",
+    "options": [
+      "The ~10% to ~90% confidence margin corridor width",
+      "Exact training batch indices",
+      "Covariance eigenvalues directly",
+      "Bayes Error Rate exact zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "sigmoid(-2.2) ~ 10% and sigmoid(+2.2) ~ 90%, revealing how gently or sharply probabilities transition.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q57",
+    "topic": "Decision surfaces",
+    "question": "Why do standard Decision Trees carve feature space solely along perpendicular stair-steps?",
+    "options": [
+      "Single-feature axis splits (x_j <= t) align orthogonal to coordinate axes only",
+      "Trees invert covariance matrices internally",
+      "Trees maximize L2 hinge norms",
+      "Trees evaluate RBF exponentials"
+    ],
+    "answerIndex": 0,
+    "explanation": "Axis-aligned univariate splits struggle inefficiently along rotated 45-degree diagonals.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q58",
+    "topic": "Decision surfaces",
+    "question": "What happens to a Bayesian Log-Odds boundary g(x) = ln[p(x|C1)/p(x|C0)] + ln[P(C1)/P(C0)] when cost asymmetry changes to L_FP != L_FN?",
+    "options": [
+      "Shifts zero contour to g(x) = ln(L_FP / L_FN)",
+      "Rotates normal vector w randomly",
+      "Eliminates the likelihood ratio",
+      "Breaks monotonicity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Cost asymmetry adds/subtracts a constant log-cost cutoff shift on the log-posterior surface.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q59",
+    "topic": "Decision surfaces",
+    "question": "Visualizing tiny jagged closed boundary bubbles tightly isolating 1-2 training points signals what problem?",
+    "options": [
+      "High-bias underfitting",
+      "Severe high-variance overfitting memorizing noisy samples",
+      "Optimal shared LDA covariance",
+      "Converged prior dominance"
+    ],
+    "answerIndex": 1,
+    "explanation": "Fragmented boundary pockets around outliers flag excessive flexibility or tiny RBF bandwidth.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q60",
+    "topic": "Decision surfaces",
+    "question": "How do generative Bayes discriminants differ from discriminative Logistic boundaries conceptually?",
+    "options": [
+      "Generative estimates p(x | C_k) and P(C_k) separately; discriminative fits conditional P(C_k | x) boundary directly",
+      "Discriminative always draws curved ellipses while generative stays linear",
+      "Generative ignores class priors completely",
+      "Discriminative computes Sigma_k^-1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Generative models describe full feature densities per class; discriminative models optimize boundary odds straight.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q61",
+    "topic": "Linear decision surfaces",
+    "question": "Given hyperplane w^T x + b = 0, what formula returns exact signed Euclidean distance of point x?",
+    "options": [
+      "w^T x + b directly",
+      "(w^T x + b) / ||w||_2",
+      "(w^T x) / |b|",
+      "||w||_2 * (w^T x + b)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dividing g(x) by unit normal length ||w||_2 converts score into true orthogonal distance.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q62",
+    "topic": "Linear decision surfaces",
+    "question": "What is the perpendicular distance from the coordinate origin (0, ..., 0) to 3x_1 - 4x_2 - 10 = 0?",
+    "options": [
+      "10 units",
+      "|-10| / sqrt(3^2 + (-4)^2) = 10 / 5 = 2.0 units",
+      "25 units",
+      "0.5 units"
+    ],
+    "answerIndex": 1,
+    "explanation": "Evaluating |w^T(0) + b| / ||w||_2 gives 10 / 5 = 2.00 exact distance.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q63",
+    "topic": "Linear decision surfaces",
+    "question": "Under multivariate Gaussian Bayes models, what condition collapses boundaries strictly linear (`LDA`)?",
+    "options": [
+      "Class means coincide (mu_1 == mu_0)",
+      "Both classes share identical covariance matrix Sigma_1 == Sigma_2 = Sigma",
+      "Priors sum above 1.0",
+      "Features are zero-correlated strictly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Equal covariances cancel identical quadratic terms -0.5 x^T Sigma^-1 x cleanly across classes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q64",
+    "topic": "Linear decision surfaces",
+    "question": "In equal-covariance LDA, what exact vector gives linear hyperplane orientation normal w?",
+    "options": [
+      "w = mu_1 + mu_0",
+      "w = Sigma^-1 (mu_1 - mu_0)",
+      "w = Sigma * (mu_1 - mu_0)",
+      "w = (mu_1 - mu_0) / ||b||"
+    ],
+    "answerIndex": 1,
+    "explanation": "Precision matrix Sigma^-1 scales/rotates centroid separation vector to align cleanly along correlated noise.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q65",
+    "topic": "Linear decision surfaces",
+    "question": "Why does changing class priors P(C_1) / P(C_0) in LDA leave hyperplane orientation w untouched?",
+    "options": [
+      "Log-prior ratio enters solely into additive scalar bias b, translating the wall cleanly parallel",
+      "LDA ignores class priors",
+      "Prior shrinks Sigma",
+      "Changing bias rotates normal angle 90 degrees"
+    ],
+    "answerIndex": 0,
+    "explanation": "+ln(P(C_1)/P(C_0)) adds strictly onto scalar intercept b.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q66",
+    "topic": "Linear decision surfaces",
+    "question": "When does LDA simplify directly into the Minimum Euclidean Midpoint perpendicular bisector?",
+    "options": [
+      "When Sigma_1 != Sigma_2",
+      "When shared covariance is spherical isotropic Sigma = sigma^2 I and priors match",
+      "When feature dimensions exceed 100",
+      "Never in 2D"
+    ],
+    "answerIndex": 1,
+    "explanation": "Isotropic sigma^2 I makes w proportional to (mu_1 - mu_0) with zero Mahalanobis tilt.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q67",
+    "topic": "Linear decision surfaces",
+    "question": "For w_j = 0 on hyperplane w^T x + b = 0, how is the hyperplane oriented relative to axis x_j?",
+    "options": [
+      "Strictly perpendicular to x_j",
+      "Strictly parallel to coordinate axis x_j (ignores x_j completely)",
+      "Curved into a parabola",
+      "Passes through (0,0)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sliding x_j changes w_j * x_j = 0 identically, keeping points at equal distance parallel to x_j.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q68",
+    "topic": "Linear decision surfaces",
+    "question": "If you double all coefficients (2w, 2b) on hyperplane 2(w^T x + b) = 0, what shifts?",
+    "options": [
+      "Hyperplane rotates 45 degrees",
+      "Zero-contour location & Euclidean distances stay 100% invariant; logistic slope steepness doubles!",
+      "Origin crosses opposite half-space",
+      "Boundary curves quadratically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dividing by ||2w|| cancels 2 for Euclidean distances while scaling logits g(x) directly 2x.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q69",
+    "topic": "Linear decision surfaces",
+    "question": "On correlated stretched clusters (`r = 0.85`, shared Sigma), why does LDA defeat Minimum Euclidean Distance?",
+    "options": [
+      "LDA whitens correlated noise via Sigma^-1 so boundaries cut cleanly parallel along ellipse corridors",
+      "Minimum Euclidean uses quadratic curves",
+      "LDA ignores class means",
+      "Euclidean distance only works in 1D"
+    ],
+    "answerIndex": 0,
+    "explanation": "Raw Euclidean splits perpendicular to centroids directly across elongated overlapping scatter.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q70",
+    "topic": "Linear decision surfaces",
+    "question": "Why do linear hyperplanes fail completely on 2D XOR diagonally opposing corners?",
+    "options": [
+      "One flat affine cut can split space into strictly two half-spaces, never grouping opposite diagonals together cleanly",
+      "XOR lacks enough samples",
+      "XOR covariance is diagonal",
+      "Linear weights always equal zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Diagonal opposite pairs are fundamentally non-linearly separable without feature lifting.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q71",
+    "topic": "Nonlinear decision surfaces",
+    "question": "What Gaussian Bayes assumption trigger switches optimal boundaries from linear (LDA) to quadratic (QDA)?",
+    "options": [
+      "Unequal class covariance matrices (Sigma_1 != Sigma_2)",
+      "Unequal sample sizes only",
+      "Equal diagonal variances",
+      "Binary features strictly"
+    ],
+    "answerIndex": 0,
+    "explanation": "When covariances differ, x^T (Sigma_0^-1 - Sigma_1^-1) x terms survive, curving decision contours.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q72",
+    "topic": "Nonlinear decision surfaces",
+    "question": "If Class 1 has tiny tight covariance Sigma_1 = 0.2 I inside broad Class 0 (Sigma_0 = 2.0 I) sharing exact mean (0, 0), what occurs?",
+    "options": [
+      "LDA hits coin-flip ~50% failure while QDA solves cleanly via closed circular Bayes curve!",
+      "LDA and QDA match 100%",
+      "QDA turns purely linear",
+      "Both models collapse completely"
+    ],
+    "answerIndex": 0,
+    "explanation": "Identical means kill mu_1 - mu_0 = 0 for LDA while QDA's variance gap draws an exact circle!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q73",
+    "topic": "Nonlinear decision surfaces",
+    "question": "In quadratic QDA g(x) = x^T A x + b^T x + c = 0, which eigenvalue sign pattern of A defines a closed bounded ellipse?",
+    "options": [
+      "All eigenvalues hold strictly the same nonzero sign (Positive or Negative Definite)",
+      "Mixed positive and negative eigenvalues",
+      "All eigenvalues identically zero",
+      "Complex conjugate eigenvalues"
+    ],
+    "answerIndex": 0,
+    "explanation": "Definite quadratic forms bound compact elliptical contours; mixed signs produce open hyperbolas.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q74",
+    "topic": "Nonlinear decision surfaces",
+    "question": "Why must QDA include the determinant offset -0.5 ln|Sigma_k|?",
+    "options": [
+      "Because Gaussian normalization density amplitude depends on sqrt(|Sigma_k|); omitting it distorts boundaries",
+      "To keep Sigma_k strictly diagonal",
+      "To compute L1 gradients",
+      "To divide by sample count N"
+    ],
+    "answerIndex": 0,
+    "explanation": "Narrow clusters pack higher central peak probability per unit volume, captured cleanly by -0.5 ln|Sigma_k|.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q75",
+    "topic": "Nonlinear decision surfaces",
+    "question": "What does Cover's Theorem assert regarding nonlinearly separable low-D data?",
+    "options": [
+      "Nonlinear patterns become linearly separable with high probability when mapped nonlinearly into higher-dimensional space",
+      "Higher dimensions always increase bias",
+      "Linear models outperform all kernels in 100D",
+      "Polynomials eliminate variance"
+    ],
+    "answerIndex": 0,
+    "explanation": "Lifting [x_1, x_2] into [x_1, x_2, x_1^2 + x_2^2] or kernels enables clean flat slicing.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q76",
+    "topic": "Nonlinear decision surfaces",
+    "question": "What planar 2D boundary does linear hyperplane 0*z_1 + 0*z_2 + z_3 - 9 = 0 represent under z_3 = x_1^2 + x_2^2?",
+    "options": [
+      "Straight vertical line",
+      "Closed circle of radius 3 centered at origin",
+      "Open saddle hyperbola",
+      "Axis stair-step tree"
+    ],
+    "answerIndex": 1,
+    "explanation": "Substituting z_3 = 9 recovers x_1^2 + x_2^2 = 3^2 cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q77",
+    "topic": "Nonlinear decision surfaces",
+    "question": "Why does raw unregularized QDA fail numerically when class sample count N_k <= feature dimension D?",
+    "options": [
+      "Sample covariance matrix Sigma_k becomes rank-deficient (singular), making inverse Sigma_k^-1 explode",
+      "Means turn complex",
+      "Priors exceed 1.0",
+      "Determinant turns strictly 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Needs Shrinkage / Regularized Discriminant Analysis (RDA) blending toward pooled covariance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q78",
+    "topic": "Nonlinear decision surfaces",
+    "question": "What conic section arises if difference matrix A has one positive (+2) and one negative (-3) eigenvalue?",
+    "options": [
+      "Closed Circle",
+      "Open two-branch Hyperbola",
+      "Flat Line",
+      "Orthogonal Rectangle"
+    ],
+    "answerIndex": 1,
+    "explanation": "Opposite quadratic signs bend boundaries into hyperbolic curves.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q79",
+    "topic": "Nonlinear decision surfaces",
+    "question": "How do Multi-Layer Perceptrons build curved surfaces using purely piecewise-linear ReLU activations?",
+    "options": [
+      "Successive layers fold hyperplanes compositionally so final linear weights slice curved polyhedral regions",
+      "ReLU computes Gaussian exponentials internally",
+      "MLPs invert KxK covariances",
+      "Hidden layers ignore bias intercepts"
+    ],
+    "answerIndex": 0,
+    "explanation": "Composition of max(0, w^T x + b) bends linear segments into smooth curved approximations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q80",
+    "topic": "Nonlinear decision surfaces",
+    "question": "What artifact flags excessive RBF gamma (overly narrow bandwidth) on classification contour plots?",
+    "options": [
+      "Tiny isolated circular halo islands hugging single noisy points",
+      "Purely flat parallel lines",
+      "Single central triple junction",
+      "Zero variance boundaries"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tiny kernel width turns each training point into a localized overfit island.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q81",
+    "topic": "Classification boundaries",
+    "question": "Under K >= 3 linear discriminants g_k(x) = w_k^T x + b_k classified by argmax_k, every region R_k is:",
+    "options": [
+      "Always disconnected into islands",
+      "Strictly convex and simply connected (intersection of K - 1 linear half-spaces)",
+      "Strictly elliptical",
+      "Empty for K > 2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Intersecting convex half-spaces always preserves strict region convexity.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q82",
+    "topic": "Classification boundaries",
+    "question": "What structural defect plagues naive hard-thresholded One-vs-Rest (`> 0` sign flags without continuous argmax)?",
+    "options": [
+      "Unclassified blank center gaps where all predict negative, plus overlapping regions where multiple predict positive",
+      "Always selects 100% accuracy cleanly",
+      "Forces elliptical shapes",
+      "Eliminates bias parameters"
+    ],
+    "answerIndex": 0,
+    "explanation": "Continuous score argmax_k g_k(x) fills the entire feature space with zero gaps.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q83",
+    "topic": "Classification boundaries",
+    "question": "What happens at a 3-class triple junction point in balanced multi-class Bayes classification?",
+    "options": [
+      "All three discriminants tie (g_1 = g_2 = g_3) with maximal local uncertainty (~33% each)",
+      "Bayes error drops strictly to 0%",
+      "Only one class holds positive probability",
+      "Temperature drops to zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Triple junctions mark three-way ties ideal for Reject/Abstain safety triggering.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q84",
+    "topic": "Classification boundaries",
+    "question": "In Softmax Temperature Scaling z / T (T > 0), what changes when raising T from 1.0 to 2.5?",
+    "options": [
+      "Predicted argmax classification boundaries shift substantially",
+      "Softmax probabilities soften calibration smoothly while leaving argmax classification boundaries 100% unchanged!",
+      "Rare classes disappear",
+      "Logits become negative squares"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dividing by positive T preserves strict ranking order across all classes everywhere.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q85",
+    "topic": "Classification boundaries",
+    "question": "What measures distance to nearest multi-class classification boundary uncertainty directly in probability units?",
+    "options": [
+      "Top-2 Margin: P_(1)(x) - P_(2)(x)",
+      "Sum of weights squared",
+      "Trace of Sigma",
+      "Training epoch count"
+    ],
+    "answerIndex": 0,
+    "explanation": "Near pairwise borders, winning and runner-up posteriors converge cleanly, shrinking Top-2 Margin toward 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q86",
+    "topic": "Classification boundaries",
+    "question": "What causes Rare-Class Collapse (pinching) in multi-class linear classifiers?",
+    "options": [
+      "Tiny rare prior P(C_rare) drives negative bias so low that majority hyperplanes overlap and submerge R_rare completely",
+      "High temperature scaling",
+      "Standardizing inputs",
+      "Equal covariance matrices"
+    ],
+    "answerIndex": 0,
+    "explanation": "Extreme class imbalance requires cost weighting or adjusted log-priors to restore rare territory.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q87",
+    "topic": "Classification boundaries",
+    "question": "What algebraic equation defines the pairwise boundary segment separating Region i from Region j in linear Softmax?",
+    "options": [
+      "(w_i - w_j)^T x + (b_i - b_j) = 0 (subject to beating other classes)",
+      "w_i^T w_j = 0",
+      "b_i + b_j = 1",
+      "x^T x = R^2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Setting linear scores g_i(x) = g_j(x) directly yields pairwise normal (w_i - w_j).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q88",
+    "topic": "Classification boundaries",
+    "question": "Why can hard-voting One-vs-One fail inside a 3-class interior triangle?",
+    "options": [
+      "Creates a circular 1-1-1 tie deadlock loop (1>2, 2>3, 3>1)",
+      "Always produces disconnected ellipses",
+      "Fails when K = 2",
+      "Requires infinite memory"
+    ],
+    "answerIndex": 0,
+    "explanation": "Resolved cleanly by weighting continuous probability/margin sums instead of binary vote counts.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q89",
+    "topic": "Classification boundaries",
+    "question": "When evaluating calibration near boundaries, what metric quantifies gap between bin confidence and real empirical accuracy?",
+    "options": [
+      "Expected Calibration Error (ECE)",
+      "Silhouette Score",
+      "Adjusted Rand Index",
+      "Word Error Rate"
+    ],
+    "answerIndex": 0,
+    "explanation": "ECE directly audits whether 70%-confident predictions truly hold 70% empirical accuracy.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q90",
+    "topic": "Classification boundaries",
+    "question": "In binary logistic boundaries, why can high-confidence wrong test points (`margin > 0.95` wrong) be worse than boundary-border errors?",
+    "options": [
+      "Signals overconfident cliff weights, covariate shift, or feature leakage rather than benign boundary overlap",
+      "Shows priors equal 0.5",
+      "Proves Bayes error R* = 0",
+      "Proves data is 1D"
+    ],
+    "answerIndex": 0,
+    "explanation": "Healthy calibrated errors congregate cleanly near low-margin border corridors, not deep inside 99% zones.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q91",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "In Worked Example 1 (Prior P(Crack)=0.02, Sens=0.95, FP=0.08), what equals total positive alarm probability P(Alarm)?",
+    "options": [
+      "0.9500",
+      "0.0190 + 0.0784 = 0.0974 (974 alarms per 10,000 checks)",
+      "0.0200",
+      "0.0800"
+    ],
+    "answerIndex": 1,
+    "explanation": "Law of Total Probability sums true positives (0.95*0.02) and healthy false positives (0.08*0.98).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q92",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "What is the exact Posterior P(Crack | Alarm) in Worked Example 1?",
+    "options": [
+      "95.00%",
+      "0.0190 / 0.0974 = 19.51% (190 / 974)",
+      "2.00%",
+      "80.49%"
+    ],
+    "answerIndex": 1,
+    "explanation": "Rare 2% prevalence makes 784 false alarms outnumber 190 true alarms 4-to-1!",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q93",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "Why does Bayes Decision Theory command Shutdown upon Alarm even though P(Crack | Alarm) = 19.51% < 50%?",
+    "options": [
+      "R(Shutdown) = $2k*0.8049 = $1.61k is 12x cheaper than R(Keep Running) = $100k*0.1951 = $19.51k",
+      "Because 19.51% exceeds 50% after rounding",
+      "Because Shutdown pays $100k bonus",
+      "Because P(Safe | Alarm) = 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Expected Posterior Risk directly weighs catastrophic $100k failure vs modest $2k check.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q94",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "What exact probability cutoff p* separates Keep Running vs Shutdown in Worked Example 1 (L_FP=$2k, L_FN=$100k)?",
+    "options": [
+      "p* = 2 / (2 + 100) = 1.961%",
+      "p* = 50.00%",
+      "p* = 98.04%",
+      "p* = 8.00%"
+    ],
+    "answerIndex": 0,
+    "explanation": "Any posterior probability above 1.961% triggers preventive teardown inspection.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q95",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "When the turbine monitor stays QUIET (`Obs = -`), what equals P(Crack | Quiet) and optimal action?",
+    "options": [
+      "19.51% -> Shutdown",
+      "0.0010 / 0.9026 = 0.111% < 1.961% -> Keep Running Safely!",
+      "5.00% -> Shutdown",
+      "0.00% exactly"
+    ],
+    "answerIndex": 1,
+    "explanation": "0.111% sits safely 17x beneath the 1.961% cutoff, unlocking continuous safe runtime.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q96",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "Out of 10,000 simulated blades in Worked Example 1, how many true vs false alarms sound?",
+    "options": [
+      "950 true, 800 false",
+      "190 true crack alarms + 784 false healthy alarms = 974 total",
+      "200 true, 200 false",
+      "10 true, 90 false"
+    ],
+    "answerIndex": 1,
+    "explanation": "190 / 974 gives natural frequency intuition matching exact 19.51%.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q97",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "In Worked Example 1, if inspection cost doubles to $4k, does Posterior P(Crack | Alarm) change?",
+    "options": [
+      "Yes, cuts in half to 9.75%",
+      "No—Posterior remains identically 19.51% (inference depends only on sensor physics & prevalence, not costs)",
+      "Rises to 39.02%",
+      "Depends on cutoff p*"
+    ],
+    "answerIndex": 1,
+    "explanation": "Costs adjust decision cutoff (3.85%), leaving world probabilities untouched.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q98",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "With inspection cost at $4k vs $100k crack harm, does Shutdown STILL win upon Alarm in Example 1?",
+    "options": [
+      "No—Run wins now",
+      "Yes—19.51% still vastly exceeds new cutoff 4/104 = 3.85% (R_Shut=$3.22k < $19.51k)",
+      "Both tie exactly",
+      "Only when Quiet"
+    ],
+    "answerIndex": 1,
+    "explanation": "Strong 25:1 harm ratio still favors preventive inspection.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q99",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "If a 2nd independent confirmatory sensor (Sens=0.90, FP=0.08) ALSO flags positive after the 1st alarm (19.51%), what happens?",
+    "options": [
+      "Sequential updating surges posterior probability from 19.51% cleanly up to ~73.17%",
+      "Posterior shrinks down to 2%",
+      "Prior resets back to 0.50",
+      "Bayes rule divides by zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Independent confirmatory likelihood ratios multiply prior odds strongly upward.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q100",
+    "topic": "Worked Example 1: Bayesian decision concept",
+    "question": "Why would balancing a training dataset artificially 50/50 via SMOTE break Worked Example 1's cutoff unless recalibrated?",
+    "options": [
+      "Artificially trains model assuming P(Crack)=0.50 instead of real 0.02, flooding operations with premature alarms",
+      "SMOTE increases sensitivity to 100%",
+      "SMOTE halves false positives",
+      "No impact at all"
+    ],
+    "answerIndex": 0,
+    "explanation": "Synthetic resampling distorts output probability odds unless prior log-odds correction restores P(C1).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q101",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "For linear surface 2x_1 - 3x_2 + 6 = 0, what are the axis intercepts (x_1-axis, x_2-axis)?",
+    "options": [
+      "(-3, 0) and (0, +2)",
+      "(+3, 0) and (0, -2)",
+      "(+2, 0) and (0, -3)",
+      "(-6, 0) and (0, +6)"
+    ],
+    "answerIndex": 0,
+    "explanation": "x_2=0 => 2x_1+6=0 => x_1=-3; x_1=0 => -3x_2+6=0 => x_2=2.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q102",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "For 2x_1 - 3x_2 + 6 = 0, which side holds query point P = (4, 1) and at what exact perpendicular Euclidean distance?",
+    "options": [
+      "Class C1 (g=+11) at exact distance 11 / sqrt(13) = 3.051 units",
+      "Class C0 at distance 11.0 units",
+      "On the boundary at distance 0",
+      "Class C1 at distance 1.1 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "g(4,1) = 8 - 3 + 6 = +11 divided by ||[2,-3]||_2 = sqrt(13) = 3.05085.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q103",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "In 2x_1 - 3x_2 + 6 = 0, which side does coordinate origin (0, 0) fall on?",
+    "options": [
+      "Class C1 (g(0, 0) = +6 > 0) at distance 6 / sqrt(13) = 1.664 units",
+      "Class C0 (negative)",
+      "Directly on the boundary",
+      "Undefined at origin"
+    ],
+    "answerIndex": 0,
+    "explanation": "Plugging (0, 0) yields +6 > 0, firmly inside C1 territory.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q104",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "Find the closest counterfactual point x_proj directly on 2x_1 - 3x_2 + 6 = 0 from rejected query Q = (-5, 2) (where g=-10).",
+    "options": [
+      "Q - (-10/13)[2, -3] = (-3.462, -0.308)",
+      "(0, 0)",
+      "(-5, 0)",
+      "(-10, 2)"
+    ],
+    "answerIndex": 0,
+    "explanation": "2(-45/13) - 3(-4/13) + 6 = (-90 + 12 + 78)/13 = 0.000 exact!",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_002_bs_q105",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "Rewrite quadratic boundary x_1^2 + 4x_2^2 - 16 = 0 cleanly to read its ellipse semi-axes (a, b).",
+    "options": [
+      "x_1^2 / 16 + x_2^2 / 4 = 1 -> semi-axes a = 4 (along x_1), b = 2 (along x_2)",
+      "a = 16, b = 4",
+      "a = 2, b = 4",
+      "Hyperbola asymptotic at +-4"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dividing by 16 extracts denominators a^2 = 16 -> 4 and b^2 = 4 -> 2.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q106",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "Under safe-inside convention g_Q(x) = x_1^2 + 4x_2^2 - 16 < 0, classify sensor point (2, 1) and fault point (3, 1.5).",
+    "options": [
+      "Both safely inside",
+      "(2, 1) yields g = -8 (INSIDE safe core); (3, 1.5) yields g = +2 (OUTSIDE fault breach)",
+      "Both outside fault",
+      "(2, 1) outside; (3, 1.5) inside"
+    ],
+    "answerIndex": 1,
+    "explanation": "2^2+4(1)-16 = -8 < 0 vs 3^2+4(2.25)-16 = 9+9-16 = +2 > 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q107",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "On ellipse x_1^2 + 4x_2^2 - 16 = 0, compare outward gradient norm ||[2x_1, 8x_2]|| at horizontal tip (4, 0) vs vertical pole (0, 2).",
+    "options": [
+      "Vertical pole (0, 2) has gradient [0, 16] — twice as steep as horizontal tip [8, 0]!",
+      "Horizontal tip is 4x steeper",
+      "Both poles share identical magnitude 8",
+      "Gradient equals [0, 0] at all boundary tips"
+    ],
+    "answerIndex": 0,
+    "explanation": "Smaller vertical semi-axis tolerance doubles sensitivity to vertical x_2 deviations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q108",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "If bias in 2x_1 - 3x_2 + 6 = 0 doubles to +12 (keeping w=[2,-3]), how does the surface move?",
+    "options": [
+      "Translates strictly parallel by 6 / sqrt(13) = 1.664 Euclidean units away from C1",
+      "Rotates 90 degrees clockwise",
+      "Turns into a circle",
+      "Distance from (4,1) shrinks toward 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Changing scalar b translates the wall orthogonally without twisting w.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q109",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "Why is quadratic surface x_1^2 - 4x_2^2 - 16 = 0 NOT a closed ellipse?",
+    "options": [
+      "Mixed positive (+1) and negative (-4) quadratic coefficients create an open two-branch Hyperbola",
+      "Constant 16 is too large",
+      "No x_1*x_2 cross term exists",
+      "Negative constant makes it empty"
+    ],
+    "answerIndex": 0,
+    "explanation": "Closed bounded ellipses require same-sign coefficients on all quadratic eigenvalues.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q110",
+    "topic": "Worked Example 2: Interpreting a decision surface",
+    "question": "If g_L = +11 represents binary log-posterior odds, what equals exact posterior confidence sigmoid(11)?",
+    "options": [
+      "~99.9983% confident Class C1",
+      "~50.11%",
+      "~11.0%",
+      "Exact 1.0000"
+    ],
+    "answerIndex": 0,
+    "explanation": "1 / (1 + exp(-11)) = 0.999983.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q111",
+    "topic": "Practice Problems",
+    "question": "Problem 1: Start with Beta(4, 16), watch Batch 1 (9/30 wins) then Batch 2 (15/50 wins). What is exact final Posterior Mean?",
+    "options": [
+      "Beta(28, 72) -> Exact Posterior Mean = 28 / 100 = 28.00%",
+      "Beta(24, 56) -> 30.00%",
+      "Beta(19, 51) -> 27.14%",
+      "Cannot merge sequential batches"
+    ],
+    "answerIndex": 0,
+    "explanation": "Add prior counts (4, 16) + Batch 1 (9, 21) + Batch 2 (15, 35) = (28, 72) -> Mean 28/100.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q112",
+    "topic": "Practice Problems",
+    "question": "Problem 2: Lidar prior N(40.0, sd=6.0) fuses N=9 measurements averaging 47.0 m (known noise sd=3.0). What is Posterior Mean & SD?",
+    "options": [
+      "Mean = 43.50 m, SD = 4.50 m",
+      "tau_0 = 1/36, tau_data = 9/9 = 1 -> Mean = 46.81 m, SD = 0.986 m",
+      "Mean = 40.20 m, SD = 2.90 m",
+      "Mean = 47.00 m, SD = 3.00 m"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sensor precision 1.00 outnumbers prior precision 0.0278 by 36:1, pulling estimate cleanly to 46.81 m.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q113",
+    "topic": "Practice Problems",
+    "question": "Problem 3: Malware cost L(Ignore, Mal)=80, L(Quarantine, Clean)=4, Human Review Reject=3. Find the exact Reject interval [p_low, p_high].",
+    "options": [
+      "0.0375 < p < 0.2500",
+      "0.40 < p < 0.60",
+      "0.01 < p < 0.05",
+      "0.50 < p < 0.95"
+    ],
+    "answerIndex": 0,
+    "explanation": "Review cost 3 beats Ignore (80p) above 3/80=3.75% and beats Quarantine (4*(1-p)) below 1/4=25%.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q114",
+    "topic": "Practice Problems",
+    "question": "Problem 3 Check: Using those exact malware rules (Miss=80, FP=4, Review=3), choose optimal actions for p = 0.03, p = 0.06, p = 0.85.",
+    "options": [
+      "All three Quarantine",
+      "0.03 -> Ignore ($2.40) | 0.06 -> Human Review ($3.00) | 0.85 -> Quarantine ($0.60)",
+      "0.03 -> Review | 0.06 -> Ignore | 0.85 -> Quarantine",
+      "0.03 -> Ignore | 0.06 -> Quarantine | 0.85 -> Review"
+    ],
+    "answerIndex": 1,
+    "explanation": "Notice p=0.06 sits inside [0.0375, 0.25], selecting Human Review at $3.00 < min($4.80, $3.76).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q115",
+    "topic": "Practice Problems",
+    "question": "Problem 4: Equal-prior Gaussians share diagonal Sigma = diag(4, 1) with mu_0=[1, 2], mu_1=[5, 0]. Compute exact LDA hyperplane.",
+    "options": [
+      "4x_1 - 2x_2 = 0",
+      "x_1 - 2x_2 - 1 = 0 (since w=[0.25*4, 1*-2]=[1, -2] and midpoint (3,1) gives b=-1)",
+      "x_1 + 2x_2 - 5 = 0",
+      "2x_1 - x_2 - 5 = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Check midpoint ([1,2]+[5,0])/2 = (3,1): 3 - 2(1) - 1 = 0 exact!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q116",
+    "topic": "Practice Problems",
+    "question": "Problem 5: For QDA ellipse 4x_1^2 + 9x_2^2 - 36 = 0 (safe < 0), extract semi-axes (a, b) and classify query (3, 2).",
+    "options": [
+      "Semi-axes a=3, b=2; g(3,2) = +36 > 0 -> OUTSIDE fault breach!",
+      "a=9, b=4; inside safe",
+      "a=2, b=3; right on boundary",
+      "a=6, b=6; outside"
+    ],
+    "answerIndex": 0,
+    "explanation": "Divide by 36 -> x_1^2/9 + x_2^2/4 = 1 -> a=3, b=2; 4(9)+9(4)-36 = +36 > 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q117",
+    "topic": "Practice Problems",
+    "question": "Problem 6: Logits g = [4.2, 4.0, 1.0] pass Softmax at T=1 vs T=2. Does winner flip and what happens to Top-2 margin?",
+    "options": [
+      "Winner stays Class A cleanly at both T=1 and T=2 while Top-2 margin narrows from 0.097 toward 0.045",
+      "Winner flips from A to B",
+      "T=2 drives Class C to 50%",
+      "Margins double cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Positive scaling keeps ordering A > B > C invariant while softening sharp probability gaps.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q118",
+    "topic": "Practice Problems",
+    "question": "In Problem 4's equal-prior LDA setup, why must exact hyperplane w^T x + b = 0 always pass right through (mu_1 + mu_0) / 2?",
+    "options": [
+      "Log-likelihood Mahalanobis distances to mu_1 and mu_0 balance identically at centroid midpoint when P(C_1)=P(C_0)",
+      "Because Sigma is diagonal always",
+      "Only in 2D space",
+      "Only when variance equals zero"
+    ],
+    "answerIndex": 0,
+    "explanation": "Symmetric covariance quadratic terms subtract to zero along the balanced centroid midpoint!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q119",
+    "topic": "Practice Problems",
+    "question": "In Problem 1 (Beta(4,16)), if 10,000 more sessions arrive matching exact 25% win rate, where does Posterior Mean land?",
+    "options": [
+      "Stuck at 28%",
+      "Converges cleanly right toward 25.0% as likelihood count swamps initial pseudo-counts",
+      "Drops to 0%",
+      "Rises toward 100%"
+    ],
+    "answerIndex": 1,
+    "explanation": "Large-N counts completely dominate O(1) prior pseudo-counts.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q120",
+    "topic": "Practice Problems",
+    "question": "In Problem 3, if Review penalty lambda_r rises above $3.81 (`min(80p, 4(1-p))` intersection at p=4/84), when is Review optimal?",
+    "options": [
+      "Everywhere",
+      "NEVER—Quarantine or Ignore already beats Review at every probability p in [0, 1]!",
+      "Strictly at p = 0.50",
+      "Above p = 0.90"
+    ],
+    "answerIndex": 1,
+    "explanation": "If Reject costs more than the worst peak of classification error (3.81 here), Reject is priced out completely.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_002_bs_q121",
+    "topic": "Mixed Synthesis",
+    "question": "Order these surfaces from LOWEST parameter complexity (bias highest) to HIGHEST curvature flexibility:",
+    "options": [
+      "RBF Kernel SVM/RVM -> QDA -> Shared-Sigma LDA -> Minimum Euclidean",
+      "Minimum Euclidean (sigma^2 I) -> Shared-Sigma LDA -> QDA (unequal Sigma_k) -> Smooth RBF / Deep MLP",
+      "QDA -> Minimum Euclidean -> LDA -> MLP",
+      "Deep MLP -> LDA -> QDA -> RBF"
+    ],
+    "answerIndex": 1,
+    "explanation": "Isotropic linear -> Correlated linear -> Quadratic conics -> Local kernel/neural folds.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q122",
+    "topic": "Mixed Synthesis",
+    "question": "What happens mathematically when a Gaussian Prior variance sigma_w^2 -> infinity AND data N stays tiny?",
+    "options": [
+      "Prior strength approaches flat uniform -> MAP degrades straight toward unstable unregularized MLE",
+      "Posterior shrinks identically to 0",
+      "Boundary automatically turns into an ellipse",
+      "Loss drops cleanly to 0 without overfitting"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero precision (1/sigma_w^2 -> 0) disables prior regularization completely.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q123",
+    "topic": "Mixed Synthesis",
+    "question": "How does Bayesian predictive averaging soften decision boundaries near sparse regions compared to MAP point estimates?",
+    "options": [
+      "Integrating across varied weight angles pulls extreme 0%/100% contours safely back toward uncertain ~50% levels far from training clusters",
+      "Turns all linear hyperplanes into squares",
+      "Zeros out prior covariance",
+      "Deletes support vectors"
+    ],
+    "answerIndex": 0,
+    "explanation": "Weight uncertainty integration spreads classification uncertainty outward into under-sampled gaps.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_007_002_bs_q124",
+    "topic": "Mixed Synthesis",
+    "question": "Connect Module 006_007 (RVM) directly with Module 007_002: which RVM component embodies Bayesian learning + calibrated boundary risk?",
+    "options": [
+      "Zero priors ignoring likelihood",
+      "ARD priors learning full posterior covariance Sigma over weights, producing calibrated predictive probabilities ideal for risk thresholding!",
+      "K-Means Voronoi centers without weights",
+      "Hard hinge margins skipping P(C|x)"
+    ],
+    "answerIndex": 1,
+    "explanation": "RVM applies hierarchical Bayesian inference directly atop kernel basis functions to output true probabilistic surfaces.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q125",
+    "topic": "Mixed Synthesis",
+    "question": "If Class 0 and Class 1 share Sigma_1 = Sigma_2, equal means won't happen if separable—when can BOTH prior odds AND covariance ratio curve boundaries?",
+    "options": [
+      "Prior odds shift bias intercept ONLY cleanly; ONLY unequal covariance (Sigma_1 != Sigma_2) curves boundaries quadratically!",
+      "Changing priors alone bends straight LDA walls into parabolas",
+      "Increasing L2 penalty turns hyperplanes into circles",
+      "Asymmetric costs create ellipses from linear models"
+    ],
+    "answerIndex": 0,
+    "explanation": "Neither base-rate priors nor linear loss costs alter boundary degree; only nonlinear features/unequal covariances curve boundaries.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q126",
+    "topic": "Mixed Synthesis",
+    "question": "What fails simultaneously if you build an automated tumor detector with uncalibrated SVM scores AND unadjusted 0.50 cutoffs?",
+    "options": [
+      "Neither raw score calibration matches true probabilities NOR threshold 0.50 reflects asymmetric clinical L_FN harm!",
+      "Only numpy speed drops",
+      "Covariances turn diagonal",
+      "SVM switches to k-NN"
+    ],
+    "answerIndex": 0,
+    "explanation": "Calibrate probabilities cleanly FIRST (Platt / RVM), THEN apply Bayesian risk threshold L_FP / (L_FP + L_FN).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q127",
+    "topic": "Mixed Synthesis",
+    "question": "Suppose QDA yields g_Q(x) = -2(x_1^2 + x_2^2) + 8 = 0 (positive interior). What geometric boundary & status holds at (1, 1)?",
+    "options": [
+      "Circle radius 2 (x_1^2+x_2^2=4); point (1, 1) gives +4 > 0 strictly INSIDE Class +1 core!",
+      "Hyperbola; point outside",
+      "Circle radius 8; point outside",
+      "Straight diagonal hyperplane"
+    ],
+    "answerIndex": 0,
+    "explanation": "-2(1 + 1) + 8 = +4 > 0 sits cleanly inside circle radius sqrt(4) = 2.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q128",
+    "topic": "Mixed Synthesis",
+    "question": "Which pair matches cleanly: (1) Likelihood normalizer across D vs (2) Posterior normalizer across H?",
+    "options": [
+      "(1) Must sum/integrate to 1 across datasets D for fixed theta | (2) Marginal Evidence P(D) normalizes Posterior across H to sum to 1",
+      "Both sum cleanly to 1 over theta automatically",
+      "Neither distribution ever sums to 1",
+      "P(D) normalizes Likelihood over theta"
+    ],
+    "answerIndex": 0,
+    "explanation": "Exact duality between sampling distribution over D and posterior belief distribution over H!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_007_002_bs_q129",
+    "topic": "Mixed Synthesis",
+    "question": "When reviewing a new ML system, why audit BOTH calibration curve AND 2D boundary contours?",
+    "options": [
+      "Contours check geometric smoothness/overfit islands while calibration verifies probability accuracy needed for Bayes risk cutoffs",
+      "Both inspect CSV file headers",
+      "Only linear models have boundaries",
+      "Calibration eliminates test sets"
+    ],
+    "answerIndex": 0,
+    "explanation": "Visual geometry catches boundary variance while calibration guarantees decision thresholds stay trustworthy.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_007_002_bs_q130",
+    "topic": "Mixed Synthesis",
+    "question": "What single pipeline integrates all 12 topics cleanly into production?",
+    "options": [
+      "Encode valid Priors -> Evaluate log-Likelihoods stably -> Compute calibrated Posteriors -> Slice optimal Decision Surfaces via asymmetric Expected Risk!",
+      "Run unscaled MLE + arbitrary 0.50 cutoffs + deep degree-15 polynomials directly on 10 rows",
+      "Skip train/val splitting before SMOTE",
+      "Drop negative log determinants in QDA"
+    ],
+    "answerIndex": 0,
+    "explanation": "Prior + Likelihood -> Calibrated Posterior -> Cost-Optimal Decision Surface.",
+    "level": "Beginner"
+  }
+]

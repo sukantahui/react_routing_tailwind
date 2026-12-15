@@ -1,0 +1,4 @@
+TOPIC 9 REVISION NOTE - ACTIVATION
+1. Nonlinear f(z) stops layers collapsing into 1 matrix; Step gates fail gradients -> use smooth/ReLU.
+2. Hidden Sigmoid caps derivative <= 0.25 (10 layers -> 1e-6 vanish!); hidden ReLU gives clean 1.0 > 0.
+3. Guard Dead ReLU (permanent z<=0 -> 0 slope) with tuned LR or LeakyReLU/GELU/SiLU.

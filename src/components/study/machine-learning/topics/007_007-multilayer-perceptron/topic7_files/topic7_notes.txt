@@ -1,0 +1,4 @@
+TOPIC 7 REVISION NOTE - CLASSIFICATION USING MLP
+1. Joint Softmax heads share nonlinear hidden layers across K classes cleanly, beating linear baselines on curved spirals.
+2. Guard imbalanced metrics using Macro F1, Confusion Matrix, and PR-AUC rather than raw accuracy alone.
+3. Use Stratified splits, Train-only scaling, eval()+no_grad(), and L2/Dropout/Early Stopping.

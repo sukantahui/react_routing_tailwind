@@ -1,0 +1,4 @@
+TOPIC 7 REVISION NOTE - WORKED EXAMPLE 1
+1. Compute f=w^T x+b -> m=y*f -> L=max(0, 1-m) -> Active mask (m < 1.0).
+2. Double-check signs on negative class y=-1: f=+0.7 => m=-0.7 => Hinge=1.70!
+3. Grad = w - C*sum_{active}(y_i x_i); lr=0.05 drops Primal Cost cleanly 5.625 -> 2.2078!

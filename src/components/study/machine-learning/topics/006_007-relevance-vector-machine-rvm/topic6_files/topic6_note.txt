@@ -1,0 +1,5 @@
+TOPIC 6 REVISION NOTE - SPARSITY CONCEPT
+1. Sparsity zeros non-essential features (Lasso) or training prototypes (SVM KKT, RVM ARD).
+2. Dense L2 methods (Kernel Ridge / GP) keep 100% rows forever -> O(N) runtime inference bottleneck.
+3. Sparsity ranking on noisy kernel curves: KRR (100% dense) -> SVM/L1 (moderate) -> RVM (~2-10% prototypes).
+4. Heavy-tailed Student-t ARD achieves ultra-high compression WITHOUT Lasso's inward shrinkage bias.

@@ -1,0 +1,4 @@
+TOPIC 6 REVISION NOTE - LOSS CALCULATION
+1. Compute classification CE via fused LogSumExp directly on raw logits Z (zero exp overflow or log(0) crashes!).
+2. Total MLP Objective: J = MeanDataLoss + (lambda/2) * sum ||W^(l)||_F^2 (keep biases exempt!).
+3. Use Huber loss instead of MSE when regression data contains heavy outliers.

@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-10",
+  "title": "ICSE Class X Assertion & Reason Question Set 10 — Constructors in Java II (Overloading, Chaining & Instantiation)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: Constructors in Java II (Overloading, Chaining & Instantiation). Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** Constructor Overloading enables creating an object either with default attributes or with user-supplied arguments.\n**Reason (R):** Overloaded constructors share the exact class name while differing in parameter count, types, or order.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R defines the exact rule enabling Constructor Overloading.",
+          "hint": "Connect overloaded constructor flexibility to differing signatures."
+        },
+        {
+          "q": "2. **Assertion (A):** Defining `Shape(int a, double b)` and `Shape(double a, int b)` within the same class causes an overloading ambiguity compile error at declaration.\n**Reason (R):** Because parameter type sequences `(int, double)` and `(double, int)` differ cleanly, both constructors overload legitimately.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`only new Shape(5, 5) would be ambiguous at call site, not declaration itself!`). Reason (R) is true.",
+          "hint": "Distinguish valid declaration vs ambiguous call."
+        },
+        {
+          "q": "3. **Assertion (A):** Defining `Calc(int x)` and `Calc(int y)` in the same class is valid Constructor Overloading because parameter variable names (`x` vs `y`) differ.\n**Reason (R):** Java distinguishes overloaded constructors solely by parameter types/count/order, ignoring parameter variable names.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`duplicate constructor Calc(int)` error). Reason (R) is true.",
+          "hint": "Do parameter names differentiate signatures?"
+        },
+        {
+          "q": "4. **Assertion (A):** An overloaded constructor `Item(int a)` can call `Item()` cleanly by writing `Item();` inside its body.\n**Reason (R):** Inside a constructor, calling a sibling constructor of the same class requires syntax `this();`, not `ClassName();`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`Item();` is invalid method syntax). Reason (R) is true.",
+          "hint": "Check `this(...)` syntax inside constructors."
+        },
+        {
+          "q": "5. **Assertion (A):** If `class Student` has `Student()` setting `marks = 0` and `Student(int m)` setting `marks = m`, calling `new Student(85)` executes `Student(int)`.\n**Reason (R):** Compiler matches the invocation argument type `(int)` cleanly against available constructor signatures.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and signature matching explains why `Student(int)` runs.",
+          "hint": "Match `new Student(85)` argument count & type."
+        },
+        {
+          "q": "6. **Assertion (A):** Writing `Box b;` alone constructs a `Box` object in memory by invoking the default constructor.\n**Reason (R):** `Box b;` merely declares a reference variable on the stack; `new Box()` is required to allocate the object and invoke its constructor.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (declaration without `new` leaves `b` unassigned / `null`). Reason (R) is true.",
+          "hint": "Separate reference declaration from `new` instantiation."
+        },
+        {
+          "q": "7. **Assertion (A):** Calling a constructor directly without assigning its reference (`new MyMenu().show();`) is legal in Java.\n**Reason (R):** An anonymous object created by `new ClassName()` triggers its constructor and can invoke one chained method immediately.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains how anonymous objects behave cleanly.",
+          "hint": "Trace `new MyMenu().show();`."
+        },
+        {
+          "q": "8. **Assertion (A):** A copy constructor prevents accidental aliasing because modifying the copied primitive fields inside `obj2` leaves `obj1` untouched.\n**Reason (R):** `Student s2 = s1;` without `new` creates two independent copies in separate heap slots.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true (`new Student(s1)` allocates separate memory), whereas Reason (R) is false because `s2 = s1` merely aliases both references to the exact SAME heap object!",
+          "hint": "Contrast `s2 = s1` (alias) vs `s2 = new Student(s1)` (copy)."
+        },
+        {
+          "q": "9. **Assertion (A):** Constructor execution automatically triggers `System.gc()` (`garbage collection`) inside Java.\n**Reason (R):** Java constructors execute top-down superclass construction (`super()`) before completing subclass field initialization.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`allocation creates objects, doesn't force GC`). Reason (R) is true (`Parent -> Child` order).",
+          "hint": "Check parent-before-child constructor order."
+        },
+        {
+          "q": "10. **Assertion (A):** In inheritance, if superclass `Person` lacks a zero-arg constructor (`defining only Person(String n)`), subclass `Teacher` fails to compile unless `Teacher` calls `super(name)` explicitly.\n**Reason (R):** Java inserts an implicit `super()` no-arg call inside every subclass constructor unless another `super(...)` or `this(...)` call is provided.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and implicit `super()` failure explains why `super(name)` becomes mandatory.",
+          "hint": "Recall default `super()` insertion in subclasses."
+        },
+        {
+          "q": "11. **Assertion (A):** Both `this()` and `super()` can be called together inside the exact same constructor body.\n**Reason (R):** Both `this()` and `super()` demand being placed as the very first statement of a constructor, making simultaneous use impossible.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`compile error`). Reason (R) gives the exact first-statement conflict!",
+          "hint": "Can two different statements both be Line 1?"
+        },
+        {
+          "q": "12. **Assertion (A):** Constructors can declare multiple parameters of different data types (`e.g. Bank(String n, long acc, double bal)`).\n**Reason (R):** Objects created by constructors cannot interact with `Scanner` input.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, while Reason (R) is false (`constructors or input methods regularly assign Scanner values cleanly`).",
+          "hint": "Think about ICSE constructor-based programs."
+        },
+        {
+          "q": "13. **Assertion (A):** Creating an array of `5` objects (`Book arr[] = new Book[5];`) automatically executes `new Book()` constructor `5` times.\n**Reason (R):** `new Book[5]` allocates `5` null reference slots (`arr[0]..arr[4] = null`); individual constructors run only when `arr[i] = new Book(...)` executes.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`elements start as null until individually instantiated`). Reason (R) accurately explains why.",
+          "hint": "Watch out for array-of-objects `NullPointerException`!"
+        },
+        {
+          "q": "14. **Assertion (A):** Inside `new Demo('A')` when `class Demo` only defines `Demo(int code)`, Java compiles successfully (`code = 65`).\n**Reason (R):** Java widens `char` `'A'` implicitly into `int` `65` when matching constructors.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and implicit widening explains why `Demo(int)` matches `'A'`.",
+          "hint": "Trace widening promotion during constructor lookup."
+        },
+        {
+          "q": "15. **Assertion (A):** Inside `new Demo(5.5)` when `class Demo` defines only `Demo(int code)`, Java auto-truncates `5.5` to `5`.\n**Reason (R):** Java never performs implicit narrowing (`double -> int`) automatically at constructor/method calls.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`compile error: incompatible types`). Reason (R) is true.",
+          "hint": "Compare `int -> double` vs `double -> int`."
+        },
+        {
+          "q": "16. **Assertion (A):** A class can safely initialize `final` blank instance fields inside every constructor.\n**Reason (R):** Blank `final` instance variables must be assigned strictly before every constructor finishes executing.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains blank-`final` constructor assignment rules.",
+          "hint": "Check `final` instance initialization."
+        },
+        {
+          "q": "17. **Assertion (A):** Overloaded constructors improve API ergonomics (`allowing users to pass either minimal or complete configuration`).\n**Reason (R):** A constructor name must match the filename even when the class isn't the filename.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false (`constructor name strictly matches its own class identifier`).",
+          "hint": "What identifier must a constructor match?"
+        },
+        {
+          "q": "18. **Assertion (A):** Recursive constructor calling (`A()` calls `this(1)` which calls `this()`) passes compilation cleanly in Java.\n**Reason (R):** Java detects direct or cyclic `recursive constructor invocation` loops and rejects them at compile time.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`error: recursive constructor invocation`). Reason (R) is true.",
+          "hint": "Does Java allow infinite constructor cycles?"
+        },
+        {
+          "q": "19. **Assertion (A):** Destructors (`~ClassName()`) are explicitly required in every ICSE Java class to free memory created by constructors.\n**Reason (R):** Java relies on automatic Garbage Collection rather than C++-style user destructors.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`Java has no destructors`). Reason (R) is true.",
+          "hint": "Contrast C++ `~Class()` with Java GC."
+        },
+        {
+          "q": "20. **Assertion (A):** If `MovieMagic()` initializes `year = 0; title = \"\"; rating = 0.0f;` in its default constructor, `new MovieMagic()` avoids `null` strings.\n**Reason (R):** Explicitly initializing String instance fields to `\"\"` in a constructor ensures `.length()` and `.equals()` operate safely without `NullPointerException`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true (`MovieMagic` is an iconic ICSE Class X Section B class!) and R explains why initializing `\"\"` protects against `null` crashes.",
+          "hint": "Recall ICSE Board `MovieMagic` class question."
+        }
+      ]
+    }
+  ]
+}

@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ApplicationsTopicShell from "../../applications/ApplicationsTopicShell";
 import labCode from "./topic14_files/dataset_bias_lab.py?raw";
 import noteText from "./topic14_files/topic14_note.txt?raw";
-import questions from "./topic14_files/topic14_questions.js";
+import { questions } from "./topic14_files/topic14_questions.js";
 
-const Topic14 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Applications and Case Studies • Topic 14
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Dataset bias
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Dataset bias within the comprehensive framework of Machine Learning Applications and Case Studies. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Dataset bias
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Applications and Case Studies, dataset bias establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Dataset bias Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented dataset bias models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed dataset bias pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied dataset bias algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered dataset bias classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Dataset bias
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Dataset bias
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="dataset_bias_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Dataset bias — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Dataset bias"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 14 Note"
-          downloadFileName="topic14_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Dataset bias in Machine Learning Applications and Case Studies is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 14,
+  "title": "Dataset bias",
+  "badgeCategory": "Data Provenance • Sampling, Selection, Historical Label & Measurement Bias",
+  "heroSummary": "Dataset Bias enters pipelines BEFORE a single `.fit()` executes (`Garbage/Skew In -> Amplified Prejudice Out`) across **Under-Representation Sampling Bias**, **Selective Outcome Observation (`Survivorship`)**, **Prejudiced Human Labels**, and **Device Measurement Skew**.",
+  "kpis": [
+    {
+      "label": "Origin #1",
+      "value": "Sampling Skew",
+      "sub": "92% Urban vs 8% Rural"
+    },
+    {
+      "label": "Origin #2",
+      "value": "Historical Labels",
+      "sub": "Human prejudice in Y"
+    },
+    {
+      "label": "Origin #3",
+      "value": "Measurement Bias",
+      "sub": "Noisy sensors / forms"
+    },
+    {
+      "label": "Cure Rule",
+      "value": "Stratify & Audit Raw",
+      "sub": "Balance + re-ground Y!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Are the Four Major Taxonomy Types of Dataset Bias?",
+      "body": "Even an unbiased optimizer inherits severe flaws from skewed collection: **Selection/Sampling Bias** (`missing populations`), **Historical Label Bias** (`past discriminatory verdicts stored as ground truth`), **Measurement Bias** (`unevenly accurate tools/sensors`), and **Survivorship Bias**.",
+      "bulletPoints": [
+        "Selection Bias: smartphone pothole-app sampling ignores roads in poorer non-smartphone districts",
+        "Measurement Bias: dark-room cheap cameras lowering test sensitivity unevenly",
+        "Survivorship Bias: studying only funded surviving startups!"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why 'More Rows From the Same Flawed Funnel' Cannot Fix Dataset Bias",
+      "body": "Doubling an imbalanced or label-corrupted dataset from `50,000` to `500,000` rows only sharpens confidence in the exact wrong prejudice! Model tuning (`GridSearch / RandomForest`) optimizes empirical fidelity TO the skewed sample—making bias harder to notice.",
+      "bulletPoints": [
+        "High global CV AUC on biased Y hides total breakdown in under-sampled slices",
+        "Inverse propensity weighting or targeted collection repairs representation",
+        "Always document `Datasheets for Datasets` covering who was excluded"
+      ]
+    },
+    {
+      "tag": "HOW",
+      "heading": "How Datasheets, Coverage Audits & Re-Sampling Cure Raw Skew",
+      "body": "Before modeling, tabulate group frequencies (`urban/rural, age, device`), test missingness disparity (`who has Null phone/income?`), and separate objective physical measurements from biased subjective reviewer tags."
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When You Must Pause Training to Collect Fair External Cohort Data",
+      "body": "When an underrepresented subpopulation comprises `< 2%` of training rows (`e.g. 12 rural elders out of 5,000`), algorithmic reweighting stretches 12 rows dangerously thin—requiring genuine targeted multi-site sampling."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Surveying Strictly Inside an Espresso Bar About Tea Habits",
+      "text": "Surveying 10,000 visitors cleanly inside one downtown cafe still utterly misestimates rural household drinking habits (`Sampling Selection Bias`)."
+    },
+    {
+      "title": "Bullet Holes on Returning Bombers (`Abraham Wald`)",
+      "text": "Looking strictly at surviving aircraft (`Survivorship Bias`) ignores engines & cockpits where missing planes took fatal hits!"
+    }
+  ],
+  "comparisonTable": {
+    "title": "Four Dataset Bias Mechanisms & Practical Remedies",
+    "headers": [
+      "Dataset Bias Type",
+      "Real-World Example",
+      "Mitigation Strategy"
+    ],
+    "rows": [
+      [
+        "Sampling / Representation Bias",
+        "94% training X-rays from metropolitan men",
+        "Stratified multi-center collection & sample weighting"
+      ],
+      [
+        "Historical Label Bias",
+        "Hiring AI learning old biased HR approvals",
+        "Audit outcome proxies (`on-job rating`) & relabel objectively"
+      ],
+      [
+        "Measurement / Instrument Bias",
+        "Suburban forms missing verified PAN/UPI fields",
+        "Separate missingness indicator vs imputation & check error rates"
+      ],
+      [
+        "Survivorship / Reject Bias",
+        "Credit PD fitted strictly on approved loans",
+        "Wait for full cohort outcomes & run controlled pilot underwriting"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Sampling Selection Bias",
+      "definition": "Systematic mismatch between training collection pool and real deployment population.",
+      "relevance": "Causes collapse on omitted cohorts."
+    },
+    {
+      "term": "Historical Label Bias",
+      "definition": "Ground-truth target `y` reflects prejudiced past human choices rather than objective reality.",
+      "relevance": "Cannot be cured solely by collecting more old records."
+    },
+    {
+      "term": "Survivorship Bias",
+      "definition": "Evaluating only surviving/approved/completed rows while ignoring failed dropouts (`missing denominators`).",
+      "relevance": "Exaggerates average success severely."
+    },
+    {
+      "term": "Datasheets for Datasets",
+      "definition": "Standardized provenance checklist logging collection period, exclusions, consent, and known demographic gaps.",
+      "relevance": "Stops accidental misuse downstream."
+    }
+  ],
+  "studioMode": "bias",
+  "formulas": [
+    {
+      "name": "Representation Ratio Check",
+      "equation": "Rep_Ratio_g = %_Training(Group g) / %_Target_Pop(Group g)",
+      "note": "Values << 1.0 flag severe under-representation requiring collection or weighting!"
+    },
+    {
+      "name": "Inverse Propensity Reweighting",
+      "equation": "w_i = 1 / P(Observed_i | x_i)",
+      "note": "Restores balance when sampling probability varies knownly across regions/devices."
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "Road Infrastructure App",
+      "title": "High-Income Smartphone Skew Fixed via Municipal Bus Dashcams",
+      "detail": "Crowdsourced pothole app sent 90% repairs strictly to wealthy iOS neighborhoods (`Selection Bias`).",
+      "outcome": "Mounting uniform dashcams onto public buses mapped underserved outer-ward potholes evenly."
+    },
+    {
+      "domain": "University Scholarship Ranking",
+      "title": "Uncovering Missingness-Measurement Skew Across Rural Applicants",
+      "detail": "Rural scholarship portals had 3x higher missing optional PDF metadata (`imputed as negative 0 signals`).",
+      "outcome": "Standardizing mandatory streamlined baseline fields equalized approval fairness cleanly."
+    }
+  ],
+  "pitfalls": [
+    "Celebrating large dataset count (`1M rows`) while overlooking glaring demographic exclusions.",
+    "Blindly imputing missing sensor/document values as negative risk without checking group missingness rates.",
+    "Deploying urban-collected medical/speech models verbatim onto diverse regional accents."
+  ],
+  "bestPractices": [
+    "Complete a **Subgroup Coverage & Missingness Audit** during initial EDA.",
+    "Distinguish objective targets (`verified 90-day payment`) from noisy human judgment tags (`'manager impression'`).",
+    "Attach Datasheets documenting known coverage limits for downstream teams."
+  ],
+  "hintPrompt": "Select `2. Historical Label Bias` inside the Fairness Studio below and inspect how past selective records lower Group B TPR cleanly down to 41%!",
+  "diagnosticQuestions": [
+    {
+      "id": "t14_d1",
+      "scenario": "Why does increasing training size 10x from the exact same unstratified smartphone-app pipeline fail to fix Sampling Selection Bias?",
+      "options": [
+        {
+          "label": "A",
+          "text": "More biased draws tighten confidence around the exact wrong skewed distribution—never expanding excluded populations"
+        },
+        {
+          "label": "B",
+          "text": "NumPy runs out of float precision at 10x rows"
+        },
+        {
+          "label": "C",
+          "text": "Cross-validation deletes minority cohorts automatically"
+        },
+        {
+          "label": "D",
+          "text": "Larger datasets eliminate Variance and Bias together"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Sample size shrinks random noise variance, NEVER systematic selection offset (`law of large errors`)."
+    },
+    {
+      "id": "t14_d2",
+      "scenario": "Analyzing successful unicorns strictly to discover `'winning founder traits'` commits what classic Dataset Bias error?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Survivorship Bias — omitting the thousands of failed founders sharing identical traits!"
+        },
+        {
+          "label": "B",
+          "text": "Over-regularization bias"
+        },
+        {
+          "label": "C",
+          "text": "Measurement quantization noise"
+        },
+        {
+          "label": "D",
+          "text": "Covariate label scaling"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Evaluating only survivors hides failed counterfactuals sharing identical habits (`e.g. dropping out`)."
+    }
+  ],
+  "labFileName": "dataset_bias_lab.py",
+  "teacherNote": "Never blame an algorithm for dataset provenance rot: audit who was excluded, check whether `y` embeds human prejudice, check missingness rates across cohorts, and publish a clear Datasheet."
 };
 
-export default Topic14;
+export default function Topic14() {
+  return (
+    <ApplicationsTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

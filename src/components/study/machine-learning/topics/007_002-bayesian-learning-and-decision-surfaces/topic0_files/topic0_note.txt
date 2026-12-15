@@ -1,0 +1,5 @@
+TOPIC 0 REVISION NOTE - BAYESIAN LEARNING CONCEPT
+1. Output is a distribution P(h | D), not a fragile single weight vector.
+2. Predictive inference averages across P(h | D) instead of trusting theta_MLE blindly.
+3. Cromwell's Rule: never assign strict P(h)=0 unless logically impossible.
+4. Evidence P(D) embeds Bayesian Occam's Razor, penalizing over-parameterized curves.

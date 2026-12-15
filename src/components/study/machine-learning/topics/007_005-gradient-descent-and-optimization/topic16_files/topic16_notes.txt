@@ -1,0 +1,4 @@
+TOPIC 16 REVISION NOTE - PRACTICE PROBLEMS
+1. Always standardize train features (mu_tr, sd_tr) before GD when column ranges differ drastically.
+2. Validate custom gradient math via Centered Finite Diff (rel_err < 1e-7) before tuning.
+3. Deep-copy checkpointed weights (.copy()) inside Early Stopping so subsequent in-place updates don't overwrite best state.

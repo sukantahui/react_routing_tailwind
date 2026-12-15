@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn0_faq_1_two_steps",
+    "question": "What are the two fundamental mathematical steps performed inside every Artificial Neuron?",
+    "answer": "1. Linear weighted combination + bias: z = w^T x + b; 2. Nonlinear activation transformation: a = f(z).",
+    "hint": "Two-stage core."
+  },
+  {
+    "id": "nn0_faq_2_param_count",
+    "question": "How many trainable parameters belong to a single neuron with 8 inputs?",
+    "answer": "8 input weights + 1 bias scalar = 9 parameters total.",
+    "hint": "D + 1 rule."
+  },
+  {
+    "id": "nn0_faq_3_bio",
+    "question": "What biological parts correspond roughly to Inputs, Weights, Soma, and Axon?",
+    "answer": "Inputs/Weights -> Dendrites/Synaptic strengths; Soma summation -> z = w^T x + b; Axon pulse -> f(z).",
+    "hint": "Bio analogy."
+  },
+  {
+    "id": "nn0_faq_4_lin_eq",
+    "question": "Does a single neuron equal Linear Regression when using f(z) = z?",
+    "answer": "Yes! Without nonlinearity, one neuron is mathematically identical to multivariate linear regression.",
+    "hint": "Linear equiv."
+  },
+  {
+    "id": "nn0_faq_5_log_eq",
+    "question": "Does a single neuron equal Binary Logistic Regression when using f(z) = sigmoid(z)?",
+    "answer": "Yes! Output matches P(y=1|x) = sigma(w^T x + b) cleanly.",
+    "hint": "Logistic equiv."
+  },
+  {
+    "id": "nn0_faq_6_xor_fail",
+    "question": "Why can't a single ReLU or Sigmoid neuron learn XOR cleanly?",
+    "answer": "Monotonic activations only apply a threshold along one flat hyperplane w^T x + b = c, whereas XOR needs at least 2 intersecting lines.",
+    "hint": "Linear ceiling."
+  },
+  {
+    "id": "nn0_faq_7_signs",
+    "question": "What distinguishes an excitatory weight vs inhibitory weight?",
+    "answer": "Positive weight (w > 0) increases z when feature x increases; negative weight (w < 0) lowers z to suppress firing.",
+    "hint": "Excite vs inhibit."
+  },
+  {
+    "id": "nn0_faq_8_z_vs_a",
+    "question": "What distinguishes pre-activation z from post-activation a?",
+    "answer": "z = w^T x + b is raw unbounded affine logit; a = f(z) is nonlinearly transformed output emitted forward.",
+    "hint": "z vs a."
+  },
+  {
+    "id": "nn0_faq_9_sharing",
+    "question": "Can two inputs share the exact same weight inside one standard neuron?",
+    "answer": "No; in a dense neuron each input edge j gets its own independent weight w_j (parameter sharing happens in CNNs/RNNs!).",
+    "hint": "Dense independence."
+  },
+  {
+    "id": "nn0_faq_10_step_dead",
+    "question": "Why did modern neurons replace McCulloch-Pitts binary Step functions with Sigmoid/ReLU?",
+    "answer": "Binary step has 0 derivative almost everywhere and infinite jump, breaking gradient backpropagation completely!",
+    "hint": "Differentiability."
+  },
+  {
+    "id": "nn0_faq_11_zero_x",
+    "question": "If x = [0, 0, 0], what does z equal?",
+    "answer": "Exact scalar bias b alone (`z = 0 + b = b`).",
+    "hint": "Zero input check."
+  },
+  {
+    "id": "nn0_faq_12_blas",
+    "question": "How fast does one batch pass through one neuron vectorized in NumPy for B = 1,000 samples?",
+    "answer": "One tiny matrix-vector multiply X @ w + b executing in microseconds via SIMD/BLAS.",
+    "hint": "Vectorized pass."
+  },
+  {
+    "id": "nn0_faq_13_dead_relu",
+    "question": "What happens if a neuron's activation output stays 0.0 for EVERY input in dataset (`Dead ReLU`)?",
+    "answer": "When z <= 0 for all inputs, ReLU outputs 0 AND emits 0 gradient forever unless shifted!",
+    "hint": "Dead unit."
+  },
+  {
+    "id": "nn0_faq_14_norm_w",
+    "question": "In a 2-input neuron, how does w_1^2 + w_2^2 affect decision slope vs boundary position?",
+    "answer": "Norm ||w|| sharpens transition steepness of Sigmoid without moving the z = 0 line geometry.",
+    "hint": "Margin sharpness."
+  },
+  {
+    "id": "nn0_faq_15_line_inv",
+    "question": "If you double BOTH w and b simultaneously (`2w, 2b`), does the Step / z=0 hyperplane location move?",
+    "answer": "No! 2*(w^T x + b) = 0 defines the exact same geometric hyperplane line!",
+    "hint": "Scale invariance."
+  },
+  {
+    "id": "nn0_faq_16_multiclass",
+    "question": "Can a single neuron take multi-class 3-way predictions cleanly on its own?",
+    "answer": "No; multi-class Softmax needs K output neurons—1 per class (`except binary 0/1 where 1 neuron suffices`).",
+    "hint": "Multi-class K."
+  },
+  {
+    "id": "nn0_faq_17_layer_types",
+    "question": "Are artificial neurons always identical across all layers?",
+    "answer": "Hidden layers commonly use ReLU/GELU, while output units select Identity/Sigmoid/Softmax matching target type.",
+    "hint": "Layer role split."
+  },
+  {
+    "id": "nn0_faq_18_minsky",
+    "question": "What is Perceptron's famous historical limitation proven by Minsky & Papert (1969)?",
+    "answer": "Single-layer linear units cannot solve non-linearly separable boolean patterns like XOR.",
+    "hint": "AI winter theorem."
+  },
+  {
+    "id": "nn0_faq_19_two_xor",
+    "question": "How many hidden neurons are minimally needed to compose exact XOR cleanly?",
+    "answer": "2 hidden units (e.g., OR + NAND combined into 1 output AND gate!).",
+    "hint": "2-unit XOR."
+  },
+  {
+    "id": "nn0_faq_20_bn_bias",
+    "question": "Does bias always belong inside every single neuron even after BatchNorm?",
+    "answer": "Interestingly, layers followed immediately by BatchNorm cancel constant bias shift (`Beta inside BN absorbs bias!`), though standard layers keep bias.",
+    "hint": "BN interaction."
+  },
+  {
+    "id": "nn0_faq_21_tanh",
+    "question": "What output range does a single Tanh neuron emit?",
+    "answer": "Strictly open interval (-1, +1), centered nicely at zero.",
+    "hint": "Tanh bounds."
+  },
+  {
+    "id": "nn0_faq_22_relu",
+    "question": "What output range does a single ReLU neuron emit?",
+    "answer": "Semi-infinite non-negative interval [0, +Inf).",
+    "hint": "ReLU bounds."
+  },
+  {
+    "id": "nn0_faq_23_w0",
+    "question": "Can a neuron have 0 weights?",
+    "answer": "Only degenerate trivial constant node predicting bias b regardless of any input.",
+    "hint": "Zero weight."
+  },
+  {
+    "id": "nn0_faq_24_synonym",
+    "question": "What term describes a single neuron emitting scalar activation across hidden layers?",
+    "answer": "Hidden unit / Node / Feature detector.",
+    "hint": "Terminology."
+  },
+  {
+    "id": "nn0_faq_25_eq_recap",
+    "question": "Summarize the essence of an Artificial Neuron in one equation.",
+    "answer": "a = f(sum_{i=1}^D w_i x_i + b) — an adaptive affine plane paired with a smooth nonlinear gate.",
+    "hint": "Concise equation."
+  }
+]

@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "ml_006_007_rvm_q1",
+    "topic": "Relevance Vector Machine concept",
+    "question": "Who introduced the Relevance Vector Machine (RVM) and in what year?",
+    "options": [
+      "Michael Tipping in 2001",
+      "Vladimir Vapnik in 1995",
+      "Geoffrey Hinton in 1986",
+      "Leo Breiman in 2001"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tipping (2001) introduced RVM as a Sparse Bayesian Learning analog to SVM.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q2",
+    "topic": "Relevance Vector Machine concept",
+    "question": "Does RVM share SVM's functional prediction form `y(x) = sum w_i K(x, x_i) + w_0`?",
+    "options": [
+      "No: RVM uses multiplicative Fourier products strictly",
+      "No: RVM removes basis weights w_i completely",
+      "Yes: trained using identical SMO quadratic programming",
+      "Yes: identical additive kernel sum form, trained via Sparse Bayesian ARD priors instead of margin QP"
+    ],
+    "answerIndex": 3,
+    "explanation": "RVM retains the kernel basis formulation cleanly while replacing convex QP optimization with hierarchical Bayes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q3",
+    "topic": "Relevance Vector Machine concept",
+    "question": "What Bayesian mechanism drives redundant kernel basis weights strictly to zero (`w_i = 0`) in RVM?",
+    "options": [
+      "KKT complementary slackness on margins >= 1",
+      "ElasticNet L1 soft-thresholding strictly",
+      "Automatic Relevance Determination (ARD) priors where private precision alpha_i explodes toward infinity",
+      "Dropouts applied randomly per batch"
+    ],
+    "answerIndex": 2,
+    "explanation": "Maximizing Marginal Likelihood forces redundant private precisions alpha_i -> infinity, collapsing their variance to zero.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q4",
+    "topic": "Relevance Vector Machine concept",
+    "question": "How does RVM avoid cross-validating SVM regularization `C` and regression `epsilon`?",
+    "options": [
+      "It hardcodes C = 1.0 permanently across all datasets",
+      "Type-II Marginal Likelihood embeds Bayesian Occam complexity penalty log|C| and optimizes precisions & noise automatically from training data",
+      "It replaces kernels with untuned linear weights",
+      "It sets noise variance strictly to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Marginalization integrates weights out cleanly, eliminating manual trade-off parameter searches.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q5",
+    "topic": "Relevance Vector Machine concept",
+    "question": "Which kernel constraint strictly mandatory inside Dual SVM disappears cleanly inside RVM?",
+    "options": [
+      "Mercer's Positive-Semidefiniteness (PSD) and kernel symmetry",
+      "Evaluating inputs as floating-point tensors",
+      "Centering features during preprocessing",
+      "Defining a kernel function K(x, z)"
+    ],
+    "answerIndex": 0,
+    "explanation": "RVM optimizes basis weights linearly where Hessian Phi^T B Phi + A remains PD for any matrix Phi.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q6",
+    "topic": "Relevance Vector Machine concept",
+    "question": "What extra native uncertainty outputs does RVM provide natively without post-hoc Platt scaling?",
+    "options": [
+      "Exact Euclidean margin width 2/||w||",
+      "Feature Gini importance splits",
+      "Unsupervised cluster labels",
+      "Calibrated classification probabilities P(y=1|x*) and predictive regression error variances sigma*^2"
+    ],
+    "answerIndex": 3,
+    "explanation": "RVM integrates posterior weight covariance Sigma directly into predictive distributions.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q7",
+    "topic": "Relevance Vector Machine concept",
+    "question": "How do RVM retained vector counts compare empirically against SVM Support Vectors on noisy benchmarks?",
+    "options": [
+      "RVM keeps 100% of training rows densely like Kernel Ridge",
+      "RVM keeps twice as many boundary vectors as SVM",
+      "RVM keeps far fewer prototypical Relevance Vectors (~5x–15x sparser than SVM)",
+      "Both retain exact same vectors"
+    ],
+    "answerIndex": 2,
+    "explanation": "Occam's determinant prunes redundant borderline clutter aggressively, leaving just a tiny core of prototypes.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q8",
+    "topic": "Relevance Vector Machine concept",
+    "question": "Why is Tipping's RVM NOT included directly inside `sklearn.svm` as a drop-in solver?",
+    "options": [
+      "Because RVM violates Python licensing",
+      "Batch dense matrix inversions (`O(N^3)`) hit scale limits past ~5k rows and Evidence optimization is non-convex (`local minima`)",
+      "Because RVM fails on continuous features",
+      "Because ARD cannot prune RBF matrices"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-convex O(N^3) matrix inversions limit large-scale drop-in replacement despite compact inference.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q9",
+    "topic": "Relevance Vector Machine concept",
+    "question": "What distribution emerges when integrating zero-mean Gaussian weights over Gamma hyperpriors in RVM?",
+    "options": [
+      "A sharply axis-peaked, heavy-tailed Student-t marginal prior `p(w_i)`",
+      "Uniform box prior [-1, +1]",
+      "Isotropic Gaussian L2 sphere",
+      "Exponential Bernoulli step"
+    ],
+    "answerIndex": 0,
+    "explanation": "Gaussian scale-mixture with Gamma precisions produces Student-t marginals driving extreme sparsity.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q10",
+    "topic": "Relevance Vector Machine concept",
+    "question": "What does 'Type-II' signify in Tipping's **Type-II Maximum Likelihood** (`Evidence Approximation`)?",
+    "options": [
+      "Minimizing squared residuals wrt raw weights w",
+      "Splitting dataset into two validation folds manually",
+      "Using second-degree polynomial kernels only",
+      "Maximizing the marginal likelihood wrt second-level hyperparameters (`alpha, beta`) rather than direct first-level weights `w`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Type-II ML learns prior & noise hyperparameters directly from integrated marginal likelihood.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q11",
+    "topic": "Probabilistic learning",
+    "question": "What distinguishes **Aleatoric Uncertainty** cleanly from **Epistemic Uncertainty** inside `sigma*^2 = sigma_noise^2 + phi^T Sigma phi`?",
+    "options": [
+      "Aleatoric (`sigma_noise^2`) is irreducible data randomness; Epistemic (`phi^T Sigma phi`) is parameter ignorance curable with more nearby samples",
+      "Epistemic noise stays constant even as N -> infinity",
+      "Aleatoric uncertainty vanishes immediately at N = 50",
+      "Both refer identically to model initialization seeds"
+    ],
+    "answerIndex": 0,
+    "explanation": "Epistemic weight uncertainty Sigma shrinks toward 0 as local coverage grows, whereas Aleatoric sensor jitter persists.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q12",
+    "topic": "Probabilistic learning",
+    "question": "Why does **Full Bayesian Prediction** outperform simple **MAP (`w_MAP` point plug-in)** on safety-critical decisions?",
+    "options": [
+      "MAP omits priors entirely",
+      "Bayesian integration runs in O(1) without matrices",
+      "MAP predicts discrete labels without logits",
+      "Integrating over weight covariance `Sigma` captures parameter uncertainty and softens overconfident risk in sparse regions"
+    ],
+    "answerIndex": 3,
+    "explanation": "MAP drops posterior spread Sigma, whereas Bayesian marginalization propagates uncertainty smoothly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q13",
+    "topic": "Probabilistic learning",
+    "question": "Which two metrics directly verify whether predicted probabilities (`e.g. P=0.80`) match real positive frequencies (`calibration`)?",
+    "options": [
+      "0/1 Classification Accuracy and Precision@K",
+      "Euclidean Street Width and Dual Gap",
+      "Log-Loss (Cross-Entropy) and Brier Score",
+      "R^2 Score and Adjusted R^2"
+    ],
+    "answerIndex": 2,
+    "explanation": "Strictly proper scoring rules (Log-Loss, Brier Score) penalize overconfident calibration failures directly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q14",
+    "topic": "Probabilistic learning",
+    "question": "In medical triage where missing disease (`FN`) costs $9,900 vs false alarm (`FP`) costs $100, what optimal decision threshold applies to calibrated `P(y=1|x)`?",
+    "options": [
+      "Keep threshold locked rigidly at 0.50",
+      "Predict Disease whenever calibrated P(y=1|x) > 100 / (9900 + 100) = 0.01 (1% risk threshold!)",
+      "Use threshold 0.99",
+      "Switch back to hard uncalibrated signs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bayes minimum-expected-cost rule weights calibrated probability directly against asymmetric cost matrix ratios.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q15",
+    "topic": "Probabilistic learning",
+    "question": "How does **Active Learning** (`Uncertainty Sampling`) utilize predictive variance `phi(x*)^T Sigma phi(x*)`?",
+    "options": [
+      "Queries human labels specifically at points where epistemic predictive uncertainty peaks highest, cutting annotation costs dramatically",
+      "Samples exclusively points near x = 0",
+      "Prunes lowest-variance rows from RAM",
+      "Picks samples yielding 0.999 probability first"
+    ],
+    "answerIndex": 0,
+    "explanation": "Labeling highest-uncertainty spots shrinks Sigma across unexplored zones most rapidly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q16",
+    "topic": "Probabilistic learning",
+    "question": "Why is **Conjugate Gaussian-Gaussian Bayesian Regression** analytic, whereas **Binary Logistic Classification** needs Laplace approximation?",
+    "options": [
+      "Regression uses {-1, +1} labels without variance",
+      "Logistic sigmoid always has negative probabilities",
+      "Gaussian likelihood has infinite variance",
+      "Product of two Gaussians stays Gaussian cleanly, while Bernoulli logistic likelihood * Gaussian prior has no closed-form integral"
+    ],
+    "answerIndex": 3,
+    "explanation": "Non-conjugate classification posteriors require Taylor quadratic Laplace (or variational/MCMC) approximation.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q17",
+    "topic": "Probabilistic learning",
+    "question": "Check reliability calibration: if points assigned predicted probability **`0.90`** actually show only **`60%`** positive outcomes, your model is:",
+    "options": [
+      "Severely underconfident",
+      "100% calibrated cleanly",
+      "Severely overconfident (pushing extreme probabilities unrealistically close to 0 and 1)",
+      "Zero-bias unbiased"
+    ],
+    "answerIndex": 2,
+    "explanation": "Predicted confidence exceeding observed empirical accuracy reveals classic overconfidence.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q18",
+    "topic": "Probabilistic learning",
+    "question": "How does MacKay's probit factor `kappa(s^2) = (1 + pi*s^2/8)^-0.5` adjust logits `mu_a` when variance `s^2` grows?",
+    "options": [
+      "Amplifies logit amplitude exponentially",
+      "Damps logit amplitude (`kappa < 1`), pulling classification probabilities conservatively closer to uncertain `0.50`",
+      "Forces output strictly to 1.0",
+      "Has zero effect regardless of s^2"
+    ],
+    "answerIndex": 1,
+    "explanation": "High logit uncertainty s^2 shrinks effective slope kappa toward zero, guarding against false confidence.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q19",
+    "topic": "Probabilistic learning",
+    "question": "Inside scikit-learn, which linear estimator implements probabilistic **Gaussian weight priors (`single scalar alpha`)** vs RVM-style **`N` private `alpha_j` priors**?",
+    "options": [
+      "`BayesianRidge` (1 shared alpha) vs `ARDRegression` (private alpha_j per feature — Linear RVM!)",
+      "`Ridge` vs `Lasso`",
+      "`LinearSVC` vs `LogisticRegression`",
+      "`SGDClassifier` vs `Perceptron`"
+    ],
+    "answerIndex": 0,
+    "explanation": "ARDRegression applies Tipping's Sparse Bayesian private-alpha updates directly on linear inputs.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q20",
+    "topic": "Probabilistic learning",
+    "question": "What happens to total predictive variance `sigma*^2 = sigma_noise^2 + phi^T Sigma phi` inside an unexplored **middle gap** `[−0.5, +1.5]` between two observed clusters?",
+    "options": [
+      "Drops cleanly to 0.0 below sigma_noise^2",
+      "Equals exactly half of sigma_noise^2",
+      "Turns strictly negative cleanly",
+      "Epistemic term `phi^T Sigma phi` swells sharply across the gap, alerting users of local coverage ignorance!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Lack of nearby samples inflates posterior weight covariance projection phi^T Sigma phi smoothly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q21",
+    "topic": "Sparse Bayesian learning",
+    "question": "What hierarchical Gaussian prior assigns independent sparsity control to every basis weight in **Sparse Bayesian Learning (SBL)**?",
+    "options": [
+      "`p(w | alpha) = prod_{i=0..M} N(w_i | 0, alpha_i^-1)`",
+      "`p(w | alpha) = N(w | 0, alpha^-1 I)` (single uniform scalar)",
+      "`p(w) = exp(-||w||_1)`",
+      "`p(w) = 1.0` uniform everywhere"
+    ],
+    "answerIndex": 0,
+    "explanation": "Independent scalar precision alpha_i per weight enables selective axis-aligned pruning to infinity.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q22",
+    "topic": "Sparse Bayesian learning",
+    "question": "Inside SBL's Gaussian Log Marginal Likelihood `-0.5 [ N log(2pi) + log|C| + t^T C^-1 t ]`, what purpose does **`log |C|`** serve?",
+    "options": [
+      "Enforces Hard-Margin constraints",
+      "Measures raw training RMSE only",
+      "Equalizes positive and negative class sizes",
+      "Acts as the Bayesian Occam Factor penalizing unnecessary active basis volume (`automatically preferring sparser representations`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Larger determinant volume |C| penalizes extra redundant uncertain basis functions natively.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q23",
+    "topic": "Sparse Bayesian learning",
+    "question": "Write MacKay's exact EM Type-II update equation for precision `alpha_i^new` cleanly.",
+    "options": [
+      "`alpha_i^new = mu_i^2 * Sigma_ii`",
+      "`alpha_i^new = 1.0 / (alpha_i + beta)`",
+      "`alpha_i^new = gamma_i / mu_i^2`, where `gamma_i = 1 - alpha_i * Sigma_ii`",
+      "`alpha_i^new = gamma_i * mu_i`"
+    ],
+    "answerIndex": 2,
+    "explanation": "As posterior mean mu_i -> 0 faster than gamma_i, alpha_i^new climbs rapidly toward infinity.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q24",
+    "topic": "Sparse Bayesian learning",
+    "question": "Check bounds: For valid positive-definite Laplace/Gaussian Hessian, what numeric range MUST `gamma_i = 1 - alpha_i * Sigma_ii` always satisfy?",
+    "options": [
+      "`-1 <= gamma_i <= +1`",
+      "`0 <= gamma_i <= 1`",
+      "`gamma_i >= 1` always",
+      "`gamma_i == alpha_i`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Since Sigma = (H_data + A)^-1 <= A^-1, diagonal entries obey Sigma_ii <= 1/alpha_i strictly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q25",
+    "topic": "Sparse Bayesian learning",
+    "question": "How does Tipping & Faul's (2003) **Fast Sequential SBL** avoid cubic `O(N^3)` full-matrix inversion on iteration 0?",
+    "options": [
+      "Starts with 1 active basis and adds/re-estimates/deletes columns analytically using Woodbury rank-1 factors `q_i^2 > s_i`",
+      "Replaces all kernels with Decision Trees",
+      "Drops 90% of rows randomly first",
+      "Fixes alpha_i = 1 permanently"
+    ],
+    "answerIndex": 0,
+    "explanation": "Analytical sequential addition maintains small M x M covariance inversions (`O(N * M^2)`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q26",
+    "topic": "Sparse Bayesian learning",
+    "question": "Write Tipping & Faul's analytical retention condition balancing **Quality `q_i`** vs **Sparsity `s_i`**.",
+    "options": [
+      "Retain strictly iff `q_i < s_i`",
+      "Retain strictly iff `s_i < 0`",
+      "Retain ALL bases unconditionally",
+      "Retain / add basis i strictly iff `q_i^2 > s_i` (otherwise prune cleanly to alpha_i = infinity)"
+    ],
+    "answerIndex": 3,
+    "explanation": "1D analytical derivative of log Marginal Likelihood proves global 1-basis peak lies at finite alpha iff q_i^2 > s_i.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q27",
+    "topic": "Sparse Bayesian learning",
+    "question": "Why does **SBL (`Student-t prior`)** preserve HUGE true signal amplitudes **WITHOUT inward shrinkage bias** compared to **Lasso (`L1`)**?",
+    "options": [
+      "SBL adds L2 Ridge penalty selectively on big weights",
+      "Lasso scales big weights upward by +lambda",
+      "Student-t heavy tails flatten asymptotically outward (`near-zero slope away from 0`), unlike Lasso's constant `-lambda` slope everywhere!",
+      "SBL sets all remaining weights identically to 1.0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Constant L1 shrinkage shifts large signals inward by -lambda, whereas Student-t vanishes in large tails.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q28",
+    "topic": "Sparse Bayesian learning",
+    "question": "What numerical bug occurs if you keep weights with **`alpha_i > 1e12`** inside unpruned `np.linalg.inv(Phi^T B Phi + diag(alpha))`?",
+    "options": [
+      "All remaining weights turn strictly positive",
+      "Extreme condition numbers (`> 1e15`) destroy floating-point inversion (`LinAlgError`) — safely prune those columns out!",
+      "Evidence climbs exponentially past zero cleanly",
+      "Gaussian noise precision turns negative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pruning columns above threshold (e.g. alpha_i > 1e8) restores rock-solid low-dimension stability.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q29",
+    "topic": "Sparse Bayesian learning",
+    "question": "Given TWO identical perfectly collinear columns (`Phi[:, 1] == Phi[:, 2]`), how does **SBL** resolve the redundancy?",
+    "options": [
+      "Eliminates one duplicate to `alpha -> infinity` (`keeping strictly ONE representative to avoid paying extra log|C| determinant tax`)",
+      "Splits weights exactly 50/50 like Ridge",
+      "Drops both columns to zero",
+      "Explodes weights to +-infinity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Duplicate columns improve fit zero while inflating |C| determinant, so SBL prunes duplicates aggressively.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q30",
+    "topic": "Sparse Bayesian learning",
+    "question": "In Tipping's EM noise precision update **`beta^new = (N - sum gamma_i) / ||t - Phi mu||^2`**, what does `sum(gamma_i)` represent?",
+    "options": [
+      "Count of pruned zero bases",
+      "Initial random bias intercept",
+      "Total dataset outliers",
+      "Effective number of well-determined parameters (`preventing downward bias in estimated noise variance`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Subtracting effective DOF d_eff = sum(gamma_i) parallels unbiased residual variance division (N - p).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q31",
+    "topic": "Relevance vectors",
+    "question": "Which training points earn the label **Relevance Vectors (RVs)** in a converged RVM model?",
+    "options": [
+      "Points strictly lying along the margin gutter |f(x)| == 1",
+      "Misclassified noisy points lying across the boundary",
+      "All N samples inside the dataset",
+      "Training samples whose basis weights survive Bayesian ARD pruning (`finite alpha_i, weight w_i != 0`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Only prototypes surviving Type-II Marginal Likelihood pruning enter final inference.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q32",
+    "topic": "Relevance vectors",
+    "question": "Where do **Relevance Vectors** cluster geometrically compared to **SVM Support Vectors**?",
+    "options": [
+      "Both always sit identically on the |f| = 1 gutter wall",
+      "Relevance Vectors sit strictly outside bounding box extremes",
+      "Relevance Vectors sit deep inside dense cluster cores (`prototypical exemplars`), whereas Support Vectors hug the contested decision borders",
+      "Support Vectors cluster inside cores while RVs line borders"
+    ],
+    "answerIndex": 2,
+    "explanation": "RVM keeps representative core lighthouses instead of ambiguous border clutter.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q33",
+    "topic": "Relevance vectors",
+    "question": "Explain **Steinwart's Theorem (2003)** highlighting why SVM struggles on overlapping noise while RVM stays ultra-sparse.",
+    "options": [
+      "SVM drops 98% of noisy rows automatically",
+      "SVM Support Vector count is asymptotically lower-bounded by `2 * Bayes_Error * N` (`growing linearly with N`), whereas `# RVs` stays near intrinsic curve complexity",
+      "Steinwart proved #RVs grows quadratically O(N^2)",
+      "SVM ignores margin violators"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every noisy sample inside margin < 1 forces an active SV in SVM, while RVM captures noise smoothly inside variance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q34",
+    "topic": "Relevance vectors",
+    "question": "What typically happens to **`# Relevance Vectors`** if you double training samples `N` cleanly inside existing distributions (`fixed complexity curve`)?",
+    "options": [
+      "`# Relevance Vectors` stays roughly constant (`flat wrt N`) because extra interior duplicates get pruned cleanly to `alpha -> infinity`",
+      "`# Relevance Vectors` automatically doubles 2x",
+      "`# Relevance Vectors` jumps past `0.90 * N`",
+      "All original prototypes collapse to 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Redundant nearby copies add determinant volume without helping fit, so ARD drops them.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q35",
+    "topic": "Relevance vectors",
+    "question": "Compare test-time inference latency of RVM (`12` RVs) vs RBF SVM (`180` SVs) on edge IoT devices.",
+    "options": [
+      "Both take identical O(N) runtime",
+      "SVM predicts 15x faster because C = 1",
+      "RVM scans all N original rows every test call",
+      "RVM executes **15x fewer kernel evaluations**, delivering `~15x` faster battery-friendly inference"
+    ],
+    "answerIndex": 3,
+    "explanation": "Inference FLOPs scale directly with retained active kernel vector count.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q36",
+    "topic": "Relevance vectors",
+    "question": "What happens to **`# Relevance Vectors`** if RBF bandwidth **`gamma`** is mistakenly set **far too large (`tiny pinhole spikes`)**?",
+    "options": [
+      "Zero effect — `# RVs` always stays strictly <= 2",
+      "RVs drop down to zero",
+      "Sparsity collapses (`# RVs` spikes sharply upward) because disconnected pinhole bells cannot cover wide smooth clusters",
+      "Bias w_0 replaces all kernels"
+    ],
+    "answerIndex": 2,
+    "explanation": "Overly localized tiny RBF bells fail to bridge across neighbor dots cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q37",
+    "topic": "Relevance vectors",
+    "question": "Does deleting a **pruned non-RV (`alpha -> infinity`)** and retraining RVM from scratch ALWAYS guarantee 100% identical RVs (`just like SVM non-SV deletion`)?",
+    "options": [
+      "Yes: Evidence maximization is strictly convex like SVM",
+      "No strict guarantee: predictions remain virtually identical, yet non-convexity means EM restarts can occasionally pick a neighboring swapped twin RV",
+      "No: accuracy drops to 50% if non-RVs are removed",
+      "Yes: provided C > 10"
+    ],
+    "answerIndex": 1,
+    "explanation": "Only strictly convex SVM guarantees exact deletion invariance of non-support points.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q38",
+    "topic": "Relevance vectors",
+    "question": "If **K-Means centroids** and **RVM Relevance Vectors** both act as cluster prototypes, how do they differ fundamentally?",
+    "options": [
+      "K-Means builds synthetic averages unsupervised (`ignoring y`), whereas RVM selects actual supervised training points maximizing target Marginal Likelihood",
+      "K-Means keeps 100% of training samples",
+      "RVM runs strictly unsupervised without targets",
+      "K-Means cannot use Euclidean distances"
+    ],
+    "answerIndex": 0,
+    "explanation": "RVM prototypes are supervised basis centers weighted specifically for target prediction.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q39",
+    "topic": "Relevance vectors",
+    "question": "Can bias term **`w_0`** (`constant column Phi[:, 0] = 1`) remain active independently in RVM alongside retained sample RVs?",
+    "options": [
+      "No: RVM prohibits intercept bias w_0 completely",
+      "Only in SVM Regression",
+      "w_0 always equals +infinity",
+      "Yes: bias w_0 carries its own precision alpha_0 (`staying finite whenever class baseline / vertical offset != 0`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Separate column 0 captures global vertical/prior baseline cleanly outside radial decay.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q40",
+    "topic": "Relevance vectors",
+    "question": "Why do clinicians find inspecting **`6` RVM Relevance Vectors** more insightful than auditing **`200` SVM Support Vectors**?",
+    "options": [
+      "RVs encode raw patient decision trees natively",
+      "SVs carry zero feature values",
+      "Six representative prototype records directly exemplify canonical core patients rather than 200 noisy borderline boundary exceptions",
+      "6 RVs contain negative infinite labels"
+    ],
+    "answerIndex": 2,
+    "explanation": "Sparse core exemplars provide natural human-auditable case-based explanations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q41",
+    "topic": "RVM for classification",
+    "question": "What binary target encoding does logistic **RVM Classification** expect?",
+    "options": [
+      "`{-1, +1}` strictly",
+      "`{1, 2}`",
+      "`{0, 1}` (Bernoulli probabilities — NOT SVM's `{-1, +1}`!)",
+      "Continuous unconstrained targets only"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bernoulli log-likelihood t*log(y) + (1-t)*log(1-y) strictly expects t in {0, 1}.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q42",
+    "topic": "RVM for classification",
+    "question": "Why does **RVM Classification** need **Laplace Approximation (`IRLS`)** while **RVM Regression** does NOT?",
+    "options": [
+      "Classification puts infinite variance on all alphas",
+      "Logistic Bernoulli likelihood x Gaussian prior is non-conjugate (`no exact analytic posterior`), so Laplace fits a Gaussian at mode `w_MP`",
+      "Regression ignores priors",
+      "IRLS sets beta = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gaussian-Bernoulli integration requires second-order quadratic Taylor fit around the posterior mode.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q43",
+    "topic": "RVM for classification",
+    "question": "Why is **zero extra `beta` noise variance parameter** updated inside Binary RVM Classification?",
+    "options": [
+      "Bernoulli variance `y_hat_i * (1 - y_hat_i)` is fixed directly by sigmoid probabilities (`appearing automatically inside diagonal Hessian B`)!",
+      "Classification removes all noise cleanly",
+      "Gaussian beta = 1.0 stays hardcoded",
+      "Noise variance equals weight norm squared"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bernoulli random variables have variance uniquely linked to mean p*(1-p) with no free variance parameter.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q44",
+    "topic": "RVM for classification",
+    "question": "Write exact diagonal entries **`B_ii`** inside RVM Classification's Hessian **`H = Phi^T B Phi + A`**.",
+    "options": [
+      "`B_ii = (t_i - y_hat_i)^2`",
+      "`B_ii = alpha_i * t_i`",
+      "`B_ii = 1.0` everywhere",
+      "`B_ii = y_hat_i * (1 - y_hat_i)`, where `y_hat_i = sigma(phi_i^T w)`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Exact second derivative of negative Bernoulli log-likelihood yields curvature weight y*(1-y).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q45",
+    "topic": "RVM for classification",
+    "question": "At which predicted logit probability `y_hat` does curvature `B_ii = y_hat * (1 - y_hat)` achieve maximum weight (`0.25`)?",
+    "options": [
+      "`y_hat = 0.01`",
+      "`y_hat = 0.99`",
+      "`y_hat = 0.50` (`maximum boundary uncertainty`)",
+      "`y_hat = 0.00`"
+    ],
+    "answerIndex": 2,
+    "explanation": "p*(1-p) peaks quadratically at 0.5*(0.5) = 0.25 and vanishes near deterministic 0 or 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q46",
+    "topic": "RVM for classification",
+    "question": "Does the inner **IRLS (`Newton-Raphson`) loop** solving mode `w_MP` (`at fixed alpha`) converge globally?",
+    "options": [
+      "No: even fixed-alpha w_MP oscillates chaotically",
+      "Yes: for fixed positive `alpha > 0`, logistic log-posterior is **strictly concave** with Hessian `Phi^T B Phi + A > 0` (`unique global mode w_MP`)!",
+      "Only when Phi is Mercer PSD",
+      "Only in 1-dimensional datasets"
+    ],
+    "answerIndex": 1,
+    "explanation": "Outer alpha maximization is non-convex, yet every fixed-alpha inner IRLS subproblem is strictly convex/concave.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q47",
+    "topic": "RVM for classification",
+    "question": "Compare RVM Classification probabilities directly against `SVC(kernel='rbf', probability=True)` (`Platt Scaling`).",
+    "options": [
+      "RVM derives calibrated `sigma(kappa(s^2) * mu_a)` natively from Bayesian Hessian covariance `Sigma` (`with ~10x fewer vectors`), whereas SVC runs 5-fold post-hoc sigmoid fits",
+      "Platt scaling uses exact infinite-D Gaussian Hessian analytically",
+      "SVC keeps 10x fewer vectors than RVM",
+      "RVM returns hard +-1 integers only"
+    ],
+    "answerIndex": 0,
+    "explanation": "Native Bayesian variance propagation avoids heuristic post-hoc CV sigmoid curves.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q48",
+    "topic": "RVM for classification",
+    "question": "Why is **`H = Phi^T B Phi + A`** ALWAYS invertible Positive Definite during Newton steps regardless of whether **`Phi`** is non-Mercer?",
+    "options": [
+      "Because sigmoid forces all entries of Phi > 0",
+      "Because alpha_i starts at 0",
+      "Because Newton ignores Phi^T",
+      "Because `Phi^T B Phi` (`with B >= 0`) stays symmetric PSD for ANY rectangular matrix `Phi`, plus strictly positive diagonal `A > 0`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Outer-matrix Gram product (Phi^T B Phi) guarantees positive-definite curvature cleanly without Mercer.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q49",
+    "topic": "RVM for classification",
+    "question": "How should practitioners handle **`K = 10` multi-class** classification practically with RVM without triggering `O(K^3 M^3)` blowups?",
+    "options": [
+      "Train joint coupled Softmax RVM on 60,000 rows blindly",
+      "Run 1 single binary RVM with targets 0..9",
+      "Decompose into `K` fast binary One-vs-Rest RVM classifiers and normalize probabilities across classes (`or use LinearSVC / MLP at scale!`).",
+      "Multiply matrix Sigma by 10"
+    ],
+    "answerIndex": 2,
+    "explanation": "Joint coupled K-class Hessian grows by factor K per dimension, jumping cubic inversion cost by K^3.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q50",
+    "topic": "RVM for classification",
+    "question": "In a symmetric XOR 4-cluster classification setup, what probability should RVM Classification assign cleanly to exact origin `(0, 0)`?",
+    "options": [
+      "`0.99` confident Class 1",
+      "`~0.50` (`equal opposing +1 and -1 prototype bells cancel neatly to logit 0`!)",
+      "`0.01` confident Class 0",
+      "`Undefined NaN`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Equidistant opposing RVs sum to zero logit activation, expressing exact balanced uncertainty.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q51",
+    "topic": "RVM for regression",
+    "question": "What exact closed-form distribution describes RVM Regression's posterior over weights `w` (`for fixed alpha, beta`)?",
+    "options": [
+      "Exact multivariate Gaussian **`N(w | mu, Sigma)`**, where `Sigma = (beta Phi^T Phi + A)^-1` and `mu = beta Sigma Phi^T t`",
+      "Laplace student-t distribution requiring Newton IRLS",
+      "Uniform box distribution `[0, C]`",
+      "Discrete categorical distribution"
+    ],
+    "answerIndex": 0,
+    "explanation": "Conjugate Gaussian likelihood and Gaussian prior combine analytically in closed form.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q52",
+    "topic": "RVM for regression",
+    "question": "Write RVM Regression's predictive mean and variance for unseen input `x*` cleanly.",
+    "options": [
+      "Mean = `mu^T phi(x*)`,   Variance = **`0.0` (deterministic)**",
+      "Mean = `beta * phi(x*)`,   Variance = `1 / ||mu||^2`",
+      "Mean = `y_hat`,   Variance = `2 / ||w||`",
+      "Mean = `mu^T phi(x*)`,   Variance = **`beta^-1 + phi(x*)^T Sigma phi(x*)`**"
+    ],
+    "answerIndex": 3,
+    "explanation": "Combines irreducible Aleatoric data noise beta^-1 directly with Epistemic posterior spread phi^T Sigma phi.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q53",
+    "topic": "RVM for regression",
+    "question": "Compare hyperparameter setup between **`SVR`** (`Support Vector Regression`) and **RVM Regression**.",
+    "options": [
+      "RVM requires tuning epsilon AND C plus beta manually",
+      "SVR self-tunes epsilon without CV",
+      "`SVR` requires CV tuning `C` and `epsilon` alongside `gamma`, while RVM learns `alpha` and noise variance `1/beta` automatically via Marginal Likelihood!",
+      "Both require identical 3D CV grids"
+    ],
+    "answerIndex": 2,
+    "explanation": "Automated noise & precision updates drop both C and SVR epsilon completely.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q54",
+    "topic": "RVM for regression",
+    "question": "What exact distinction separates a **Confidence Interval for noiseless `f_true(x*)`** vs a **Prediction Interval for measured `t*(x*)`** in RVM Regression?",
+    "options": [
+      "Both use identically `1/beta` only",
+      "`f_true`: **`+-1.96 * sqrt(phi^T Sigma phi)`** (epistemic only); future `t*`: **`+-1.96 * sqrt(1/beta + phi^T Sigma phi)`** (adds Aleatoric noise 1/beta!)",
+      "Both omit Sigma completely",
+      "`t*` interval stays strictly narrower than `f_true`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Real noisy future measurements add observation jitter beta^-1 atop latent function uncertainty.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q55",
+    "topic": "RVM for regression",
+    "question": "Suppose true underlying signal is cleanly **`y = 5.0 * sin(2x)`** and `Phi` bundles `[1, x, sin(2x), 40 RBFs]`. What will RVM Regression keep?",
+    "options": [
+      "Prunes the 40 redundant RBFs and keeps strictly **`sin(2x)` (`with weight ~5.0`)**, avoiding Occam determinant complexity cleanly",
+      "Keeps all 40 RBFs to average sin(2x)",
+      "Selects strictly intercept `1` with zero sine weight",
+      "Fails due to mixing non-RBF columns"
+    ],
+    "answerIndex": 0,
+    "explanation": "Occam complexity penalty favors a single exact dictionary term whenever present inside Phi.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q56",
+    "topic": "RVM for regression",
+    "question": "How does **RVM Regression** compare against dense **Kernel Ridge Regression (`KRR`)** in vector sparsity and output distributions?",
+    "options": [
+      "KRR outputs calibrated error bars while keeping strictly 5 vectors",
+      "RVM retains 100% of N vectors like KRR",
+      "Both solve identical L2 Ridge equations without alpha_i",
+      "KRR retains 100% of N vectors as deterministic point estimates, whereas RVM retains ~2–10% RVs AND outputs calibrated variance error bars"
+    ],
+    "answerIndex": 3,
+    "explanation": "Private ARD priors prune ~90%+ vectors and model posterior uncertainty.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q57",
+    "topic": "RVM for regression",
+    "question": "What happens to RVM Regression **runtime scaling** vs **Gaussian Process Regression (`GPR`)** at prediction time on `N = 800` rows?",
+    "options": [
+      "Exact GP predicts 50x faster than RVM",
+      "Both scan identically 800 rows per test sample",
+      "RVM predicts **`10x–50x` faster** (`scanning ~15 RVs vs 800 stored GP rows`), unlocking real-time robotics control loops!",
+      "RVM stores N x N inverse matrix on MCU at inference"
+    ],
+    "answerIndex": 2,
+    "explanation": "Extreme prototype compression dramatically accelerates prediction latency over dense GPs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q58",
+    "topic": "RVM for regression",
+    "question": "Why should target vector **`y`** be roughly variance-normalized (`or initial beta_0 = 10 / var(y)`) before starting RVM Regression EM?",
+    "options": [
+      "Negative targets crash Gaussian likelihood",
+      "Prevent poorly scaled `y` (`e.g. house prices in millions`) from initially distorting `alpha_i = gamma_i / mu_i^2` magnitude updates",
+      "Gaussian priors require y in {0, 1}",
+      "Only Classification scales targets"
+    ],
+    "answerIndex": 1,
+    "explanation": "Scale-matched beta_0 ensures smooth early posterior weight magnitudes across arbitrary target units.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q59",
+    "topic": "RVM for regression",
+    "question": "In RVM Regression over noisy `sinc(x)` data (`true sigma = 0.08`), what does `1 / sqrt(beta)` converge to cleanly?",
+    "options": [
+      "`~0.08` (accurately recovering true observation noise standard deviation automatically!)",
+      "`0.000` always",
+      "`1.0` regardless of noise",
+      "`infinity`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Effective-DOF unbiased variance formula accurately estimates latent residual noise.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q60",
+    "topic": "RVM for regression",
+    "question": "Does standard Gaussian RVM Regression tolerate extreme heavy-tailed measurement glitches (`10*sigma` outliers) robustly?",
+    "options": [
+      "Yes: Gaussian likelihood ignores outliers automatically",
+      "Yes: RVM clips residuals via Hinge max(0, 1-yf)",
+      "Gaussian likelihood ignores variance completely",
+      "Less robustly than Huber / L1-tube SVR (`unless robust likelihood weights are used`), because standard Gaussian squared residuals amplify huge glitches"
+    ],
+    "answerIndex": 3,
+    "explanation": "Gaussian squared error inherently treats severe errors quadratically (`unlike linear SVR outside epsilon`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q61",
+    "topic": "Sparsity concept",
+    "question": "Why do standard **L2 Ridge / Kernel Ridge (`KRR`)** estimators fail to set coefficients strictly to `0.0`?",
+    "options": [
+      "Smooth quadratic L2 contours meet loss ellipses tangentially off-axis (`shrinking tiny values smoothly without snapping cleanly to exact axes`)",
+      "L2 divides weights by zero constantly",
+      "KRR forbids storing zeros in NumPy arrays",
+      "L2 priors have infinite vertical spikes at 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero-snapping requires corner vertices (`L1`) or axis-hugging concave/Student-t spikes (`ARD`).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q62",
+    "topic": "Sparsity concept",
+    "question": "Distinguish **Lasso (`L1`) sparsity** cleanly from **Kernel RVM (`ARD`) sparsity** across axis & bias.",
+    "options": [
+      "Lasso zeroes rows while RVM zeroes strictly features",
+      "Both enforce strictly zero bias on huge weights",
+      "RVM is strictly convex while Lasso is non-convex",
+      "Lasso zeroes **input features (columns `w_j`)** with constant inward bias `-lambda`; Kernel RVM zeroes **training samples (rows)** with minimal bias on strong anchors!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Different prior shapes target different model components and shrinkage profiles.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q63",
+    "topic": "Sparsity concept",
+    "question": "Rank **`Kernel Ridge (KRR)`**, **`Soft RBF SVM`**, and **`RVM`** cleanly from **DENSEST (`most active rows`)** to **SPARSEST (`fewest active rows`)**.",
+    "options": [
+      "`RVM > SVM > KRR`",
+      "`SVM > RVM > KRR`",
+      "`KRR (100% dense, N rows) > Soft SVM (borderline SVs ~15–45%) > RVM (core RVs ~2–10%)`",
+      "All three maintain 50% active rows"
+    ],
+    "answerIndex": 2,
+    "explanation": "L2 KRR retains all N samples; Margin SVM keeps boundary clutter; Bayesian ARD keeps minimal cluster anchors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q64",
+    "topic": "Sparsity concept",
+    "question": "If `N = 1,000` points retain `25` Relevance Vectors inside RVM (`vs 250 SVs in SVM`), compute RVM's exact **Sparsity Rate**.",
+    "options": [
+      "`2.5%` sparse",
+      "`97.5%` sparse (`1 - 25/1000`), yielding `10x` inference acceleration over SVM!",
+      "`75.0%` sparse",
+      "`25.0%` sparse"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sparsity rate = fraction of zeroed/pruned vectors = 975 / 1000 = 97.5%.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q65",
+    "topic": "Sparsity concept",
+    "question": "Why is **L0-Norm (`counting exact non-zeros ||w||_0`)** difficult to optimize directly across 1,000 variables?",
+    "options": [
+      "Exact L0 subset selection is **combinatorially NP-hard**, prompting convex **L1 (`Lasso`)** or concave **Student-t ARD (`RVM`)** approximations!",
+      "Because L0 diverges monotonically with Ridge",
+      "Because NumPy lacks an abs() operator",
+      "Because L0 sets every prediction strictly negative"
+    ],
+    "answerIndex": 0,
+    "explanation": "Searching all 2^M non-zero combinations scales exponentially, making smooth L1/ARD relaxations essential.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q66",
+    "topic": "Sparsity concept",
+    "question": "Why does naive **Post-Training Magnitude Thresholding** (`zeroing small weights after dense Ridge`) perform worse than native ARD or Lasso?",
+    "options": [
+      "Dense Ridge already produces exact zeros cleanly",
+      "Post-thresholding doubles model training time",
+      "NumPy discards matrix shapes",
+      "Correlated weights co-adapt inside dense L2; dropping small weights blindly breaks residual balance whereas ARD/Lasso re-adjust active weights jointly!"
+    ],
+    "answerIndex": 3,
+    "explanation": "In-loop sparsity allows surviving weights to absorb variance cleanly from eliminated twins.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q67",
+    "topic": "Sparsity concept",
+    "question": "Can an RBF model stay **sparse (`< 10% vectors`)** if kernel width is tuned excessively narrow (`huge gamma = 100`)?",
+    "options": [
+      "Yes: tiny spikes shrink # RVs further down to strictly 1",
+      "Gamma has zero influence on vector sparsity",
+      "No! Tiny isolated needles cannot bridge spaces between points, forcing even RVM to retain almost ALL training dots cleanly.",
+      "Narrow kernels automatically delete bias w_0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Smooth kernel overlap is required so each prototype spans a wide neighborhood cluster.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q68",
+    "topic": "Sparsity concept",
+    "question": "What stops Bayesian Occam's Razor (`log |C|`) inside RVM from greedily pruning **`ALL`** vectors down to `0`?",
+    "options": [
+      "A hard python if-statement forcing >= 10 vectors always",
+      "Eliminating genuinely predictive bases blows up residual fit error `t^T C^-1 t` dramatically faster than saved determinant `log |C|`!",
+      "Fixed SVM constant C = 1.0",
+      "Gaussian priors refuse zero weights mathematically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Marginal evidence balances fit goodness cleanly against complexity volume.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q69",
+    "topic": "Sparsity concept",
+    "question": "Name TWO major practical benefits of extreme model sparsity on embedded hardware (`< 64 KB SRAM`).",
+    "options": [
+      "Minimal RAM storage footprint AND dramatic real-time battery latency reduction (`O(#RV) FLOPs`)!",
+      "Slower inference + larger disk binaries",
+      "Elimination of data preprocessing needs",
+      "Strictly global convex guarantees"
+    ],
+    "answerIndex": 0,
+    "explanation": "Few vectors translate directly into small memory footprint and microsecond kernel evaluation.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q70",
+    "topic": "Sparsity concept",
+    "question": "Once RVM prunes `92%` of columns cleanly, what tiny covariance matrix shape needs saving to still compute runtime **error bars**?",
+    "options": [
+      "Full `(N x N)` covariance forever",
+      "`(N x M)` initial dense basis",
+      "Zero covariance needed for error bars",
+      "Only **`(M_rv x M_rv)`** (`e.g. 8 x 8 floats!`), discarding the pruned columns permanently!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Runtime predictive uncertainty only touches surviving active prototype dimensions M_rv.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q71",
+    "topic": "Advantages of RVM",
+    "question": "Which **4 core advantages** give Relevance Vector Machines a distinct niche alongside SVMs?",
+    "options": [
+      "O(1) training time on 10 million rows, strict global convexity, 100% dense matrices, and built-in sklearn C++ speed",
+      "Guaranteed maximum Euclidean margin width 2/||w|| without scaling",
+      "Automatic tree-splitting over NaNs without preprocessing",
+      "Native calibrated probabilities & variance intervals, 5x–15x fewer stored prototypes, zero C/epsilon tuning, and unrestricted non-Mercer kernels"
+    ],
+    "answerIndex": 3,
+    "explanation": "RVM trades fast convex training for compact inference, uncertainty calibration, and basis freedom.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q72",
+    "topic": "Advantages of RVM",
+    "question": "Why can RVM accept **Dynamic Time Warping (`DTW`)** or **indefinite Sigmoid (`tanh`)** similarities cleanly where Dual SVM fails?",
+    "options": [
+      "Because RVM rounds negative eigenvalues up to +1 automatically",
+      "Because DTW obeys strict Mercer PSD symmetry",
+      "Because RVM treats similarities as linear regression columns `Phi`, whose Hessian `Phi^T B Phi + A` remains Positive Definite even when `Phi` is non-Mercer!",
+      "Because RVM sets B = 0 everywhere"
+    ],
+    "answerIndex": 2,
+    "explanation": "Any rectangular N x M matrix yields a valid symmetric PSD matrix (Phi^T B Phi).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q73",
+    "topic": "Advantages of RVM",
+    "question": "On `N = 600` noisy clinical samples deployed onto an embedded wearable microcontroller (`20 KB flash`), why choose RVM over RBF SVM?",
+    "options": [
+      "RVM builds linear weights without kernel distances cleanly",
+      "Trains fast offline and compresses runtime memory ~15x (`e.g. 12 RVs vs 180 SVs`), saving battery & providing calibrated risk probabilities!",
+      "SVM stores 10x fewer vectors than RVM",
+      "RVM runs without needing any stored vectors at test time"
+    ],
+    "answerIndex": 1,
+    "explanation": "Extreme prototype sparsity unlocks edge MCU deployment with native calibration.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q74",
+    "topic": "Advantages of RVM",
+    "question": "How does **eliminating `C` and `epsilon`** specifically protect accuracy on **scarce small-N experiments (`e.g. N = 90` bio-assays)**?",
+    "options": [
+      "Type-II Marginal Likelihood estimates sparsity & noise directly on 100% of rows rather than burning precious folds on `(C, eps)` CV grids!",
+      "It drops all training labels and learns unsupervised",
+      "It forces C = 1e9 unconditionally",
+      "It removes kernel length-scale gamma completely"
+    ],
+    "answerIndex": 0,
+    "explanation": "Saving holdout splits from multi-knob grid searches reduces hyperparameter snooping variance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q75",
+    "topic": "Advantages of RVM",
+    "question": "What hybrid kernel capability comes 'for free' inside RVM's basis matrix `Phi`?",
+    "options": [
+      "Only strictly identical squared RBF kernels can combine",
+      "Linear bases trigger singular inversion errors",
+      "Combining bases breaks probabilities",
+      "Concatenating heterogeneous bases (`[Linear, RBF, Polynomial, Wavelets]`) horizontally lets ARD select the best multi-family mix automatically!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Different basis families simply act as columns in Phi competing via Evidence Maximization.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q76",
+    "topic": "Advantages of RVM",
+    "question": "How does **per-feature ARD RBF length-scale** (`gamma_j` per input dimension `j`) extend RVM advantages even further?",
+    "options": [
+      "Increases feature dimension exponentially",
+      "Locks all input columns identically to variance 100",
+      "Drives irrelevant sensor column length-scales `gamma_j -> 0` automatically, yielding embedded feature selection cleanly alongside sample sparsity!",
+      "Eliminates intercept w_0 permanently"
+    ],
+    "answerIndex": 2,
+    "explanation": "Independent length-scales prune useless coordinates automatically in RBF kernels.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q77",
+    "topic": "Advantages of RVM",
+    "question": "True or False: 'Once trained, RVM Regression computes error bars at test time **without** refitting 100 bootstrap ensembles.'",
+    "options": [
+      "False: RVM requires 500 MCMC chains per test query",
+      "True: exact single-pass posterior covariance `Sigma_rv` directly computes predictive variance `1/beta + phi^T Sigma_rv phi`!",
+      "False: RVM yields deterministic predictions only",
+      "True: provided targets equal {0, 1}"
+    ],
+    "answerIndex": 1,
+    "explanation": "Analytical covariance propagation computes credible intervals in one matrix-vector pass.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q78",
+    "topic": "Advantages of RVM",
+    "question": "Why does **RVM** shine directly inside **Active Learning (`Query by Uncertainty`)** over standard **`SVR`**?",
+    "options": [
+      "Native predictive error variance `sigma*^2` pinpoints high-ignorance gaps cleanly, whereas standard `SVR` outputs bare point values without uncertainty!",
+      "SVR has higher Brier error bounds",
+      "Active Learning refuses numeric labels",
+      "RVM ignores target labels completely"
+    ],
+    "answerIndex": 0,
+    "explanation": "Measuring predictive uncertainty directly informs optimal next query selection.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q79",
+    "topic": "Advantages of RVM",
+    "question": "Compare test-time speed specifically between **Linear SVM (`LinearSVC`)** and **RBF RVM** when true data is flat/linear.",
+    "options": [
+      "RBF RVM predicts faster than 1 single linear dot product",
+      "Both run O(N^2) at inference",
+      "LinearSVC stores all N support vectors at test",
+      "`LinearSVC` stays faster at test (`O(P)` single collapsed dot vs `O(#RV * P)`) — RVM's inference edge applies specifically over non-linear **Kernel SVM**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Non-linear kernels cannot collapse into 1 vector w; only there does RVM's #RV << #SV win inference.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q80",
+    "topic": "Advantages of RVM",
+    "question": "Which single statement accurately summarizes **what disappears** vs **what stays** when switching RBF SVR -> RBF RVM?",
+    "options": [
+      "Both `C` and `gamma` disappear, leaving ONLY `epsilon`",
+      "All three `C, epsilon, gamma` stay identical",
+      "`C` and `epsilon` disappear (`learned via alpha & beta`), while RBF width **`gamma`** still remains for tuning!",
+      "Noise `beta` turns into `C`"
+    ],
+    "answerIndex": 2,
+    "explanation": "RVM automates regularization & noise precisions cleanly while still requiring sensible basis width gamma.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q81",
+    "topic": "Limitations of RVM",
+    "question": "What is the primary **training scalability ceiling** preventing naive Tipping EM RVM on `N = 100,000` training samples?",
+    "options": [
+      "Slow test-time prediction latency",
+      "Strict Mercer PSD eigenvalue rules",
+      "Quadratic `O(N^2)` basis storage and cubic `O(N^3)` initial matrix inversions overwhelm workstation RAM & time (`vs O(N) LinearSVC`)",
+      "Inability to handle binary {0, 1} labels"
+    ],
+    "answerIndex": 2,
+    "explanation": "Inverting an N x N matrix takes N^3 flops, practically restricting dense batch RVM to N <= ~5k.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q82",
+    "topic": "Limitations of RVM",
+    "question": "Why might two independent RVM training runs (`different seeds / initial alpha`) produce slightly different retained RV sets?",
+    "options": [
+      "Because RVM injects random Gaussian noise during inference",
+      "Because Type-II Marginal Likelihood `log p(t | alpha)` is **non-convex in `alpha`**, possessing local optima (`unlike SVM's globally convex QP`)",
+      "Because RBF kernels change randomly per iteration",
+      "Because Newton IRLS diverges randomly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Non-convexity in precision space means EM may converge to subtly distinct sparse subsets.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q83",
+    "topic": "Limitations of RVM",
+    "question": "Describe **Bishop's Far-OOD Paradox (`PRML Sec 7.2`)** in local RBF RVM regression cleanly.",
+    "options": [
+      "Very far outside all training centers (`||x* - x_rv|| -> inf`), local RBF bases decay to `0.0`, causing epistemic variance `phi^T Sigma phi` to collapse erroneously low!",
+      "Predictive error variance explodes straight to +infinity far outside data",
+      "Predictive mean becomes strictly linear far outside data",
+      "RVM matches Gaussian Process exact far-OOD uncertainty identically"
+    ],
+    "answerIndex": 0,
+    "explanation": "When localized features vanish far away, finite-basis RVM loses exploration awareness unlike full GPs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q84",
+    "topic": "Limitations of RVM",
+    "question": "Contrast that with an **Exact Gaussian Process (`GPR`)**: why doesn't `GPR` suffer far-OOD variance collapse?",
+    "options": [
+      "GPs set all RBF weights to zero everywhere",
+      "GPs run in O(1) training FLOPs",
+      "GPs force all predictions inside [-1, +1]",
+      "GP variance `k(x*, x*) - k*^T K^-1 k*` starts from prior `k(x*, x*) = 1.0`, rising cleanly back up to full `1.0` uncertainty far outside data!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Subtracting learned reduction k* K^-1 k* from prior variance k(x*,x*) guarantees high OOD uncertainty.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q85",
+    "topic": "Limitations of RVM",
+    "question": "Why does **joint `K`-class Softmax RVM** scale poorly (`e.g. K = 20` classes)?",
+    "options": [
+      "Softmax forbids > 2 continuous weights",
+      "Each class drops 90% of samples randomly",
+      "Coupled multi-class Hessian grows to `(K*M) x (K*M)`, escalating inversion cost cubically by **`K^3`** (`8,000x` heavier than binary!)!",
+      "Gaussian noise doubles K times"
+    ],
+    "answerIndex": 2,
+    "explanation": "Coupled Hessian blocks require splitting cleanly into K binary OvR models instead.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q86",
+    "topic": "Limitations of RVM",
+    "question": "Even on purely linear wide text (`P = 50,000` TF-IDF cols, `N = 2,000`), why does **`ARDRegression` (`Linear RVM`)** fail cleanly against **`LinearSVC`**?",
+    "options": [
+      "Because text contains negative word frequencies",
+      "Linear ARD still builds and inverts a **`50,000 x 50,000` (`O(P^3)`)** covariance matrix (`crashing RAM/time`), whereas `LinearSVC` solves linearly in `O(N*nnz)`!",
+      "Because LinearSVC uses Mercer non-PSD hacks",
+      "Because ARD handles only 1-D inputs"
+    ],
+    "answerIndex": 1,
+    "explanation": "Batch RVM hits O(M^3) failure whenever EITHER N (`kernel`) OR P (`linear`) grows huge.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q87",
+    "topic": "Limitations of RVM",
+    "question": "How does **Tipping & Faul (2003) Sequential SBL** partially relieve the `O(N^3)` bottleneck?",
+    "options": [
+      "Grows basis from `M = 1` incrementally (`via rank-1 Woodbury updates`) keeping active inverses at `O(M^3)` rather than initial `O(N^3)`!",
+      "Drops 95% of data randomly before step 1",
+      "Converts non-convex EM into linear perceptron",
+      "Replaces matrices with L1 coordinate descent"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sequential addition skips massive initial N x N matrix inversions cleanly up to moderate N.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q88",
+    "topic": "Limitations of RVM",
+    "question": "When is **strict Euclidean max-margin guarantee** (`widest separating corridor`) missing in RVM vs SVM?",
+    "options": [
+      "RVM always widens 2 / ||w|| strictly wider than SVM",
+      "SVM minimizes Bayes risk instead of margin",
+      "Both always produce exact same hyperplane",
+      "On clean separable splits, RVM aligns around Gaussian cluster probabilities rather than maximizing perpendicular street width `2 / ||w||`!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Probabilistic cluster likelihoods can lean differently than deterministic worst-case curb geometry.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q89",
+    "topic": "Limitations of RVM",
+    "question": "What happens inside a custom RVM Python implementation if `alpha_i` grows to `1e25` WITHOUT column pruning?",
+    "options": [
+      "Test accuracy improves cleanly to 100%",
+      "Noise precision beta turns positive infinity",
+      "Ill-conditioned matrices (`cond > 1e15`) trigger numerical floating overflow / `LinAlgError` during `np.linalg.inv()`!",
+      "Irrelevant rows merge seamlessly"
+    ],
+    "answerIndex": 2,
+    "explanation": "Always mask/delete pruned columns explicitly once alpha_i exceeds threshold (~1e6..1e8).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q90",
+    "topic": "Limitations of RVM",
+    "question": "Why shouldn't RVM serve as the surrogate engine inside global **Bayesian Optimization (`Expected Improvement`)**?",
+    "options": [
+      "Because RVM returns probabilities between 0 and 1",
+      "Bishop's far-OOD variance shrinkage falsely claims high confidence in unexplored regions, halting discovery (`pick Exact GP instead!`)!",
+      "Because RVM cannot fit non-linear smooth functions",
+      "Because BO requires non-Mercer matrices only"
+    ],
+    "answerIndex": 1,
+    "explanation": "Exploration acquisition functions require rising uncertainty away from sampled measurements.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q91",
+    "topic": "RVM vs SVM",
+    "question": "Which model wins **Training Speed** at large dataset scale (`N > 50,000`), and why?",
+    "options": [
+      "**SVM** (`LinearSVC` in `O(N*P)`, `LIBSVM` in `O(N^2)`), whereas batch **RVM** stalls cleanly on `O(N^3)` inversions!",
+      "RVM wins training at N = 500,000 cleanly",
+      "Both train identically via O(N) closed form",
+      "KRR trains slowest due to sparsity"
+    ],
+    "answerIndex": 0,
+    "explanation": "SVM's convex coordinate/SMO solvers scale orders of magnitude better in training size N.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q92",
+    "topic": "RVM vs SVM",
+    "question": "Which model wins **Non-Linear Kernel Test Inference Speed** (`predict`) when both train cleanly on `N = 1,000` overlapping samples?",
+    "options": [
+      "SVM (`always faster on RBF kernels`)",
+      "Exact Gaussian Process (`100% dense`)",
+      "Both scan identical 1,000 vectors",
+      "**RVM** (`5x–15x` faster!) because it stores far fewer prototypes (`#RV ~ 2-10%` vs `#SV ~ 20-45%`)!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Inference latency scales linearly with retained kernel prototype count.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q93",
+    "topic": "RVM vs SVM",
+    "question": "Compare **Mathematical Optimization Guarantee**: **SVM** vs **RVM**.",
+    "options": [
+      "RVM is strictly convex while SVM suffers random seed traps",
+      "Both are strictly convex without local maxima",
+      "SVM optimizes a **strictly convex QP** (`unique global optimum`), whereas RVM Evidence Maximization is **non-convex (`local minima possible`)**!",
+      "Both optimize using MCMC sampling"
+    ],
+    "answerIndex": 2,
+    "explanation": "Convexity ensures reproducible auditability for SVM.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q94",
+    "topic": "RVM vs SVM",
+    "question": "An interviewer sketches 2 models on `N = 500` noisy moons: Model X flags `165` fence dots; Model Y flags `6` central dots + calibrated probs. Identify X & Y.",
+    "options": [
+      "Model X = RVM; Model Y = Hard-Margin SVM",
+      "Model X = **Soft RBF SVM (`boundary SVs`)**; Model Y = **RVM (`prototypical RVs + native probs`)**!",
+      "Model X = LinearSVC; Model Y = Kernel Ridge",
+      "Both represent identical K-Means models"
+    ],
+    "answerIndex": 1,
+    "explanation": "Boundary clutter vs sparse cluster cores cleanly identifies SVM vs RVM visually.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q95",
+    "topic": "RVM vs SVM",
+    "question": "How can **`RBFSampler` (`Random Fourier Features`) + `ARDRegression`** bridge RVM & SVM scaling limitations cleanly?",
+    "options": [
+      "Random cosine features project arbitrary `N` rows (`N = 200k`) into fixed **`D = 200`** dims cleanly so ARD runs in `O(200^3)` independent of `N`!",
+      "Forces D = N^3 to invert denser matrices",
+      "Replaces kernels with hard decision trees",
+      "Enforces strict Mercer symmetry on features"
+    ],
+    "answerIndex": 0,
+    "explanation": "Low-rank finite projection breaks the O(N^3) training dependence cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q96",
+    "topic": "RVM vs SVM",
+    "question": "Compare **isolated mislabeled outlier sensitivity**: **Soft RBF SVM** vs **Smooth RVM**.",
+    "options": [
+      "RVM pins every outlier at infinite alpha weight = +1000",
+      "Soft SVM deletes all violating outliers automatically",
+      "Both crash infeasible on any single mislabeled row",
+      "Soft SVM permanently retains noisy border violators boxed at `alpha_i = C` (`bloating #SV`), whereas smooth RVM regularly **prunes isolated wrong outliers cleanly**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Smooth likelihood clustering lets RVM absorb or discard lonely contradictory labels.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q97",
+    "topic": "RVM vs SVM",
+    "question": "Wait: why MUST you still compare **RBF RVM** against **`LinearSVC`** carefully if your dataset happens to be linearly separable?",
+    "options": [
+      "Because RBF RVM fails on straight hyperplanes completely",
+      "Because LinearSVC creates calibrated error bars automatically",
+      "Because **`LinearSVC`** collapses all vectors permanently into **`1` vector `w` (`O(P)` prediction!)**, beating even a 5-vector RBF RVM cleanly in speed & scale!",
+      "Because LinearSVC runs O(N^3)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Collapsed primal linear vector always remains faster than evaluating multiple non-linear kernel centers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q98",
+    "topic": "RVM vs SVM",
+    "question": "Compare **Hyperparameter Burden**: **`SVC(rbf, probability=True)`** vs **RVM Classification**.",
+    "options": [
+      "RVM requires tuning C, epsilon, alpha, beta, and gamma manually",
+      "`SVC` needs tuning **`C`** + **`gamma`** PLUS running 5-fold Platt sigmoid fitting; RVM optimizes precisions natively (`tuning only kernel width gamma`)!",
+      "SVM needs zero hyperparameters",
+      "Platt scaling eliminates gamma cleanly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Evidence updates automate C & Platt parameters simultaneously.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q99",
+    "topic": "RVM vs SVM",
+    "question": "In **Kernel Validity Rules**, compare RVM vs SVM concisely.",
+    "options": [
+      "SVM strictly mandates **Symmetric Positive-Semidefinite (`Mercer`) Kernels**, whereas RVM accepts **ANY arbitrary, asymmetric, or indefinite matrix `Phi`**!",
+      "RVM mandates strict Mercer PSD symmetry",
+      "Neither accepts RBF kernels without PSD checks",
+      "SVM drops negative eigenvalues silently without breaking convexity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linear basis structure inside RVM imposes zero Mercer constraints.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q100",
+    "topic": "RVM vs SVM",
+    "question": "What two crisp adjectives capture **SVM's core identity** vs **RVM's core identity** best?",
+    "options": [
+      "SVM = Non-convex & Slow-Train;   RVM = Dense & Deterministic",
+      "SVM = Zero-Parameter;   RVM = Linear-Only",
+      "SVM = High Variance;   RVM = Exact L1-Lasso",
+      "SVM = **Convex & Scalable**;   RVM = **Ultra-Sparse & Probabilistic**!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Summarizes the central architectural trade-off cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q101",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "Suppose Laplace IRLS yields `w = 0.05`, `alpha_old = 10.0`, and `Sigma_ii = 0.095`. Compute **`gamma`** and **`alpha_new`**!",
+    "options": [
+      "`gamma = 0.95`;  `alpha_new = 380.0`",
+      "`gamma = 0.05`;  `alpha_new = 1.0`",
+      "`gamma = -0.05`",
+      "`gamma = 1 - 10.0 * 0.095 = 0.05`;  **`alpha_new = 0.05 / (0.05)^2 = 20.0`** (`doubles upward toward pruning!`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Small gamma = 0.05 divided by tiny 0.0025 doubles alpha from 10 to 20, signaling impending pruning.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q102",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "Now check core prototype **`w_1 = 2.50`**, **`alpha_old = 0.20`**, **`Sigma_11 = 0.05`**. Compute **`gamma_1`** and **`alpha_1^new`**.",
+    "options": [
+      "`gamma_1 = 0.01`;  `alpha_1^new = 120.0`",
+      "`gamma_1 = 0.99`;  `alpha_1^new = 2.50`",
+      "`gamma_1 = 1 - 0.20 * 0.05 = 0.99`;  **`alpha_1^new = 0.99 / 6.25 = 0.1584`** (`remains small -> Retained RV!`)",
+      "`gamma_1 = 1.0`;  `alpha_1^new = 6.25`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Large signal amplitude yields small finite precision alpha_new < alpha_old, keeping prototype alive.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q103",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "After pruning 18 of 20 candidates, 2 RVs stay: `x_1=(2,2) [w_1=+3]`, `x_2=(-2,-2) [w_2=-3]`, `w_0=0, gamma=0.25`. Evaluate raw logit `mu_a` at `x*=(1, 2)`!",
+    "options": [
+      "`+6.000`",
+      "`3.0 * exp(-0.25 * 1) - 3.0 * exp(-0.25 * 25) = 3*(0.7788) - 3*(0.0019) = +2.3307`",
+      "`0.000`",
+      "`-2.3307`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Distances squared are 1 and 25 respectively; weighted kernel sum yields +2.3307.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q104",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "Using **`mu_a = +2.3307`** and posterior logit variance **`s*^2 = 0.40`**, compute MacKay damped factor **`kappa`** and final `P(t=1 | x*)`.",
+    "options": [
+      "`kappa = (1 + pi*0.40/8)^-0.5 ≈ 0.9296`;  `sigma(0.9296 * 2.3307) ≈` **`0.8972` (`89.7%`)**!",
+      "`0.9990` (99.9%)",
+      "`0.9114` (same as plug-in)",
+      "`0.5000`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Variance s*^2 = 0.40 softens raw plug-in 91.1% safely down to 89.7% calibrated posterior risk.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q105",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "In Worked Ex 1, why did we ONLY compute **2 exponentials** (`skipping the 18 pruned points`) when predicting `x* = (1, 2)`?",
+    "options": [
+      "Because all 18 pruned dots had equal kernel = 1.0",
+      "Because MacKay kappa replaces remaining rows",
+      "Only bias w_0 stores negative weights",
+      "Because pruned candidates carry weight `w_j = 0.0` (`contributing zero`), creating massive inference speed savings!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Weights shrunk to alpha -> infinity zero out permanently from inference equations.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q106",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "Evaluate symmetric origin **`x* = (0, 0)`** under `x_1=(2,2) [w=+3]`, `x_2=(-2,-2) [w=-3]`, `w_0=0`.",
+    "options": [
+      "`P = 0.897`",
+      "`P = 0.103`",
+      "`mu_a = 0.0` -> calibrated **`P(t=1 | (0,0)) = 0.500`** exact neutral balance!",
+      "`P = 1.000`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Equal distances squared (8 == 8) yield equal opposing kernels cancelling cleanly to zero.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q107",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "If ground-truth test label at `x* = (1, 2)` turns out **`t = 1`**, compute exact **Binary Log-Loss (`Cross-Entropy`)** for calibrated `p = 0.8972`.",
+    "options": [
+      "`-ln(0.1028) ~ 2.275`",
+      "`-ln(0.8972) ≈ 0.1085`",
+      "`(1 - 0.8972)^2 = 0.0106` (that's Brier!)",
+      "`0.8972`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Binary Log-Loss for t=1 evaluates -ln(p) = 0.1085 (whereas (1-p)^2 is Brier Score).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q108",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "What happens to **`kappa * mu_a`** if **`mu_a` were `-2.33` (`Class 0 side`)** with uncertainty `s*^2 = 0.40` (`kappa = 0.9296`)?",
+    "options": [
+      "Damped logit moves closer to 0 (`-2.166`), gently pulling `P(t=1)` UPWARD from `8.9% -> 10.3%` (`toward 50% uncertainty`)!",
+      "Pushes P further down toward 0.1%",
+      "Flips sign positive +2.166",
+      "Fixes output identically to 0.50"
+    ],
+    "answerIndex": 0,
+    "explanation": "MacKay damping always moves confidence cleanly inward from 0/1 extremes toward 0.50 neutrality.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q109",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "Wait: in Worked Ex 1 Part A, what if `w_mp_j == 0.0` numerically right before evaluating `gamma_j / w_mp_j^2`?",
+    "options": [
+      "Skip updating w_j forever and set gamma_j = 1",
+      "Replace division by zero with w_j = +1.0",
+      "Crash out of EM immediately",
+      "Treat `|w_j| < 1e-6` as immediate divergence **`alpha_new = infinity`** and prune column `j` safely without zero-division error!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Near-zero weights cleanly signify maximal pruning without risking division by zero.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q110",
+    "topic": "Worked Example 1: Conceptual RVM classification",
+    "question": "Check your algebra sanity rule: if a student calculates **`gamma_j = +1.25`** in MacKay's formula, why must an error exist?",
+    "options": [
+      "Negative weights allow gamma > 1",
+      "Only true in RVM Regression",
+      "Because **`gamma_j = 1 - alpha_j * Sigma_jj`** MUST always satisfy `0 <= gamma_j <= 1` (`Sigma_jj >= 0` & `alpha_j > 0`!)!",
+      "gamma > 1 simply signals strong RV"
+    ],
+    "answerIndex": 2,
+    "explanation": "Positive precision & positive posterior variance mathematically bound 1 - alpha*Sigma_jj <= 1.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q111",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "Scenario 1: Wearable ECG watch (`20 KB SRAM cap`, `N=1,000` training rows, curved signal, needs `P(arrhythmia)`). Select & justify!",
+    "options": [
+      "Dense Kernel Ridge Regression",
+      "Batch 10-layer Transformer",
+      "**RVM Classification**: trains offline cleanly on N=1,000, prunes ~180 SVs -> ~10 RVs fitting SRAM natively with calibrated probabilities",
+      "High-gamma RBF SVM retaining 450 SVs"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tight flash memory + small N + native calibration makes RVM strictly ideal here.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q112",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "Scenario 2: Classify `N = 400,000` user reviews (`40,000` sparse TF-IDF words) in under 5 seconds with high reproducibility. Select!",
+    "options": [
+      "Batch EM RVM",
+      "**`LinearSVC`** (`LIBLINEAR primal sparse O(N*nnz)` collapsing permanently to 1 vector w!)",
+      "Exact Gaussian Process Classifier",
+      "Dense Kernel Ridge Regression"
+    ],
+    "answerIndex": 1,
+    "explanation": "Massive sparse NLP sits well past O(N^3) RVM limits and separates cleanly with LinearSVC.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q113",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "Scenario 3: Classify `N = 500` audio clips using an asymmetric **Dynamic Time Warping (`DTW`)** matrix (`min eigenvalue = -2.8`). Select!",
+    "options": [
+      "**RVM** (`accepts indefinite non-Mercer Phi matrices natively without breaking concavity!`, whereas Dual SVM QP crashes!)",
+      "SVC(kernel='precomputed') dual QP",
+      "Hard-Margin Linear SVM directly on raw matrix",
+      "SVR epsilon-tube"
+    ],
+    "answerIndex": 0,
+    "explanation": "Negative eigenvalues break Dual QP concavity cleanly while Hessian Phi^T B Phi + A stays PD in RVM.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q114",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "Scenario 4: Automated material synthesis using **Bayesian Optimization (`Expected Improvement`)** needing wide uncertainty far out-of-sample (`N = 120`). Select!",
+    "options": [
+      "Local RBF RVM (`collapses variance far out`)",
+      "Hard-Margin SVM",
+      "Unregularized Linear Regression",
+      "**Exact Gaussian Process (`GPR`)** — avoids RVM's Bishop far-OOD variance collapse so exploration stays trustworthy everywhere!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Exact GP guarantees rising exploration uncertainty far outside observed inputs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q115",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "Scenario 5: Strict bank credit risk committee demanding **unique, reproducible, single-global-optimum weights** across restarts (`N = 15k`). Select!",
+    "options": [
+      "Non-convex RVM EM",
+      "Unseeded random k-Means hybrid",
+      "**Convex SVM / Logistic Regression** (`unique global convex solution — zero EM local maxima seed drift!`)",
+      "Deep MLP trained 1 epoch"
+    ],
+    "answerIndex": 2,
+    "explanation": "Regulatory deterministic reproducibility favors strictly convex optimization over RVM non-convexity.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q116",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "Benchmark check: `SVC(rbf)` gets `95.0%` (`210 SVs, Brier 0.075`) vs `RVM` `94.9%` (`10 RVs, Brier 0.052`) on `N=1,000` mobile triage. Pick winner!",
+    "options": [
+      "SVC(rbf) strictly because 95.0% > 94.9%",
+      "**RVM**: ties accuracy while compressing footprint **21x** cleanly AND cutting calibration error (`Brier 0.075 -> 0.052`)!",
+      "Neither — switch to KRR keeping 1,000 vectors",
+      "SVR epsilon=0.001"
+    ],
+    "answerIndex": 1,
+    "explanation": "Massive footprint savings + ~30% Brier improvement trivially outweighs 0.1% accuracy tie.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q117",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "Add one cheap `O(#RV)` safety safeguard when deploying that `10`-RV mobile **RBF RVM** against wild far-OOD inputs.",
+    "options": [
+      "Check `max_j K_rbf(x*, x_rv_j) < tau` (flagging far-OOD inputs outside local RBF radius cleanly before Bishop variance collapse fools downstream alerts!)",
+      "Multiply weights by 100",
+      "Prune remaining 10 RVs down to 0",
+      "Drop bias intercept completely"
+    ],
+    "answerIndex": 0,
+    "explanation": "Checking max radial similarity reuses already-computed RBF distances to detect OOD samples cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q118",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "In **`SVR(epsilon)`**, why does setting tiny **`epsilon = 0.001`** on noisy curves hurt sparsity even worse than standard `epsilon = 0.1`?",
+    "options": [
+      "Tiny epsilon deletes all Support Vectors to zero",
+      "SVR ignores points outside the tube",
+      "Tiny epsilon switches SVR into Gaussian Process",
+      "Almost 100% of noisy points fall outside `|y - f| > 0.001`, turning nearly every sample into an active SV (`whereas RVM learns true noise automatically`!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Smaller eps-tube traps nearly every noisy point as an active support vector.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q119",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "True or False: On messy `N = 200,000` tabular corporate columns (`mixed categories, NaNs, unscaled`), **XGBoost / LightGBM** regularly beat both `RBF SVM` & `RVM`.",
+    "options": [
+      "False: RVM trains O(1) cleanly on 200k NaN tables",
+      "False: SVMs natively route missing NaN values",
+      "True: Tree ensembles handle heterogeneous scales & NaNs in O(N log N) cleanly without O(N^2..N^3) Gram bottlenecks",
+      "True: only when N < 50"
+    ],
+    "answerIndex": 2,
+    "explanation": "Knowing where Kernel SVMs/RVMs excel vs GBDTs demonstrates complete applied ML mastery.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q120",
+    "topic": "Comparison Exercise: RVM and SVM",
+    "question": "What common architectural bridge links **Modules 006_005, 006_006, and 006_007** together?",
+    "options": [
+      "All three strictly forbid polynomial features",
+      "Regularizing flexible non-linear bases via **Explicit Ridge/Lasso penalties (`006_005`)**, **Convex Max-Margin Kernels (`006_006`)**, and **Sparse Bayesian ARD (`006_007`)**!",
+      "All three use only 1-nearest neighbor memory",
+      "All three solve non-convex deep backpropagation"
+    ],
+    "answerIndex": 1,
+    "explanation": "Three complementary strategies balancing capacity, sparsity, and generalization smoothly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q121",
+    "topic": "Mixed Synthesis",
+    "question": "Compare exact optimization problems solved by **Ridge (`006_005`)**, **SVM (`006_006`)**, and **RVM (`006_007`)** cleanly on kernel basis `Phi`.",
+    "options": [
+      "All three optimize L1 Lasso penalties strictly",
+      "RVM optimizes convex Hinge loss with zero priors",
+      "Ridge produces the fewest prototypes among all three",
+      "Ridge = dense `0.5||w||^2 + lambda`-MSE; SVM = convex Hinge + L2 margin; RVM = hierarchical Bayesian Student-t ARD + Marginal Evidence `log|C|`!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Each method represents a distinct tradeoff across density, convexity, margin, and uncertainty.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_007_rvm_q122",
+    "topic": "Mixed Synthesis",
+    "question": "Verify why `phi(x_q)^T Sigma phi(x_q)` behaves cleanly INSIDE an unexplored data gap `[-0.5, 1.5]` yet collapses weirdly at **far OOD `x = +20`** in local RBF RVM.",
+    "options": [
+      "At x=+20, RBF explodes toward infinity",
+      "Noise beta increases linearly with distance",
+      "Near gap boundaries neighboring bases disagree cleanly (`large Sigma`), whereas far at `x = +20` every localized RBF vanishes (`phi -> 0`), zeroing `phi^T Sigma phi`!",
+      "Bias covariance grows exponentially with distance"
+    ],
+    "answerIndex": 2,
+    "explanation": "Localized basis decay removes covariance amplification strictly beyond radial decay range.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_007_rvm_q123",
+    "topic": "Mixed Synthesis",
+    "question": "How does **Sparse Bayesian Linear Regression (`ARDRegression` on raw `X`)** compare cleanly against **Lasso (`L1` penalty on `X`)**?",
+    "options": [
+      "Lasso runs slower at O(P^3) on 50k features",
+      "Both prune irrelevant columns `w_j = 0.0`, yet `ARDRegression` preserves strong signal amplitudes without constant `-lambda` shrinkage bias and omits L1 `alpha` tuning!",
+      "ARDRegression stays strictly convex while Lasso is non-convex",
+      "Lasso provides full Bayesian covariance intervals natively"
+    ],
+    "answerIndex": 1,
+    "explanation": "ARD leverages heavy Student-t tails cleanly for unbiased strong feature weights.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q124",
+    "topic": "Mixed Synthesis",
+    "question": "A medical dataset (`N = 900`) exhibits `18%` class overlap. Predict `# Support Vectors` (`RBF SVM`) vs `# Relevance Vectors` (`RVM`) and inference impact!",
+    "options": [
+      "By Steinwart, SVM keeps **`>= 320` SVs** (`slow edge inference`), whereas RVM prunes redundant overlaps down to **`~10–25` prototypes (`15x faster mobile scoring!`)**",
+      "Both keep ~10 vectors identically",
+      "SVM drops down to 5 SVs while RVM keeps 320",
+      "RVM fails infeasible on overlapping classes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Irreducible Bayes error inflates SVM margin violators linearly while RVM models overlap cleanly via posterior uncertainty.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q125",
+    "topic": "Mixed Synthesis",
+    "question": "Why did our Python RVM labs execute **strictly column pruning once `alpha_i > 1e6..1e8`** cleanly inside EM iterations?",
+    "options": [
+      "To artificially raise training error",
+      "To convert Logistic Sigmoid back into Hinge loss",
+      "To disable MacKay's gamma update cleanly",
+      "Eliminates singular/ill-conditioned `inv()` floating overflow AND shrinks subsequent matrix inverse dimensions dramatically from `O(N^3)` down to active `O(M^3)`!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Dropping converged infinite-precision bases preserves numerical health and accelerates training.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q126",
+    "topic": "Mixed Synthesis",
+    "question": "If you replace target noise in **RVM Regression** cleanly from Gaussian residuals to Bernoulli Sigmoid likelihood (`t in {0, 1}`), what two algorithmic updates follow immediately?",
+    "options": [
+      "Mercer PSD becomes mandatory immediately",
+      "EM updates become strictly convex globally in alpha",
+      "`beta` disappears (`replaced by B_ii = y*(1-y)`) and closed-form regression posterior swaps to iterative **Laplace IRLS Newton steps** + `kappa(s^2)` calibration!",
+      "Sparsity drops from 95% down to 0%"
+    ],
+    "answerIndex": 2,
+    "explanation": "Non-conjugate classification trades analytic conjugation cleanly for fast Newton IRLS + MacKay variance integration.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q127",
+    "topic": "Mixed Synthesis",
+    "question": "Given TWO models tying cleanly at `AUC = 0.945` (`N = 1,500`): `RBF SVM` (`320 SVs, Platt calibrated`) vs `RBF RVM` (`14 RVs`). Name 3 concrete reasons favoring RVM here!",
+    "options": [
+      "Global convexity, O(N) large-scale training speed, and non-OOD collapse",
+      "23x faster non-linear inference & smaller RAM, native Bayesian `Brier` calibration (`without 5-fold Platt`), and zero `(C)` CV grid tuning!",
+      "Native linear `coef_` weights, zero `gamma` parameter, and tree interpretability",
+      "Faster initial training time and deterministic 0-restart seed guarantee"
+    ],
+    "answerIndex": 1,
+    "explanation": "At N=1,500 non-linear scale, RVM shines cleanly across test latency, calibration, and compact storage.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q128",
+    "topic": "Mixed Synthesis",
+    "question": "Which hyperparameter **STILL needs careful domain selection or validation** even inside an 'auto-tuned' RBF **RVM** (`remember C and eps vanished!`)?",
+    "options": [
+      "Kernel width / inverse length-scale **`gamma`** (`governing Gaussian smoothness vs pinhole islands!`)!",
+      "Slack penalty `C`",
+      "Insensitive tube `epsilon`",
+      "Hinge slope multiplier"
+    ],
+    "answerIndex": 0,
+    "explanation": "Basis spatial scale gamma controls resolution whether optimizing Margin QP or Marginal Likelihood.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_007_rvm_q129",
+    "topic": "Mixed Synthesis",
+    "question": "Spot the **subtle danger**: why is **`alpha_i` updating to `gamma_i / w_i^2`** non-convex globally yet guaranteed **positive-definite (`safe inv`)** at every inner step?",
+    "options": [
+      "Because negative eigenvalues are forced positive via abs()",
+      "Because `w_i^2` turns concave",
+      "Because `B_ii` can turn negative freely",
+      "Fixed `alpha > 0` keeps `Phi^T B Phi + diag(alpha)` strictly Positive Definite (`smooth unique inner solve`), even though joint Evidence surface over all `alpha` holds local peaks!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Clean separation between concave inner posterior step and non-convex outer Evidence update.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_007_rvm_q130",
+    "topic": "Mixed Synthesis",
+    "question": "Synthesize Segment 6 (`006_005 -> 006_006 -> 006_007`) in one career-ready engineering rule.",
+    "options": [
+      "Skip LinearSVC always and start directly with Batch 50k RVM EM",
+      "Use Hard-Margin SVM on all unscaled noisy datasets",
+      "Start fast & linear (`Ridge/Lasso` -> `LinearSVC` at scale); upgrade non-linearly via **Convex `SVC(rbf)`** for broad robustness or **Sparse Bayesian `RVM`** (`N<=5k`) for ultra-compact probabilistic edge inference & non-Mercer bases!",
+      "Avoid calibration and use raw margins for all cost decisions"
+    ],
+    "answerIndex": 2,
+    "explanation": "Practical synthesis matching scale, convexity, latency, calibration, and kernel geometry cleanly.",
+    "level": "Beginner"
+  }
+]

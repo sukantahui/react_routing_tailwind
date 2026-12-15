@@ -1,0 +1,5 @@
+TOPIC 2 REVISION NOTE - INPUTS AND FEATURES
+1. All raw attributes (text, categories, sensors) must become finite numeric coordinates x in R^d.
+2. Centering & StandardScaler minimize R = max ||x||_2, slashing Novikoff steps (R/gamma)^2.
+3. Prepending x_0 = 1 converts bias b cleanly into uniform weight w_0.
+4. Adding interaction feature x_1*x_2 makes XOR 100% linearly separable for 1 Perceptron!

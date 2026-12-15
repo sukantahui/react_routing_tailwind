@@ -1,0 +1,4 @@
+TOPIC 6 REVISION NOTE - WEIGHT UPDATE
+1. Compute entire gradient vector [grad_w, grad_b] at frozen w^(t), b^(t) BEFORE overwriting any weight!
+2. Apply L2 weight decay (1 - eta*lambda)*w only to weights w, keeping bias b unpenalized.
+3. Norm Gradient Clipping caps exploding steps ||g|| <= C cleanly without reversing steepest direction.

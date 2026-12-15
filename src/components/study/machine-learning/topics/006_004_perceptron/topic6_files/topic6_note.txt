@@ -1,0 +1,5 @@
+TOPIC 6 REVISION NOTE - PERCEPTRON OUTPUT
+1. Forward step produces continuous z = w.x + b AND discrete y_hat = 1 if z>=0 else 0 (or +/-1).
+2. Perceptron has NO native calibrated predict_proba(); use Calibration/LogReg for probabilities.
+3. Signed geometric confidence = (w.x + b) / ||w||_2 (normalized by weight norm).
+4. Multiclass One-vs-Rest resolves overlapping binary triggers cleanly via argmax_k (w_k.x + b_k).

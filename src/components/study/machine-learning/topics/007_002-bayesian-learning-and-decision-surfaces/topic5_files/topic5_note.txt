@@ -1,0 +1,5 @@
+TOPIC 5 REVISION NOTE - DECISION SURFACES
+1. Discriminant g_i(x) - g_j(x) = 0 defines a (D-1)-dimensional hypersurface in R^D.
+2. Monotone transforms (e.g. ln) & positive denominator P(x) preserve exact surface shape.
+3. Gradient grad_x g points strictly orthogonal to the boundary toward higher Class 1 odds.
+4. Log-Posterior Odds cleanly separate Likelihood Ratio from Prior Odds + Cost threshold.

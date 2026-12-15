@@ -1,0 +1,5 @@
+TOPIC 14 REVISION NOTE - NUMERICAL EXERCISES
+1. Threshold to Bias: b = -theta (ALWAYS negate threshold!).
+2. Distance from Boundary: |w.x + b| / ||w||_2 (check 3-4-5, 5-12-13 norms!).
+3. Update Checksum: z_new - z_old = eta * e * (||x||^2 + 1) validates manual weight arithmetic.
+4. Novikoff Cap: M <= (R / gamma)^2 — divide margin by ||w||_2 BEFORE plugging in gamma!

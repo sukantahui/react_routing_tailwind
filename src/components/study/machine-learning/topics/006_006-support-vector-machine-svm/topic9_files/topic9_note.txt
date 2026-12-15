@@ -1,0 +1,5 @@
+TOPIC 9 REVISION NOTE - LINEAR SVM
+1. Single hyperplane w^T x + b = 0: collapses all SVs permanently into P weights for O(P) prediction.
+2. Dual scaling (SVC linear) takes O(N^2); Primal LIBLINEAR (LinearSVC) takes fast O(N*P).
+3. Dominates high-dimensional sparse text (TF-IDF) and huge-N logs where RBF blows up memory.
+4. Standardize features first to inspect coef_[0] signs cleanly; wrap CalibratedClassifierCV for probs.

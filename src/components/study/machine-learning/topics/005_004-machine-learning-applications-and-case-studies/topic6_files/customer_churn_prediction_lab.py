@@ -1,77 +1,41 @@
-"""
-=============================================================================
-TOPIC 6: CUSTOMER CHURN PREDICTION
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Customer churn prediction.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 6 Lab: Customer Churn Prediction, Decile Lift@10% & Retention ROI
+rng = np.random.default_rng(23)
+n = 500
+usage_ratio = rng.uniform(0.25, 1.25, n)   # <1 means usage declining!
+tickets_30d = rng.integers(0, 6, n)
+ltv = rng.uniform(1200.0, 9000.0, n)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+logit = -2.4 * usage_ratio + 0.55 * tickets_30d - 0.8
+p_true = 1.0 / (1.0 + np.exp(-logit))
+y_churn = (rng.uniform(0, 1, n) < p_true).astype(int)
 
-class Topic6LabEngine:
-    """
-    Simulation engine for Customer churn prediction in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Temporal split (350 earlier snapshots -> 150 later snapshots)
+X = np.column_stack([usage_ratio, tickets_30d])
+X_tr, X_te = X[:350], X[350:]
+y_tr, y_te, ltv_te = y_churn[:350], y_churn[350:], ltv[350:]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Customer churn prediction",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mu, sd = X_tr.mean(0), X_tr.std(0)
+Z_tr, Z_te = (X_tr - mu) / sd, (X_te - mu) / sd
+w, b = np.zeros(2), 0.0
+for _ in range(500):
+    p = 1.0 / (1.0 + np.exp(-(Z_tr @ w + b)))
+    w -= 0.15 * ((Z_tr.T @ (p - y_tr)) / len(y_tr))
+    b -= 0.15 * np.mean(p - y_tr)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("CUSTOMER CHURN PREDICTION")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+scores = 1.0 / (1.0 + np.exp(-(Z_te @ w + b)))
+top10 = max(1, int(0.10 * len(y_te)))
+top_idx = np.argsort(-scores)[:top10]
+base_rate = float(np.mean(y_te))
+top_rate = float(np.mean(y_te[top_idx]))
+lift_10 = top_rate / max(1e-6, base_rate)
 
-if __name__ == "__main__":
-    run_laboratory()
+# Expected Net Save Value assuming Save_Prob=0.35 & Offer Cost Rs 300
+exp_save = scores * 0.35 * ltv_te - 300.0
+profitable_calls = int(np.sum(exp_save > 0))
+
+assert lift_10 > 1.5
+print(f"Test Churn Base={base_rate:.2%} | Top-10% Rate={top_rate:.2%} -> Lift@10% = {lift_10:.2f}x")
+print(f"LTV-Aware Profitable Outreach Customers = {profitable_calls}/{len(y_te)} | PASS")
+

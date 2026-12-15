@@ -1,0 +1,5 @@
+TOPIC 15 REVISION NOTE - PRACTICE PROBLEMS
+1. k-of-N Quorum Gate: w = [1,...,1], b = -(k - 0.5) guarantees clean +/-0.5 corner margins.
+2. Always use (y - y_hat), NEVER (y_hat - y) — reversed error climbs away from convergence.
+3. Squared coordinate lift [x1^2, x2^2] lets 1 linear Perceptron classify concentric circles cleanly!
+4. Cap training loops with max_iter + Pocket weights so overlapping label noise never hangs code.

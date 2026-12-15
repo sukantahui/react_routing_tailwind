@@ -1,0 +1,5 @@
+TOPIC 11 REVISION NOTE - LIMITATIONS OF PERCEPTRON
+1. Fails XOR & non-linear curves (ceiling <= 75% on 2D XOR; diagonals cross at (0.5, 0.5)).
+2. Oscillates forever on overlapping noisy cohorts without max_iter / Pocket.
+3. No max-margin optimality (grazes close to one side) and no calibrated probabilities.
+4. Step derivative 0 blocks multi-layer gradient backprop -> fixed by ReLU/Sigmoid + 2-Layer MLP!

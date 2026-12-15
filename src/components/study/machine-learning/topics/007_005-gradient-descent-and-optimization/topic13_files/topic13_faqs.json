@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd13_faq_1_half_mse",
+    "question": "In Worked Example 1, why did we divide sum of squared errors by 2N = 4?",
+    "answer": "The extra 1/2 cancels the exponent 2 when taking the derivative d/dw (e^2 / 2) = e * de/dw.",
+    "hint": "Clean derivative."
+  },
+  {
+    "id": "gd13_faq_2_init_res",
+    "question": "For x=[1,3], y=[3,7] at w=0, b=0, what are the initial predictions y_hat?",
+    "answer": "[0, 0], leaving residuals e = y_hat - y = [-3, -7].",
+    "hint": "Initial residuals."
+  },
+  {
+    "id": "gd13_faq_3_res_sign",
+    "question": "Why is the residual defined (y_hat - y) rather than (y - y_hat) in the update formula w - eta * g?",
+    "answer": "Because d/dw [0.5*(y_hat - y)^2] = +(y_hat - y)*x; using (y - y_hat) requires flipping the sign.",
+    "hint": "Chain rule sign."
+  },
+  {
+    "id": "gd13_faq_4_calc_gw",
+    "question": "How did we compute dJ/dw = -12.0 cleanly by hand?",
+    "answer": "((-3)*1 + (-7)*3) / 2 = (-3 - 21) / 2 = -24 / 2 = -12.0.",
+    "hint": "Exact gw0."
+  },
+  {
+    "id": "gd13_faq_5_calc_gb",
+    "question": "How did we compute dJ/db = -5.0 cleanly by hand?",
+    "answer": "((-3) + (-7)) / 2 = -10 / 2 = -5.0.",
+    "hint": "Exact gb0."
+  },
+  {
+    "id": "gd13_faq_6_x_weight",
+    "question": "Why does x=3 contribute 3x more weight to dJ/dw than x=1?",
+    "answer": "Because d(w*x_i + b)/dw = x_i, multiplying Sample 2's residual by 3!",
+    "hint": "Input sensitivity."
+  },
+  {
+    "id": "gd13_faq_7_minus_minus",
+    "question": "With eta = 0.1, why did BOTH w and b increase (`0 -> 1.20` and `0 -> 0.50`) despite negative gradients?",
+    "answer": "Because update subtracts `- eta * grad`: subtracting negative (`- (-1.20)`) pushes parameters cleanly UP!",
+    "hint": "Double minus."
+  },
+  {
+    "id": "gd13_faq_8_eta025",
+    "question": "What would have happened on Step 1 if we used eta = 0.25?",
+    "answer": "w1 = 3.00 and b1 = 1.25 — overshooting past true (w*=2, b*=1) on the very first step!",
+    "hint": "Overshoot demo."
+  },
+  {
+    "id": "gd13_faq_9_drop_pct",
+    "question": "Check J1 = 2.5250 after Step 1: how much percentage error vanished on Step 1 alone?",
+    "answer": "(14.50 - 2.525) / 14.50 = 11.975 / 14.50 = 82.59% drop in just ONE update!",
+    "hint": "82.6% drop."
+  },
+  {
+    "id": "gd13_faq_10_miss_n",
+    "question": "What happens if you forgot to divide gradients by N = 2?",
+    "answer": "gw would be -24 -> w1 = 2.40 (overshooting target 2.0 on Step 1!).",
+    "hint": "Missing 1/N."
+  },
+  {
+    "id": "gd13_faq_11_step2_grad",
+    "question": "What is Step 2's exact gradient [gw1, gb1] from (w1=1.20, b1=0.50)?",
+    "answer": "e = [-1.3, -2.9] -> gw1 = (-1.3*1 - 2.9*3)/2 = -5.00; gb1 = (-1.3 - 2.9)/2 = -2.10!",
+    "hint": "Exact Step 2."
+  },
+  {
+    "id": "gd13_faq_12_norm_shrink",
+    "question": "Notice gradient norm shrunk [-12, -5] -> [-5.0, -2.1]. Why?",
+    "answer": "Approaching the bottom of a convex bowl progressively flattens the local slope toward zero!",
+    "hint": "Bowl flattening."
+  },
+  {
+    "id": "gd13_faq_13_w2b2",
+    "question": "Verify Step 2 weights with eta = 0.1: (w2, b2) = ?",
+    "answer": "w2 = 1.20 - 0.1(-5.0) = 1.70; b2 = 0.50 - 0.1(-2.1) = 0.71.",
+    "hint": "Exact w2, b2."
+  },
+  {
+    "id": "gd13_faq_14_seq_bug",
+    "question": "If Step 1 had used broken sequential update (w1=1.20 inserted before finding gb), what wrong b1 appears?",
+    "answer": "Residuals become [1.2 - 3, 3.6 - 7] = [-1.8, -3.4] -> wrong gb = -2.6 -> wrong b1 = 0.26 instead of 0.50!",
+    "hint": "Sequential bug!"
+  },
+  {
+    "id": "gd13_faq_15_hess_2pt",
+    "question": "What are the Hessian matrix eigenvalues H = (1/N) X_aug^T X_aug for this 2-point dataset?",
+    "answer": "X_aug = [[1,1],[3,1]] -> H = [[5, 2], [2, 1]] -> eigenvalues ~ 5.828 and 0.172 -> L_max ~ 5.83!",
+    "hint": "Exact curvature."
+  },
+  {
+    "id": "gd13_faq_16_safe_eta",
+    "question": "Using L_max = 5.828, what is the maximum safe eta = 2 / L_max before divergence?",
+    "answer": "2 / 5.828 ~ 0.343! So eta = 0.1 sits safely inside stability!",
+    "hint": "Stability check."
+  },
+  {
+    "id": "gd13_faq_17_center_magic",
+    "question": "With condition number kappa = 5.828 / 0.172 ~ 33.9 on raw x=[1, 3], why does b lag behind w?",
+    "answer": "Because x is uncentered! Centering x -> [-1, +1] makes H = [[1, 0], [0, 1]] (`kappa = 1.0`, diagonalized!).",
+    "hint": "Centering magic!"
+  },
+  {
+    "id": "gd13_faq_18_center_solve",
+    "question": "Verify centering magic: if x_c = [-1, +1] and y = [3, 7], where does GD go with eta = 1.0?",
+    "answer": "Solves w=2, b=5 (centered intercept) in literally ONE SINGLE STEP (`J1 = 0.0000`!) because kappa = 1!",
+    "hint": "One-step solve!"
+  },
+  {
+    "id": "gd13_faq_19_contour",
+    "question": "Why didn't Step 1 already include Step 0's optimal ratio directly along (-12, -5)?",
+    "answer": "Gradient (-12, -5) points perpendicular to contours, slightly tilted away from exact vector (2, 1) due to off-diagonal H[0,1]=2.",
+    "hint": "Contour tilt."
+  },
+  {
+    "id": "gd13_faq_20_np_1line",
+    "question": "How do you write this exact update in 1 NumPy vector line?",
+    "answer": "w_vec = w_vec - eta * (X_aug.T @ (X_aug @ w_vec - y)) / N.",
+    "hint": "Matrix 1-liner."
+  },
+  {
+    "id": "gd13_faq_21_sanity",
+    "question": "What does J1 < J0 prove immediately during hand calculations?",
+    "answer": "It confirms your gradient sign is genuinely downhill and your step size eta did not exceed the divergence threshold.",
+    "hint": "Sanity sign."
+  },
+  {
+    "id": "gd13_faq_22_noise_floor",
+    "question": "If true line y = 2x + 1 had noise (e.g. y = [3.2, 6.8]), would J eventually hit 0.00?",
+    "answer": "No; irreducible residual noise leaves minimum achievable cost J* > 0 at exact OLS fit.",
+    "hint": "Irreducible loss."
+  },
+  {
+    "id": "gd13_faq_23_check_bias",
+    "question": "Should Step 1 gradient checking ever skip testing bias b separately?",
+    "answer": "Never; bias sign bugs often go undetected on symmetric zero-mean data unless verified explicitly!",
+    "hint": "Check bias."
+  },
+  {
+    "id": "gd13_faq_24_sgd_comp",
+    "question": "Compare Batch GD Step 1 vs SGD Sample 1 only from (0,0) with eta=0.1.",
+    "answer": "Sample 1 gives e1=-3 -> gw=-3, gb=-3 -> w1=0.30, b1=0.30 (`much smaller initial step because Sample 2 wasn't seen yet!`).",
+    "hint": "B=1 comparison."
+  },
+  {
+    "id": "gd13_faq_25_tail_speed",
+    "question": "How fast does eta = 0.1 settle (w, b) within 0.001 of (2, 1) here?",
+    "answer": "Because smallest eigenvalue mu = 0.172 gives decay (1 - 0.1*0.172)^t = 0.9828^t, bias takes ~350 steps unless x is centered (`1 step`!).",
+    "hint": "Exact eigenvalue speed."
+  }
+]

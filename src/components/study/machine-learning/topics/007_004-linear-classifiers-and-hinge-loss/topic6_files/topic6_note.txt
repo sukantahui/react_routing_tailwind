@@ -1,0 +1,4 @@
+TOPIC 6 REVISION NOTE - HINGE LOSS & SVM
+1. Soft-Margin SVM (`0.5||w||^2 + C sum xi_i`) == Unconstrained L2 + Hinge Loss (`xi_i* = max(0, 1-y*f)`).
+2. Regularization translation: lambda = 1 / (N * C) (small C = stronger L2 widening).
+3. Strictly convex global optimum: Primal SGD (fast high-N) and Dual QP (RBF kernels) match cleanly!

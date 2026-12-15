@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp3_faq_1_coop",
+    "question": "How do multiple neurons in the same hidden layer cooperate mathematically?",
+    "answer": "Each unit forms an independent half-plane hinge ReLU(w_k^T x + b_k); downstream layer sums all H hinges linearly to sculpt polygons/curves.",
+    "hint": "Spline hinge sum."
+  },
+  {
+    "id": "mlp3_faq_2_xor_h4",
+    "question": "Why are 2 hidden units theoretically enough for XOR, yet engineers use H >= 4..8?",
+    "answer": "With H = 2 minimal units, poor random initializations frequently stall in symmetric local traps; extra width makes optimization robust nearly 100% of seeds.",
+    "hint": "Lucky seed guard."
+  },
+  {
+    "id": "mlp3_faq_3_distrib",
+    "question": "What is Distributed Representation across H hidden neurons?",
+    "answer": "Storing concepts across combined patterns of active/silent neurons (`up to 2^H combinations`), rather than 1 dedicated unit per object.",
+    "hint": "O(2^H) states."
+  },
+  {
+    "id": "mlp3_faq_4_zaslav",
+    "question": "In 2D input space, how many linear polytope regions can H = 10 hidden ReLU lines carve maximally?",
+    "answer": "1 + H + H*(H-1)/2 = 1 + 10 + 45 = 56 distinct piecewise regions!",
+    "hint": "Zaslavsky 56."
+  },
+  {
+    "id": "mlp3_faq_5_sine_h",
+    "question": "What happened when fitting `y = sin(x)` in `Topic 3 Lab` with H = 2 vs H = 32 ReLU neurons?",
+    "answer": "H = 2 formed only 2 linear bends (`coarse MSE ~ 0.035`); H = 32 stitched 32 smooth segments plunging error below 0.001!",
+    "hint": "Hinge resolution."
+  },
+  {
+    "id": "mlp3_faq_6_clones",
+    "question": "What fails if multiple sibling neurons in the same layer receive IDENTICAL initial weights (`W[:,0] == W[:,1]`)?",
+    "answer": "Symmetry keeps all clones permanently identical forever, contributing no more expressivity than H = 1!",
+    "hint": "Clone trap."
+  },
+  {
+    "id": "mlp3_faq_7_drop_coadapt",
+    "question": "How does Dropout prevent Hidden Neuron Co-Adaptation?",
+    "answer": "By randomly masking each unit independently with probability p during training so surviving subsets must solve tasks without brittle neighbors.",
+    "hint": "Breaks co-adapt."
+  },
+  {
+    "id": "mlp3_faq_8_no_lateral",
+    "question": "Do neurons in the SAME hidden layer communicate sideways directly with one another?",
+    "answer": "No! Neurons within the same MLP layer execute strictly in parallel receiving identical inputs from layer `l-1`.",
+    "hint": "Intra-layer parallel."
+  },
+  {
+    "id": "mlp3_faq_9_gpu_h",
+    "question": "Why does intra-layer independence make MLPs cleanly GPU-parallelizable?",
+    "answer": "Computing all H hidden dot products executes cleanly inside ONE simultaneous matrix multiply `X @ W`!",
+    "hint": "Matrix parallel."
+  },
+  {
+    "id": "mlp3_faq_10_h_overfit",
+    "question": "What happens if H grows way too huge cleanly without regularization on small data (`N=200, H=2000`)?",
+    "answer": "Model memorizes individual outlier training fluctuations cleanly (`Overfitting variance!`).",
+    "hint": "Overfit bloat."
+  },
+  {
+    "id": "mlp3_faq_11_h_vs_d",
+    "question": "Compare doubling width H (`1 hidden x 128`) vs stacking depth (`2 hidden x 64`) cleanly.",
+    "answer": "2 deep layers compose layer-1 regions exponentially (`O((H/D)^D)` regions!), capturing hierarchical shapes tighter than wide 1-layer grids.",
+    "hint": "Depth composition."
+  },
+  {
+    "id": "mlp3_faq_12_dead_h",
+    "question": "If 40 out of 64 hidden ReLU neurons remain identically 0.0 for EVERY validation row, what effective width works?",
+    "answer": "Only 24 active units! Dead ReLUs silently cripple paid width (`lower LR or try LeakyReLU/GELU`).",
+    "hint": "Effective H."
+  },
+  {
+    "id": "mlp3_faq_13_orth_init",
+    "question": "Can Orthogonal Weight Initialization further improve diverse hidden detectors on Step 0?",
+    "answer": "Yes—initializing weight matrix columns orthogonally (`W^T W = I`) maximizes initial angular spread across all H detectors!",
+    "hint": "Orthogonal init."
+  },
+  {
+    "id": "mlp3_faq_14_b_spread",
+    "question": "In `Topic 3 Lab`, why did initializing hidden biases `b1` uniformly across `[-2, +2]` help `sin(x)` fit cleanly?",
+    "answer": "Spreading initial biases distributes ReLU hinge bends across the whole domain `[-pi, +pi]` immediately rather than clustering all bends at `x = 0`!",
+    "hint": "Spread knots!"
+  },
+  {
+    "id": "mlp3_faq_15_localist",
+    "question": "What characterizes `Grandmother Cell` (`Localist`) vs Distributed coding?",
+    "answer": "Localist uses 1 unit strictly per isolated concept (`fragile, linear scaling`); Distributed encodes concepts across shared overlapping hidden patterns.",
+    "hint": "Localist vs Dist."
+  },
+  {
+    "id": "mlp3_faq_16_relu_sym",
+    "question": "Suppose you multiply ONE hidden neuron's incoming weights `[w, b]` by `+5` AND divide its outgoing output weight `v_k` by `+5` (`for ReLU`). Does MLP output change?",
+    "answer": "IDENTICAL output (`positive scale invariance of ReLU: max(0, 5z)/5 == max(0, z)`!) — showing why unregularized deep nets hold continuous symmetry orbits!",
+    "hint": "ReLU homogeneity!"
+  },
+  {
+    "id": "mlp3_faq_17_perm_sym",
+    "question": "What happens if you permute (swap) Hidden Neuron 1 and Hidden Neuron 2 indices consistently in both `W1` and `W2`?",
+    "answer": "Exact identical mathematical network (`Permutation Symmetry` explains why deep loss landscapes possess `H!` equivalent minima!).",
+    "hint": "Permutation sym."
+  },
+  {
+    "id": "mlp3_faq_18_avg_wt",
+    "question": "Because of `H!` permutation symmetry, why does simply averaging weights `(W_modelA + W_modelB) / 2` from two independently trained MLPs usually fail?",
+    "answer": "Permuted neuron indices misalign features (`Model A's Unit 1 != Model B's Unit 1`), unless neurons are aligned (`Git Re-Basin`) or predictions are averaged instead!",
+    "hint": "Ensemble outputs!"
+  },
+  {
+    "id": "mlp3_faq_19_ens_pred",
+    "question": "How do you combine two diverse trained MLPs safely?",
+    "answer": "Average their **Output Predictions** (`P_avg = 0.5*(P_A + P_B)`), NEVER blindly average misaligned raw weights!",
+    "hint": "Ensemble predictions."
+  },
+  {
+    "id": "mlp3_faq_20_h_vanish",
+    "question": "Does a larger hidden width `H` increase Risk of Vanishing Gradients per se?",
+    "answer": "No—depth `L` drives gradient chain vanishing, whereas excess `H` drives variance/VRAM issues (`if paired cleanly with He/Xavier init`!).",
+    "hint": "Width vs depth."
+  },
+  {
+    "id": "mlp3_faq_21_mix_act",
+    "question": "Can hidden layer neurons in ONE layer mix half ReLU and half Tanh cleanly?",
+    "answer": "Technically possible via split projections, though virtually unnecessary (`uniform ReLU/GELU across hidden layer simplifies SIMD compute`).",
+    "hint": "Uniform simd."
+  },
+  {
+    "id": "mlp3_faq_22_l1_drop",
+    "question": "How does L1 Penalty vs Dropout affect hidden units differently?",
+    "answer": "L1 drives unused weights strictly to zero cleanly (`sparse pruning`), whereas Dropout balances shared robust redundancy across all H units.",
+    "hint": "L1 vs Dropout."
+  },
+  {
+    "id": "mlp3_faq_23_x2_fit",
+    "question": "If `y = x^2` on `[-2, +2]`, can 1 hidden layer of `H = 8` ReLUs match it cleanly?",
+    "answer": "Yes—symmetric opposing ReLU pairs stitch clean parabolic U-shapes effortlessly.",
+    "hint": "Parabola fit."
+  },
+  {
+    "id": "mlp3_faq_24_val_sweep",
+    "question": "What checks whether increasing `H` cleanly helps validation?",
+    "answer": "Plot Validation Loss vs Width `[16, 32, 64, 128]` cleanly; stop increasing once validation flattens or climbs.",
+    "hint": "Validation sweep."
+  },
+  {
+    "id": "mlp3_faq_25_recap",
+    "question": "Summarize why Multiple Hidden Neurons transform perceptrons in 1 sentence.",
+    "answer": "Cooperative parallel ReLU/GELU hinges slice input space into O(2^H) distributed regions curving around non-linear shapes.",
+    "hint": "Core recap."
+  }
+]

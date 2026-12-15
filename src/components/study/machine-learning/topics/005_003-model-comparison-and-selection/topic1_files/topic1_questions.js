@@ -1,280 +1,227 @@
-/**
- * Topic 1: Baseline model
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #1)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q1",
+    "question": "Define a Machine Learning Baseline Model concisely.",
+    "shortAnswer": "A simple, fast, transparent reference benchmark (`Dummy`, heuristic, or plain Linear/Logistic) quantifying minimum floor performance before investing in complex models.",
+    "explanation": "Sanity anchor for every ML pipeline.",
+    "hint": "Minimum honest benchmark.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #2)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q2",
+    "question": "Name standard Tier-0 baselines for Classification, Regression, and Time-Series.",
+    "shortAnswer": "Classification: `DummyClassifier(most_frequent / stratified)`; Regression: `DummyRegressor(mean / median)`; Time-Series: **Naive Persistence (`ŷ_t = y_{t-1}`)**!",
+    "explanation": "Covers all three core tabular task types.",
+    "hint": "Mode, Mean, Last-Value.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #3)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q3",
+    "question": "Look at `Topic 1 Lab`: why did `Dummy Majority` score `~94% Accuracy` while printing `0.00 Recall` and `0.00 F1`?",
+    "shortAnswer": "Because 94% of records are class 0 (`all-zero guessing scores 94%`), yet missing 100% of positives leaves TP = 0 (`Recall = F1 = 0.00`)!",
+    "explanation": "Instantly cures blind accuracy illusions.",
+    "hint": "Zero TP -> zero F1.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #4)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q4",
+    "question": "What **Test `R^2`** does a `DummyRegressor(strategy='mean')` (`predicting y_bar_train everywhere`) yield approximately?",
+    "shortAnswer": "**`~0.00`** (`by exact definition of R² = 1 - SSE_model / SSE_mean_baseline!`).",
+    "explanation": "Negative Test `R^2` means your complex regressor literally underperformed guessing the average!",
+    "hint": "Baseline equals `R² = 0`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #5)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q5",
+    "question": "What does a **Negative `R²` score** (`e.g. R² = -0.35`) on `X_test` tell you immediately relative to `DummyRegressor(mean)`?",
+    "shortAnswer": "Your model achieved **worse squared error than simply guessing the constant training mean `mean(y_train)`** (`massive overfit or pipeline mismatch bug!`).",
+    "explanation": "Red alert diagnostic relative to baseline.",
+    "hint": "Worse than constant mean!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #6)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q6",
+    "question": "Explain **MASE (`Mean Absolute Scaled Error`)** in time-series baseline benchmarking.",
+    "shortAnswer": "`MAE_model / MAE_persistence`: values strictly `< 1.0` beat simply copying the last known step `y_{t-1}`; values `> 1.0` fail naive forecasting!",
+    "explanation": "Clears misleading high-correlation `R2=0.95` lag illusions.",
+    "hint": "`< 1.0` beats yesterday.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #7)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q7",
+    "question": "Why build a **Business Heuristic Baseline** (`existing manual rule`) right next to `DummyClassifier`?",
+    "shortAnswer": "Company deployments rarely compare against random `Dummy`—your ML pipeline must justify cost by beating existing `if-else` legacy business rules cleanly!",
+    "explanation": "Measures true incremental commercial ROI.",
+    "hint": "Beat existing company rules.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #8)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
+    "id": "mc-t1-q8",
+    "question": "Which hidden pipeline bugs do Day-1 baselines immediately expose?",
+    "shortAnswer": "Swapped label polarity (`0` vs `1`), target-data index misalignment, extreme missing-value handling mistakes, or wrong evaluation polarity.",
+    "explanation": "Cheap sanity gate before long training runs.",
+    "hint": "Pipeline wiring smoke-test.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #9)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q9",
+    "question": "When can a **Tier-1 Linear / Logistic Baseline** literally become the shipped **Production Model**?",
+    "shortAnswer": "Whenever advanced GBDT/Neural tuning adds `< 1%` gain (`inside CV error noise`) while Tier-1 runs `50x` faster, cleaner, and auditable!",
+    "explanation": "Operational maturity favors simplicity when margins tie.",
+    "hint": "Ship simple if complex adds <1%.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #10)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Baseline model (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q10",
+    "question": "Compare `DummyClassifier(strategy='most_frequent')` vs `DummyClassifier(strategy='stratified')` ROC-AUC:",
+    "shortAnswer": "Both yield expected **`ROC-AUC = 0.50`** (`random tie/uniform probability ranking`), though `'stratified'` gives small random positive Precision equal to base rate `p` instead of `0/0`.",
+    "explanation": "Know exact `DummyClassifier` strategies (`most_frequent, prior, stratified, uniform`).",
+    "hint": "Both give ~0.50 AUC.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #11)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q11",
+    "question": "Why should `DummyRegressor(strategy='median')` replace `'mean'` when evaluating **MAE (`L1` error)** baseline?",
+    "shortAnswer": "Mathematically the constant minimizing `Sum |y_i - c|` (`MAE`) is exact sample **`median`** (whereas **`mean`** minimizes `MSE`)!",
+    "explanation": "Match baseline summary statistic cleanly to chosen loss function!",
+    "hint": "Mean fits MSE; Median fits MAE.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #12)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q12",
+    "question": "Wait: how do you compute a **Zero-Leak Baseline** cleanly? Can `DummyRegressor(mean)` compute `mean(y_test)` on Test?",
+    "shortAnswer": "**NEVER!** Even `DummyRegressor` MUST fit `mean(y_train)` strictly on `Train` and predict constant `mean(y_train)` across `X_test` (`causing small negative R² if distributions drift!`).",
+    "explanation": "Keep zero leakage even inside trivial baseline code.",
+    "hint": "Fit Dummy strictly on Train.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #13)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q13",
+    "question": "What **Baseline** fits seasonal weekly retail store sales (`e.g. Sunday peak vs Tuesday lull`) far better than `y_{t-1}` (`Monday -> Tuesday`)?",
+    "shortAnswer": "**Seasonal Naive Persistence (`ŷ_t = y_{t - 7}`)** (`predicting this Tuesday using last Tuesday!`).",
+    "explanation": "Respects dominant weekly seasonality cleanly before complex ARIMA/Prophet/XGBoost.",
+    "hint": "Match dominant seasonal lag.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #14)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q14",
+    "question": "If your `GradientBoosting` model hits `CV RMSE = 4.1` and `Dummy Mean Regressor` sits at `CV RMSE = 4.2`, what happened?",
+    "shortAnswer": "Your GBDT practically failed to capture real predictive signal (`only ~2.4% reduction below raw target std!`)—check feature quality, column leaks, or join errors!",
+    "explanation": "Instant warning before investing weeks tuning.",
+    "hint": "Tiny lift signals missing signal.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #15)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q15",
+    "question": "How does `Skill Score` generalize comparing models cleanly across different datasets (`with varying noise levels`)?",
+    "shortAnswer": "`Skill = 1 - (Err_model / Err_baseline)`: `0.0` = equal to naive baseline, `1.0` = zero perfect error (`scale-invariant improvement gauge!`).",
+    "explanation": "Comparable across housing dollars, medical counts, or energy MW.",
+    "hint": "Fraction of baseline error cleared.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #16)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q16",
+    "question": "Can **Single-Feature Threshold Stump (`DecisionTree(max_depth=1)`)** act as an insightful Tier-0.5 Baseline?",
+    "shortAnswer": "**YES!** Measuring exact score achievable using strictly **1 strongest variable** reveals whether adding 20 extra engineering columns genuinely beats a 1-rule split cleanly!",
+    "explanation": "Exposes single-feature dominance immediately.",
+    "hint": "Checks 1-feature ceiling.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #17)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q17",
+    "question": "Suppose a 50-row regression baseline fits **before** dropping `y` outliers (`Dummy Mean` gets `RMSE=20`), yet `Tier-1` ignores outliers via `Huber`. Remember:",
+    "shortAnswer": "Must compare **both baselines and candidates strictly on the exact same `y_val`/`y_test` metric** (`never filter outliers selectively out of Test for one model only!`).",
+    "explanation": "Uniform ground-truth test evaluation is sacred.",
+    "hint": "Identical Test targets required.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #18)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q18",
+    "question": "Why does `DummyClassifier` require passing `X_train` to `.fit(X_train, y_train)` even though it ignores `X_train` values?",
+    "shortAnswer": "Matches unified `scikit-learn` Estimator API (`allows swapping Dummy effortlessly right into Pipeline & cross_val_score loops!`).",
+    "explanation": "Standardized uniform API design.",
+    "hint": "Uniform Estimator interface.",
+    "level": "Intermediate",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #19)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q19",
+    "question": "In ranking / recommendation systems (`top 10 products`), what serves as a fast Tier-0 baseline?",
+    "shortAnswer": "**Global Most-Popular Items (`Top-10 overall bestsellers`)**—often surprisingly tough to beat without strong user history!",
+    "explanation": "Essential non-personalized baseline.",
+    "hint": "Most-popular top-K fallback.",
+    "level": "Advanced",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #20)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q20",
+    "question": "Look at `Topic 1 Lab`: why did weighting minority samples `10x` cleanly raise Recall (`0 -> high`) while dropping overall Accuracy slightly from 94%?",
+    "shortAnswer": "Predicts positive proactively on borderline risk profiles (`trading trivial negative majority guesses cleanly to actually catch the 6% failures!`).",
+    "explanation": "Clear illustration of trading fake Accuracy for actionable F1/Recall.",
+    "hint": "Sacrifice raw accuracy to catch failures.",
+    "level": "Advanced",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #21)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q21",
+    "question": "What happens if an engineering team skips building a Baseline and presents `81% Validation Accuracy` blindly?",
+    "shortAnswer": "Stakeholders have ZERO idea whether `81%` represents huge breakthrough (`above 50% coin flip`) OR catastrophic degradation (`below 85% legacy heuristic!`).",
+    "explanation": "Context gives scores actionable meaning.",
+    "hint": "Score needs context anchor.",
+    "level": "Advanced",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #22)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Baseline model (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q22",
+    "question": "Should **Tier-1 Logistic Baseline** include `StandardScaler` upfront?",
+    "shortAnswer": "YES—always build Tier-1 Logistic / Ridge cleanly inside `Pipeline([('scaler', StandardScaler()), ('clf', ...)])` so scale issues don't cripple the baseline falsely!",
+    "explanation": "Fair clean reference benchmark.",
+    "hint": "Keep Tier-1 properly scaled.",
+    "level": "Advanced",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #23)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q23",
+    "question": "Can **Human Annotator Agreement** act as an *upper* baseline alongside Dummy as *lower* baseline?",
+    "shortAnswer": "YES—Dummy marks **Floor Baseline (`0% skill`)** while Human Domain Expert / Bayes sets **Ceiling Benchmark (`practical 100% skill target`)**!",
+    "explanation": "Dual bracket frames exact solvable opportunity gap.",
+    "hint": "Bracket between Floor & Ceiling.",
+    "level": "Advanced",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #24)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q24",
+    "question": "When updating production baselines quarterly, what rule determines retiring an old deployed v1 model cleanly?",
+    "shortAnswer": "Old production **`v1` itself becomes the new strict baseline** (`v2 MUST beat live v1 significantly on paired CV + OOT shadow traffic before swap!`).",
+    "explanation": "Continuous iterative improvement bar.",
+    "hint": "Previous production model becomes baseline.",
+    "level": "Advanced",
+    "codeExample": "# Baseline Model"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #25)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #26)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #27)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #28)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #29)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Baseline model: What is a critical conceptual principle of Baseline model (Concept #30)?",
-    "shortAnswer": "Essential principle of Baseline model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Baseline model (Model Comparison and Selection), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Baseline model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Baseline model (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mc-t1-q25",
+    "question": "Three-word summary of Baseline Modeling?",
+    "shortAnswer": "Anchor before complexity.",
+    "explanation": "Discipline saving hours of wasted tuning.",
+    "hint": "Measure lift honestly.",
+    "level": "Advanced",
+    "codeExample": "# Baseline Model"
   }
 ];
-
-export default questions;

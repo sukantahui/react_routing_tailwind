@@ -1,77 +1,37 @@
-"""
-=============================================================================
-TOPIC 14: DATASET BIAS
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Dataset bias.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 14 Lab: Dataset Selection Bias vs Stratified Recovery
+rng = np.random.default_rng(104)
+# True underlying population: 50% Urban (Group 0) + 50% Rural (Group 1) with DIFFERENT response curve!
+n_urban, n_rural = 400, 400
+x_u = rng.normal(0, 1, n_urban)
+x_r = rng.normal(0, 1, n_rural)
+# Rural baseline slightly higher positive need (+1.0 slope shift)
+y_u = (x_u > 0.2).astype(int)
+y_r = (x_r + 0.9 > 0.2).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Flawed Collection: 92% Urban, 8% Rural!
+X_biased = np.concatenate([x_u[:368], x_r[:32]])
+Y_biased = np.concatenate([y_u[:368], y_r[:32]])
 
-class Topic14LabEngine:
-    """
-    Simulation engine for Dataset bias in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Balanced Collection: 50% Urban, 50% Rural!
+X_bal = np.concatenate([x_u[:200], x_r[:200]])
+Y_bal = np.concatenate([y_u[:200], y_r[:200]])
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Dataset bias",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def fit_threshold(x, y):
+    # Optimal simple 1D cutoff minimizing error on training dataset
+    cand = np.linspace(-1.5, 1.5, 61)
+    errs = [np.mean((x >= t) != y) for t in cand]
+    return float(cand[int(np.argmin(errs))])
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 14)")
-    print("DATASET BIAS")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic14LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+t_biased = fit_threshold(X_biased, Y_biased)
+t_balanced = fit_threshold(X_bal, Y_bal)
 
-if __name__ == "__main__":
-    run_laboratory()
+# Test on untouched Rural Holdout!
+rural_err_biased = float(np.mean((x_r[200:] >= t_biased) != y_r[200:]))
+rural_err_bal = float(np.mean((x_r[200:] >= t_balanced) != y_r[200:]))
+
+assert rural_err_bal < rural_err_biased
+print(f"Biased 92/8 Sample Cutoff={t_biased:+.2f} -> Rural Holdout Error = {rural_err_biased:.2%}")
+print(f"Balanced 50/50 Cutoff={t_balanced:+.2f} -> Rural Holdout Error = {rural_err_bal:.2%} | PASS")
+

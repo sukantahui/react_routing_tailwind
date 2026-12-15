@@ -1,0 +1,5 @@
+TOPIC 11 REVISION NOTE - COMPARISON EXERCISE: RVM AND SVM
+1. Selection Matrix: Huge N/Text -> LinearSVC; Non-Mercer/Small-Edge/Probs -> RVM; Global OOD BO -> Exact GP.
+2. Sparsity Ranking: KRR (100% dense) -> SVM/SVR (many boundary vectors) -> RVM (~2-10% RVs).
+3. Remember Train vs Test Latency Flip: SVM trains faster & convex; RVM predicts 5x-15x faster on non-linear RBF.
+4. Always compare Brier Log-Loss, Vector Count, and Runtime SLA together rather than raw accuracy alone.

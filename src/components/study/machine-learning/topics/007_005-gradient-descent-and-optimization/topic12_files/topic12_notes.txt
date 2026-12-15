@@ -1,0 +1,4 @@
+TOPIC 12 REVISION NOTE - EFFECT OF LEARNING RATE
+1. On J=0.5*a*w^2, w^(t) = (1 - eta*a)^t * w^(0) captures every regime!
+2. 0 < eta << 1/a: slow monotonic crawl; eta ~ 1/a: fast clean hit; 1/a < eta < 2/a: damped sign-flip overshoot; eta > 2/a: explosion!
+3. Sweep eta on logarithmic grid (1e-4, 3e-4, 1e-3, ...) then apply Warmup + Decay.

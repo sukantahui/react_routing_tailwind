@@ -1,0 +1,4 @@
+TOPIC 1 REVISION NOTE - MLP ARCHITECTURE
+1. Blueprint [n_0, n_1, ..., n_L]: Depth = L; Params = sum(n_{l-1}*n_l + n_l); MACs ~ sum weights.
+2. Avoid narrow hidden bottlenecks (< classes) inside classifiers; use Pyramid taper or Uniform + Residual skips.
+3. Pre-Norm ResMLP block (h + W2 f(W1 LN(h))) scales deep stacks cleanly.

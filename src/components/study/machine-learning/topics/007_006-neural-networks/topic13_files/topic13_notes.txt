@@ -1,0 +1,4 @@
+TOPIC 13 REVISION NOTE - PRACTICE PROBLEMS
+1. Always count both Weights (n_{l-1}*n_l) AND Biases (n_l) while excluding Input from depth.
+2. Align batch shape cleanly (B, D) @ (D, H) or transpose PyTorch-style (N_out, N_in) weights.
+3. Verify Softmax [2,1,0] -> [0.6652, 0.2447, 0.0900] and build random-initialized non-linear nets for XOR.

@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MiniProjectTopicShell from "../../miniproject/MiniProjectTopicShell";
 import labCode from "./topic4_files/exploratory_data_analysis_lab.py?raw";
 import noteText from "./topic4_files/topic4_note.txt?raw";
-import questions from "./topic4_files/topic4_questions.js";
+import { questions } from "./topic4_files/topic4_questions.js";
 
-const Topic4 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Machine Learning Mini Project • Topic 4
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Exploratory Data Analysis
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Exploratory Data Analysis within the comprehensive framework of Machine Learning Mini Project. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Exploratory Data Analysis
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Machine Learning Mini Project, exploratory data analysis establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Exploratory Data Analysis Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented exploratory data analysis models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed exploratory data analysis pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied exploratory data analysis algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered exploratory data analysis classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Exploratory Data Analysis
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Exploratory Data Analysis
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="exploratory_data_analysis_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Exploratory Data Analysis — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Exploratory Data Analysis"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 4 Note"
-          downloadFileName="topic4_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Exploratory Data Analysis in Machine Learning Mini Project is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 4,
+  "title": "Exploratory Data Analysis",
+  "badgeCategory": "Stage 5 • Train-Only EDA, Distribution Skew, Subgroup Coverage & Leak Detection",
+  "heroSummary": "Exploratory Data Analysis (`EDA`) in a disciplined Mini Project runs **strictly on Training Data AFTER sealing `X_test`**: exposing skewed target tails (`log1p needed?`), imbalanced labels (`accuracy trap!`), hidden suspicious `0.99` Target Leaks, and subgroup representation gaps!",
+  "kpis": [
+    {
+      "label": "Golden Rule",
+      "value": "Train-Only EDA",
+      "sub": "Never peek at Sealed X_test!"
+    },
+    {
+      "label": "Check 1",
+      "value": "Shape & Balance",
+      "sub": "Skew > 1.5? Imbalance?"
+    },
+    {
+      "label": "Check 2",
+      "value": "Cohort Coverage",
+      "sub": "Subgroups & nulls per slice"
+    },
+    {
+      "label": "Check 3",
+      "value": "Leak Alarm",
+      "sub": "|r| > 0.92 triggers audit!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "tag": "WHAT",
+      "heading": "What Questions Must Exploratory Data Analysis Answer Before Modeling?",
+      "body": "Skip generating 40 decorative unlabelled scatterplots! Purposeful EDA explicitly tests: 1) **Target Distribution (`skewed revenue/price -> log1p` or rare `3% positives -> PR-AUC`)**; 2) **Univariate Anomaly Scan (`spikes, zero clustering`)**; 3) **Bivariate & Collinear Checks (`|r| > 0.90` pairs & `> 0.95` leak traps!)**; 4) **Subgroup Null/Count Parity**.",
+      "bulletPoints": [
+        "Compute Skewness & Quantiles (`P5, Median, P95, Max`) on every numeric column",
+        "Inspect correlation / mutual information strictly inside `Train_Pool`",
+        "Produce clear Actionable Modeling Decisions per insight (`'Price skew=3.4 -> use log1p!'`)"
+      ]
+    },
+    {
+      "tag": "WHY",
+      "heading": "Why Peeking Into `X_test` During EDA Silently Corrupts Mini Projects",
+      "body": "When an analyst plots distributions over the FULL CSV, inspects Test-row outliers, decides `cap at 85` or picks top 4 correlated features based on full-dataset graphs, **feature discovery leaks Test information** (`optimistic bias`)!",
+      "bulletPoints": [
+        "Seal `X_test` FIRST cleanly, THEN run thorough visual/numeric EDA strictly on `Train_Pool`",
+        "EDA catches suspicious features (`r = 0.98 with Target`) proving Target Leakage early",
+        "Identifies Simpson's Paradox before pooling conflicting locations blindly"
+      ]
+    },
+    {
+      "tag": "HOW",
+      "heading": "How the 4-Check Train-Only EDA Audit Script Executes Fast",
+      "body": "Check class proportions & continuous skewness -> Scan `(min, P50, P99, max)` & null % across groups -> Rank Train Pearson/Spearman vs Target flagging `|r| > 0.92` (`verify timestamp!`) -> Log concrete Action List (`transforms, splits, drop leaks`)."
+    },
+    {
+      "tag": "WHEN",
+      "heading": "When Visual Plots (`Hist/Box/Residual`) Reveal What Mean Tables Conceal",
+      "body": "Datasaurus/Anscombe quartets prove vastly distinct distributions share identical Mean and SD! Histograms spot **bimodal mixes (`2 clinics merged`)**, **discrete staircase pricing**, and **U-shaped non-linearities** (`tree wins over linear!`) immediately."
+    }
+  ],
+  "metaphors": [
+    {
+      "title": "Scout Surveying Strictly Your Own Practice Field, Never the Sealed Exam Paper",
+      "text": "Training EDA studies wind, turf, and slope patterns inside `Train_Pool`; peeking at `X_test` beforehand invalidates final test honesty!"
+    },
+    {
+      "title": "Suspiciously High Correlation = Metal Detector Beeping on Leak Coins",
+      "text": "When a credit feature correlates `0.97` with default while standard DTI correlates `0.35`, suspect future post-event leakage immediately—never celebrate blindly!"
+    }
+  ],
+  "comparisonTable": {
+    "title": "Decorative Notebook EDA vs Action-Driven Engineering EDA",
+    "headers": [
+      "EDA Activity",
+      "Decorative Filler",
+      "Action-Driven Engineering EDA"
+    ],
+    "rows": [
+      [
+        "Scope",
+        "Runs over full CSV (`leaks Test patterns!`)",
+        "Runs strictly on `Train_Pool` post-split"
+      ],
+      [
+        "Histograms",
+        "20 random plots with zero written notes",
+        "Flags `skew > 1.5 -> apply log1p` & bimodal splits explicitly"
+      ],
+      [
+        "Correlation Matrix",
+        "Giant 25×25 unlabeled color grid",
+        "Identifies redundant pairs (`|r| > 0.90`) + suspicious target leaks (`>0.92`)"
+      ],
+      [
+        "Group Slice",
+        "Ignored completely until crisis",
+        "Audits `(Group x Null %)` and `Target Rate` parity upfront"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Train-Only EDA",
+      "definition": "Restricting all summary visualizations, correlation checks, and feature ideas strictly to Training partitions.",
+      "relevance": "Keeps final test holdouts 100% pure."
+    },
+    {
+      "term": "Distribution Skewness",
+      "definition": "Asymmetry measure (`>1.0` heavy right tail) warning raw OLS/K-Means needs `log1p` compression.",
+      "relevance": "Guides clean pre-modeling transforms."
+    },
+    {
+      "term": "Simpson's Paradox",
+      "definition": "Global aggregated correlation inverting sign once disaggregated by subgroup (`department / metro vs rural`).",
+      "relevance": "Requires stratified subgroup checks."
+    },
+    {
+      "term": "Leakage Correlation Alarm",
+      "definition": "Predictor showing unrealistically strong `|r| > 0.92` vs Target requiring immediate timestamp verification.",
+      "relevance": "Catches target leaks before fitting!"
+    }
+  ],
+  "studioMode": "scoping",
+  "formulas": [
+    {
+      "name": "Sample Skewness Decision Trigger",
+      "equation": "Skew = E[((X - mu)/sd)^3]   (If |Skew| > 1.5 on positive money/counts -> test log1p!)",
+      "note": "Converts abstract distribution shapes into concrete pipeline transformations cleanly."
+    },
+    {
+      "name": "Bivariate Linear & Rank Correlation",
+      "equation": "Check BOTH Pearson r (linear) AND Spearman rho (monotonic non-linear)",
+      "note": "Exposes curved monotonic signals (`age^2 / exponential price`) missed by linear Pearson alone!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "domain": "House Price Capstone EDA",
+      "title": "Train-Only EDA Flagged `Skew = 2.9` + Suspicious `r = 0.99` Stamp Duty",
+      "detail": "EDA Correlation Audit ranked features against Closing Price—spotlighting `Stamp_Duty (r=0.992)` as clear leakage alongside `Area` skew.",
+      "outcome": "Dropped leaked fee column cleanly and selected `log1p(Price)` right before baseline fit."
+    },
+    {
+      "domain": "Hospital Vitals EDA",
+      "title": "Bimodal Histogram Uncovered °C vs °F Mixed Temperature Columns",
+      "detail": "Summary `mean = 62` looked weird until a histogram split neatly into `37°C` cluster and `98°F` cluster!",
+      "outcome": "Unified all sensors `< 45` from Celsius to Fahrenheit cleanly before modeling."
+    }
+  ],
+  "pitfalls": [
+    "Plotting giant unreadable `30×30` correlation heatmaps with zero actionable conclusions.",
+    "Inspecting `X_test` scatterplots to decide outlier clipping thresholds.",
+    "Checking purely linear Pearson `r` and dropping strong U-shaped/exponential non-linear variables prematurely."
+  ],
+  "bestPractices": [
+    "Seal `X_test` first cleanly, then dedicate Train-Only EDA to **Decision Logging (`Chart -> Action Takeaway`)**.",
+    "Inspect BOTH Pearson AND Spearman correlations plus Target-Leak suspects.",
+    "Verify group distribution balance and differential missingness per subgroup slice."
+  ],
+  "hintPrompt": "Select `4. Train-Only EDA` inside the Scoping Studio checklist and run Topic 4's pure-NumPy EDA Audit detecting Skew, Binary Imbalance, Redundant Twins, & `r > 0.95` Target Leaks!",
+  "diagnosticQuestions": [
+    {
+      "id": "mp4_d1",
+      "scenario": "Why MUST visual/numeric EDA execute strictly on `Train_Pool` AFTER sealing `X_test`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Preventing human engineers from tuning transforms, polynomial features, and pruning rules to fit Test holdout quirks"
+        },
+        {
+          "label": "B",
+          "text": "Because matplotlib crashes on full DataFrames"
+        },
+        {
+          "label": "C",
+          "text": "To reduce CPU usage by 20% only"
+        },
+        {
+          "label": "D",
+          "text": "Because X_test contains missing columns"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Engineers looking at X_test leak information indirectly through every design & feature choice (`researcher degree of freedom bias`)."
+    },
+    {
+      "id": "mp4_d2",
+      "scenario": "Train EDA prints a histogram peaking cleanly near `37` AND another spike near `98.6` for `Body_Temp`. What real data flaw did EDA catch?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mixed Measurement Units (`Celsius + Fahrenheit` merged unstandardized across wards!)"
+        },
+        {
+          "label": "B",
+          "text": "Over-regularization of Ridge"
+        },
+        {
+          "label": "C",
+          "text": "Insufficient random forests"
+        },
+        {
+          "label": "D",
+          "text": "Zero-variance feature"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Bimodal gaps reveal distinct physical units or merged disparate sources instantly."
+    }
+  ],
+  "labFileName": "exploratory_data_analysis_lab.py",
+  "teacherNote": "Never plot charts purely for slide decoration! Run EDA strictly on `Train_Pool`, let every chart justify a concrete modeling decision (`log1p`, `PR-AUC`, `drop leak`), and watch for bimodal unit surprises."
 };
 
-export default Topic4;
+export default function Topic4() {
+  return (
+    <MiniProjectTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

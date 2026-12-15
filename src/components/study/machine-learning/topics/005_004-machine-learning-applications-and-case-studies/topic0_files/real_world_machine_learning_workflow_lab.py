@@ -1,77 +1,55 @@
-"""
-=============================================================================
-TOPIC 0: REAL-WORLD MACHINE LEARNING WORKFLOW
-Module: Machine Learning Applications and Case Studies (Slug: 005_004-machine-learning-applications-and-case-studies)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Real-world Machine Learning workflow.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 0 Lab: End-to-End Leakage-Proof Split, Baseline Floor, Bayes Cost Cutoff & PSI Check
+rng = np.random.default_rng(42)
+n = 400
+months = np.repeat(np.arange(1, 9), n // 8)
+score = rng.normal(0, 1, n)
+prob_true = 1.0 / (1.0 + np.exp(-(1.8 * score - 1.4)))
+y = (rng.uniform(0, 1, n) < prob_true).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Stage 2: Strict Temporal Split (Months 1-6 Train, Months 7-8 Sealed Test)
+train_mask = months <= 6
+test_mask = months >= 7
+assert np.max(months[train_mask]) < np.min(months[test_mask])
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Real-world Machine Learning workflow in Machine Learning Applications and Case Studies.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Stage 3: Fit Standardizer Strictly on Train!
+mu, sd = score[train_mask].mean(), score[train_mask].std()
+z_tr = (score[train_mask] - mu) / sd
+z_te = (score[test_mask] - mu) / sd
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Real-world Machine Learning workflow",
-            "module": "Machine Learning Applications and Case Studies",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Fit 1D Logistic Score via Gradient Descent cleanly
+w, b = 0.0, 0.0
+for _ in range(400):
+    p = 1.0 / (1.0 + np.exp(-(w * z_tr + b)))
+    w -= 0.2 * np.mean((p - y[train_mask]) * z_tr)
+    b -= 0.2 * np.mean(p - y[train_mask])
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("REAL-WORLD MACHINE LEARNING WORKFLOW")
-    print("Module: Machine Learning Applications and Case Studies")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+p_te = 1.0 / (1.0 + np.exp(-(w * z_te + b)))
 
-if __name__ == "__main__":
-    run_laboratory()
+# Stage 4: Bayes Cost Cutoff (FP=100, FN=900 -> tau* = 0.10)
+c_fp, c_fn = 100.0, 900.0
+tau_star = c_fp / (c_fp + c_fn)
+
+def eval_loss(tau):
+    pred = (p_te >= tau).astype(int)
+    fp = np.sum((pred == 1) & (y[test_mask] == 0))
+    fn = np.sum((pred == 0) & (y[test_mask] == 1))
+    return float(fp * c_fp + fn * c_fn)
+
+loss_naive = eval_loss(0.50)
+loss_opt = eval_loss(tau_star)
+assert loss_opt <= loss_naive
+
+# Stage 5: Population Stability Index (PSI) across 4 quantile bins
+bins = np.quantile(score[train_mask], [0.0, 0.25, 0.50, 0.75, 1.0])
+tr_hist, _ = np.histogram(score[train_mask], bins=bins)
+te_hist, _ = np.histogram(score[test_mask], bins=bins)
+tr_p = np.clip(tr_hist / tr_hist.sum(), 1e-4, 1.0)
+te_p = np.clip(te_hist / te_hist.sum(), 1e-4, 1.0)
+psi = float(np.sum((te_p - tr_p) * np.log(te_p / tr_p)))
+
+print(f"Temporal Train={train_mask.sum()}, Test={test_mask.sum()} | Fitted w={w:.3f}, b={b:.3f}")
+print(f"Loss @ 0.50 = {loss_naive:.0f} vs Bayes Cutoff (tau*={tau_star:.2f}) Loss = {loss_opt:.0f}")
+print(f"Production Drift Check PSI = {psi:.4f} ({'STABLE' if psi < 0.10 else 'SHIFT'}) | PASS")
+

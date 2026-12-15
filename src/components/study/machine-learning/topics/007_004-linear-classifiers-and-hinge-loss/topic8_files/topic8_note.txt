@@ -1,0 +1,4 @@
+TOPIC 8 REVISION NOTE - WORKED EXAMPLE 2
+1. Models scaling (w,b) by 4x inflate functional scores 4x while leaving Geometric Margin (f/||w||) unchanged.
+2. Always rank classifiers by minimum Geometric Margin gamma_data = min_i (y_i f_i / ||w||_2).
+3. Higher worst-case geometric clearance directly widens certified noise tolerance radius.

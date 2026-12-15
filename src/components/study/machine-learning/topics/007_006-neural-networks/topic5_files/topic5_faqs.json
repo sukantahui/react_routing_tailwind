@@ -1,0 +1,152 @@
+[
+  {
+    "id": "nn5_faq_1_width_k",
+    "question": "What determines Output Layer neuron width K?",
+    "answer": "Task target structure: 1 for regression or binary classification, M for M-dimensional regression targets, K for K-class Softmax or K-tag multi-label.",
+    "hint": "Task width."
+  },
+  {
+    "id": "nn5_faq_2_identity",
+    "question": "What Output Activation belongs on standard continuous price/temperature regression?",
+    "answer": "Identity (Linear, f(z) = z) allowing unbounded predictions across (-Inf, +Inf).",
+    "hint": "Identity regression."
+  },
+  {
+    "id": "nn5_faq_3_sig_reg_trap",
+    "question": "Why does applying Sigmoid output fail Regression predicting values like 42.5 or -3.0?",
+    "answer": "Sigmoid strictly squashes values inside (0, 1), creating an impassable accuracy ceiling!",
+    "hint": "Range trap."
+  },
+  {
+    "id": "nn5_faq_4_bin_sig",
+    "question": "When do you use 1 Sigmoid unit vs K Softmax units for binary classification?",
+    "answer": "1 Sigmoid unit predicts P(y=1|x) directly cleanly using half the output weights (`2 Softmax units give equivalent math`).",
+    "hint": "1 Sigmoid."
+  },
+  {
+    "id": "nn5_faq_5_sm_vs_sig",
+    "question": "Contrast Softmax vs Independent Sigmoids cleanly on 3 outputs.",
+    "answer": "Softmax divides 100% probability cleanly across mutually exclusive options (sum = 1); Independent Sigmoids score each non-exclusive tag independently in (0, 1).",
+    "hint": "Exclusive vs tags."
+  },
+  {
+    "id": "nn5_faq_6_shift_sm",
+    "question": "Why use shifted Softmax `z - max(z)` in code?",
+    "answer": "Subtracting max(z) prevents exp(1000) floating-point Overflow -> NaN without altering final ratio values!",
+    "hint": "Numeric safety."
+  },
+  {
+    "id": "nn5_faq_7_argmax_eq",
+    "question": "Does Softmax change the rank ordering (`argmax`) of raw logits?",
+    "answer": "No! Exponential exp() is strictly monotonic, so argmax(softmax(z)) == argmax(z) identically.",
+    "hint": "Order preserving."
+  },
+  {
+    "id": "nn5_faq_8_dldz",
+    "question": "What happens mathematically to loss gradient dL/dz when pairing Identity+MSE, Sigmoid+BCE, and Softmax+CE?",
+    "answer": "All three clean pairs satisfy identical residual gradient: dL/dz = (prediction - true_target)!",
+    "hint": "Canonical clean grad."
+  },
+  {
+    "id": "nn5_faq_9_double_sm",
+    "question": "What breaks if you apply Softmax INSIDE `model.forward()` and also pass outputs to PyTorch `nn.CrossEntropyLoss`?",
+    "answer": "Double-normalization flattens probabilities inside [0,1] into tiny ranges before a second log_softmax, distorting training!",
+    "hint": "Double softmax bug."
+  },
+  {
+    "id": "nn5_faq_10_multi_reg",
+    "question": "Can Regression models with multiple outputs (e.g., predicting bounding box [x, y, w, h]) share 1 Output Layer?",
+    "answer": "Yes! Output width K = 4 emits 4 continuous linear heads simultaneously.",
+    "hint": "Multi-output reg."
+  },
+  {
+    "id": "nn5_faq_11_relu_out",
+    "question": "Why is putting ReLU on a Regression Output (`predicting positive ages`) sometimes risky?",
+    "answer": "If initialized weights happen to yield z < 0 for every sample on Epoch 0, ReLU kills gradients at 0 forever unless Softplus / abs / careful init is used.",
+    "hint": "Dead output risk."
+  },
+  {
+    "id": "nn5_faq_12_softplus",
+    "question": "What Output Activation converts raw unbounded logits safely into strictly positive variance estimates `sigma > 0`?",
+    "answer": "`exp(z)` or smooth `Softplus(z) = ln(1 + exp(z))`!",
+    "hint": "Positive scale."
+  },
+  {
+    "id": "nn5_faq_13_thresh",
+    "question": "Does changing classification threshold from 0.50 to 0.80 require changing the trained Output Layer weights?",
+    "answer": "No! Same Sigmoid probability score evaluates against any adjusted business threshold during inference.",
+    "hint": "Post-hoc threshold."
+  },
+  {
+    "id": "nn5_faq_14_llm_head",
+    "question": "How do Language Models (GPT/LLaMA) implement their Output Layer across 50,000 vocabulary tokens?",
+    "answer": "One giant linear layer projecting hidden dimension d -> 50,000 logits (`often weight-tied to input embedding!`) followed by Softmax.",
+    "hint": "LLM Vocab head."
+  },
+  {
+    "id": "nn5_faq_15_neg_logit",
+    "question": "If Binary Sigmoid predicts `p = 0.001` cleanly (`logit z = -6.9`), what does large negative logit sign tell you?",
+    "answer": "Strong confidence toward Class 0 (`probability distance away from 50% boundary z = 0`).",
+    "hint": "Logit confidence."
+  },
+  {
+    "id": "nn5_faq_16_log_zero",
+    "question": "What happens if Softmax outputs exact probabilities `[0.0, 1.0, 0.0]` before computing naive `-log(p)`?",
+    "answer": "`log(0.0)` triggers `-Inf / NaN`! Always use `log_softmax` or clip `p >= 1e-15`.",
+    "hint": "Log zero NaN."
+  },
+  {
+    "id": "nn5_faq_17_biases_10",
+    "question": "In a 1-of-10 digit classifier, how many biases sit inside the Output Layer?",
+    "answer": "10 scalar biases — 1 per digit class logit.",
+    "hint": "10 biases."
+  },
+  {
+    "id": "nn5_faq_18_sm_mse",
+    "question": "Can you mix Softmax + Mean Squared Error Loss on classification?",
+    "answer": "Technically runnable, yet vastly inferior to Cross-Entropy because Sigmoid/Softmax derivatives shrink gradients when predictions are confidently wrong!",
+    "hint": "Slow MSE classif."
+  },
+  {
+    "id": "nn5_faq_19_temp",
+    "question": "How does Softmax Temperature `T` (`exp(z_k / T) / sum`) control output sharpness at inference?",
+    "answer": "Small `T < 1` sharpens distribution toward confident 1-hot; large `T > 1` flattens probabilities toward uniform exploration.",
+    "hint": "Temperature T."
+  },
+  {
+    "id": "nn5_faq_20_ordinal",
+    "question": "What is Ordinal Classification output structuring (`stars 1..5`)?",
+    "answer": "Either regression/expected value or K-1 cumulative threshold binary sigmoids (`>=2, >=3, >=4, >=5`) preserving rank!",
+    "hint": "Ordinal tags."
+  },
+  {
+    "id": "nn5_faq_21_terminal",
+    "question": "Does the Output Layer have downstream parameters after it?",
+    "answer": "No; it sits at the terminal boundary connecting predictions straight into Loss evaluation.",
+    "hint": "Terminal layer."
+  },
+  {
+    "id": "nn5_faq_22_small_out",
+    "question": "Why does weight count in the Output Layer often stay smaller than Hidden Layers?",
+    "answer": "Because class count `K` (e.g., 2–100) is typically smaller than hidden widths (`256–1024`, LLM vocab excepted).",
+    "hint": "Small readout."
+  },
+  {
+    "id": "nn5_faq_23_z_ge_0",
+    "question": "How is Output Layer `z` checked directly against Class 0/1 threshold without even computing `exp(-z)`?",
+    "answer": "Since sigma(0) == 0.5 strictly monotonically, `p >= 0.5` is equivalent identically to raw logit **`z >= 0`**!",
+    "hint": "Fast logit cut."
+  },
+  {
+    "id": "nn5_faq_24_gauge",
+    "question": "What distinguishes `Binary` vs `2-Class Softmax` accuracy curves?",
+    "answer": "Equivalent decision power cleanly (`1` Sigmoid simply removes 1 redundant gauge freedom degree!).",
+    "hint": "Gauge shift."
+  },
+  {
+    "id": "nn5_faq_25_mantra",
+    "question": "Summarize the Output Layer golden mantra cleanly.",
+    "answer": "Match width and activation strictly to target math: Identity/MSE for numbers, Sigmoid/BCE for Binary/Tags, Softmax/CE for 1-of-K Classes.",
+    "hint": "Core mantra."
+  }
+]

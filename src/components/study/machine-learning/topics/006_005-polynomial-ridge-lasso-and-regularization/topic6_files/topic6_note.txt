@@ -1,0 +1,5 @@
+TOPIC 6 REVISION NOTE - RIDGE REGRESSION
+1. Minimizes ||y - Xw - b||^2 + lambda * ||w||_2^2; closed form (X^T X + lambda I)^(-1) X^T y (after centering!).
+2. Adding +lambda down diagonal guarantees invertibility even on singular / P > n / exact duplicate inputs!
+3. Splits weight symmetrically across correlated features ('grouping effect') without zeroing cleanly to 0.0.
+4. NEVER penalize intercept w_0 (set I[0,0]=0 or center X,y) and ALWAYS StandardScaler features first!

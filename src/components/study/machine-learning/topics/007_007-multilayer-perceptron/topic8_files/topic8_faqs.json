@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mlp8_faq_1_count_12",
+    "question": "Count exact network Depth and Parameters in Worked Example 1 (`2 -> 2 -> 2`).",
+    "answer": "Depth = 2 weighted layers (`1` hidden + `1` output); Parameters = `(2*2+2) + (2*2+2) = 12` total.",
+    "hint": "12 params."
+  },
+  {
+    "id": "mlp8_faq_2_dbl_neg",
+    "question": "Why did Unit 1 yield `+2.0` instead of `0.0` on `x = [1.0, -1.0]`?",
+    "answer": "Because multiplying two negatives `(-1.0) * (-1.0)` gives `+1.0`, adding cleanly to `1.0*(1.0) = +2.0`!",
+    "hint": "Double negative."
+  },
+  {
+    "id": "mlp8_faq_3_u2_0",
+    "question": "Trace Hidden Unit 2 (`w = [0.5, 1.0], b = +0.5`) cleanly on `x = [1.0, -1.0]`.",
+    "answer": "0.5*(1.0) + 1.0*(-1.0) + 0.5 = 0.5 - 1.0 + 0.5 = 0.00.",
+    "hint": "Exact 0.00."
+  },
+  {
+    "id": "mlp8_faq_4_relu_20",
+    "question": "What happened inside ReLU to `z^(1) = [2.00, 0.00]`?",
+    "answer": "Both entries sit >= 0 (`a^(1) = [2.00, 0.00]`), forwarding Unit 1 active and holding Unit 2 at zero.",
+    "hint": "ReLU pass."
+  },
+  {
+    "id": "mlp8_faq_5_out_contrib",
+    "question": "Notice Unit 1 (`2.00`) multiplied Class 0 weight `+1.0` AND Class 1 weight `-0.5`: compute raw contributions.",
+    "answer": "Added +2.00 to Class 0 logit and subtracted -1.00 from Class 1 logit (before adding Class 1's +1.0 bias!).",
+    "hint": "Logit contributions."
+  },
+  {
+    "id": "mlp8_faq_6_b2_cancel",
+    "question": "Why did Class 1's final logit equal `0.00` despite weight `-0.5 * 2 = -1.0`?",
+    "answer": "Adding Class 1 output bias `b^(2)_1 = +1.0` cancelled `-1.0 + 1.0 = 0.00` identically!",
+    "hint": "Bias offset."
+  },
+  {
+    "id": "mlp8_faq_7_sm_20",
+    "question": "Compute `Softmax([2.0, 0.0])` explicitly using `e^2 ~ 7.389056` and `e^0 = 1.0`.",
+    "answer": "Denominator = 7.389056 + 1 = 8.389056; p_0 = 7.389056 / 8.389056 = 0.8808; p_1 = 1 / 8.389056 = 0.1192!",
+    "hint": "Exact Softmax."
+  },
+  {
+    "id": "mlp8_faq_8_e0_1",
+    "question": "What common mistake evaluates `e^0` wrongly when computing `Softmax([2.0, 0.0])`?",
+    "answer": "Confusing `e^0` with `0` (`falsely outputting [1.0, 0.0]`) instead of exact **`e^0 == 1.0`**!",
+    "hint": "e^0 = 1 rule."
+  },
+  {
+    "id": "mlp8_faq_9_sig_link",
+    "question": "Verify why `Softmax([a, b])[0]` equals Sigmoid(`a - b`) cleanly for 2 classes.",
+    "answer": "e^a / (e^a + e^b) divides numerator & denominator by e^a -> `1 / (1 + e^{-(a-b)}) == sigma(a - b)` identically!",
+    "hint": "Sigmoid link."
+  },
+  {
+    "id": "mlp8_faq_10_ce_val",
+    "question": "Given true label `y = 0`, compute exact Cross-Entropy loss from `p_hat = [0.8808, 0.1192]`.",
+    "answer": "-ln(0.880797) = 0.126928.",
+    "hint": "CE = 0.1269."
+  },
+  {
+    "id": "mlp8_faq_11_ce_wrong",
+    "question": "If ground truth were `y = 1` instead (`even though model gave p_1 = 0.1192`), what huge Cross-Entropy loss appears?",
+    "answer": "-ln(0.119203) = 2.1269 (`exact +2.0000 higher, matching logit gap z_0 - z_1 = 2.00!` ).",
+    "hint": "Wrong truth."
+  },
+  {
+    "id": "mlp8_faq_12_out_grad",
+    "question": "Compute output logit error gradient `dL / dz^(2)` for true label `y = 0`.",
+    "answer": "p_hat - y_onehot = [0.8808, 0.1192] - [1.0, 0.0] = [-0.1192, +0.1192]!",
+    "hint": "Output delta."
+  },
+  {
+    "id": "mlp8_faq_13_grad_sum0",
+    "question": "Why MUST output gradient vector `[-0.1192, +0.1192]` sum strictly to `0.0000`?",
+    "answer": "Because Softmax probabilities sum strictly to constant 1.0, conserving total directional logit pushes across all K classes.",
+    "hint": "Conservation."
+  },
+  {
+    "id": "mlp8_faq_14_x_neg",
+    "question": "Verify Hint test `x_neg = [-1.0, +1.0]` step-by-step.",
+    "answer": "z1=[-2.0, +1.0] -> ReLU a1=[0.0, 1.0] -> Output z2=[2.0*(1)+0, 1.0*(1)+1] = [2.0, 2.0] -> Softmax=[0.50, 0.50] tie!",
+    "hint": "Exact 50/50 tie."
+  },
+  {
+    "id": "mlp8_faq_15_row1_0",
+    "question": "During Backprop on `x = [1, -1]` (`where a1 = [2.0, 0.0]`), which columns of `W^(2)` receive ZERO weight update?",
+    "answer": "Row 1 (`weights leaving Hidden Unit 2 = 0.0`) multiply gradient * `a1_2 == 0.0` cleanly getting ZERO update!",
+    "hint": "Dead Unit 2 row."
+  },
+  {
+    "id": "mlp8_faq_16_b_updates",
+    "question": "Does Output Bias `b^(2)_1` STILL get updated even when `a1 = [2.0, 0.0]`?",
+    "answer": "YES (`b^(2)_1` receives `+0.1192` cleanly regardless of zero input `a1_2` because `dz/db = 1` always!).",
+    "hint": "Bias always updates."
+  },
+  {
+    "id": "mlp8_faq_17_mat_trace",
+    "question": "Notice we used `W1_row` (`transpose of neuron row vectors`). How does `W1_row` map `[1, -1]` via `@`?",
+    "answer": "`x1 @ W1_row` multiplies `[1, -1]` across each column of `W1_row` producing `[+2.0, -0.5]` before `+ [0.0, +0.5] = [+2.0, 0.0]`!",
+    "hint": "Matrix trace."
+  },
+  {
+    "id": "mlp8_faq_18_x22",
+    "question": "Suppose sample `x_both = [2.0, 2.0]` activates BOTH Hidden Unit 1 and Unit 2: verify `z1`.",
+    "answer": "z1 = [2 - 2 + 0, 1 + 2 + 0.5] = [0.0, +3.5] -> a1 = [0.0, 3.5] -> Unit 2 dominates Output `[7.0, 4.5]`!",
+    "hint": "Unit 2 active."
+  },
+  {
+    "id": "mlp8_faq_19_diff_inv",
+    "question": "If we shift Output logits `[2.0, 0.0]` up by `+100` (`[102.0, 100.0]`), does Class 0 probability change?",
+    "answer": "Identical `0.8808` (`Softmax depends strictly on logit DIFFERENCES z_0 - z_1 = +2.0`!).",
+    "hint": "Diff invariant."
+  },
+  {
+    "id": "mlp8_faq_20_sat_stop",
+    "question": "Check `float` precision: why keep logits around `[-10, +10]` via Weight Decay / Label Smoothing?",
+    "answer": "Extremely massive logits `[+500, 0]` produce hard near-1.0 saturated probabilities where gradients vanish completely to 0.",
+    "hint": "Avoid saturation."
+  },
+  {
+    "id": "mlp8_faq_21_b64_sm",
+    "question": "In a batched forward pass with `B = 64` rows, what shape does output softmax tensor `P` hold?",
+    "answer": "(64, 2) where every row sums cleanly to 1.0 (`np.sum(P, axis=1) == 1.0`).",
+    "hint": "Batch (64, 2)."
+  },
+  {
+    "id": "mlp8_faq_22_speed",
+    "question": "How fast would a 2-2-2 MLP forward step execute in real NumPy?",
+    "answer": "Sub-microsecond per batch (`only 12 scalar weights!`).",
+    "hint": "Microseconds."
+  },
+  {
+    "id": "mlp8_faq_23_k_gen",
+    "question": "Why is Worked Example 1 called a Multi-Class Classifier rather than Binary Logistic?",
+    "answer": "Because it outputs 2 competing Softmax logits `(K=2)` generalizing seamlessly straight to `K = 10` or `K = 1000` classes!",
+    "hint": "K-class setup."
+  },
+  {
+    "id": "mlp8_faq_24_cache_5",
+    "question": "Before moving to Backprop (`007_008`), what single cache tuple must `Topic 8` retain alongside `p_hat`?",
+    "answer": "`(x, z1, a1, z2, p_hat)` — holding all quantities required by Chain-Rule gradient calculation!",
+    "hint": "Backprop cache."
+  },
+  {
+    "id": "mlp8_faq_25_summary",
+    "question": "Summarize Worked Example 1 in one crisp line.",
+    "answer": "`[1,-1] -> z1=[2,0] -> ReLU [2,0] -> z2=[2,0] -> Softmax [0.8808, 0.1192] -> CE=0.1269`.",
+    "hint": "Summary."
+  }
+]

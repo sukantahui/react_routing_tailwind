@@ -1,0 +1,144 @@
+{
+  "paperId": "ICSE-X-AR-SET-03",
+  "title": "ICSE Class X Assertion & Reason Question Set 3 — OOP Concepts, Classes, Objects & Abstraction",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "ICSE Class X Computer Applications (Assertion & Reason Board Exam Pattern)",
+  "instructions": [
+    "Every question in this set follows strictly the ICSE Board Examination Assertion (A) and Reason (R) pattern.",
+    "Read both statements — Assertion (A) and Reason (R) — carefully before deciding whether each statement is individually true or false.",
+    "If both Assertion (A) and Reason (R) are true, verify whether Reason (R) provides the valid scientific/logical explanation for Assertion (A).",
+    "Choose strictly one option among (a), (b), (c), or (d). Each question carries 1 mark (Total: 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CISCE Board Pattern Objective Questions (Assertion-Reason Only)",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Topic Focus: OOP Concepts, Classes, Objects & Abstraction. Attempt all 20 Assertion-Reason MCQs (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "1. **Assertion (A):** Data Abstraction focuses on exposing essential external functionality while hiding complex internal implementation details.\n**Reason (R):** Public member methods act as the clean interface through which outside code interacts with an object.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and public methods serve as the interface implementing abstraction.",
+          "hint": "Think about driving a car via steering/pedals without seeing engine pistons."
+        },
+        {
+          "q": "2. **Assertion (A):** An object represents a real-world entity possessing both state (attributes) and behaviour (methods).\n**Reason (R):** A `class` alone occupies heap memory for every member variable even before any object is instantiated.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because instance variables only consume per-object heap memory upon `new` creation.",
+          "hint": "Does a blueprint take up house land before a house is built?"
+        },
+        {
+          "q": "3. **Assertion (A):** Polymorphism allows one method name or operator to exhibit multiple forms depending on context.\n**Reason (R):** Method overloading achieves polymorphism by letting multiple methods share the same identifier with distinct parameter signatures.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and Reason (R) explains how overloading embodies compile-time polymorphism.",
+          "hint": "Link multiple forms (`poly-morph`) to overloading."
+        },
+        {
+          "q": "4. **Assertion (A):** Inheritance promotes code reusability and models an `IS-A` relationship between subclass and superclass.\n**Reason (R):** In Java, the `implements` keyword is used for a subclass to inherit a parent class.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, while Reason (R) is false because Java uses `extends` for class inheritance (`implements` is for interfaces).",
+          "hint": "Check `extends` vs `implements`."
+        },
+        {
+          "q": "5. **Assertion (A):** `static` variables belong to the class itself rather than any individual instance.\n**Reason (R):** Every object of that class shares the exact same single memory copy of a `static` variable.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and shared class-level allocation explains why modifying a `static` field reflects across all instances.",
+          "hint": "Recall class variable vs instance variable."
+        },
+        {
+          "q": "6. **Assertion (A):** Two distinct objects created from class `Student` (`s1 = new Student()`, `s2 = new Student()`) always have identical variable values permanently.\n**Reason (R):** Each `new Student()` invocation constructs a separate object with its own independent instance state.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false because mutating `s1.marks` does not change `s2.marks`. Reason (R) is true.",
+          "hint": "Can `s1` and `s2` store different roll numbers?"
+        },
+        {
+          "q": "7. **Assertion (A):** In `ElectricBill obj = new ElectricBill();`, `obj` is an object reference stored on the stack pointing to the heap object.\n**Reason (R):** The `new` operator dynamically allocates heap memory for the object and invokes its constructor.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains how `new` initializes the object referenced by `obj`.",
+          "hint": "Recall stack reference vs heap instance creation."
+        },
+        {
+          "q": "8. **Assertion (A):** A `static` method can directly access non-static instance variables without creating an object reference.\n**Reason (R):** `static` methods exist at the class level independent of any specific object (`this`).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (`static` cannot directly touch non-static fields without an object instance). Reason (R) accurately explains why.",
+          "hint": "Does `static void main()` have a `this` object automatically?"
+        },
+        {
+          "q": "9. **Assertion (A):** Information hiding reduces coupling and protects object invariants from invalid external updates.\n**Reason (R):** Validation rules inside setter methods can reject negative salaries or marks before assigning `private` fields.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and setter-guarded validation illustrates directly how information hiding protects invariants.",
+          "hint": "Think about guarding `age = -5`."
+        },
+        {
+          "q": "10. **Assertion (A):** Procedure-Oriented Programming (`POP`) gives higher priority to hidden data security than Object-Oriented Programming (`OOP`).\n**Reason (R):** OOP binds data closely to its authorized methods, whereas traditional POP passes global data openly across functions.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (OOP improves data protection over POP). Reason (R) is true.",
+          "hint": "Compare C-style global functions with Java private data."
+        },
+        {
+          "q": "11. **Assertion (A):** The keyword `this` inside an instance method holds a reference to the current calling object.\n**Reason (R):** `this.name = name;` resolves naming ambiguity when a parameter name shadows an instance variable.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R shows why `this` prevents parameter shadowing.",
+          "hint": "Look at `this.x = x;` inside setters/constructors."
+        },
+        {
+          "q": "12. **Assertion (A):** Object-oriented systems break large problems into modular collaborating classes.\n**Reason (R):** Java identifiers are case-insensitive (`Total` and `total` refer to the same variable).\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, while Reason (R) is false because Java is strictly case-sensitive.",
+          "hint": "Are `Age` and `age` identical in Java?"
+        },
+        {
+          "q": "13. **Assertion (A):** Hybrid inheritance combines more than one inheritance pattern, such as Hierarchical and Single/Multiple.\n**Reason (R):** Encapsulation ensures every class in Java must declare a `main()` method to compile.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because helper classes (`like Book or Employee`) compile cleanly without `main()`.",
+          "hint": "Does every helper class need `main()`?"
+        },
+        {
+          "q": "14. **Assertion (A):** Passing an object reference to a method allows the method to mutate that object's fields.\n**Reason (R):** Java copies the object's reference address by value, giving the method access to the same heap instance.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true and R explains accurately how reference-value passing mutates heap object properties.",
+          "hint": "Contrast reassigning reference vs mutating `obj.x`."
+        },
+        {
+          "q": "15. **Assertion (A):** Dynamic binding (Runtime Polymorphism) resolves overridden method calls at runtime based on the actual object type.\n**Reason (R):** Data Abstraction exposes internal variable names directly to every external package.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false because abstraction hides internal state.",
+          "hint": "Check what abstraction hides."
+        },
+        {
+          "q": "16. **Assertion (A):** A `package` groups related classes and interfaces into a named namespace.\n**Reason (R):** Every Java program implicitly imports `java.util.*` automatically without any import statement.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertion (A) is true, and Reason (R) is false.**\n\n**Explanation:** Assertion (A) is true, whereas Reason (R) is false (`java.lang.*` is imported implicitly, NOT `java.util.*`!).",
+          "hint": "Which package contains `String` and `Math` (`auto-imported`), vs `Scanner`?"
+        },
+        {
+          "q": "17. **Assertion (A):** Objects communicate with each other by invoking methods known as message passing.\n**Reason (R):** A `class` is a user-defined composite data type.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true OOP fundamentals, though being a composite type does not specifically explain message passing between objects.",
+          "hint": "Verify whether R explains message passing."
+        },
+        {
+          "q": "18. **Assertion (A):** Multi-level inheritance creates a chain where `Class C` extends `Class B` and `Class B` extends `Class A`.\n**Reason (R):** Hierarchical inheritance connects multiple subclasses (`B`, `C`) to a single common base class `A`.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both statements accurately describe two distinct inheritance topologies, without R causing A.",
+          "hint": "Distinguish chain (`A->B->C`) vs tree (`B<-A->C`)."
+        },
+        {
+          "q": "19. **Assertion (A):** An instance variable without an explicit access modifier uses `public` access across all packages.\n**Reason (R):** Default (`package-private`) access restricts visibility strictly within classes of the same package.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion (A) is false, and Reason (R) is true.**\n\n**Explanation:** Assertion (A) is false (omitting access specifier gives package-private default access, not `public`). Reason (R) is true.",
+          "hint": "What is default visibility in Java?"
+        },
+        {
+          "q": "20. **Assertion (A):** Creating modular classes with high cohesion improves debugging and maintenance.\n**Reason (R):** Garbage Collection in Java automatically frees unreachable heap objects no longer referenced by active variables.\n(a) Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).\n(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).\n(c) Assertion (A) is true, and Reason (R) is false.\n(d) Assertion (A) is false, and Reason (R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).**\n\n**Explanation:** Both are true independently, though automatic garbage collection does not explain modular cohesion.",
+          "hint": "Check causal link between R and A."
+        }
+      ]
+    }
+  ]
+}

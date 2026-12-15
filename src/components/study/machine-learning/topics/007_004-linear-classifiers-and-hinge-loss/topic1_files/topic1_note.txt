@@ -1,0 +1,4 @@
+TOPIC 1 REVISION NOTE - LINEAR DECISION FUNCTION
+1. f(x) = w^T x + b outputs signed continuous score (`f(0)=b`, slope `df/dx_j = w_j`).
+2. Scaling (c*w, c*b) inflates raw f(x) c-fold while keeping plane & Euclidean distance fixed.
+3. NEVER apply L2 penalty directly onto bias b^2 (breaks spatial shift invariance!).

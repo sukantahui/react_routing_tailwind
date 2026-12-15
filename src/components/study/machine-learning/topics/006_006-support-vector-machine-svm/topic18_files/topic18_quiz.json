@@ -1,0 +1,2662 @@
+[
+  {
+    "id": "ml_006_006_svm_q1",
+    "topic": "Support Vector Machine concept",
+    "question": "What primary geometric quantity does a classic Support Vector Machine optimize during training?",
+    "options": [
+      "It minimizes Euclidean distance between class centroids",
+      "It assigns probabilities purely from independent Gaussian histograms",
+      "It maximizes the widest empty separation corridor (margin) between opposite classes",
+      "It stops immediately on the very first hyperplane making zero training mistakes"
+    ],
+    "answerIndex": 2,
+    "explanation": "SVM finds the unique hyperplane maximizing 2 / ||w|| rather than stopping arbitrarily like Perceptron.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q2",
+    "topic": "Support Vector Machine concept",
+    "question": "What binary target label convention does canonical SVM Hinge/Margin formulation assume?",
+    "options": [
+      "{0, 1}",
+      "{-1, +1}",
+      "{1, 2}",
+      "One-hot integer class indices {0, 1, 2}"
+    ],
+    "answerIndex": 1,
+    "explanation": "Signed margin y_i(w^T x_i + b) requires -1 and +1 so label signs flip margins symmetrically.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q3",
+    "topic": "Support Vector Machine concept",
+    "question": "Which loss function forms the core data penalty of standard soft-margin SVM?",
+    "options": [
+      "Hinge loss: max(0, 1 - y_i f(x_i))",
+      "Squared MSE loss: (y_i - f(x_i))^2",
+      "Logarithmic cross-entropy loss",
+      "Absolute L1 regression residual |y_i - f(x_i)|"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hinge loss stays zero for safe points beyond functional margin 1 and grows linearly inward.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q4",
+    "topic": "Support Vector Machine concept",
+    "question": "Why is SVM guaranteed free of random initialization local minima traps unlike multi-layer neural nets?",
+    "options": [
+      "It averages 100 random decision trees sequentially",
+      "It optimizes using closed-form eigenvalue decomposition only",
+      "It requires zero gradient updates because alpha = 1 always",
+      "Its primal and dual formulations are strictly convex quadratic programs with a single global optimum"
+    ],
+    "answerIndex": 3,
+    "explanation": "Convex quadratic minimization guarantees every valid solver converges to the same global optimum.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q5",
+    "topic": "Support Vector Machine concept",
+    "question": "What happens to the learned SVM hyperplane if you delete 80% of well-classified interior points beyond the margin gutters?",
+    "options": [
+      "The hyperplane collapses toward zero instantly",
+      "Every remaining point changes its class prediction",
+      "The hyperplane w and bias b remain completely unchanged",
+      "The street width shrinks by 80%"
+    ],
+    "answerIndex": 2,
+    "explanation": "Interior points beyond margin 1 satisfy alpha_i = 0 cleanly and exert zero force on the solution.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q6",
+    "topic": "Support Vector Machine concept",
+    "question": "Why MUST numeric tabular features be scaled with StandardScaler prior to fitting an SVM?",
+    "options": [
+      "SVM rejects floating point values larger than 10",
+      "Because ||w||^2 and Euclidean kernel distances depend on feature units; unscaled large columns dominate the margin distortion",
+      "StandardScaler automatically adds polynomial quadratic features",
+      "Without scaling, target labels convert back to {0, 1}"
+    ],
+    "answerIndex": 1,
+    "explanation": "Norm-based penalties and RBF/Poly distances assume uniform feature variance across coordinates.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q7",
+    "topic": "Support Vector Machine concept",
+    "question": "Which multi-class decomposition strategy does scikit-learn's kernel SVC use by default for K = 4 classes?",
+    "options": [
+      "One-vs-One (building K*(K-1)/2 = 6 binary SVMs)",
+      "Native 4-way softmax joint cross-entropy",
+      "One-vs-Rest strictly for all K",
+      "Single hierarchical binary threshold tree"
+    ],
+    "answerIndex": 0,
+    "explanation": "Kernel SVC defaults to OvO because each subset trains faster on pairwise chunks cleanly.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q8",
+    "topic": "Support Vector Machine concept",
+    "question": "How do you obtain calibrated [0, 1] class probabilities from an SVM in scikit-learn?",
+    "options": [
+      "Pass clf.decision_function(X) directly as probabilities",
+      "Switch penalty from L2 to L1",
+      "Set C = 0.001",
+      "Enable Platt Scaling (`SVC(probability=True)`) or wrap `LinearSVC` with `CalibratedClassifierCV`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Raw margins w^T x + b are unbounded geometric scores; Platt sigmoid fitting calibrates probabilities via CV.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q9",
+    "topic": "Support Vector Machine concept",
+    "question": "Why do SVMs handle 'wide' P >> N gene expression datasets (20,000 genes, 80 patients) cleanly without collapsing?",
+    "options": [
+      "SVM drops random 19,920 genes before fitting",
+      "Dual QP expands memory to 20,000 x 20,000 first",
+      "Margin maximization caps effective VC dimension by (R / gamma)^2 independent of raw dimension P, while Dual solves an 80x80 matrix",
+      "Perceptron automatically stops after 80 iterations"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dual Gram matrices scale with N^2 while margin bounds control capacity independent of ambient dimension.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q10",
+    "topic": "Support Vector Machine concept",
+    "question": "Compare SVM vs Logistic Regression regarding observations well outside the margin corridor (`y_i f_i = +15`).",
+    "options": [
+      "Logistic Regression ignores all samples inside the corridor",
+      "SVM assigns strictly zero force (alpha_i = 0) beyond margin >= 1, whereas Logistic Regression assigns small non-zero influence to every sample",
+      "Both assign exact zero weight past 0.5",
+      "SVM weights distant safe outliers exponentially heavier"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hinge's flat zero tail beyond y*f >= 1 induces exact sample sparsity absent from smooth log-loss.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q11",
+    "topic": "Hyperplane",
+    "question": "In R^P (P-dimensional input space), what exact dimension does a separating hyperplane w^T x + b = 0 occupy?",
+    "options": [
+      "P - 1 dimensions (point in 1D, line in 2D, flat sheet in 3D)",
+      "P dimensions strictly",
+      "1 dimension across every space",
+      "P + 1 dimensions"
+    ],
+    "answerIndex": 0,
+    "explanation": "One linear scalar equation reduces ambient degrees of freedom by 1 to form a flat (P-1)-D subspace.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q12",
+    "topic": "Hyperplane",
+    "question": "What geometric role does vector w serve with respect to the hyperplane w^T x + b = 0?",
+    "options": [
+      "w lies strictly parallel along the hyperplane surface",
+      "w sets only the origin offset without affecting tilt",
+      "w represents mean feature standard deviation",
+      "w is strictly orthogonal (perpendicular at 90 deg) to the hyperplane, pointing into the +1 half-space"
+    ],
+    "answerIndex": 3,
+    "explanation": "For any x_A, x_B on the plane, subtracting gives w^T(x_A - x_B) = 0, proving perpendicularity.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q13",
+    "topic": "Hyperplane",
+    "question": "For the 2D hyperplane 4x_1 - 2x_2 + 10 = 0, what are its exact slope m and x_2-intercept c in x_2 = m x_1 + c form?",
+    "options": [
+      "Slope m = -2.0, Intercept c = -5.0",
+      "Slope m = +0.5, Intercept c = +2.5",
+      "Slope m = +2.0, Intercept c = +5.0",
+      "Slope m = -0.5, Intercept c = +5.0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Solving for x_2 gives 2x_2 = 4x_1 + 10 => x_2 = 2x_1 + 5.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q14",
+    "topic": "Hyperplane",
+    "question": "What is the exact physical Euclidean distance from point x = (1, 2) to hyperplane 3x_1 + 4x_2 - 1 = 0?",
+    "options": [
+      "10 units directly",
+      "10 / 5 = 2.0 units",
+      "10 / 25 = 0.4 units",
+      "sqrt(5) units"
+    ],
+    "answerIndex": 1,
+    "explanation": "|3(1) + 4(2) - 1| / sqrt(3^2 + 4^2) = |10| / 5 = 2.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q15",
+    "topic": "Hyperplane",
+    "question": "What is the perpendicular distance from the coordinate origin (0, ..., 0) to w^T x + b = 0?",
+    "options": [
+      "|b| / ||w||_2",
+      "|b| directly",
+      "1 / ||w||_2",
+      "||w||_2 / |b|"
+    ],
+    "answerIndex": 0,
+    "explanation": "Substituting x = 0 into |w^T x + b| / ||w|| yields |b| / ||w||_2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q16",
+    "topic": "Hyperplane",
+    "question": "If intercept bias b equals 0.0 cleanly in w^T x + b = 0, where MUST the separating hyperplane pass?",
+    "options": [
+      "Strictly horizontal along x_2 = 1",
+      "Through sample mean vector without fail",
+      "Parallel to normal vector w",
+      "Directly through the coordinate origin (0, 0, ..., 0)"
+    ],
+    "answerIndex": 3,
+    "explanation": "x = 0 satisfies w^T(0) + 0 = 0 exactly whenever b = 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q17",
+    "topic": "Hyperplane",
+    "question": "If you multiply both (w, b) by positive scalar k = 4 to get (4w, 4b), how does the geometric hyperplane change?",
+    "options": [
+      "It rotates by 45 degrees toward x_1",
+      "Its Euclidean distance from every point multiplies by 4",
+      "It remains the 100% identical flat slice without moving or rotating",
+      "It shifts 4 units parallel toward origin"
+    ],
+    "answerIndex": 2,
+    "explanation": "4w^T x + 4b = 0 has the exact same zero locus and ratio |4w^T x + 4b| / ||4w|| = |w^T x + b| / ||w||.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q18",
+    "topic": "Hyperplane",
+    "question": "How does SVM eliminate the arbitrary positive scaling ambiguity `(k*w, k*b)` so optimal weights stay unique?",
+    "options": [
+      "By forcing b = 1.0 permanently",
+      "Canonical scaling pins closest support points cleanly to |w^T x + b| = 1",
+      "By setting sum(w_j) = 1",
+      "By forcing weights strictly integers"
+    ],
+    "answerIndex": 1,
+    "explanation": "Anchoring nearest gutter height to +-1 uniquely determines ||w||.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q19",
+    "topic": "Hyperplane",
+    "question": "Which foot coordinate x_foot drops orthogonally from query x_0 onto hyperplane w^T x + b = 0?",
+    "options": [
+      "x_0 - ((w^T x_0 + b) / ||w||^2) * w",
+      "x_0 + b * w",
+      "x_0 - (w^T x_0) * w",
+      "x_0 / ||w||"
+    ],
+    "answerIndex": 0,
+    "explanation": "Moving along unit normal w / ||w|| by signed distance -(w^T x_0 + b) / ||w|| lands directly on the plane.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q20",
+    "topic": "Hyperplane",
+    "question": "How do two hyperplanes with normals w_A = (2, -1) and w_B = (1, 2) intersect geometrically?",
+    "options": [
+      "Parallel with zero intersection",
+      "Coincident identical planes",
+      "At a 45-degree acute intersection",
+      "Strictly perpendicular at 90 degrees (since w_A . w_B = 2 - 2 = 0)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Zero dot product between normal vectors proves planes meet at exact right angles.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q21",
+    "topic": "Decision boundary",
+    "question": "What mathematical locus defines the Decision Boundary of any binary classifier with score function f(x)?",
+    "options": [
+      "The positive curb { x : f(x) = +1 }",
+      "The zero-level surface { x : f(x) = 0 }",
+      "All training points where alpha_i > 0",
+      "The centroid line joining mu+ and mu-"
+    ],
+    "answerIndex": 1,
+    "explanation": "Predicted label flips between +1 and -1 precisely across f(x) = 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q22",
+    "topic": "Decision boundary",
+    "question": "A query sample produces raw SVM score decision_function(x) = +0.35. How is it predicted and where does it lie?",
+    "options": [
+      "Predicted Class +1, sitting inside the safety margin corridor (0 < f(x) < 1)",
+      "Unclassified / abstained until f(x) >= 1",
+      "Predicted Class -1 due to failing margin 1",
+      "Lying directly on the -1 curb"
+    ],
+    "answerIndex": 0,
+    "explanation": "Prediction depends purely on sign(f(x)); f = +0.35 >= 0 yields +1 despite sitting inside the street.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q23",
+    "topic": "Decision boundary",
+    "question": "How are the Decision Boundary (f=0) and two Margin Boundaries (f=+1, f=-1) related geometrically in Linear SVM?",
+    "options": [
+      "Three perpendicular planes intersecting at the origin",
+      "Curved ellipsoids wrapping cluster densities",
+      "Overlapping lines sharing identical intercept b",
+      "Three parallel flat hyperplanes sharing normal vector w, centered symmetrically at offset 1/||w|| apart"
+    ],
+    "answerIndex": 3,
+    "explanation": "Changing only target level from 0 to +-1 shifts parallel planes cleanly by +-1/||w||.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q24",
+    "topic": "Decision boundary",
+    "question": "Why does plotting ROC-AUC on SVM scores require `decision_function(X)` instead of binary `predict(X)`?",
+    "options": [
+      "decision_function() returns exact calibrated probabilities natively",
+      "predict() ignores kernel RBF terms",
+      "ROC sweeps continuous confidence thresholds across ranked scores, whereas predict() collapses scores to hard +-1 flips",
+      "decision_function() omits intercept b cleanly"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ranking margins preserve monotonic sensitivity/specificity sweeps without hard-threshold quantization.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q25",
+    "topic": "Decision boundary",
+    "question": "Far beyond training sample bounds (`||x|| -> infinity`), how does an RBF SVM decision boundary behave compared to Linear SVM?",
+    "options": [
+      "RBF boundary explodes polynomially like x^d",
+      "RBF kernels decay to 0 so f(x) converges uniformly to constant intercept sign(b), whereas Linear SVM continues extrapolating linearly",
+      "Linear SVM decays back to 0 outside training convex hull",
+      "Both always default to +1 outside [-1, 1]"
+    ],
+    "answerIndex": 1,
+    "explanation": "For huge ||x - x_sv||, exp(-gamma ||x - x_sv||^2) -> 0 cleanly leaving f(x) = b.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q26",
+    "topic": "Decision boundary",
+    "question": "What geometric family do Decision Boundaries of a Degree-2 Polynomial SVM trace in 2D?",
+    "options": [
+      "Smooth quadratic conic sections (circles, ellipses, parabolas, hyperbolas)",
+      "Axis-aligned orthogonal rectangles strictly",
+      "Straight 1D lines only",
+      "Exponential Gaussian islands"
+    ],
+    "answerIndex": 0,
+    "explanation": "Affine zero-sets of quadratic forms w_1 x_1^2 + w_2 x_2^2 + ... + b = 0 form conic sections.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q27",
+    "topic": "Decision boundary",
+    "question": "Suppose you plot a 2D RBF SVM contour grid and see tiny tight red rings circling single isolated red training points. What went wrong?",
+    "options": [
+      "Regularization C was set way too tiny (underfitting)",
+      "Linear kernel collapsed orthogonally",
+      "Classes were perfectly linearly separable",
+      "Extreme high gamma caused severe Variance overfitting around individual training samples"
+    ],
+    "answerIndex": 3,
+    "explanation": "Excessive gamma shrinks kernel width below inter-sample distance, isolating every point into micro-bubbles.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q28",
+    "topic": "Decision boundary",
+    "question": "How can a hospital lower False Negatives smoothly on a trained SVM without re-solving the QP from scratch?",
+    "options": [
+      "Multiply w by -1",
+      "Delete non-SV training rows and re-run predict",
+      "Shift decision threshold from f(x) >= 0 to f(x) >= -tau (tau > 0), moving the decision surface cleanly into negative margin territory",
+      "Raise gamma inside predict()"
+    ],
+    "answerIndex": 2,
+    "explanation": "Shifting level-set threshold tau trades recall vs precision instantaneously without changing learned weights.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q29",
+    "topic": "Decision boundary",
+    "question": "True or False: Decision trees create smooth diagonal linear cuts similar to Linear SVM.",
+    "options": [
+      "True: both cut diagonally along w^T x + b = 0",
+      "False: Decision trees create axis-aligned horizontal/vertical staircases, whereas Linear SVM creates arbitrary slanted straight boundaries",
+      "True: both form radial RBF rings",
+      "False: Linear SVM can only cut vertically along x_1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Decision trees threshold one coordinate per split; Linear SVM weights arbitrary multi-feature linear combinations.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q30",
+    "topic": "Decision boundary",
+    "question": "Why does class imbalance (99% negatives vs 1% positives) distort an unweighted SVM decision boundary?",
+    "options": [
+      "Uniform slack cost C treats majority errors equally, pushing the plane awkwardly over the rare minority cluster—cured via class_weight='balanced'",
+      "Margin formula 2/||w|| reverses sign for minorities",
+      "StandardScaler drops minority labels",
+      "Dual sum constraint stops converging"
+    ],
+    "answerIndex": 0,
+    "explanation": "Inverse class frequency weighting boosts C_minority so minority violations cost proportionally more slack.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q31",
+    "topic": "Margin",
+    "question": "What is the exact total perpendicular street width between the canonical +1 and -1 margin hyperplanes?",
+    "options": [
+      "2 / ||w||_2",
+      "1 / ||w||_2",
+      "||w||_2 / 2",
+      "2 * ||w||_2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Each half-street from f=0 to f=+-1 measures 1 / ||w||, yielding combined width 2 / ||w||.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q32",
+    "topic": "Margin",
+    "question": "Compute the exact total street width for canonical SVM weight vector w = (0.6, 0.8).",
+    "options": [
+      "1.0 unit",
+      "0.5 units",
+      "1.4 units",
+      "2.0 units (since ||w|| = sqrt(0.36 + 0.64) = 1.0, so 2 / 1.0 = 2.0)"
+    ],
+    "answerIndex": 3,
+    "explanation": "||w|| = 1.0 cleanly, giving width = 2 / 1.0 = 2.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q33",
+    "topic": "Margin",
+    "question": "How does Functional Margin differ fundamentally from Geometric Margin under rescaling `(5*w, 5*b)`?",
+    "options": [
+      "Both increase 5x identically",
+      "Geometric Margin shrinks 5x while Functional stays fixed",
+      "Functional Margin increases 5x while Geometric Margin remains 100% scale-invariant (5 cancels in ||5w||)",
+      "Both stay completely invariant"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dividing y_i(w^T x_i + b) by ||w|| removes homogeneous positive scaling k cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q34",
+    "topic": "Margin",
+    "question": "Why do we minimize `(1/2) ||w||^2` in primal SVM optimization rather than maximizing `2 / ||w||` directly?",
+    "options": [
+      "Maximizing 2 / ||w|| gives a larger margin width than minimizing ||w||^2",
+      "Minimizing (1/2)||w||^2 preserves the exact same global argmin while giving a smooth convex quadratic objective with gradient = w",
+      "1/2 doubles gradient step size automatically",
+      "Linear constraints become quadratic if we maximize 2/||w||"
+    ],
+    "answerIndex": 1,
+    "explanation": "Squared norm is smooth and strictly convex without dividing or taking non-smooth square roots.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q35",
+    "topic": "Margin",
+    "question": "Two 1D points sit strictly at x+ = 7 (y=+1) and x- = 3 (y=-1). What are optimal hyperplane midpoint and total Street Width?",
+    "options": [
+      "Hyperplane x = 5.0, Street Width = 4.0 units",
+      "Hyperplane x = 5.0, Street Width = 2.0 units",
+      "Hyperplane x = 4.0, Street Width = 4.0 units",
+      "Hyperplane x = 3.5, Street Width = 7.0 units"
+    ],
+    "answerIndex": 0,
+    "explanation": "Distance across opposite points (7 - 3) = 4.0 centered symmetrically at (7+3)/2 = 5.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q36",
+    "topic": "Margin",
+    "question": "What does a negative Geometric Margin (e.g. -1.25) signify for a training observation?",
+    "options": [
+      "The sample lies safely 1.25 units behind its own curb",
+      "Its dual multiplier equals 0.0",
+      "Weight vector w rotated orthogonally",
+      "The sample lies misclassified on the wrong side of f(x) = 0 at exact physical depth 1.25 units"
+    ],
+    "answerIndex": 3,
+    "explanation": "y_i(w^T x_i + b) < 0 indicates opposite predicted and true label signs.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q37",
+    "topic": "Margin",
+    "question": "Suppose all training features are translated uniformly (`x_new = x + [50, -30]`) and orthogonally rotated (`Q x`). What happens to optimal Margin Width?",
+    "options": [
+      "Margin shrinks cleanly as origin distance grows",
+      "Rotation changes optimal 2 / ||w|| asymmetrically",
+      "Margin Width stays 100% unchanged because Euclidean norms & inner products are invariant under translations and orthogonal rotations",
+      "Street flips onto vertical axis only"
+    ],
+    "answerIndex": 2,
+    "explanation": "Orthogonal Q preserves ||Q v|| = ||v|| and constant shift absorbs cleanly into intercept b.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q38",
+    "topic": "Margin",
+    "question": "As hyperparameter C decreases toward tiny values (e.g. 100 -> 0.01) on noisy data, what happens to margin street width `2 / ||w||`?",
+    "options": [
+      "Margin collapses to zero",
+      "Margin street width WIDENS as ||w|| shrinks, accepting more borderline slack points",
+      "Street width stays constant across all C",
+      "All non-support vectors are deleted"
+    ],
+    "answerIndex": 1,
+    "explanation": "Small C emphasizes minimizing ||w||^2 over Hinge slack, expanding the street outward.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q39",
+    "topic": "Margin",
+    "question": "Why can't Hard-Margin SVM cheat and set w = 0 identically (`making 2 / ||w|| = infinity`)?",
+    "options": [
+      "Because constraints y_i(0 + b) >= 1 demand b >= 1 AND b <= -1 simultaneously for +1 and -1 samples, which is impossible",
+      "Solvers forbid setting b != 0",
+      "Hinge loss turns negative when w = 0",
+      "Zero norm violates Dual sum = 0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Opposite signed constraints enforce non-zero separating slope ||w|| > 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q40",
+    "topic": "Margin",
+    "question": "In scikit-learn, how do you calculate total margin street width directly from a fitted linear model `clf`?",
+    "options": [
+      "`np.sum(clf.dual_coef_)`",
+      "`clf.intercept_[0] / 2.0`",
+      "`1.0 / len(clf.support_)`",
+      "`2.0 / np.linalg.norm(clf.coef_[0])`"
+    ],
+    "answerIndex": 3,
+    "explanation": "Total canonical corridor thickness between +-1 margins equals 2 divided by L2 weight norm.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q41",
+    "topic": "Support vectors",
+    "question": "What exact dual multiplier criterion defines a training sample i as a Support Vector?",
+    "options": [
+      "alpha_i == 0",
+      "w^T x_i + b > +5",
+      "||x_i||_2 > 1",
+      "alpha_i > 0 (by KKT complementary slackness)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Only rows with positive Lagrange multiplier alpha_i > 0 enter w* = sum(alpha_i y_i x_i).",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q42",
+    "topic": "Support vectors",
+    "question": "In Soft-Margin SVM (`0 <= alpha_i <= C`), which Support Vectors must be used to compute intercept bias `b = y_s - w^T x_s` reliably?",
+    "options": [
+      "Bounded slackers where alpha_s == C strictly",
+      "Non-support vectors where alpha_s == 0",
+      "Only strictly free/unbounded gutter SVs (`0 < alpha_s < C`, where slack xi_s == 0 exact)",
+      "Centroid vectors of each class"
+    ],
+    "answerIndex": 2,
+    "explanation": "Only points with 0 < alpha_s < C satisfy exact equality y_s(w^T x_s + b) = 1 cleanly with zero slack.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q43",
+    "topic": "Support vectors",
+    "question": "What dual equality MUST ALWAYS hold across all Support Vectors at optimality wrt intercept b?",
+    "options": [
+      "sum_{i in SV} alpha_i = 1",
+      "sum_{i in SV} alpha_i y_i = 0 (equal opposing pull from +1 and -1 SVs)",
+      "sum_{i in SV} y_i = 0",
+      "sum_{i in SV} alpha_i x_i = 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Differentiating the Lagrangian wrt b gives dL/db = -sum(alpha_i y_i) = 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q44",
+    "topic": "Support vectors",
+    "question": "If alpha = [0.2, 0.3, 0.0, 0.4] for labels y = [+1, +1, -1, -1], why can't this vector be an optimal SVM dual solution?",
+    "options": [
+      "Because sum(alpha_i * y_i) = 0.2 + 0.3 - 0.4 = +0.1 != 0, violating KKT stationarity wrt bias b",
+      "Because one alpha equals 0.0",
+      "Because alphas don't sum to 1.0",
+      "Because 0.3 != 0.4"
+    ],
+    "answerIndex": 0,
+    "explanation": "Valid dual equilibrium forces sum of positive alphas identically equal to sum of negative alphas.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q45",
+    "topic": "Support vectors",
+    "question": "In scikit-learn's fitted `SVC`, what exact quantity does attribute `clf.dual_coef_` store?",
+    "options": [
+      "Unsigned alpha_i >= 0 strictly",
+      "Raw input coordinates of Support Vectors",
+      "Primal coefficients w for RBF kernels",
+      "Signed product y_i * alpha_i for each Support Vector (negative for class -1, positive for class +1)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Storing y_i * alpha_i lets sklearn predict cleanly by dotting dual_coef_ directly with K(SV, x).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q46",
+    "topic": "Support vectors",
+    "question": "What classic theorem directly links Support Vector count to Leave-One-Out Cross-Validation (LOO) error rate?",
+    "options": [
+      "LOO error rate == 1 - (# SVs / N)",
+      "LOO error grows exponentially with margin width",
+      "Expected LOO error rate <= (# Support Vectors) / N",
+      "LOO error is zero iff # SVs == N"
+    ],
+    "answerIndex": 2,
+    "explanation": "Removing any non-SV (alpha_i = 0) never shifts the hyperplane, guaranteeing exact leave-one-out accuracy on all non-SVs.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q47",
+    "topic": "Support vectors",
+    "question": "Why must RBF Kernel SVMs keep Support Vectors stored inside memory at test inference while Linear SVM doesn't?",
+    "options": [
+      "RBF deletes labels during training",
+      "Infinite-D phi(x_sv) cannot merge into one finite vector w, so RBF evaluates sum alpha_i y_i K(x_i, x_new) per query",
+      "Linear SVM runs k-NN over all rows instead",
+      "Only RBF uses bias intercept b"
+    ],
+    "answerIndex": 1,
+    "explanation": "Kernel trick requires evaluating pairwise similarity against retained Support Vector prototypes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q48",
+    "topic": "Support vectors",
+    "question": "Suppose an RBF SVM trained on 1,000 points keeps 880 Support Vectors (`88%`) and drops validation accuracy sharply. What diagnostic explains this?",
+    "options": [
+      "Severe high-gamma overfitting (tiny radial islands isolate almost every point) or heavy class overlap under small C",
+      "Data is cleanly linearly separable with giant margin",
+      "StandardScaler was normalized twice",
+      "Dual tolerance converged too accurately"
+    ],
+    "answerIndex": 0,
+    "explanation": "Healthy sparse RBF models retain roughly 5-30% SVs; ~90% SVs flags extreme locality/overlap.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q49",
+    "topic": "Support vectors",
+    "question": "Can two duplicate copies of an identical boundary point both share non-zero dual weights alpha_i > 0?",
+    "options": [
+      "No: scikit-learn throws DuplicateVectorError",
+      "One gets negative alpha_i < 0 to balance",
+      "Duplicates force w = 0",
+      "Yes: dual QP splits boundary load smoothly across duplicate gutter points while keeping primal w* identical"
+    ],
+    "answerIndex": 3,
+    "explanation": "Duplicate boundary rows satisfy identical constraints cleanly and share alpha weight proportionally.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q50",
+    "topic": "Support vectors",
+    "question": "In Soft-Margin SVM with C = 2.0, sample k gives functional margin y_k f_k = +0.40 (`inside corridor`). What MUST its dual weight alpha_k equal?",
+    "options": [
+      "alpha_k == 0.0",
+      "0 < alpha_k < 1.0",
+      "alpha_k == 2.0 == C exact (capped at box ceiling)",
+      "alpha_k == 0.60"
+    ],
+    "answerIndex": 2,
+    "explanation": "Positive slack xi_k = 0.60 > 0 forces Lagrange multiplier mu_k = C - alpha_k = 0, pinning alpha_k = C.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q51",
+    "topic": "Maximum-margin classification",
+    "question": "Write the exact Wolfe Dual maximization objective for Hard-Margin linear SVM (`subject to alpha >= 0, sum alpha y = 0`).",
+    "options": [
+      "min sum(alpha_i) + 0.5 sum_{i,j} alpha_i alpha_j (x_i . x_j)",
+      "max 0.5 ||w||^2 - sum(alpha_i)",
+      "max sum(alpha_i * y_i) + sum(x_i . x_j)",
+      "max sum(alpha_i) - 0.5 sum_{i,j} alpha_i alpha_j y_i y_j (x_i . x_j)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Substituting w = sum(alpha_i y_i x_i) into the Lagrangian collapses into sum(alpha) - 0.5 alpha^T Q alpha.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q52",
+    "topic": "Maximum-margin classification",
+    "question": "In canonical Hard-Margin SVM, strong duality yields `||w*||^2 = sum(alpha_i*)`. If `sum(alpha_i*) = 0.5`, what equals total Margin Width?",
+    "options": [
+      "2 / 0.5 = 4.0 units",
+      "0.5 units",
+      "2 / sqrt(0.5) = 2 * sqrt(2) ~ 2.828 units",
+      "1.0 unit"
+    ],
+    "answerIndex": 2,
+    "explanation": "||w*|| = sqrt(0.5), so 2 / ||w*|| = 2 / sqrt(0.5) = 2.8284.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q53",
+    "topic": "Maximum-margin classification",
+    "question": "Why is matrix Q_ij = y_i y_j (x_i . x_j) guaranteed Positive Semidefinite (making Dual QP globally concave)?",
+    "options": [
+      "Because all training labels y_i are positive",
+      "Writing Z = [y_1 x_1, ..., y_N x_N] reveals Q = Z^T Z, so v^T Q v = ||Z v||_2^2 >= 0 for every real v",
+      "Because Q is strictly diagonal",
+      "Because x_i . x_j >= 0 everywhere"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gram factorization Q = Z^T Z guarantees non-negative eigenvalues across arbitrary inputs and labels.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q54",
+    "topic": "Maximum-margin classification",
+    "question": "Why does Sequential Minimal Optimization (SMO) update TWO dual variables `(alpha_i, alpha_j)` together at each step instead of ONE?",
+    "options": [
+      "Updating a single alpha_i alone would immediately break the equality constraint sum(alpha_k y_k) == 0",
+      "Updating one variable doubles memory footprint",
+      "Updating two guarantees Q turns diagonal",
+      "Only even-sized updates permit linear kernels"
+    ],
+    "answerIndex": 0,
+    "explanation": "Optimizing a pair keeps alpha_i y_i + alpha_j y_j constant, preserving dual feasibility cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q55",
+    "topic": "Maximum-margin classification",
+    "question": "You face N = 300,000 rows and P = 25 features needing linear maximum-margin separation. Should you solve Primal or Dual?",
+    "options": [
+      "Dual SMO, because 25 is too high for Primal",
+      "Dual with precomputed Q matrix in RAM",
+      "Both allocate identical 300k x 300k matrices",
+      "Primal (`LinearSVC`), scaling O(N*P) over 26 parameters cleanly rather than building a 300k x 300k dual system"
+    ],
+    "answerIndex": 3,
+    "explanation": "Primal complexity scales with P (small) and linearly with N, beating O(N^2) dual easily.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q56",
+    "topic": "Maximum-margin classification",
+    "question": "True or False: The Maximum-Margin separating hyperplane ALWAYS matches the perpendicular bisector of the two class mean vectors (centroids).",
+    "options": [
+      "True: centroids completely determine margin tilt",
+      "True: whenever P > 1",
+      "False: Max-Margin depends strictly on closest opposing boundary Support Vectors, ignoring internal cluster skew far behind",
+      "False: Max-Margin always passes vertically through x_1 = 0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Skewed class distributions shift centroids dramatically while leaving frontline curb points intact.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q57",
+    "topic": "Maximum-margin classification",
+    "question": "What VC Dimension margin theorem explains why Max-Margin avoids overfitting even in 50,000 dimensions?",
+    "options": [
+      "VC dimension equals P^2 regardless of margin",
+      "On bounded radius R, effective VC dimension <= min(R^2 / gamma^2, P) + 1 — governed by geometric margin gamma rather than ambient dimension P",
+      "Widest margin forces P weights strictly to zero",
+      "VC dimension equals exactly N support vectors"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tight normalized margin ratio R / gamma caps generalization capacity independently of coordinate count.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q58",
+    "topic": "Maximum-margin classification",
+    "question": "What happens when solving a custom Dual QP solver WITHOUT including `sum(alpha_i y_i) = 0`?",
+    "options": [
+      "Unconstrained bias b is omitted/collapsed wrongly, ruining planes for clusters not centered symmetrically at zero",
+      "Kernel automatically switches to RBF",
+      "Primal weight norm ||w|| drops identically to 0",
+      "Soft-margin C becomes infinite"
+    ],
+    "answerIndex": 0,
+    "explanation": "Equality sum(alpha_i y_i) = 0 arises directly from optimizing unconstrained bias intercept b.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q59",
+    "topic": "Maximum-margin classification",
+    "question": "Adding an extra dummy feature column strictly equal to `0.0` everywhere (`[x_1, x_2, 0]`) causes Max-Margin weight w_3 to equal:",
+    "options": [
+      "1.0",
+      "-b / 2",
+      "Equal to w_1",
+      "0.0 identically (any non-zero w_3 wastes objective ||w||^2 without aiding constraints)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Objective min 0.5 ||w||^2 immediately drives irrelevant zero-column weights to 0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q60",
+    "topic": "Maximum-margin classification",
+    "question": "How does `L2-normalized unit feature scaling (||x_i|| = 1)` benefit Maximum-Margin Text SVMs?",
+    "options": [
+      "Doubles feature dimensionality automatically",
+      "Converts Hinge loss into squared MSE",
+      "Bounds data sphere radius R = 1 uniformly across short vs long texts, keeping margin bounds tight and preventing document length bias",
+      "Removes need for intercept b forever"
+    ],
+    "answerIndex": 2,
+    "explanation": "Cosine unit normalization equalizes document vectors cleanly onto the unit hypersphere.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q61",
+    "topic": "Hard-margin concept",
+    "question": "What exact inequality constraint must EVERY training observation satisfy in Hard-Margin SVM?",
+    "options": [
+      "y_i (w^T x_i + b) >= 0.0",
+      "0 <= y_i (w^T x_i + b) <= 1.0",
+      "|w^T x_i + b| < 1.0",
+      "y_i (w^T x_i + b) >= 1.0 (strict zero violation tolerance)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Hard-Margin strictly prohibits any point from entering inside (-1, +1) or flipping wrong side.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q62",
+    "topic": "Hard-margin concept",
+    "question": "Hard-Margin SVM exists and has a feasible solution IF AND ONLY IF what geometric property holds?",
+    "options": [
+      "Class variances match identically",
+      "Dataset contains strictly zero outliers inside +1 only",
+      "Convex hulls of class +1 and class -1 are completely disjoint (strictly linearly separable)",
+      "Features are orthogonal"
+    ],
+    "answerIndex": 2,
+    "explanation": "Disjoint convex hulls guarantee existence of a clean linear gap between opposing polygons.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q63",
+    "topic": "Hard-margin concept",
+    "question": "Which limiting value of regularization parameter C recovers Hard-Margin SVM from Soft-Margin?",
+    "options": [
+      "C -> 0.0",
+      "C -> +infinity (infinite penalty forbids any slack xi_i > 0)",
+      "C == 1.0 exactly",
+      "C == -1.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Charging infinite cost per slack unit drives all xi_i identically to zero.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q64",
+    "topic": "Hard-margin concept",
+    "question": "Why is Hard-Margin SVM dangerously brittle even when data happens to be technically separable?",
+    "options": [
+      "A single noisy outlier lying close to the opposing cluster tilts the entire wall recklessly and collapses margin width toward zero",
+      "It refuses to converge in fewer than 1,000,000 steps",
+      "Hard margin removes intercept b cleanly",
+      "Hard margin forces all non-SV weights to infinity"
+    ],
+    "answerIndex": 0,
+    "explanation": "With no upper alpha cap C, a single borderline exception dominates geometry and causes severe variance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q65",
+    "topic": "Hard-margin concept",
+    "question": "What happens inside a Hard-Margin Dual solver if classes overlap (`non-separable`)?",
+    "options": [
+      "It switches smoothly to Soft-Margin C = 1",
+      "It returns w = 0 with 50% accuracy",
+      "It converts features to degree-2 automatically",
+      "No finite feasible plane exists, causing dual alpha multipliers & objective to diverge unbounded toward +infinity"
+    ],
+    "answerIndex": 3,
+    "explanation": "Without box upper cap <= C, dual variables climb indefinitely chasing contradictory constraints.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q66",
+    "topic": "Hard-margin concept",
+    "question": "Compare Hard-Margin vs Soft-Margin dual constraints explicitly.",
+    "options": [
+      "Hard-Margin drops sum(alpha_i y_i) = 0",
+      "Soft-Margin allows negative alpha_i < 0",
+      "Hard-Margin enforces `alpha_i >= 0` unbounded above, whereas Soft-Margin adds box ceiling `0 <= alpha_i <= C`",
+      "Hard-Margin adds slack variables into objective"
+    ],
+    "answerIndex": 2,
+    "explanation": "The sole algebraic change in Dual constraints is upper-bounding alpha_i cleanly by C.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q67",
+    "topic": "Hard-margin concept",
+    "question": "Suppose you duplicate every row of a separable dataset 5 times (`identical copies`) under Hard-Margin SVM. How does optimal `(w*, b*)` change?",
+    "options": [
+      "Margin width shrinks by 5x",
+      "Zero change: strict inequality sets ignore duplicated row constraints identically (unlike Soft-Margin, which sums 5x slack!)",
+      "Weight norm ||w|| drops by sqrt(5)",
+      "Bias b multiplies by 5"
+    ],
+    "answerIndex": 1,
+    "explanation": "Repeating identical inequalities y_i f_i >= 1 leaves the feasible polyhedron 100% unaltered.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q68",
+    "topic": "Hard-margin concept",
+    "question": "In Hard-Margin SVM, can a valid Support Vector EVER carry functional margin strictly below `1.0` (`e.g. +0.5`)?",
+    "options": [
+      "Never: every point satisfies y_i f_i >= 1 strictly, so Hard-Margin SVs sit cleanly at equality 1.0 exact",
+      "Yes, up to 5% inside margin",
+      "Only for negative class labels",
+      "Yes, whenever P > 10"
+    ],
+    "answerIndex": 0,
+    "explanation": "Any margin < 1.0 constitutes a constraint violation disallowed under Hard-Margin.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q69",
+    "topic": "Hard-margin concept",
+    "question": "Which minimal geometric characterization connects Hard-Margin SVM to the Convex Hulls H+ and H-?",
+    "options": [
+      "Optimal hyperplane joins the farthest opposite corners of H+ and H-",
+      "Optimal hyperplane aligns along the longest axis of PCA",
+      "Optimal hyperplane ignores boundary vertices of H+ and H-",
+      "Optimal hyperplane perpendicularly bisects the shortest connecting segment between closest points u+ in H+ and u- in H-"
+    ],
+    "answerIndex": 3,
+    "explanation": "Maximizing margin between disjoint polygons solves closest-pair Euclidean distance across convex hulls.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q70",
+    "topic": "Hard-margin concept",
+    "question": "Between Hard-Margin and Soft-Margin, which should act as your practical real-world ML default (`even when training data appears separable`)?",
+    "options": [
+      "Hard-Margin always, whenever train accuracy hits 100%",
+      "Hard-Margin for RBF kernels strictly",
+      "Soft-Margin (CV-tuned finite C), preventing single noisy boundary points from crushing margin robustness",
+      "Neither — Perceptron wins noisy sets"
+    ],
+    "answerIndex": 2,
+    "explanation": "Allowing controlled slack regularly improves test accuracy by rejecting outlier-driven margin narrowing.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q71",
+    "topic": "Soft-margin concept",
+    "question": "In Soft-Margin SVM constraint `y_i(w^T x_i + b) >= 1 - xi_i`, what range must slack variable `xi_i` satisfy?",
+    "options": [
+      "xi_i <= 0 strictly",
+      "xi_i >= 0 (non-negative)",
+      "0 <= xi_i <= 1 strictly bounded",
+      "-1 <= xi_i <= +1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Slack measures margin shortfall below 1; allowing xi_i < 0 would break the optimization downward infinitely.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q72",
+    "topic": "Soft-margin concept",
+    "question": "Suppose training point x_i has true label y_i = +1 and decision score w^T x_i + b = +0.35. Compute `xi_i` and classification status.",
+    "options": [
+      "xi_i = 0.65; STILL predicted CORRECTLY (+1) while sitting inside the margin buffer",
+      "xi_i = 0.65; Misclassified as -1",
+      "xi_i = 0.0; Safely outside the street",
+      "xi_i = 1.35; Misclassified deeply"
+    ],
+    "answerIndex": 0,
+    "explanation": "xi_i = max(0, 1 - 0.35) = 0.65. Since f(x) = +0.35 >= 0, label +1 matches ground truth!",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q73",
+    "topic": "Soft-margin concept",
+    "question": "For what exact values of slack variable **`xi_i`** is a training observation ACTUALLY **misclassified** (`wrong side of f(x) = 0`)?",
+    "options": [
+      "xi_i > 0.0 immediately",
+      "0 < xi_i < 1.0",
+      "xi_i == 0.0",
+      "xi_i > 1.0 strictly"
+    ],
+    "answerIndex": 3,
+    "explanation": "f(x) flips opposite sign to y_i (giving y_i f_i < 0) iff 1 - y_i f_i > 1.0.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q74",
+    "topic": "Soft-margin concept",
+    "question": "Why is constrained Soft-Margin (`min 0.5||w||^2 + C sum xi_i`) mathematically identical to unconstrained L2-Hinge minimization?",
+    "options": [
+      "Because dual alphas equal xi_i",
+      "Only when N > 1000 rows",
+      "Since C > 0 minimizes xi_i under xi_i >= 0 and xi_i >= 1 - y_i f_i, optimal slack equals max(0, 1 - y_i f_i) identically",
+      "Only for linear kernels without intercept b"
+    ],
+    "answerIndex": 2,
+    "explanation": "Replacing constrained slack at optimality with its tight lower bound yields L2 + Hinge Loss directly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q75",
+    "topic": "Soft-margin concept",
+    "question": "What mathematical guarantee links total Slack sum `sum(xi_i)` to exact training misclassification count?",
+    "options": [
+      "Misclassified count equals exactly half of sum(xi_i)",
+      "The total number of misclassified training points can NEVER exceed `sum(xi_i)`",
+      "Total errors exceed sum(xi_i)^2",
+      "Zero relationship exists between xi_i and errors"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each misclassified point contributes xi_i > 1, so summing all slack upper-bounds error count directly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q76",
+    "topic": "Soft-margin concept",
+    "question": "How do `L1-SVM` (`default SVC hinge`) and `L2-SVM` (`LinearSVC squared_hinge`) differ in outlier sensitivity?",
+    "options": [
+      "Squared Hinge (`xi_i^2`) penalizes severe wrong-side outliers quadratically harder (smooth everywhere) compared to linear Hinge (`xi_i`)",
+      "Linear Hinge explodes faster on bad outliers",
+      "Squared Hinge forces w = 0 on overlaps",
+      "Both produce identical margins on noisy outliers"
+    ],
+    "answerIndex": 0,
+    "explanation": "Squaring error amplifies large negative margins like MSE vs MAE.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q77",
+    "topic": "Soft-margin concept",
+    "question": "Why is Soft-Margin SVM GUARANTEED feasible (`bounded solution exists`) even on completely identical contradicting points (`same x, opposite y`)?",
+    "options": [
+      "It removes contradicting labels silently before running",
+      "Dual multiplies constraints by 0",
+      "Quadratic term turns negative",
+      "Setting w = 0, b = 0, xi_i = 1 satisfies 0 >= 1 - 1 cleanly everywhere without conflict"
+    ],
+    "answerIndex": 3,
+    "explanation": "Non-negative slack xi_i always relaxes contradictory inequalities into feasibility.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q78",
+    "topic": "Soft-margin concept",
+    "question": "How can Soft-Margin outputs help clean corrupted labels in large messy datasets?",
+    "options": [
+      "Dropping points with alpha_i == 0 removes errors",
+      "Inspecting minimum distance to origin finds label swaps",
+      "Sorting rows with largest slack xi_i > 1.5 (`where alpha_i == C`) surfaces likely mislabeled or anomalous rows for audit",
+      "Raising C=1e8 hides bad labels permanently"
+    ],
+    "answerIndex": 2,
+    "explanation": "Mislabeled outliers surrounded by opposite neighbors receive extreme wrong-side slack xi_i >> 1.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q79",
+    "topic": "Soft-margin concept",
+    "question": "If you observe `sum(xi_i) == 0.0` at optimal Soft-Margin solution with C = 10, what does that prove?",
+    "options": [
+      "Regularization collapsed w = 0",
+      "Every point cleared y_i f_i >= 1 cleanly, so data was linearly separable and solution equals Hard-Margin",
+      "All points landed inside margin corridor",
+      "Solver failed to converge"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zero slack means zero violations anywhere.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q80",
+    "topic": "Soft-margin concept",
+    "question": "What does `nu` parameter represent directly in **`NuSVC(nu=0.15)`** compared to raw `C`?",
+    "options": [
+      "nu in (0, 1] upper-bounds fraction of margin errors (<= 15%) AND lower-bounds fraction of Support Vectors (>= 15%)",
+      "nu specifies polynomial degree",
+      "nu gives exact percentage of features dropped to 0",
+      "nu sets Gaussian RBF variance sigma^2 directly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Nu-SVM reparameterizes soft-margin budget cleanly into intuitive training-fraction bounds.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q81",
+    "topic": "C parameter",
+    "question": "How does SVM penalty hyperparameter `C` correspond algebraically to Ridge/Lasso regularization parameter `lambda` (`alpha`)?",
+    "options": [
+      "Directly proportional: C = lambda (larger C means stronger smoothing)",
+      "Logarithmically equal: C = log(lambda)",
+      "Unrelated — C only controls kernel speed",
+      "Inversely: C = 1 / lambda (larger C means WEAKER weight regularization, higher overfitting risk)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Dividing 0.5||w||^2 + C sum(xi) by C yields (1 / 2C)||w||^2 + sum(xi), proving lambda = 1/C.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q82",
+    "topic": "C parameter",
+    "question": "Your RBF SVM achieves 99.7% Train Accuracy and 74.5% Validation Accuracy at C = 100. How should you tune C?",
+    "options": [
+      "Increase C further to 10,000",
+      "Keep C = 100 and drop StandardScaler",
+      "Decrease C substantially (e.g. try C = 0.1, 0.5, 1.0) to widen the street margin and curb overfitting",
+      "Set C = 0.000001 immediately"
+    ],
+    "answerIndex": 2,
+    "explanation": "Wide train-val gap indicates overfitting (too tight at C=100); lowering C strengthens L2 margin regularization.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q83",
+    "topic": "C parameter",
+    "question": "What happens to Margin Street Width `2 / ||w||` and Total Slack `sum(xi_i)` as **`C` increases from `0.01 -> 1000`**?",
+    "options": [
+      "Both street width and slack climb upward together",
+      "Street width SHRINKS narrower (||w|| rises) while training slack sum(xi_i) DROPS toward zero",
+      "Street width WIDENS outward cleanly",
+      "Slack rises exponentially while ||w|| drops"
+    ],
+    "answerIndex": 1,
+    "explanation": "High C prioritizes squashing training errors over widening empty margin clearance.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q84",
+    "topic": "C parameter",
+    "question": "Why should Cross-Validation sweep **`C`** on a logarithmic scale `[0.001, 0.01, 0.1, 1, 10, 100]` instead of `[1, 2, 3, 4]`?",
+    "options": [
+      "Margin vs slack balance spans orders of magnitude; additive +1 increments around high C barely alter solutions",
+      "GridSearchCV crashes on integer lists",
+      "Logarithmic spacing automatically runs in O(1) time",
+      "Because C must be an exact power of 10 in LIBSVM"
+    ],
+    "answerIndex": 0,
+    "explanation": "Weight norm squared scales multiplicatively against summed Hinge slack.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q85",
+    "topic": "C parameter",
+    "question": "Suppose you shrink training dataset size 10x (`10,000 -> 1,000` rows) cleanly while locking `C = 1.0`. Why does the model subtly shift behavior?",
+    "options": [
+      "Summed Hinge scales identically regardless of N",
+      "Intercept b grows 10x",
+      "||w||^2 multiplies by N automatically",
+      "SVC sums unaveraged slack across N rows (`C * sum xi`), so cutting N by 10x drops total data pull 10x relative to 0.5||w||^2 (acting more regularized!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Unlike SGDClassifier(alpha) averaging / N, SVC's C multiplies summed loss directly so optimal C depends on N.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q86",
+    "topic": "C parameter",
+    "question": "How do `SGDClassifier(loss='hinge', alpha=...)` and `LinearSVC(C=...)` convert hyperparameters approximately?",
+    "options": [
+      "alpha ≈ C * N",
+      "alpha == C identically",
+      "alpha ≈ 1 / (N * C)",
+      "alpha ≈ sqrt(C)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Averaging per-row hinge loss introduces factor 1/N alongside 1/C inversion.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q87",
+    "topic": "C parameter",
+    "question": "When two candidate values `C = 0.2` and `C = 20.0` score nearly identical validation accuracy within 1-SE, which should deploy?",
+    "options": [
+      "C = 20.0 (narrower street predicts faster)",
+      "C = 0.2 (smaller C yields wider empty margin buffer and stronger variance resistance)",
+      "Randomly average C = 10.1",
+      "C = 2000 for maximum train accuracy"
+    ],
+    "answerIndex": 1,
+    "explanation": "One-Standard-Error parsimony prefers simpler higher-regularization C = 0.2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q88",
+    "topic": "C parameter",
+    "question": "In Soft-Margin Dual QP, what sole geometric role does parameter **`C`** perform explicitly?",
+    "options": [
+      "Sets upper ceiling box constraint `0 <= alpha_i <= C` capping any outlier's pull force",
+      "Modifies Gram kernel similarity values directly",
+      "Scales input feature magnitudes before training",
+      "Sets exact polynomial degree"
+    ],
+    "answerIndex": 0,
+    "explanation": "C constrains dual multipliers symmetrically inside [0, C].",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q89",
+    "topic": "C parameter",
+    "question": "If you accidentally set extreme limit `C = 0.0`, what degenerate weight vector `w` optimizes `0.5 ||w||^2 + 0 * sum xi_i`?",
+    "options": [
+      "w = infinity",
+      "Hard-Margin maximum street",
+      "Uniform diagonal [1, 1, ..., 1]",
+      "w = 0 identically (constant majority-class model with massive Underfitting Bias)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Zero error penalty reduces objective strictly to minimizing ||w||^2, forcing w = 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q90",
+    "topic": "C parameter",
+    "question": "You notice BOTH Train (61%) AND Validation (60%) sit painfully low under `SVC(kernel='linear', C=0.001)`. First hypothesis?",
+    "options": [
+      "C is way too large -> shrink C further to 1e-6",
+      "Data lacks any labels",
+      "C is way TOO SMALL (severe L2 margin over-regularization causing High Bias Underfitting -> increase C cleanly!)",
+      "RBF gamma dropped to zero"
+    ],
+    "answerIndex": 2,
+    "explanation": "Both train & validation lagging symmetrically diagnoses classic High Bias underfitting.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q91",
+    "topic": "Linear SVM",
+    "question": "Why can a trained Linear SVM evaluate unseen test points in lightning-fast `O(P)` time completely independent of training count N?",
+    "options": [
+      "All Support Vectors collapse permanently after training into one single vector w = sum(alpha_i y_i x_i)",
+      "It skips checking all features past index 5",
+      "Linear SVM hashes Support Vectors via PCA",
+      "It sets all alpha_i = 1 at prediction"
+    ],
+    "answerIndex": 0,
+    "explanation": "Linearity of inner product merges N training weights once into P scalars w.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q92",
+    "topic": "Linear SVM",
+    "question": "You need to classify 400,000 customer logs over 25,000 sparse TF-IDF columns. Which SVM class trains fast without memory blowup?",
+    "options": [
+      "`SVC(kernel='rbf')`",
+      "`SVC(kernel='linear', probability=True)`",
+      "`SVC(kernel='poly', degree=3)`",
+      "`LinearSVC` (using LIBLINEAR primal sparse coordinate descent in O(N * nnz))"
+    ],
+    "answerIndex": 3,
+    "explanation": "LIBLINEAR avoids building quadratic 400k x 400k dual matrices, solving sparse linear tasks in seconds.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q93",
+    "topic": "Linear SVM",
+    "question": "Name one default loss difference between **`LinearSVC()`** and **`SVC(kernel='linear')`** in scikit-learn.",
+    "options": [
+      "LinearSVC forbids feature scaling",
+      "SVC linear only trains via SGD",
+      "LinearSVC defaults to `squared_hinge` (L2 loss) and lightly penalizes b, whereas SVC uses standard `hinge` (L1) with unpenalized b",
+      "LinearSVC creates One-vs-One while SVC does One-vs-Rest"
+    ],
+    "answerIndex": 2,
+    "explanation": "Minor solver objective differences exist (`LinearSVC(loss='hinge')` aligns losses closer).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q94",
+    "topic": "Linear SVM",
+    "question": "Which scikit-learn estimator solves Linear SVM online cleanly across streaming batches that exceed system RAM (`N = 5,000,000`)?",
+    "options": [
+      "`SVC(kernel='linear', cache_size=50)`",
+      "`SGDClassifier(loss='hinge')` via `.partial_fit()`",
+      "`SVC(kernel='precomputed')`",
+      "`NuSVC`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Stochastic subgradient hinge descent scales cleanly out-of-core.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q95",
+    "topic": "Linear SVM",
+    "question": "Under what feature-to-sample ratio (`P vs N`) should `SVC(kernel='linear')` (`Dual`) remain just as practical as Primal?",
+    "options": [
+      "When P >> N with tiny row count (e.g. N = 80 patients x P = 20,000 genes -> 80x80 Dual is tiny!)",
+      "When N = 1,000,000 and P = 5",
+      "When target y is continuous",
+      "Only when N == P exactly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Solving Dual in min(N, P) dimension gives 80x80 system instead of 20k primal.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q96",
+    "topic": "Linear SVM",
+    "question": "Why does calling `.predict_proba(X)` directly on a fitted `LinearSVC` instance fail in scikit-learn?",
+    "options": [
+      "Because LinearSVC computes multiclass only",
+      "Because weights w are unscaled integers",
+      "LinearSVC hides predict_proba behind C < 1",
+      "`LinearSVC` outputs uncalibrated raw margins (`decision_function`) — wrap inside `CalibratedClassifierCV` to get probabilities"
+    ],
+    "answerIndex": 3,
+    "explanation": "LinearSVC has no built-in Platt scaling flag; CalibratedClassifierCV provides it cleanly.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q97",
+    "topic": "Linear SVM",
+    "question": "How do you enable **L1 feature selection** (`zeroing irrelevant columns w_j = 0.0`) inside `LinearSVC`?",
+    "options": [
+      "Set `kernel='lasso'`",
+      "Set `C = 1000`",
+      "Set `penalty='l1', dual=False`",
+      "Use default `penalty='l2', dual=True`"
+    ],
+    "answerIndex": 2,
+    "explanation": "LIBLINEAR supports L1 regularization in primal form (`dual=False`) cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q98",
+    "topic": "Linear SVM",
+    "question": "How can **`LinearSVC` (`O(N)`)** achieve curved non-linear decision boundaries even on 250,000 rows where `SVC(rbf)` crashes?",
+    "options": [
+      "Set intercept_scaling = 1000",
+      "Chain explicit finite lifting (`PolynomialFeatures(2)` or `RBFSampler` / `Nystroem`) right before `LinearSVC()` inside a Pipeline!",
+      "Multiply C by 100",
+      "Run `SVC(kernel='linear', gamma=1)`"
+    ],
+    "answerIndex": 1,
+    "explanation": "Randomized Fourier / Nystrom embeddings let fast O(N) linear solvers carve non-linear geometry cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q99",
+    "topic": "Linear SVM",
+    "question": "In a `K = 200`-class taxonomy benchmark, compare binary model count trained by `LinearSVC` (`OvR`) vs `SVC` (`OvO`).",
+    "options": [
+      "LinearSVC trains K = 200 classifiers vs SVC training 200*199/2 = 19,900 pairwise models!",
+      "Both train strictly 200 models",
+      "LinearSVC trains 19,900 while SVC trains 200",
+      "SVC trains 1 single unified hyperplane"
+    ],
+    "answerIndex": 0,
+    "explanation": "OvR scales linearly O(K), whereas OvO explodes quadratically O(K^2/2) for many classes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q100",
+    "topic": "Linear SVM",
+    "question": "After fitting `Pipeline([('sc', StandardScaler()), ('clf', LinearSVC())])`, how do you interpret top positive feature drivers?",
+    "options": [
+      "Inspect `clf.dual_coef_` directly",
+      "Sort `StandardScaler().mean_`",
+      "Sort `clf.n_support_`",
+      "Sort normalized `clf.coef_[0]` descending (`biggest positive weights steer toward +1`)!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Standardized primal weights w_j directly quantify signed linear feature contribution.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q101",
+    "topic": "Nonlinear classification",
+    "question": "Why does ANY straight linear hyperplane stall near 50% guessing on concentric bullseye circles (`inner r < 1 -> +1, outer r > 2 -> -1`)?",
+    "options": [
+      "Because a single flat half-space extends infinitely and cannot enclose an interior ring whose convex hull overlaps the outer ring",
+      "Because C was slightly too small",
+      "Because Dual alphas require 3 classes",
+      "Because Euclidean distance works only in 3D"
+    ],
+    "answerIndex": 0,
+    "explanation": "Concentric convex hulls overlap completely; no linear slice in R^2 can separate them.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q102",
+    "topic": "Nonlinear classification",
+    "question": "What does **Cover's Theorem (1965)** state regarding non-linear classification patterns?",
+    "options": [
+      "Increasing dimensions decreases training accuracy cleanly",
+      "All data becomes orthogonal at degree 2 strictly",
+      "Non-linear data never converges under gradient descent",
+      "Non-linearly mapping inputs into a sufficiently high-dimensional space increases the probability of linear separability dramatically"
+    ],
+    "answerIndex": 3,
+    "explanation": "Higher dimensions untangle curved boundaries so flat hyperplanes can separate them cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q103",
+    "topic": "Nonlinear classification",
+    "question": "How can non-separable 1D sandwich points (`-1` at x=-3,+3; `+1` at x=0) become cleanly linearly separable with ONE map?",
+    "options": [
+      "Multiply x by -1",
+      "StandardScale x to mean 0",
+      "Map x -> phi(x) = [x, x^2]: edge points lift up to x^2 = 9 while origin stays at 0, separating cleanly via x^2 = 4.5",
+      "Append random Gaussian noise vector"
+    ],
+    "answerIndex": 2,
+    "explanation": "Adding quadratic coordinate z = x^2 bends a horizontal flat slice beneath symmetric tails.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q104",
+    "topic": "Nonlinear classification",
+    "question": "Suppose you map 2D rings into `phi(x) = [x_1^2, sqrt(2) x_1 x_2, x_2^2]`. Why does factor `sqrt(2)` sit in front of `x_1 x_2`?",
+    "options": [
+      "To keep ||x|| strictly bounded under 1",
+      "So dot product <phi(x), phi(z)> equals exact (x^T z)^2, whose cross-term carries coefficient 2 = sqrt(2)*sqrt(2)",
+      "To divide Euclidean length by 2",
+      "To match SVM bias intercept b"
+    ],
+    "answerIndex": 1,
+    "explanation": "Algebraic expansion (x_1 z_1 + x_2 z_2)^2 = x_1^2 z_1^2 + 2 x_1 x_2 z_1 z_2 + x_2^2 z_2^2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q105",
+    "topic": "Nonlinear classification",
+    "question": "Why does solving SVM in explicit lifted polynomial space (`PolynomialFeatures(5)`) fail on `P = 1,000` sensor features?",
+    "options": [
+      "Combinatorial dimension C(1005, 5) ~ 8.5 trillion new columns per row explodes RAM cleanly beyond hardware capacity",
+      "Quadratic optimization turns strictly non-convex in R^D",
+      "LinearSVC forbids more than 50 columns",
+      "Polynomial exponents break label signs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Explicit feature explosion motivates the implicit O(P) Kernel Trick.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q106",
+    "topic": "Nonlinear classification",
+    "question": "How can you separate classic XOR (`(0,0),(1,1)->-1; (0,1),(1,0)->+1`) cleanly without neural networks?",
+    "options": [
+      "Raise LinearSVC C from 1 to 1,000,000",
+      "Drop bias intercept b = 0",
+      "Apply StandardScaler alone",
+      "Add quadratic interaction term x_1 * x_2 (or apply Polynomial degree >= 2 / RBF kernel)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bilinear term x_1 * x_2 isolates opposing diagonal quadrants linearly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q107",
+    "topic": "Nonlinear classification",
+    "question": "Once raw coordinates `x` lift into fixed non-linear basis `phi(x)`, does SVM training wrt weights `w` stay convex?",
+    "options": [
+      "No: kernel SVMs suffer multi-layer local minima",
+      "Only for degree d = 1",
+      "Yes: non-linearity acts solely inside fixed transform phi(x); w remains strictly linear and globally convex!",
+      "Only when alpha <= 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Non-linear in x yet strictly linear in unknown weight vector w retains single global convex optimum.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q108",
+    "topic": "Nonlinear classification",
+    "question": "When `PolynomialFeatures(degree=2)` + `LinearSVC` outperforms `SVC(kernel='poly', degree=2)` cleanly in speed:",
+    "options": [
+      "When P = 50,000 text words and N = 100",
+      "When P is small (<= 20, ~231 features) while row count N is massive (N = 250,000), letting primal O(N) run vastly faster than O(N^2) dual!",
+      "When infinite-D RBF smoothness is needed",
+      "Never — dual is always faster than primal"
+    ],
+    "answerIndex": 1,
+    "explanation": "Small explicit basis preserves fast linear O(N) primal convergence at huge sample counts.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q109",
+    "topic": "Nonlinear classification",
+    "question": "Suppose `SVC(rbf)` traces disconnected `+1` circular pockets while far outside `(x = 1000)` its prediction levels flat to `sign(b)`. What property causes this?",
+    "options": [
+      "Local Gaussian RBF influence decays cleanly toward 0 as ||x - x_sv|| grows huge, making f(x) revert safely to constant intercept b",
+      "RBF explodes toward x^d",
+      "RBF freezes all support vector weights to zero",
+      "Bias b multiplies by distance"
+    ],
+    "answerIndex": 0,
+    "explanation": "Zero far-field extrapolation oscillation makes RBF safer than high-degree polynomials.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q110",
+    "topic": "Nonlinear classification",
+    "question": "Which two diagnostics prove you actually NEED nonlinear classification over `LinearSVC`?",
+    "options": [
+      "Training accuracy = 100%, Validation = 70% under Linear",
+      "LinearSVC converges in < 0.05 seconds",
+      "P exceeds 100,000 sparse features",
+      "Both Training AND Validation error stay high across all C (`High Bias`), yet non-linear Polynomial/RBF slashes both dramatically!"
+    ],
+    "answerIndex": 3,
+    "explanation": "High Train + High Val error diagnoses linear underfitting rather than variance.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q111",
+    "topic": "Kernel concept",
+    "question": "What fundamental computation does a Mercer kernel `K(x, z)` perform cleanly in `O(P)` time?",
+    "options": [
+      "Evaluates exact inner product <phi(x), phi(z)> directly inside an implicit lifted space without computing phi(x) explicitly",
+      "Compresses N rows via PCA",
+      "Computes exact Euclidean centroid averages",
+      "Replaces C parameter automatically"
+    ],
+    "answerIndex": 0,
+    "explanation": "The Kernel Trick turns costly high-D dot products into simple scalar evaluations on raw vectors.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q112",
+    "topic": "Kernel concept",
+    "question": "Why is the **Kernel Trick** compatible strictly with **Dual SVM** rather than vanilla coordinate Primal Gradient Descent?",
+    "options": [
+      "Primal equations fail Mercer symmetry",
+      "Dual runs without labels y",
+      "Only Dual supports hinge slack",
+      "Because Dual QP & prediction rely purely on pairwise dot products `x_i . x_j` and `x_i . x`, never accessing raw isolated `x_i` vectors!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Replacing x_i . x_j with K(x_i, x_j) works wherever data enters exclusively via Gram inner products.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q113",
+    "topic": "Kernel concept",
+    "question": "State **Mercer's Theorem** necessary and sufficient condition for valid similarity matrix K_ij = K(x_i, x_j).",
+    "options": [
+      "All matrix entries K_ij strictly positive (> 0)",
+      "Matrix trace equals zero cleanly",
+      "Symmetric (`K = K^T`) AND Positive Semidefinite (`all eigenvalues >= 0`, so v^T K v >= 0 for all v)",
+      "Every eigenvalue strictly <= 0"
+    ],
+    "answerIndex": 2,
+    "explanation": "Symmetry + PSD guarantees existence of a genuine Hilbert feature map <phi(x), phi(z)> and keeps Dual QP concave.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q114",
+    "topic": "Kernel concept",
+    "question": "What catastrophic failure strikes SMO / QP optimization if a custom similarity matrix has negative eigenvalues (`non-PSD`)?",
+    "options": [
+      "Support vectors compress to 0 rows cleanly",
+      "Dual objective stops being globally concave (becomes indefinite / saddle-trapped), breaking global convergence guarantees",
+      "Street width doubles indefinitely",
+      "Labels automatically switch from {-1, +1} to {0, 1}"
+    ],
+    "answerIndex": 1,
+    "explanation": "Negative Gram eigenvalues break convexity of quadratic programming.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q115",
+    "topic": "Kernel concept",
+    "question": "If K_1 and K_2 are valid Mercer PSD kernels, which rule guarantees valid Mercer closure cleanly?",
+    "options": [
+      "Non-negative linear combinations `c_1 K_1 + c_2 K_2` (`c_1, c_2 >= 0`) and Hadamard elementwise products `K_1 * K_2`",
+      "Subtraction `K_1 - K_2` always stays valid",
+      "Negative scalar `-K_1` preserves PSD",
+      "Dividing `K_1 / K_2` unconditionally"
+    ],
+    "answerIndex": 0,
+    "explanation": "Addition corresponds to feature concatenation `[phi_1, phi_2]`; multiplication corresponds to tensor products.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q116",
+    "topic": "Kernel concept",
+    "question": "What does the **Representer Theorem** guarantee inside even infinite-dimensional RKHS spaces?",
+    "options": [
+      "Weights w must always remain finite-length P vectors",
+      "Every training sample gets non-zero alpha_i = 1",
+      "RBF requires training 2^N coefficients",
+      "The optimal regularized solution ALWAYS lives cleanly inside finite N-term kernel span `f*(x) = sum_{i=1..N} alpha_i K(x_i, x)`!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Finely guarantees finite exact kernel evaluation despite working mathematically in infinite-D.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q117",
+    "topic": "Kernel concept",
+    "question": "Why does scikit-learn's `Sigmoid / Tanh` kernel (`tanh(k x^T z + r)`) perform unreliably compared to RBF?",
+    "options": [
+      "Tanh returns values larger than 100",
+      "Tanh cannot evaluate dot products",
+      "Because tanh fails Mercer's PSD requirement for many `(k, r)` parameter choices",
+      "Tanh requires positive labels strictly"
+    ],
+    "answerIndex": 2,
+    "explanation": "Violating PSD makes dual QP non-convex for common parameter configurations.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q118",
+    "topic": "Kernel concept",
+    "question": "When feeding precomputed Gram matrices via `SVC(kernel='precomputed')`, what exact array shape must `.predict(K_test)` receive?",
+    "options": [
+      "`(n_test, n_test)` square similarity",
+      "`(n_test, n_train)` where entry `[i, j]` equals `K(x_test[i], x_train[j])`",
+      "`(n_train, n_train)` training Gram again",
+      "`(n_test, P)` raw tabular matrix"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each test row must store kernel similarities against ALL training samples (`supporting SV lookup`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q119",
+    "topic": "Kernel concept",
+    "question": "Write the exact squared Euclidean distance **inside lifted feature space `||phi(x) - phi(z)||^2`** purely in terms of kernel `K`!",
+    "options": [
+      "`K(x, x) + K(z, z) - 2 * K(x, z)`",
+      "`2 * K(x, z) - K(x, x)`",
+      "`(K(x, z))^2`",
+      "`exp(-K(x, z))`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Expanding <phi(x)-phi(z), phi(x)-phi(z)> replaces every inner product cleanly with K.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q120",
+    "topic": "Kernel concept",
+    "question": "Wait: why MUST **`K(x, z)`** Gram storage (`O(N^2)`) limit naive kernel SVMs beyond `~50,000` rows?",
+    "options": [
+      "Mercer PSD stops holding above N = 50,000",
+      "Dual weights overflow float64 beyond 50,000",
+      "Hinge loss turns quadratic above 50,000",
+      "Allocating/evaluating a dense 200k x 200k float64 matrix alone consumes ~320 GB RAM—requiring Nystroem / RBFSampler approximations instead!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Quadratic N^2 memory and O(N^2..N^3) training scale bound exact kernel matrix caching.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q121",
+    "topic": "Linear kernel",
+    "question": "Write the mathematical equation for the Linear Kernel `K_lin(x, z)`.",
+    "options": [
+      "`K(x, z) = exp(-||x - z||^2)`",
+      "`K(x, z) = x^T z`",
+      "`K(x, z) = (x^T z + 1)^2`",
+      "`K(x, z) = ||x - z||_1`"
+    ],
+    "answerIndex": 1,
+    "explanation": "The linear kernel evaluates the exact raw Euclidean inner product with phi(x) = x.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q122",
+    "topic": "Linear kernel",
+    "question": "How many kernel-specific parameters (like `gamma`, `degree`, `coef0`) need tuning inside a **Linear Kernel** SVM?",
+    "options": [
+      "Zero extra kernel parameters (ONLY global regularization parameter `C` needs tuning!)",
+      "Two (`C` and `gamma`)",
+      "Three (`C`, `gamma`, `coef0`)",
+      "Four (`C`, `gamma`, `degree`, `epsilon`)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without non-linear bends, only global trade-off C governs margin slackness.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q123",
+    "topic": "Linear kernel",
+    "question": "State **Keerthi & Lin's (2003) Theorem** connecting RBF Kernel and Linear Kernel cleanly.",
+    "options": [
+      "RBF converges to Polynomial degree 10 as gamma -> infinity",
+      "Linear Kernel reproduces RBF islands as C -> 0",
+      "RBF cannot ever fit linear boundaries",
+      "As `gamma -> 0+` alongside appropriately scaled huge `C ~ 1/(2 gamma)`, RBF kernel smoothly reproduces the Linear SVM boundary!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Expanding exp(-g||x-z||^2) to first order yields 1 + 2g x^T z + ... recovering linear separation as a limiting case.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q124",
+    "topic": "Linear kernel",
+    "question": "In sparse `40,000`-word TF-IDF NLP classification (`where rows stay L2 unit-normalized ||x|| = 1`), what does Linear Kernel `x^T z` equal literally?",
+    "options": [
+      "Manhattan L1 Cityblock distance",
+      "Infinite-D Gaussian bell similarity",
+      "Exact pairwise **Cosine Similarity** in fast `O(nnz)` time!",
+      "Jaccard integer set union"
+    ],
+    "answerIndex": 2,
+    "explanation": "When vectors have unit L2 norm 1, dot product equals cos(theta) identically.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q125",
+    "topic": "Linear kernel",
+    "question": "Your `GridSearchCV(SVC(kernel='rbf'))` consistently hits best CV score at extreme edge `gamma = 1e-4, C = 1000`. What practical insight does this signal?",
+    "options": [
+      "Increase gamma immediately to 100",
+      "The dataset separates essentially **linearly** — switch cleanly to `LinearSVC` for massive speedup with matching accuracy!",
+      "Add Polynomial degree 5",
+      "Dataset requires k-NN strictly"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tiny-gamma + large-C RBF optimum signals zero need for local nonlinear contours.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q126",
+    "topic": "Linear kernel",
+    "question": "Suppose your **Linear SVM** logs **`Train = 99%, Val = 73%`** (`severe overfitting`). Should your next try jump to `SVC(kernel='rbf')`?",
+    "options": [
+      "No! Jumping to vastly higher-capacity RBF typically worsens overfitting — shrink `C` (`e.g. 0.01..0.1`) on Linear first!",
+      "Yes: RBF automatically lowers variance over Linear",
+      "Yes: set degree = 6 Polynomial",
+      "Drop StandardScaler cleanly"
+    ],
+    "answerIndex": 0,
+    "explanation": "High variance in linear space requires stronger regularization (smaller C) or feature pruning, not more complexity.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q127",
+    "topic": "Linear kernel",
+    "question": "When does `SVC(kernel='linear')` (`LIBSVM` Dual) beat `LinearSVC` cleanly even if both fit straight lines?",
+    "options": [
+      "When N = 500,000 rows x P = 20 columns",
+      "When L1 sparsity w_j == 0 is required",
+      "When datasets exceed 100 GB",
+      "When `P` is huge and `N` is very tiny (e.g. `N = 60` rows x `P = 20,000` columns), or when `Dual SVs / Platt probabilities` are directly needed"
+    ],
+    "answerIndex": 3,
+    "explanation": "Small-N / huge-P solves tiny N x N Gram matrices effortlessly cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q128",
+    "topic": "Linear kernel",
+    "question": "Explain why **Linear SVM** often outperforms **Decision Trees** cleanly on datasets whose true separation tilts diagonally (`e.g. x_1 + x_2 > 5`).",
+    "options": [
+      "Trees refuse numeric continuous coordinates",
+      "Linear SVM uses RBF kernels internally",
+      "Linear SVM slices directly along arbitrary weighted planes w^T x + b = 0 in 1 boundary, while axis-aligned trees must stack many jagged staircase splits",
+      "Trees cannot handle > 2 features cleanly"
+    ],
+    "answerIndex": 2,
+    "explanation": "Oblique combinations pose awkward inefficiency for single-feature tree splits.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q129",
+    "topic": "Linear kernel",
+    "question": "True or False: `clf.coef_` exists for **`SVC(kernel='linear')`** (`giving explicit primal w`), whereas accessing `.coef_` on RBF/Poly throws an error.",
+    "options": [
+      "False: coef_ exists cleanly across ALL SVM kernels",
+      "True (`finite explicit weight vector w only exists when phi(x) = x linearly!`).",
+      "False: LinearSVC lacks coef_",
+      "True: RBF stores 1000-element coef_"
+    ],
+    "answerIndex": 1,
+    "explanation": "Kernelized spaces (`especially infinite-D RBF`) only expose `support_vectors_` and `dual_coef_`.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q130",
+    "topic": "Linear kernel",
+    "question": "What MUST precede `SVC(kernel='linear')` cleanly if an input CSV has **`NaN`** values alongside mixed `[0..1]` and `[0..1e6]` ranges?",
+    "options": [
+      "A leak-free `Pipeline` containing `SimpleImputer()` followed strictly by `StandardScaler()`!",
+      "Nothing: SVM handles NaNs and million-fold scale gaps natively",
+      "Only `drop_duplicates()`",
+      "PolynomialFeatures(degree=1)"
+    ],
+    "answerIndex": 0,
+    "explanation": "SVMs reject NaNs directly and warp weights badly under unscaled multi-unit magnitudes.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q131",
+    "topic": "Polynomial kernel",
+    "question": "Write the complete formula for the general Polynomial Kernel cleanly.",
+    "options": [
+      "`K(x, z) = exp(-d * ||x - z||^2)`",
+      "`K(x, z) = gamma * (x - z)^d`",
+      "`K(x, z) = max(0, x^T z - r)`",
+      "`K(x, z) = (gamma * x^T z + r)^d` (`where r = coef0`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Raises shifted inner product (gamma x^T z + coef0) to integer power d.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q132",
+    "topic": "Polynomial kernel",
+    "question": "What critical terms are LOST when keeping `coef0 = 0` (`homogeneous`) instead of `coef0 > 0` (`inhomogeneous`) for degree `d = 2`?",
+    "options": [
+      "All cross interaction pairs x_1 * x_2",
+      "Strictly squared terms x_1^2",
+      "Constant bias basis `1` and all degree-1 **linear coordinate shifts (`x_1, x_2, ...`)**, leaving purely origin-centered quadratic curves!",
+      "All Support Vectors with y = -1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Off-center ellipses `(x_1 - 3)^2` require linear terms (`-6 x_1`) unlocked only when coef0 != 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q133",
+    "topic": "Polynomial kernel",
+    "question": "How many implicit feature dimensions does inhomogeneous Polynomial Kernel `(x^T z + 1)^3` (`d = 3`) represent for `P = 4` raw features?",
+    "options": [
+      "4 * 3 = 12 dimensions",
+      "C(4 + 3, 3) = C(7, 3) = 35 implicit basis terms",
+      "4^3 = 64 dimensions",
+      "C(4, 3) = 4 dimensions"
+    ],
+    "answerIndex": 1,
+    "explanation": "Total inhomogeneous polynomial monomials of degree <= d across P inputs equals binomial C(P + d, d).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q134",
+    "topic": "Polynomial kernel",
+    "question": "Evaluate `K(x, z) = (0.5 * x^T z + 1)^2` numerically for `x = (2, 1)` and `z = (2, -2)`.",
+    "options": [
+      "`x^T z = 4 - 2 = 2`; `0.5*(2) + 1 = 2.0`; **`2.0^2 = 4.0`**",
+      "`16.0`",
+      "`1.0`",
+      "`9.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Inner product 2*2 + 1*(-2) = 2 -> (0.5*2 + 1)^2 = 2^2 = 4.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q135",
+    "topic": "Polynomial kernel",
+    "question": "Suppose `coef0 = r = 0` (`homogeneous (gamma * x^T z)^3`). What real effect does tuning **`gamma`** (`e.g. 0.1 vs 10`) have?",
+    "options": [
+      "Bends cubic curls steeper independently of C",
+      "Drops degree from 3 down to 2",
+      "Converts kernel into RBF",
+      "Merely rescales the entire kernel by constant `gamma^3`, acting identically to scaling `C -> gamma^3 * C` without changing curve degree ratio!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Without non-zero coef0 balancing lower vs higher powers, multiplying homogeneous terms by gamma^d only scales global objective trade-off C.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q136",
+    "topic": "Polynomial kernel",
+    "question": "Why do practitioners avoid **high-degree Polynomial Kernels (`d >= 5`)** cleanly in favor of **`RBF`**?",
+    "options": [
+      "Poly kernels violate Mercer PSD above degree 4",
+      "Degree 5 cannot separate 2D shapes",
+      "Because `(gamma x^T z + r)^d` overflows toward +infinity (`> 1`) or vanishes to `0` (`< 1`), causing severe solver instability and noisy tail swings!",
+      "RBF trains strictly linearly in O(N)"
+    ],
+    "answerIndex": 2,
+    "explanation": "High polynomial exponents amplify extreme magnitudes wildly whereas RBF stays uniformly bounded inside (0, 1].",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q137",
+    "topic": "Polynomial kernel",
+    "question": "Can `degree = 2` Polynomial Kernel (`with coef0 = 1`) separate a **shifted 3D sphere** `(x_1 - 2)^2 + (x_2 + 1)^2 + x_3^2 <= 9` cleanly?",
+    "options": [
+      "No: shifted spheres require infinite-D RBF",
+      "Yes: expanding a shifted quadratic sphere uses strictly linear shifts `x_j`, squares `x_j^2`, and constants — all inside degree-2 inhomogeneous space!",
+      "Only when coef0 = 0 identically",
+      "No: spheres require degree >= 4"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every quadratic surface equation lies squarely inside degree-2 inhomogeneous linear span.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q138",
+    "topic": "Polynomial kernel",
+    "question": "Notice! Can `degree = 2` Polynomial separate **3 alternating concentric bullseyes** (`+1` at r<1, `-1` at 1<r<2, `+1` at r>2)?",
+    "options": [
+      "No! Alternating two radial rings (`non-monotonic in r^2`) requires at least degree-4 (`(r^2 - a)(r^2 - b)`) or an **RBF kernel**!",
+      "Yes: degree 2 wraps infinite concentric bands",
+      "Yes: provided coef0 = 0",
+      "No: even RBF fails 3 concentric rings"
+    ],
+    "answerIndex": 0,
+    "explanation": "Single quadratic quadratic parabola can flip sign across radius only once (`unless using degree >= 4`).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q139",
+    "topic": "Polynomial kernel",
+    "question": "How does **Polynomial Kernel** extrapolate far away (`x = 500`) from observed data compared to **RBF**?",
+    "options": [
+      "Both drop identically to zero outside data range",
+      "Polynomial clips uniformly at +-1",
+      "RBF grows quadratically toward infinity",
+      "Polynomial output keeps curving/growing smoothly (`proportional to x^d`) whereas RBF decays back toward constant bias sign `b`!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Polynomial bases are unbounded globally; RBF bells are localized strictly around support vectors.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q140",
+    "topic": "Polynomial kernel",
+    "question": "Which hyperparameter combination represents the standard recommended **starting check** when testing `SVC(kernel='poly')` cleanly?",
+    "options": [
+      "Raw unscaled X -> `degree=10`, `coef0=0.0`",
+      "`degree=1`, `coef0=0` (`overkills Linear`)",
+      "StandardScaler -> `degree=2` or `3`, **`coef0=1.0`** (`inhomogeneous!`), `gamma='scale'`, paired with CV-tuned `C`",
+      "`degree=6`, `C=1e9`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Low degrees (2-3) with coef0=1.0 avoid blowup while unlocking full linear+quadratic synergy.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q141",
+    "topic": "RBF kernel",
+    "question": "Write the exact mathematical formula and strict numerical output bounds of the **Gaussian RBF Kernel**.",
+    "options": [
+      "`K(x, z) = exp(-gamma ||x - z||_2)` inside `[-1, +1]`",
+      "`K(x, z) = (gamma x^T z)^2` unbounded >= 0",
+      "`K(x, z) = exp(-gamma ||x - z||_2^2)`, strictly bounded inside `(0, 1]` (`equals 1 iff x == z`)",
+      "`K(x, z) = 1 / (1 + x^T z)` strictly >= 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Negative squared Euclidean distance ensures positive bounded exponential inside (0, 1].",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q142",
+    "topic": "RBF kernel",
+    "question": "Compute exact **`K_RBF(x, z)`** when `x = (1, 4)`, `z = (1, 2)`, and `gamma = 0.5`.",
+    "options": [
+      "`exp(-0.5 * 2) = exp(-1) ~ 0.3679`",
+      "`exp(-0.5 * 4) = exp(-2) ≈ 0.1353`",
+      "`exp(-2 * 4) = exp(-8)`",
+      "`1.0`"
+    ],
+    "answerIndex": 1,
+    "explanation": "||x - z||^2 = (1-1)^2 + (4-2)^2 = 4 (keep squared!). Exponent = -0.5 * 4 = -2.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q143",
+    "topic": "RBF kernel",
+    "question": "What happens to an RBF SVM's decision surface and Gram Matrix when **`gamma` is set EXTREMELY LARGE** (`e.g. gamma = 100`)?",
+    "options": [
+      "Gram matrix approaches Identity `I`; each SV builds a narrow localized bubble (`~100%` train accuracy, terrible isolated-island overfitting!)",
+      "Gram matrix turns all-1s causing severe underfitting",
+      "Decision boundary becomes a flat straight hyperplane",
+      "Almost zero training points turn into Support Vectors"
+    ],
+    "answerIndex": 0,
+    "explanation": "Large gamma narrows Gaussian influence sigma = 1/sqrt(2 gamma) smaller than inter-point spacing.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q144",
+    "topic": "RBF kernel",
+    "question": "What happens cleanly inside RBF SVM if **`gamma` becomes TINY (`gamma = 1e-4`)** (`with large C`)?",
+    "options": [
+      "Tiny isolated island pockets trap outliers",
+      "Gram matrix collapses identically to Identity `I`",
+      "RBF explodes exponentially toward infinity",
+      "Broad overlapping Gaussian bells smooth decision contours toward an asymptotic **Linear Hyperplane** (`risking curved underfitting`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Tiny gamma corresponds to giant Gaussian standard deviation sigma, flattening curves linearly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q145",
+    "topic": "RBF kernel",
+    "question": "Why does **RBF Kernel** map implicitly into an **infinite-dimensional** Hilbert feature space?",
+    "options": [
+      "Because `exp()` calls infinitely many loops at runtime",
+      "Because every feature duplicates indefinitely",
+      "Its exponential factor expands via infinite Taylor series `sum_{k=0..∞} (2 gamma x^T z)^k / k!`, bundling all non-negative polynomial degrees at once!",
+      "Only when N approaches infinity"
+    ],
+    "answerIndex": 2,
+    "explanation": "Infinite polynomial power expansion creates infinitely many orthogonal basis dimensions implicitly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q146",
+    "topic": "RBF kernel",
+    "question": "Check Diagonal Value: What does **`||phi(x)||_2`** equal inside infinite-D RBF RKHS for ANY finite input vector `x`?",
+    "options": [
+      "Equal to input norm ||x||^2",
+      "**`1.0` exact everywhere** (`since K_RBF(x, x) = exp(0) = 1.0`, placing every sample cleanly on a **unit hypersphere**!)",
+      "Infinite everywhere",
+      "Equal to gamma"
+    ],
+    "answerIndex": 1,
+    "explanation": "All RBF mapped vectors enjoy unit length 1 in RKHS cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q147",
+    "topic": "RBF kernel",
+    "question": "Why does failing to **`StandardScaler()`** break `SVC(kernel='rbf', gamma='scale')` if Feature 1 spans `[0, 1]` and Feature 2 spans `[0, 100,000]`?",
+    "options": [
+      "Squared gap `||x - z||^2` becomes dominated 100% by Feature 2 (`10^10` scale!), driving `K -> 0` or completely silencing Feature 1!",
+      "gamma='scale' divides every single column individually",
+      "StandardScaler flips labels automatically",
+      "RBF refuses decimal values under 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Scalar variance scaling cannot balance uneven coordinate-by-coordinate units inside Euclidean norm squared.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q148",
+    "topic": "RBF kernel",
+    "question": "When `gamma = 100` severely overfits (`99.8%` Train, `66%` Val, `88%` Support Vectors), lowering `C` alone often fails cleanly. Why?",
+    "options": [
+      "C cannot alter weights in RBF kernels",
+      "Increasing C always fixes bad gamma",
+      "Identity matrices require Polynomial degree 5",
+      "When `K ~ Identity I`, distinct points share ~0 similarity regardless of `C` — you MUST **lower `gamma`** (`widening bells`) together with `C`!"
+    ],
+    "answerIndex": 3,
+    "explanation": "If off-diagonal similarities stay ~0 due to huge gamma, only lowering gamma restores cross-point smoothness.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q149",
+    "topic": "RBF kernel",
+    "question": "Which scalable scikit-learn estimator uses **Bochner's Fourier Theorem** (`cos(W x + b)`) so **`LinearSVC`** approximates non-linear RBF at `O(N)` speed?",
+    "options": [
+      "`PCA` whitening alone",
+      "`LabelEncoder`",
+      "`RBFSampler` (`Random Fourier Features`, paired with `LinearSVC` for huge N > 100k)",
+      "`SVC(kernel='sigmoid')`"
+    ],
+    "answerIndex": 2,
+    "explanation": "Random Fourier Features build finite randomized cosine basis matching Gaussian shift-invariant kernel spectrum.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q150",
+    "topic": "RBF kernel",
+    "question": "When picking optimal `(C, gamma)` on a 2D CV heatmap, why prefer a **stable neighboring plateau** (`94.2%` across several nearby pairs) over a jagged **1-cell spike (`95.0%`)**?",
+    "options": [
+      "Lone spikes always train faster on GPU",
+      "Broad plateaus generalize reliably to unseen test distributions, whereas jagged lone grid spikes indicate CV fold-fitting variance",
+      "Plateaus guarantee 100% linear separability",
+      "GridSearchCV crashes on jagged plateaus"
+    ],
+    "answerIndex": 1,
+    "explanation": "Flat cross-validation basins signify structural robustness against small dataset jitter.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q151",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "Given canonical hyperplane w = (-0.5, -0.5), b = 2.0 and point A(1, 1) with y_A = +1, evaluate y_A(w^T x_A + b) and status.",
+    "options": [
+      "+2.0 -> Ignored non-SV interior point",
+      "-1.0 -> Misclassified slacker",
+      "0.0 -> Lies on decision boundary",
+      "+1.0 -> Active Support Vector lying strictly on the +1 margin curb"
+    ],
+    "answerIndex": 3,
+    "explanation": "f(1,1) = -0.5 - 0.5 + 2.0 = +1.0; y_A * (+1.0) = 1.0 confirms exact gutter SV status.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q152",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "Using the same canonical hyperplane w = (-0.5, -0.5), b = 2.0, check point C(0.2, 0.2) labeled y_C = +1.",
+    "options": [
+      "Support Vector touching +1 curb",
+      "Corridor violator (`alpha_C = C`)",
+      "y_C * f(C) = +1.80 > 1.0 -> Safe non-Support Vector interior (`alpha_C = 0`)",
+      "Misclassified outlier (`xi > 1`)"
+    ],
+    "answerIndex": 2,
+    "explanation": "f(0.2, 0.2) = -0.1 - 0.1 + 2.0 = +1.80 > 1.0; comfortably past the curb so alpha_C = 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q153",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "An exam problem hands you unnormalized weights `w_raw = (-2, -2), b_raw = 8` on points whose closest curb score is `|w_raw^T x + b_raw| = 4.0`. First step before flagging SVs?",
+    "options": [
+      "Set all points with f == 4.0 to non-SVs",
+      "Normalize both by dividing by min |f| = 4.0 -> canonical w = (-0.5, -0.5), b = 2.0!",
+      "Add +4 to b_raw only",
+      "Square w_raw entries"
+    ],
+    "answerIndex": 1,
+    "explanation": "Only canonically scaled (min |f| = 1) weights put tightest valid support vectors at +-1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q154",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "Verify street width for canonical `w = (-0.5, -0.5)` and distance between opposing SVs `(1, 1)` and `(3, 3)`.",
+    "options": [
+      "Street Width = 2 / sqrt(0.5) = 2 * sqrt(2) ≈ 2.8284, matching ||(3,3) - (1,1)|| = sqrt(8) identically!",
+      "Width = 1.414",
+      "Width = 4.0",
+      "Width = 0.707"
+    ],
+    "answerIndex": 0,
+    "explanation": "Normal bridge runs strictly perpendicularly from (1,1) to (3,3) across Euclidean distance sqrt(8) = 2.8284.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q155",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "Why can collinear SVs `A(1,1)` and `B(0.5, 1.5)` (`y = +1`) accept valid dual splits `alpha=[0.125, 0.125]` OR `[0.25, 0.0]` while primal `w*` stays unique?",
+    "options": [
+      "Primal objective lacks strict convexity",
+      "Dual variables sum to zero regardless of geometry",
+      "Support vectors are randomly sampled each run",
+      "Linear dependencies along the flat +-1 curb yield non-unique dual distributions across collinear dots while primal minimum w* remains strictly unique"
+    ],
+    "answerIndex": 3,
+    "explanation": "Strictly convex (1/2)||w||^2 locks unique w* even when linearly dependent constraint corners share multipliers flexibly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q156",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "Suppose Soft-Margin adds point `G(2.4, 2.4)` (`y = +1`) under canonical `w = (-0.5, -0.5), b = 2.0`. Compute `xi_G` and dual status.",
+    "options": [
+      "xi_G = 0.0 (Non-SV)",
+      "xi_G = 0.40 (inside corridor right)",
+      "f(G) = -0.40 -> y_G * f(G) = -0.40 -> slack `xi_G = 1.40` (misclassified SV boxed at `alpha_G = C`!)",
+      "alpha_G = 0.0"
+    ],
+    "answerIndex": 2,
+    "explanation": "xi = max(0, 1 - (-0.40)) = 1.40 > 1 signals wrong-side classification boxed at C.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q157",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "What happens to `(w*, b*)` in Worked Example 1 if you delete non-SV point `F(5, 5)` (`y_F = -1`, `f = -3.0`) and retrain?",
+    "options": [
+      "Margin collapses by 50%",
+      "Zero change (0.000%): w*, b*, street width, and predictions stay identical!",
+      "Hyperplane rotates onto (2.5, 3.5)",
+      "Bias shifts by +3.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Deleting points with alpha_i = 0 leaves active KKT optimality equations unchanged.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q158",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "In Soft-Margin SVM (`C = 10`), point P gives `alpha_P = 3.5` (`0 < alpha_P < C`). What is `xi_P` exact?",
+    "options": [
+      "`xi_P == 0.0` strictly (free curb Support Vector sitting right on |f| = 1)",
+      "`xi_P == 3.5`",
+      "`xi_P == 0.65`",
+      "`xi_P > 1.0`"
+    ],
+    "answerIndex": 0,
+    "explanation": "By complementary slackness, mu_P = C - alpha_P = 6.5 > 0 forces xi_P = 0 exact.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q159",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "Given S_1 = (0, 0) [y=-1] and S_2 = (0, 6) [y=+1], write canonical `(w, b)` and dual `alpha_1 = alpha_2` by inspection.",
+    "options": [
+      "w = (0, 6), b = -3",
+      "w = (0, 0.5), b = -1.5",
+      "w = (1/3, 0), b = -1",
+      "w = (0, 1/3), b = -1.0; ||w||^2 = 1/9 -> alpha_1 = alpha_2 = 1/18"
+    ],
+    "answerIndex": 3,
+    "explanation": "Check: f(0,0)=-1, f(0,6)=+2-1=+1! And ||w||^2 = (1/3)^2 = 1/9 = alpha_1 + alpha_2 => 1/18 each.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q160",
+    "topic": "Worked Example 1: Identifying support vectors",
+    "question": "Which quick check instantly rejects proposed Hard-Margin alphas `alpha = [0.3, 0.2, 0.0, 0.4]` (`y = [+1, +1, +1, -1]`) without computing `X`?",
+    "options": [
+      "Because alpha_3 == 0.0",
+      "Because 0.3 != 0.4 individually",
+      "Zero-sum equilibrium fails: 0.3 + 0.2 - 0.4 = +0.1 != 0.0!",
+      "Because max(alpha) < 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "KKT bias condition strictly mandates sum(alpha_i * y_i) == 0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q161",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "Using the 2-Point Bridge Formula for `x+ = (5, 1)` and `x- = (1, 1)`, calculate canonical `(w*, b*)`.",
+    "options": [
+      "w* = (4.0, 0.0), b* = -12.0",
+      "w* = (1.0, 0.0), b* = -3.0",
+      "w* = (0.25, 0.25), b* = -1.0",
+      "w* = (0.5, 0.0), b* = -1.5"
+    ],
+    "answerIndex": 3,
+    "explanation": "diff = (4, 0), ||diff||^2 = 16 -> w = 2*(4,0)/16 = (0.5, 0). mid = (3, 1) -> b = -(0.5*3) = -1.5.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q162",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "Once the 2-Point Bridge yields candidate `(w*, b*)` on a 5-point dataset, what MUST you check on points 3..5 before finishing?",
+    "options": [
+      "Confirm sum(x_j) == 0",
+      "Ensure remaining points equal 0 identically",
+      "Check whether ALL remaining points satisfy `y_j(w^T x_j + b) >= 1.0` cleanly!",
+      "Verify every remaining dot has y = +1"
+    ],
+    "answerIndex": 2,
+    "explanation": "If any extra point enters inside < 1.0, it invalidates the 2-point assumption and joins a 3-point active brace.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q163",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "In Worked Example 2 (`x_1=(1,1)[+1], x_2=(2,0)[+1], x_3=(0,-2)[-1]`), why did `alpha_1 = 0` appear even though `w^T x_1 + b = +1.0`?",
+    "options": [
+      "Because x_1 had label 0",
+      "Shortest bridge between `(x_2, x_3)` yields `w=(0.5, 0.5), b=0` which naturally lands tangent on `x_1` without requiring any push force `alpha_1`!",
+      "Because KKT failed on x_1",
+      "Because x_1 sat on decision wall f=0"
+    ],
+    "answerIndex": 1,
+    "explanation": "A point sitting tangentially on a gutter can have zero dual weight if the opposing bridge holds equilibrium without it.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q164",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "With `w* = (0.5, 0.5), b* = 0.0`, classify query `x_new = (1.5, -0.5)` cleanly and compute boundary distance.",
+    "options": [
+      "`f(x_new) = +0.50` -> Class **`+1`**, distance `0.50 / sqrt(0.5) = 0.7071` units (inside positive corridor)",
+      "Class -1, distance 1.414",
+      "Class +1, safely outside curb",
+      "Tied at f = 0.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "0.5(1.5) + 0.5(-0.5) = +0.50 > 0 -> +1 inside 0 < f < 1.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q165",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "With `w* = (0.5, 0.5), b* = 0.0`, predict `x_far = (-2.0, -4.0)` and check distance from boundary.",
+    "options": [
+      "Class -1 inside street",
+      "Class +1 confident",
+      "Class -1 at 1.414 units",
+      "`f = -3.0` -> Confident Class **`-1`** (`3.0 / 0.7071 = 4.243` units safely past curb!)"
+    ],
+    "answerIndex": 3,
+    "explanation": "f = -1.0 - 2.0 = -3.0 (< -1 -> safely outside -1 curb).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q166",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "If solving a candidate 3-point active system yields `alpha = [0.40, -0.05, 0.35]`, what MUST you do next?",
+    "options": [
+      "Clip -0.05 to +0.05 and keep going",
+      "Negate label y_2",
+      "Drop point 2 (`negative alpha_2 < 0` breaks KKT!) -> set `alpha_2 = 0` and solve cleanly across `{1, 3}`!",
+      "Raise learning rate"
+    ],
+    "answerIndex": 2,
+    "explanation": "Lagrange multipliers must stay strictly non-negative (alpha >= 0) for >= 1 inequality constraints.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q167",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "For `x+ = (0, 2) [+1]` and `x- = (0, -2) [-1]`, evaluate `w*, b*, alpha`, and Margin Width instantly.",
+    "options": [
+      "w* = (0, 1.0), Width = 2.0",
+      "`w* = (0, 0.5), b* = 0.0`, `alpha = [0.125, 0.125]`, Margin Width = `4.0`",
+      "w* = (0.5, 0), Width = 4.0",
+      "w* = (0, 0.25), Width = 8.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Vertical gap = 4 units centered at x_2 = 0 -> w=(0, 0.5), ||w||^2 = 0.25 -> alphas = 0.125 each.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q168",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "Verify Strong Duality on `w* = (0, 0.5)` with `alpha = [0.125, 0.125]`: check Primal Obj vs Dual Obj.",
+    "options": [
+      "Primal = 0.5 * (0.25) = 0.125; Dual = (0.125 + 0.125) - 0.5*(0.25) = 0.125 (0 duality gap!)",
+      "Primal = 0.25, Dual = 0.125",
+      "Primal = 0.125, Dual = 0.25",
+      "Duality gap = 0.5"
+    ],
+    "answerIndex": 0,
+    "explanation": "Exact match confirms global KKT optimality.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q169",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "How does Multi-class One-vs-Rest Linear SVM select winner among `(w_A, b_A), (w_B, b_B), (w_C, b_C)` for unseen query `x`?",
+    "options": [
+      "Picks smallest ||w_k|| regardless of x",
+      "Randomly breaks ties via dual_coef_",
+      "Only compares negative scores",
+      "Picks class `argmax_k (w_k^T x + b_k)` with highest positive signed margin score"
+    ],
+    "answerIndex": 3,
+    "explanation": "Each OvR classifier scores proximity into its own positive class half-space.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q170",
+    "topic": "Worked Example 2: Linear SVM classification",
+    "question": "True or False: 'Any linearly separable pair `(x+, x-)` solves to exact closed-form `(w*, b*)` in one analytical step without iteration.'",
+    "options": [
+      "False: gradient descent is always mandatory",
+      "True: only when x- sits at the origin",
+      "True: `w = 2*(x+ - x-) / ||x+ - x-||^2` and `b = -0.5 * w^T(x+ + x-)` solves any 2-point separation immediately",
+      "False: requires RBF kernel first"
+    ],
+    "answerIndex": 2,
+    "explanation": "The shortest-bridge perpendicular bisector formula gives closed-form weights directly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q171",
+    "topic": "Practice Problems",
+    "question": "Compute `K_RBF(x, z)` cleanly when `x = (2, -1)`, `z = (0, 1)`, and `gamma = 0.25`.",
+    "options": [
+      "`exp(-0.25 * sqrt(8))`",
+      "`exp(-0.25 * 4) = exp(-1)`",
+      "`0.0`",
+      "`exp(-0.25 * 8) = exp(-2) ≈ 0.1353`"
+    ],
+    "answerIndex": 3,
+    "explanation": "||x - z||^2 = (2-0)^2 + (-1-1)^2 = 4 + 4 = 8; keep squared inside exp(-0.25 * 8).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q172",
+    "topic": "Practice Problems",
+    "question": "Given canonical `w = (0.3, 0.4), b = -1.2`, calculate Street Width and Euclidean distance from `p = (4, 3)` to plane.",
+    "options": [
+      "Width = 2.0, Dist = 1.20",
+      "Width = 4.0, Dist = 1.20",
+      "Street Width = `4.0` (`2 / 0.5`), Distance = `2.40` (`|1.2 + 1.2 - 1.2| / 0.5`)",
+      "Width = 0.5, Dist = 2.40"
+    ],
+    "answerIndex": 2,
+    "explanation": "||w|| = sqrt(0.09 + 0.16) = 0.5 -> width = 4.0; |0.3*4 + 0.4*3 - 1.2| / 0.5 = 1.2 / 0.5 = 2.40.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q173",
+    "topic": "Practice Problems",
+    "question": "For Soft-Margin `w = (1, 0), b = 0, C = 5`, compute primal objective `0.5 ||w||^2 + C sum(xi_i)` on `(2,0)[+1], (-0.5,1)[-1], (0.4,2)[+1]`.",
+    "options": [
+      "`1.0 + 5*(1.1) = 6.5`",
+      "`0.5*(1) + 5*(0 + 0.5 + 0.6) = 6.0`",
+      "`0.5 + 5*(0.1) = 1.0`",
+      "`5.5`"
+    ],
+    "answerIndex": 1,
+    "explanation": "xi = [max(0,1-2)=0, max(0,1-0.5)=0.5, max(0,1-0.4)=0.6]; 0.5 + 5*1.1 = 6.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q174",
+    "topic": "Practice Problems",
+    "question": "If Hard-Margin dual multipliers sum to `sum(alpha_i) = 0.08`, compute exact total Margin Width `2 / ||w*||`.",
+    "options": [
+      "`2 / sqrt(0.08) ≈ 7.071`",
+      "`2 / 0.08 = 25.0`",
+      "`0.16`",
+      "`1.414`"
+    ],
+    "answerIndex": 0,
+    "explanation": "||w*||^2 = sum(alpha_i) = 0.08 -> ||w*|| = 0.28284 -> 2 / 0.28284 = 7.071.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q175",
+    "topic": "Practice Problems",
+    "question": "Compute `K_poly(x, z) = (0.5 * x^T z + 1)^3` when `x = (1, 3)` and `z = (2, 0)`.",
+    "options": [
+      "`27.0`",
+      "`4.0`",
+      "`1.0`",
+      "`8.0` (`0.5 * 2 + 1 = 2 -> 2^3 = 8`)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Dot product = 1*2 + 3*0 = 2; (0.5*2 + 1)^3 = 2^3 = 8.0.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q176",
+    "topic": "Practice Problems",
+    "question": "In `K = 9` multi-class classification, compare binary classifiers trained by `SVC` (`OvO`) vs `LinearSVC` (`OvR`).",
+    "options": [
+      "9 vs 36",
+      "72 vs 9",
+      "`36` (`9*8/2`) for `SVC` vs `9` for `LinearSVC`",
+      "81 vs 9"
+    ],
+    "answerIndex": 2,
+    "explanation": "OvO builds K(K-1)/2 = 36 pairwise planes; OvR builds K = 9 classifiers.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q177",
+    "topic": "Practice Problems",
+    "question": "What two pipeline bugs occur in `X_s = StandardScaler().fit_transform(X); X_tr, X_te = split(X_s); SVC(C=10000, gamma=50)`?",
+    "options": [
+      "Scaling before splitting improves generalization cleanly",
+      "(1) Fitting scaler BEFORE train/test split leaks test mean/var; (2) Massive C=10000 & gamma=50 severely overfits isolated islands!",
+      "gamma=50 forces severe linear underfitting",
+      "C=10000 forces w = 0 identically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Always wrap StandardScaler() inside Pipeline after splitting AND tune (C, gamma) via log-grid CV.",
+    "level": "Beginner"
+  },
+  {
+    "id": "ml_006_006_svm_q178",
+    "topic": "Practice Problems",
+    "question": "For `N = 600` training samples yielding `54` Support Vectors, write the Leave-One-Out Error upper bound.",
+    "options": [
+      "`LOO_Error <= 54 / 600 = 9.0%`",
+      "`LOO_Error >= 91.0%`",
+      "`LOO_Error == 54%`",
+      "`Zero bound without gamma`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Leave-One-Out CV errors cannot exceed the fraction of Support Vectors (#SV / N).",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q179",
+    "topic": "Practice Problems",
+    "question": "Evaluate `alpha_i` status and classification for sample `i` having `y_i = -1` and raw score `f_i = +0.8` under `C = 3`.",
+    "options": [
+      "Safe outside margin (`alpha = 0`)",
+      "Corridor right prediction (`alpha = C`)",
+      "Free gutter SV (`alpha < C`)",
+      "`xi_i = 1.80` -> Misclassified (`predicted +1 != -1`), Support Vector boxed at `alpha_i = 3.0 == C`"
+    ],
+    "answerIndex": 3,
+    "explanation": "xi = 1 - (-1)(+0.8) = 1.80 > 1 -> misclassified & capped at box ceiling alpha = C.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q180",
+    "topic": "Practice Problems",
+    "question": "Which model should deploy given `LinearSVC(C=0.5): 94.8% Val (0.1ms infer)` vs `SVC(rbf, C=2): 94.9% Val (25ms infer, 4k SVs)`?",
+    "options": [
+      "`SVC(rbf)` unconditionally because 94.9% > 94.8%",
+      "Hard-Margin `C=1e9`",
+      "`LinearSVC(C=0.5)` cleanly matches validation within 0.1% while predicting 250x faster with direct `coef_` interpretability!",
+      "Degree-9 Polynomial"
+    ],
+    "answerIndex": 2,
+    "explanation": "One-SE parsimony & latency engineering clearly favor the simpler linear classifier here.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q181",
+    "topic": "Mixed Synthesis",
+    "question": "An RBF SVM scores `100%` Train, `66%` Val, and keeps `91%` of rows as Support Vectors. Explain the joint mechanism & cure.",
+    "options": [
+      "Tiny gamma forced K -> all 1s; raise gamma to 100",
+      "StandardScaler compressed all features to 1.0",
+      "Replace Hinge with Hard-Margin C = infinity",
+      "Massive `gamma` drove Gram matrix K -> Identity I (tiny localized islands around every dot); fix by reducing BOTH `gamma` & `C` via scaled 2D CV"
+    ],
+    "answerIndex": 3,
+    "explanation": "~90% SVs with huge train-val gap signatures excessive RBF gamma locality.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q182",
+    "topic": "Mixed Synthesis",
+    "question": "Compare **Regularization parameter `lambda` in Ridge** cleanly against **SVM `C`** and **RBF `gamma`** side-by-side.",
+    "options": [
+      "Bigger C, bigger gamma, and bigger lambda all strengthen smoothing identically",
+      "Bigger gamma smooths curves linearly like bigger lambda",
+      "Bigger `lambda` strengthens regularization (smoother); Bigger `C` WEAKENS regularization (`C = 1/lambda`); Bigger `gamma` sharpens local islands (higher variance)!",
+      "Only C affects bias-variance trade-off"
+    ],
+    "answerIndex": 2,
+    "explanation": "Mastering exact polarity across all three hyperparameters prevents tuning inversions.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q183",
+    "topic": "Mixed Synthesis",
+    "question": "How does adding **Polynomial `x_1^2 + x_2^2` (`Module 006_005`)** compare directly with **`SVC(kernel='poly', degree=2, coef0=1)` (`006_006`)**?",
+    "options": [
+      "Polynomial Kernel optimizes non-convex neural weights",
+      "Polynomial Regression/LinearSVC constructs lifted features EXPLICITLY (`fast O(N) when P small, N huge`), whereas Polynomial Kernel evaluates lifted dot products IMPLICITLY (`O(P)` per pair!)",
+      "Explicit PolynomialFeatures requires RBF Gram matrices",
+      "They produce completely unrelated feature spans"
+    ],
+    "answerIndex": 1,
+    "explanation": "Both optimize convex linear planes over the identical polynomial monomial space via primal vs dual arithmetic.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q184",
+    "topic": "Mixed Synthesis",
+    "question": "What happens simultaneously to **Perceptron (`006_004`)**, **Hard-Margin SVM**, and **Soft-Margin SVM** on noisy overlapping linearly unseparable clusters?",
+    "options": [
+      "Perceptron cycles endlessly forever; Hard-Margin QP fails infeasible; ONLY Soft-Margin SVM (`finite C`) converges smoothly cleanly to a unique convex boundary!",
+      "Perceptron converges faster than Soft-Margin SVM",
+      "Hard-Margin sets w=0 cleanly while Soft-Margin loops",
+      "All three return identical maximum-margin hyperplanes"
+    ],
+    "answerIndex": 0,
+    "explanation": "Non-separability defeats both Perceptron convergence and Hard-Margin feasibility, making Soft-Margin essential.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q185",
+    "topic": "Mixed Synthesis",
+    "question": "You face `N = 350,000` rows, `P = 18` scaled features with curved circular patterns. How do you get **RBF nonlinearity** cleanly at **`O(N)` speed**?",
+    "options": [
+      "Run exact `SVC(kernel='rbf')` on 350k rows overnight",
+      "Use `SGDClassifier` with degree=15 explicit polynomial",
+      "Drop 340k rows permanently",
+      "Chain `Pipeline([('sc', StandardScaler()), ('rff', RBFSampler(n_components=1000)), ('svm', LinearSVC())])` (or `Nystroem`)!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Random Fourier / Nystrom approximations lift data finitely so fast O(N) primal solvers run cleanly.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q186",
+    "topic": "Mixed Synthesis",
+    "question": "Explain why **Feature Scaling (`StandardScaler`)** is EVEN MORE critical for **`SVC(rbf)`** and **`LinearSVC`** than for **Decision Trees / Random Forests (`Module 004_002`)**.",
+    "options": [
+      "Trees use Euclidean norms internally too",
+      "SVMs require non-negative integer inputs cleanly",
+      "Decision Trees split coordinates monotonically one column at a time (scale invariant), whereas SVMs rely directly on Euclidean ||w||^2 & ||x-z||^2 norms!",
+      "StandardScaler alters tree Gini impurity values"
+    ],
+    "answerIndex": 2,
+    "explanation": "Monotonic tree thresholds are scale-invariant, whereas Euclidean SVM norms distort completely across mismatched units.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q187",
+    "topic": "Mixed Synthesis",
+    "question": "Trace exact **Dual Force & KKT Equivalence** cleanly: why is deleting a point with `xi_i = 0.0` & `y_i f_i = 1.8` harmless while deleting `xi_k = 0.4` changes `w*`?",
+    "options": [
+      "All points with xi < 1 are deleted silently",
+      "y_i f_i = 1.8 forces `alpha_i = 0` (`zero contribution to w* = sum alpha y x`), whereas `xi_k = 0.4 > 0` forces `alpha_k == C > 0` (active bounded SV pulling the plane!)",
+      "Only negative labels ever enter w*",
+      "xi_k = 0.4 implies alpha_k = 0.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every margin violator (even correctly classified inside 0 < xi < 1) exerts full box-capped force alpha = C.",
+    "level": "Advanced"
+  },
+  {
+    "id": "ml_006_006_svm_q188",
+    "topic": "Mixed Synthesis",
+    "question": "Why might **LinearSVC** on `50,000`-column sparse TF-IDF beat **RBF `SVC`** cleanly in validation accuracy, training time, AND inference latency?",
+    "options": [
+      "High-D sparse text separates nearly linearly cleanly (`Cover's Theorem`); RBF loses O(N^2) speed & risks noise islands across sparse vectors without accuracy gain!",
+      "RBF refuses > 1,000 input columns cleanly",
+      "TF-IDF sets RBF gamma automatically to infinity",
+      "LinearSVC avoids bias intercept b"
+    ],
+    "answerIndex": 0,
+    "explanation": "Text NLP sits in linear high-D regime where sparse L2 primal hinge wins every metric.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q189",
+    "topic": "Mixed Synthesis",
+    "question": "Verify the **`2x` Cost-Sensitive Fix** in a `98:2` imbalanced fraud classifier using SVM.",
+    "options": [
+      "Multiply StandardScaler variance by 49",
+      "Set C = 0.001 identically for both classes",
+      "Convert {-1, +1} labels to {0, 49}",
+      "Set `class_weight='balanced'` so minority fraud slack penalties scale proportionally (`C_pos ~ 49 * C_neg`), shifting decision boundary cleanly away from catching false negatives!"
+    ],
+    "answerIndex": 3,
+    "explanation": "Per-class slack weights restore minority decision leverage without throwing away valid data.",
+    "level": "Intermediate"
+  },
+  {
+    "id": "ml_006_006_svm_q190",
+    "topic": "Mixed Synthesis",
+    "question": "Which **4-Step Checklist** safely avoids virtually every classic production SVM pitfall?",
+    "options": [
+      "Scale full CSV first -> Pick default C=1, gamma=100 -> Check train accuracy == 100% -> Ship immediately",
+      "Drop outliers manually -> Run Hard Margin C=1e9 -> Output decision_function as probability",
+      "Split train/test FIRST -> `Pipeline(SimpleImputer, StandardScaler, LinearSVC/SVC)` -> Sweep log-grid `(C, gamma)` via Stratified CV -> Audit `% SVs` & `Val vs Train` gap!",
+      "Use One-vs-One on 500 classes with polynomial degree 12"
+    ],
+    "answerIndex": 2,
+    "explanation": "Zero-leakage Pipeline, logarithmic CV search, and SV/generalization gap audits ensure reliable production SVMs.",
+    "level": "Beginner"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd15_faq_1_logreg_init",
+    "question": "Why does Logistic Regression start cleanly at p = 0.50 when w = 0, b = 0?",
+    "answer": "Because z = w*x + b = 0 everywhere, and sigma(0) = 1 / (1 + e^0) = 0.5!",
+    "hint": "Clean init."
+  },
+  {
+    "id": "gd15_faq_2_gb_zero",
+    "question": "Why did bias gradient equal exact 0.0 in Exercise 1 despite weight update?",
+    "answer": "Because one positive (0.5-1 = -0.5) and one negative (0.5-0 = +0.5) cancel identically in sum(p - y)!",
+    "hint": "Balanced priors."
+  },
+  {
+    "id": "gd15_faq_3_bce_drop",
+    "question": "Verify Exercise 1's Logistic Loss before and after Step 1.",
+    "answer": "Initial BCE = -ln(0.5) = 0.6931; after w1 = +0.30, BCE drops cleanly to 0.4959!",
+    "hint": "BCE drop."
+  },
+  {
+    "id": "gd15_faq_4_l2_equiv",
+    "question": "In Exercise 2, compare `(1 - eta*lambda)*w - eta*g` vs adding `lambda*w` inside `g`.",
+    "answer": "They are algebraically 100% identical for vanilla GD (`4.55` both ways), yet decouple importantly in Adam!",
+    "hint": "Algebraic match."
+  },
+  {
+    "id": "gd15_faq_5_shape_t",
+    "question": "In Exercise 3, what shape must X^T have to multiply error vector e cleanly?",
+    "answer": "X is (2 rows, 2 cols), so X^T is (2 features, 2 samples), yielding (2,) weight gradient!",
+    "hint": "Shape match."
+  },
+  {
+    "id": "gd15_faq_6_all_samples",
+    "question": "What if Sample 2 residual in Exercise 3 were negative instead of 0?",
+    "answer": "Every feature row's gradient is a linear combination weighted by ALL sample residuals!",
+    "hint": "Linear combo."
+  },
+  {
+    "id": "gd15_faq_7_hess_16",
+    "question": "In Exercise 4 (`2*w0^2 + 8*w1^2`), why is H[1,1] = 16 instead of 8?",
+    "answer": "First derivative = 16*w1; second derivative = 16! Never drop the quadratic factor 2.",
+    "hint": "Curvature 16."
+  },
+  {
+    "id": "gd15_faq_8_kappa4",
+    "question": "Check condition number kappa = L/mu for Exercise 4.",
+    "answer": "kappa = 16 / 4 = 4.0 -> quite well-conditioned!",
+    "hint": "kappa = 4."
+  },
+  {
+    "id": "gd15_faq_9_bal_06",
+    "question": "With eta_opt = 0.10 on Exercise 4, check error shrinkage per step.",
+    "answer": "Along w0: 1 - 0.1*4 = +0.6; along w1: 1 - 0.1*16 = -0.6 -> equal 0.60 contraction everywhere!",
+    "hint": "Balanced decay."
+  },
+  {
+    "id": "gd15_faq_10_drop_last",
+    "question": "In Exercise 5, what changes if `drop_last=True` on N=50,000, B=64?",
+    "answer": "781 updates per epoch x 20 = 15,620 updates total, ignoring 16 samples per epoch (unless reshuffled).",
+    "hint": "drop_last=True."
+  },
+  {
+    "id": "gd15_faq_11_clip_drill",
+    "question": "Compute Exact Norm Clipping numeric drill: g = [6.0, 8.0], clip C = 5.0, eta = 0.1, w = [1.0, 1.0].",
+    "answer": "||g|| = sqrt(36+64) = 10 > 5 -> g_clip = 0.5*[6, 8] = [3.0, 4.0] -> w_new = [0.7, 0.6]!",
+    "hint": "Clip drill."
+  },
+  {
+    "id": "gd15_faq_12_mom_drill",
+    "question": "Compute Heavy-Ball Momentum drill: v0 = 0, beta = 0.9, g0 = 10, g1 = 10, eta = 0.1.",
+    "answer": "v1 = 10 (step -1.0); v2 = 0.9*10 + 10 = 19 (step -1.9)!",
+    "hint": "Momentum build."
+  },
+  {
+    "id": "gd15_faq_13_finite_diff",
+    "question": "How do you compute finite-difference numerical gradient check for 1 weight w?",
+    "answer": "(J(w + eps) - J(w - eps)) / (2 * eps) using eps = 1e-5.",
+    "hint": "Centered diff."
+  },
+  {
+    "id": "gd15_faq_14_centered_err",
+    "question": "Compare Centered vs Forward difference `(J(w+eps)-J(w))/eps` error order.",
+    "answer": "Centered error is O(eps^2) (~1e-10 for eps=1e-5!), way sharper than Forward O(eps) (~1e-5)!",
+    "hint": "Precision check."
+  },
+  {
+    "id": "gd15_faq_15_mean_sum",
+    "question": "If 1 batch of size B=128 has average loss 0.40, what did the unaveraged sum over the batch equal?",
+    "answer": "0.40 * 128 = 51.2.",
+    "hint": "Mean to sum."
+  },
+  {
+    "id": "gd15_faq_16_sum_scale",
+    "question": "Suppose you forgot /B on loss, tuning eta = 1e-4 cleanly. When switching B = 128 -> 256, what happens to effective eta?",
+    "answer": "Summing doubles gradients cleanly -> secretly doubles effective LR by 2x (`another reason to use mean!`).",
+    "hint": "Hidden bug."
+  },
+  {
+    "id": "gd15_faq_17_warm_8",
+    "question": "Compute Warmup drill: T=100, W=20, eta_max=0.05. What is eta at step t = 8?",
+    "answer": "eta = 0.05 * (8 / 20) = 0.02.",
+    "hint": "Warmup value."
+  },
+  {
+    "id": "gd15_faq_18_cos_mid",
+    "question": "Compute Cosine LR drill right at exact midpoint `(t - W)/(T - W) = 0.5` with eta_max=0.10, eta_min=0.00.",
+    "answer": "0.5 * 0.10 * (1 + cos(pi/2)) = 0.05 * (1 + 0) = 0.050.",
+    "hint": "Cosine midpoint."
+  },
+  {
+    "id": "gd15_faq_19_std_64",
+    "question": "Compute SGD variance scaling: std dev of gradient estimate at B=1 is 4.0. What is std dev at B=64?",
+    "answer": "4.0 / sqrt(64) = 4.0 / 8 = 0.50!",
+    "hint": "Std-dev 0.5."
+  },
+  {
+    "id": "gd15_faq_20_l1_bounce",
+    "question": "If J(w) = |w| (non-smooth L1 at w=0.02) and eta = 0.1, what happens near 0?",
+    "answer": "Subgradient is +/-1, so w flips back-and-forth (+0.02 -> -0.08 -> +0.02) forever unless eta decays!",
+    "hint": "Non-smooth bounce."
+  },
+  {
+    "id": "gd15_faq_21_ratio_2e3",
+    "question": "What is Update-to-Weight ratio if ||eta * grad|| = 0.005 and ||w|| = 2.5?",
+    "answer": "0.005 / 2.5 = 0.002 = 2e-3 (`healthy ~1e-3 sweet spot!`).",
+    "hint": "Healthy 2e-3."
+  },
+  {
+    "id": "gd15_faq_22_half_def",
+    "question": "Why should numerical exercises ALWAYS state whether MSE carries factor 1/N or 1/(2N)?",
+    "answer": "Factor 1/N vs 1/(2N) scales every gradient exact 2x—always read objective definition first!",
+    "hint": "Check 1/2."
+  },
+  {
+    "id": "gd15_faq_23_null_col",
+    "question": "If Hessian eigenvalue minimum mu = 0 (redundant collinear feature), what is condition number kappa?",
+    "answer": "kappa = L / 0 = Infinity -> unregularized GD stalls along redundant null direction unless L2 > 0 fixes mu!",
+    "hint": "Collinear Inf."
+  },
+  {
+    "id": "gd15_faq_24_ridge_k",
+    "question": "Adding L2 penalty lambda = 1.0 to Hessian diag([0, 10]) yields what new kappa?",
+    "answer": "New H = diag([1, 11]) -> kappa drops from Infinity cleanly down to 11.0!",
+    "hint": "Ridge rescue."
+  },
+  {
+    "id": "gd15_faq_25_top_mistake",
+    "question": "Most frequent careless mistake in numerical gradient steps?",
+    "answer": "Sign error flipping `- eta * grad` vs `+ eta * grad` or dropping factor `1/N`!",
+    "hint": "Sign & 1/N."
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd1_faq_1_def",
+    "question": "What is a Loss Function?",
+    "answer": "A non-negative function L(y_i, y_hat_i) scoring prediction error on a single data instance.",
+    "hint": "Pointwise error."
+  },
+  {
+    "id": "gd1_faq_2_mean_med",
+    "question": "How does MSE differ from MAE in optimal statistical summary?",
+    "answer": "MSE minimizes toward the Conditional Mean E[y|x]; MAE minimizes toward the robust Conditional Median.",
+    "hint": "Mean vs median."
+  },
+  {
+    "id": "gd1_faq_3_huber",
+    "question": "Why does Huber Loss outperform both MSE and MAE on outlier-prone tabular data?",
+    "answer": "Behaves quadratically near small errors (zero bounce!) and linearly outside threshold delta (blocks wild outlier explosions).",
+    "hint": "Hybrid smooth L1."
+  },
+  {
+    "id": "gd1_faq_4_huber_g",
+    "question": "Write the derivative of Huber Loss wrt prediction error e = y_hat - y.",
+    "answer": "Exact clipped error clip(e, -delta, +delta).",
+    "hint": "Clean clipped grad."
+  },
+  {
+    "id": "gd1_faq_5_mae_osc",
+    "question": "Why shouldn't constant-LR MAE Gradient Descent stop near zero error without LR decay?",
+    "answer": "Because MAE slope stays +-1 everywhere off zero, causing parameter oscillations +-eta around target.",
+    "hint": "MAE oscillation."
+  },
+  {
+    "id": "gd1_faq_6_bce_vs_mse",
+    "question": "Why use Cross-Entropy instead of MSE on classification probabilities?",
+    "answer": "Cross-Entropy recovers strong linear gradient (p - y) cleanly canceling Sigmoid saturation tails.",
+    "hint": "No sigmoid slowdowns."
+  },
+  {
+    "id": "gd1_faq_7_nan",
+    "question": "What numeric error occurs if Binary Cross-Entropy evaluates -y ln(p) when p rounds to exact 0.0?",
+    "answer": "ln(0) returns -infinity, immediately poisoning gradients with NaN unless fused via logits or epsilon clipping.",
+    "hint": "Log-zero NaN."
+  },
+  {
+    "id": "gd1_faq_8_quant",
+    "question": "Which regression loss predicts arbitrary conditional quantiles (e.g. 90th percentile upper safety inventory)?",
+    "answer": "Quantile / Pinball Loss weighting positive vs negative misses asymmetrically by q vs (1 - q).",
+    "hint": "Pinball quantile."
+  },
+  {
+    "id": "gd1_faq_9_logcosh",
+    "question": "How does Log-Cosh loss ln(cosh(e)) relate to Huber loss?",
+    "answer": "Provides an infinitely differentiable smooth approximation to Huber without conditional piecewise branching.",
+    "hint": "C-inf Huber smooth."
+  },
+  {
+    "id": "gd1_faq_10_acc01",
+    "question": "Why can't raw Accuracy Count (`1[y_hat != y]`) be minimized directly via Gradient Descent?",
+    "answer": "Zero-slope step discontinuities provide zero gradient signals anywhere.",
+    "hint": "Needs surrogate."
+  },
+  {
+    "id": "gd1_faq_11_half",
+    "question": "What does adding `0.5 *` front multiplier to `0.5 * (y_hat - y)^2` achieve?",
+    "answer": "Cancels the exponent factor `2` cleanly upon differentiation -> yielding exact simple gradient `(y_hat - y)`!",
+    "hint": "Calculus convenience."
+  },
+  {
+    "id": "gd1_faq_12_hl_ce",
+    "question": "Compare Hinge Loss vs Cross-Entropy on confident sample margin m = +5.",
+    "answer": "Hinge hits exact zero loss & gradient; Cross-Entropy retains tiny positive > 0 gradient nudging weights slightly further.",
+    "hint": "Sparsity vs density."
+  },
+  {
+    "id": "gd1_faq_13_multi",
+    "question": "Can a single training loop minimize a Weighted Multi-Task Sum of distinct losses (`Box Huber + Class CE`)?",
+    "answer": "Yes—scaling heterogeneous loss terms balances multi-task gradient norms cleanly.",
+    "hint": "Multi-task loss."
+  },
+  {
+    "id": "gd1_faq_14_skew",
+    "question": "What happens if a model uses MSE loss directly on heavily right-skewed revenue targets (`$100 .. $10M`)?",
+    "answer": "Giant targets dominate squared residuals completely; predicting log(y) or switching to Huber fixes skewness!",
+    "hint": "Log-target / Huber."
+  },
+  {
+    "id": "gd1_faq_15_rmse",
+    "question": "When is RMSE preferred for human reporting over raw MSE training?",
+    "answer": "RMSE = sqrt(MSE) restores original physical unit (`dollars / meters`) instead of squared units (`dollars^2`).",
+    "hint": "Unit interpretation."
+  },
+  {
+    "id": "gd1_faq_16_scale10",
+    "question": "Does scaling every loss value cleanly by positive factor 10 shift optimal minimizer theta*?",
+    "answer": "No—minimizing 10 * L leaves optimum theta* unchanged (though effective gradient step size scales 10x unless LR adjusts!).",
+    "hint": "LR interaction."
+  },
+  {
+    "id": "gd1_faq_17_focal",
+    "question": "What is Focal Loss (`Lin 2017 RetinaNet`) designed to fix in imbalanced object detection?",
+    "answer": "Multiplies BCE by modulating weight `(1 - p_t)^gamma` to down-weight easy background gradients dramatically!",
+    "hint": "Hard-example focus."
+  },
+  {
+    "id": "gd1_faq_18_enc",
+    "question": "What happens if you mistakenly compute `BCE` with true labels inverted or `y in {-1, +1}`?",
+    "answer": "`y = -1` inside `-y*ln(p)` drives probabilities backwards toward invalid negative logs!",
+    "hint": "Check {0,1} vs {-1,+1}."
+  },
+  {
+    "id": "gd1_faq_19_div",
+    "question": "What tells you a loss curve has diverged during training?",
+    "answer": "Loss suddenly jumps exponentially upward or prints `NaN / Inf` (`usually LR too high or log(0)`!).",
+    "hint": "Divergence sign."
+  },
+  {
+    "id": "gd1_faq_20_cont",
+    "question": "What is Cosine Embedding / Contrastive Triplet Loss optimizing?",
+    "answer": "Pulls same-class normalized vector embeddings close (`cos -> 1`) while pushing opposing classes outside a margin corridor.",
+    "hint": "Metric learning loss."
+  },
+  {
+    "id": "gd1_faq_21_zero_eq",
+    "question": "If MSE = 0.0 on training set, is MAE guaranteed = 0.0 on that exact training set?",
+    "answer": "Yes—both reach exact zero iff y_hat_i == y_i on every point.",
+    "hint": "Zero point."
+  },
+  {
+    "id": "gd1_faq_22_ex_4",
+    "question": "Wait: if MSE stays fixed at 4.0 across 4 samples (`errors [2,2,2,2]` vs `[4,0,0,0]`), do both hold equal MAE?",
+    "answer": "No! Mean |e| = 2.0 on [2,2,2,2] vs Mean |e| = 1.0 on [4,0,0,0] (`MSE penalizes concentrated spikes far harder!`).",
+    "hint": "Spike sensitivity."
+  },
+  {
+    "id": "gd1_faq_23_mean_sum",
+    "question": "Why use Mean (`1/N sum`) rather than un-normalized Sum (`sum`) of sample losses?",
+    "answer": "Averaging makes loss magnitude and safe gradient step size roughly independent of dataset/batch size N!",
+    "hint": "Batch invariance."
+  },
+  {
+    "id": "gd1_faq_24_t2_prev",
+    "question": "Topic 2 clarifies Objective Function `J(theta)` right after Loss `L`—what extra terms elevate a Loss into an Objective?",
+    "answer": "Expectation/Averaging across data PLUS Regularization (`L1/L2`) PLUS Domain Constraints!",
+    "hint": "Objective preview."
+  },
+  {
+    "id": "gd1_faq_25_lab_chk",
+    "question": "How much error reduction did Topic 1 Lab show switching MSE -> Huber under 3 severe anomalies?",
+    "answer": "Cut test error from >1.00 cleanly down below 0.10 without removing outliers!",
+    "hint": "Lab check."
+  }
+]

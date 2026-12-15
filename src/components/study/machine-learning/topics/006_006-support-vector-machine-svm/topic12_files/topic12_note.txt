@@ -1,0 +1,5 @@
+TOPIC 12 REVISION NOTE - LINEAR KERNEL
+1. K(x, z) = x^T z -> phi(x) = x (no non-linear transformation; flat hyperplane decision boundary).
+2. Only 1 hyperparameter (C), direct weight interpretability (coef_), and O(P) inference speed.
+3. Prefer LinearSVC (O(N)) for N >> P; SVC(kernel='linear') for P >> N (like genomics).
+4. Keerthi-Lin Theorem: Tiny gamma + large C RBF asymptotically matches Linear SVM cleanly.

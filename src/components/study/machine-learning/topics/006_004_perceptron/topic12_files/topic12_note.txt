@@ -1,0 +1,5 @@
+TOPIC 12 REVISION NOTE - WORKED EXAMPLE 1
+1. Evaluate line-by-line: w1*x1 + w2*x2 + w3*x3 + b -> check sign >= 0 -> output 1 else 0.
+2. Exact z = 0.0 sits flush on the decision plane (signed distance 0.000, closed step outputs 1).
+3. Origin [0,0,0] always evaluates directly to z = b = -0.3.
+4. Convert z into real Euclidean distance via z / ||w||_2 (for [0.6,-0.8,0.5], ||w|| = sqrt(1.25) = 1.118).

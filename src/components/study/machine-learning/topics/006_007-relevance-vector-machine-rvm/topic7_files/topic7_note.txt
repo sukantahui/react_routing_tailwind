@@ -1,0 +1,5 @@
+TOPIC 7 REVISION NOTE - ADVANTAGES OF RVM
+1. Native calibrated probabilities P(y|x) & epistemic predictive error bars sigma*(x).
+2. Dramatically sparser (5x-15x fewer vectors -> fast microsecond edge inference).
+3. Automates weight regularization (alpha) & noise variance (1/beta) — zero C or epsilon CV tuning!
+4. No Mercer PSD kernel requirement (Phi^T B Phi + A stays PD for ANY arbitrary or non-Mercer basis!).

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gd16_faq_1_p1_blow",
+    "question": "In Practice Problem 1, why did raw Housing features blow up at eta = 0.01?",
+    "answer": "SqFt (~2500) creates Hessian eigenvalue ~ 6,250,000 -> critical cutoff 2/L ~ 3e-7! Any human eta > 1e-6 immediately explodes!",
+    "hint": "Million curvature."
+  },
+  {
+    "id": "gd16_faq_2_p1_leak",
+    "question": "Why must StandardScaler mean/std be calculated strictly on Training data?",
+    "answer": "Computing statistics over test samples leaks distribution information into preprocessing.",
+    "hint": "Zero test leakage."
+  },
+  {
+    "id": "gd16_faq_3_p2_div",
+    "question": "In Practice Problem 2, why do mini-batch Logistic gradients divide by len(idx) rather than fixed B?",
+    "answer": "Using len(idx) weights the tail batch properly even when N is not divisible by B.",
+    "hint": "Exact divisor."
+  },
+  {
+    "id": "gd16_faq_4_p2_clip",
+    "question": "How do we avoid `exp(-z)` numerical overflow or `log(0)` NaN in pure NumPy Logistic Regression?",
+    "answer": "Clip logits z to [-30, +30] (or use logaddexp) and add 1e-15 epsilon inside log(p + eps)!",
+    "hint": "Numeric safety."
+  },
+  {
+    "id": "gd16_faq_5_p3_diff",
+    "question": "In Practice Problem 3, what formula computes Centered Finite Difference?",
+    "answer": "(J(w + eps*e_j) - J(w - eps*e_j)) / (2 * eps), probing coordinate j symmetrically.",
+    "hint": "Finite diff."
+  },
+  {
+    "id": "gd16_faq_6_p3_eps",
+    "question": "Why use eps = 1e-6 rather than eps = 1e-15 in finite differences?",
+    "answer": "At eps = 1e-15, double precision catastrophic cancellation (J(w+eps) - J(w-eps) = 0!) destroys accuracy; 1e-6 balances truncation & roundoff!",
+    "hint": "Floating balance."
+  },
+  {
+    "id": "gd16_faq_7_p3_l2",
+    "question": "Notice we checked L2-regularized gradient: should L2 penalty be inside J(w) during finite differences?",
+    "answer": "Yes! Whatever analytical gradient you compute must match the EXACT total objective J(w) probed by finite differences!",
+    "hint": "Matched J."
+  },
+  {
+    "id": "gd16_faq_8_p3_bug",
+    "question": "What if relative gradient error hits 0.024 instead of < 1e-7?",
+    "answer": "There is definitely a bug (missing 1/N, wrong factor 2 on L2, transposed matrix, or stale activation)!",
+    "hint": "Flag bug."
+  },
+  {
+    "id": "gd16_faq_9_p3_toy",
+    "question": "Why does Centered Finite-Diff checking only run once at initialization / toy tensors?",
+    "answer": "It requires 2*P forward passes per check (`O(P)` slow for 10M-param nets!), making it purely a unit test on small toy shapes!",
+    "hint": "Unit test tool."
+  },
+  {
+    "id": "gd16_faq_10_p4_mom",
+    "question": "In Practice Problem 4, why did Momentum crush Vanilla GD in a kappa=40 ravine?",
+    "answer": "Opposite +/- wall bounces cancel inside velocity while steady slope along w0 builds ~7x effective velocity!",
+    "hint": "Ravine win."
+  },
+  {
+    "id": "gd16_faq_11_p5_copy",
+    "question": "In Practice Problem 5, why must Early Stopping call `.copy()` when storing `best_w`?",
+    "answer": "Without `.copy()`, Python binds `best_w` to the same mutable memory buffer overwritten by later `-=` updates!",
+    "hint": "Alias bug."
+  },
+  {
+    "id": "gd16_faq_12_p5_patience",
+    "question": "Should Early Stopping trigger immediately after 1 slightly higher validation step?",
+    "answer": "No! Mini-batch noise and slight fluctuations happen—use a `patience` counter (e.g., 5–15 epochs without a new best)!",
+    "hint": "Patience window."
+  },
+  {
+    "id": "gd16_faq_13_overfit16",
+    "question": "Suppose a custom model fails the 'overfit 16 training examples to near-zero loss' test. What does that indicate?",
+    "answer": "Either a gradient/shape/label bug or an improperly scaled LR; fix architecture/code BEFORE scaling to full datasets!",
+    "hint": "Overfit check."
+  },
+  {
+    "id": "gd16_faq_14_relu_kink",
+    "question": "When checking gradient accuracy on ReLU networks with finite differences, what rare edge case can fail at kinks?",
+    "answer": "If w + eps crosses an exact z = 0 ReLU hinge corner (`non-differentiable kink!`), step `eps` may straddle slopes cleanly (`test slightly away from 0!`).",
+    "hint": "ReLU kink."
+  },
+  {
+    "id": "gd16_faq_15_imbalance",
+    "question": "In Practice Problem 2, what changes if classes are imbalanced 99% Neg vs 1% Pos?",
+    "answer": "Raw accuracy hits 99% trivially by predicting all 0s! Track F1/PR-AUC and use class-weighted BCE loss + stratified batches.",
+    "hint": "Class imbalance."
+  },
+  {
+    "id": "gd16_faq_16_clip_mom",
+    "question": "How do you combine Gradient Clipping cleanly with Mini-Batch Momentum?",
+    "answer": "Clip norm of mini-batch gradient g BEFORE accumulating into momentum buffer v <- beta*v + g_clipped!",
+    "hint": "Clip before mom."
+  },
+  {
+    "id": "gd16_faq_17_overfit_opt",
+    "question": "If validation loss diverges upward while training loss drops smoothly toward 0, is the Optimizer broken?",
+    "answer": "No! The optimizer is working TOO well on training noise—add Weight Decay / Dropout / Early Stopping (regularization issue, not optimizer bug!).",
+    "hint": "Gen vs opt."
+  },
+  {
+    "id": "gd16_faq_18_mindelta",
+    "question": "What happens if `best_val_loss` improves by 1e-9 every epoch due to floating point noise?",
+    "answer": "Set `min_delta` threshold (e.g. 1e-4) so patience requires meaningful validation improvement.",
+    "hint": "min_delta."
+  },
+  {
+    "id": "gd16_faq_19_opt_state",
+    "question": "How can you cleanly verify optimizer memory state (`m, v` in Adam) vs weights `w` during checkpoint resume?",
+    "answer": "Save optimizer state dicts alongside model weights so Momentum / adaptive variance don't reset abruptly mid-training!",
+    "hint": "Resume state."
+  },
+  {
+    "id": "gd16_faq_20_seed",
+    "question": "Why use fixed `np.random.default_rng(seed)` seeds inside practice labs & unit tests?",
+    "answer": "Determinism guarantees shuffled mini-batches and test errors reproduce identically across reruns!",
+    "hint": "Reproducibility."
+  },
+  {
+    "id": "gd16_faq_21_cool_mom",
+    "question": "What happens if `eta` is decreased inside a decaying Cosine loop, yet Momentum `beta` stays fixed high (`0.99`)?",
+    "answer": "Old huge momentum velocity can overshoot gently near the end unless `eta_t` cools smoothly.",
+    "hint": "Momentum overshoot."
+  },
+  {
+    "id": "gd16_faq_22_catch_2",
+    "question": "Suppose you write `J = 0.5 * lam * np.sum(w ** 2)` while writing analytical grad `2 * lam * w`. What does finite-diff report?",
+    "answer": "Exact 2x mismatch (`rel_err ~ 0.33`) specifically on the weights (`caught instantly!`).",
+    "hint": "Caught factor 2."
+  },
+  {
+    "id": "gd16_faq_23_layer_ratio",
+    "question": "Why check Update Ratio `||eta*g|| / ||w||` across layers in deep MLPs?",
+    "answer": "Early layers often have 100x smaller update ratios than top layers if initialization variance is unbalanced.",
+    "hint": "Layer balance."
+  },
+  {
+    "id": "gd16_faq_24_softmax",
+    "question": "How do you adapt Practice Problem 2 from Binary Sigmoid to 10-Class Softmax?",
+    "answer": "Replace scalar weights w with matrix W (D, K), scalar b with vector b (K,), sigmoid with softmax(X@W + b), and y with one-hot Y!",
+    "hint": "Softmax upgrade."
+  },
+  {
+    "id": "gd16_faq_25_checklist",
+    "question": "Summarize the Golden Engineering Debugging Checklist for Gradient Descent.",
+    "answer": "1. Standardize train inputs. 2. Run 16-row overfit test. 3. Verify gradients via finite diff (< 1e-7). 4. Log-sweep LR + Early Stop `.copy()`.",
+    "hint": "Golden checklist."
+  }
+]

@@ -1,0 +1,4 @@
+TOPIC 5 REVISION NOTE - HINGE LOSS INTUITION
+1. Hinge acts like selective curb coaching: 0 spring tension for safe points past m >= +1.0.
+2. Deleting far confident samples leaves converged L2-Hinge SVM unchanged (SV sparsity!).
+3. Constant slope -1 limits distortion from wild label typos compared to Squared Hinge or MSE.

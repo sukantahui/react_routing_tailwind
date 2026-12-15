@@ -1,0 +1,5 @@
+TOPIC 3 REVISION NOTE - POLYNOMIAL MODEL FITTING
+1. Fitting solves least-squares normal eq Phi^T r = 0 (residuals orthogonal to every basis column!).
+2. Explicit (Phi^T Phi)^(-1) squares condition number kappa(Phi)^2 -> always prefer SVD/QR (np.linalg.lstsq).
+3. Scaling expanded polynomial columns before Ridge/Lasso/Gradient Descent keeps optimization stable.
+4. Always fit Pipeline(Poly -> Scaler -> Model) strictly on X_train to prevent test leakage.
