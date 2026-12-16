@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-08",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 8 — Variable Scope (LEGB), global Keyword, Modules & Standard Libraries",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Variable Scope (LEGB), global Keyword, Modules & Standard Libraries. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Python resolves identifier lookups strictly using the LEGB order: Local -> Enclosing -> Global -> Built-in.\nReasoning (R): Defining a local variable named len = 10 inside a function shadows built-in len(), causing subsequent len([1, 2]) inside that function to raise TypeError!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (Local resolves len -> 10 before reaching Built-in len()!), explaining why naming variables list, str, or sum is risky.\nMarking Scheme: 1M.",
+          "hint": "Trace L -> E -> G -> B resolution priority!"
+        },
+        {
+          "q": "Assertion (A): Reading a global variable x inside a function (print(x)) without modifying it requires declaring global x.\nReasoning (R): Python reads outer global variables cleanly inside functions unless an assignment (x = ... or x += ...) appears in that function body.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (read-only access needs no global declaration). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "When is global x actually needed inside def?"
+        },
+        {
+          "q": "Assertion (A): Writing x = 10 globally and def f(): print(x); x = 20 raises UnboundLocalError on print(x) even though global x = 10 exists!\nReasoning (R): Because x = 20 assigns to x inside f(), Python treats x as strictly LOCAL throughout the entire body of f() (making read before local assignment fail).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (classic CBSE Section A/B scope trap!), and compile-time local binding explains UnboundLocalError.\nMarking Scheme: 1M.",
+          "hint": "Watch out for assigning x anywhere below print(x) without global x!"
+        },
+        {
+          "q": "Assertion (A): Adding global total inside def update(): tells Python to modify the module-level variable total instead of creating a new local variable.\nReasoning (R): However, nonlocal is used inside nested functions (enclosing scope), NOT for module-level globals.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true independently (global scope vs nonlocal enclosing scope).\nMarking Scheme: 1M.",
+          "hint": "Distinguish global vs nonlocal."
+        },
+        {
+          "q": "Assertion (A): A variable created inside an if True: or for i in range(3): block inside a function remains accessible AFTER that if/for block inside the same function (unlike C/Java).\nReasoning (R): Python scopes local variables at the enclosing function (def) or module level (not block { } level).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and function-level scoping explains why i survives after for i completes.\nMarking Scheme: 1M.",
+          "hint": "Compare Python block scope (none inside if/for) vs Java {} scope!"
+        },
+        {
+          "q": "[CBSE 2023] Assertion (A): To use a function from a particular module, we need to import the module.\nReasoning (R): The import statement can be written anywhere in the program, before using a function from that module.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true statements about Python modules, yet placing import anywhere before use does not explain why importing a module is required in the first place.\nReference: CBSE 2023 | Marking Scheme: 1M.",
+          "hint": "Check whether import placement explains why importing is needed."
+        },
+        {
+          "q": "Assertion (A): Using from math import * inside large multi-module projects is strongly discouraged.\nReasoning (R): Wildcard imports pollute the local namespace (potentially silently overwriting existing functions or built-ins with identically named symbols).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and namespace collision explains why explicit imports (import math or from math import sqrt) are preferred.\nMarking Scheme: 1M.",
+          "hint": "Think about from mymod import * overwriting a same-named function."
+        },
+        {
+          "q": "Assertion (A): random.randint(1, 5) and random.randrange(1, 5) both return values strictly from {1, 2, 3, 4, 5}.\nReasoning (R): randint(a, b) includes BOTH a and b, whereas randrange(a, b) excludes upper bound b ({1, 2, 3, 4} only!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (randrange(1, 5) never returns 5). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Crucial CBSE random() PYQ check: inclusive randint vs exclusive randrange!"
+        },
+        {
+          "q": "Assertion (A): In CBSE output-tracing (like pick = random.randint(0, 3)), cities[pick] can print cities[3] (4th element) cleanly.\nReasoning (R): randint(0, 3) selects randomly among integers 0, 1, 2, 3 (inclusive at both ends).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and inclusive [0, 3] explains why index 3 is reachable.\nMarking Scheme: 1M.",
+          "hint": "Check max index reachable by randint(0, 3)."
+        },
+        {
+          "q": "Assertion (A): random.random() returns a floating-point number r satisfying 0.0 <= r <= 1.0 (sometimes emitting exact 1.0).\nReasoning (R): random.random() returns a float inside the half-open interval [0.0, 1.0) (0.0 <= r < 1.0, never reaching 1.0).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (1.0 is strictly excluded). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Remember int(random.random() * N) produces 0 to N - 1 (never N)."
+        },
+        {
+          "q": "Assertion (A): statistics.mean([10, 20, 30]) returns 20 and statistics.median([10, 40, 20]) returns 40.\nReasoning (R): statistics.median() automatically sorts the values ([10, 20, 40]) before picking the middle value (20).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (median([10, 40, 20]) sorts first and returns 20, NOT 40!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Does statistics.median expect pre-sorted lists, or does it sort internally?"
+        },
+        {
+          "q": "Assertion (A): statistics.mode([2, 3, 2, 5, 2]) returns the most frequently occurring element (2).\nReasoning (R): statistics.mode() counts frequency without requiring numeric arithmetic, so it works on nominal string lists too (e.g. ['A', 'B', 'A'] -> 'A').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true facts about statistics.mode(), without nominal string compatibility explaining why 2 is most frequent in [2, 3, 2, 5, 2].\nMarking Scheme: 1M.",
+          "hint": "Distinguish mean (numeric) vs mode (frequency on any hashable data)."
+        },
+        {
+          "q": "Assertion (A): math.fabs(-7) returns float 7.0, whereas built-in abs(-7) returns int 7.\nReasoning (R): math.fabs() always converts its result to float, whereas built-in abs() preserves integer type for integer inputs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains this neat distinction (int 7 vs float 7.0).\nMarking Scheme: 1M.",
+          "hint": "Compare abs(-7) vs math.fabs(-7)."
+        },
+        {
+          "q": "Assertion (A): Executing from random import randint as ri lets a script call ri(1, 6) instead of random.randint(1, 6).\nReasoning (R): Module/symbol aliasing via as binds a shorter local alias name while keeping functionality identical.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and as aliasing explains ri(1, 6).\nMarking Scheme: 1M.",
+          "hint": "Verify import ... as ... syntax."
+        },
+        {
+          "q": "Assertion (A): Passing a mutable global dictionary cfg = {'tax': 5} inside a function def f(): cfg['tax'] = 10 works WITHOUT writing global cfg!\nReasoning (R): global is strictly required only when rebinding the variable name itself (cfg = ...), NOT when mutating contents of an already-bound mutable dictionary/list.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (subtle Python scope rule!), and (R) explains why cfg['tax'] = 10 needs zero global keyword.\nMarking Scheme: 1M.",
+          "hint": "Distinguish mutating cfg['k'] = v vs rebinding cfg = {...}."
+        },
+        {
+          "q": "Assertion (A): math.floor(-3.2) yields -3.0 and math.ceil(-3.2) yields -4.0.\nReasoning (R): On the number line, -4.0 < -3.2 < -3.0, so floor(-3.2) == -4.0 and ceil(-3.2) == -3.0.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) swaps them (false!). Reasoning (R) gives the accurate number-line ordering.\nMarking Scheme: 1M.",
+          "hint": "Check negative rounding carefully!"
+        },
+        {
+          "q": "Assertion (A): A Python .py file containing reusable functions is called a module, and a folder containing modules plus __init__.py (or namespace) forms a package.\nReasoning (R): Modularizing code via import helper avoids rewriting identical logic across projects (and runs top-level code inside helper once on first import).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true modular Python concepts without code reuse explaining folder-vs-file naming.\nMarking Scheme: 1M.",
+          "hint": "Distinguish module (.py) vs package (directory)."
+        },
+        {
+          "q": "Assertion (A): Putting test driver code inside if __name__ == '__main__': runs when the file is executed directly, yet stays skipped when the file is imported by another module.\nReasoning (R): When Python executes a script directly, __name__ is set to '__main__'; when imported, __name__ equals the module's filename.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains the standard __name__ guard idiom cleanly.\nMarking Scheme: 1M.",
+          "hint": "Check value of __name__ direct-run vs import."
+        },
+        {
+          "q": "Assertion (A): globals() returns a dictionary representing the current global symbol table (module-level bindings).\nReasoning (R): locals() inside a function returns a snapshot of the local namespace variables defined in that frame.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe globals() and locals() independently.\nMarking Scheme: 1M.",
+          "hint": "Check built-in namespace inspection functions."
+        },
+        {
+          "q": "Assertion (A): Writing x += 1 inside a function on a global x = 10 WITHOUT global x succeeds by reading 10 globally and assigning 11 locally.\nReasoning (R): x += 1 compiles equivalently to x = x + 1, treating x as a local variable across the entire function and throwing UnboundLocalError on RHS x!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (crashes with UnboundLocalError). Reasoning (R) accurately explains why x += 1 fails without global x.\nMarking Scheme: 1M.",
+          "hint": "Remember x += 1 is an assignment to x!"
+        }
+      ]
+    }
+  ]
+}

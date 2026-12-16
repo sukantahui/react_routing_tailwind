@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-22",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 22 — Relational Database Concepts: Relations, Tuples, Domains, Degree, Cardinality & Keys",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Relational Database Concepts: Relations, Tuples, Domains, Degree, Cardinality & Keys. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In the Relational Data Model (E.F. Codd), a table is formally called a **Relation**, a row a **Tuple**, and a column an **Attribute**.\nReasoning (R): Two rows inside a strict mathematical Relation should never be wholly duplicate without differing at least in Primary Key.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately state core relational terminology and uniqueness properties.\nMarking Scheme: 1M.",
+          "hint": "Map: Table=Relation, Row=Tuple, Col=Attribute."
+        },
+        {
+          "q": "Assertion (A): A Domain defines the pool of atomic permitted values from which an attribute (column) draws its values (e.g. Gender in {'M', 'F', 'O'}).\nReasoning (R): Storing an entire nested array [90, 85, 88] inside a single column violates First Normal Form (atomic domains).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (atomic domain values vs multi-valued non-atomic violation).\nMarking Scheme: 1M.",
+          "hint": "Recall definition of Domain in RDBMS."
+        },
+        {
+          "q": "Assertion (A): Table ORDERS currently has 5 columns and 120 rows (Degree = 5, Cardinality = 120). After executing ALTER TABLE ORDERS ADD Discount DECIMAL(5,2);, Degree becomes 6 while Cardinality stays 120.\nReasoning (R): Adding a new column alters schema width (Degree), keeping the existing number of records (Cardinality) unchanged (filled with NULL/DEFAULT).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (100% classic CBSE 1M MCQ!), and (R) explains why only Degree increments.\nMarking Scheme: 1M.",
+          "hint": "Track Degree (cols) vs Cardinality (rows) across DDL/DML!"
+        },
+        {
+          "q": "Assertion (A): After DELETE FROM ORDERS WHERE Status = 'Cancelled'; removes 15 rows from the 6-col 120-row table, Degree drops cleanly to 5 (while Cardinality becomes 105).\nReasoning (R): Deleting tuples reduces Cardinality strictly to 105 while preserving column count (Degree = 6) intact.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (DELETE removes rows, never alters Degree). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Does DELETE FROM ... change column count?"
+        },
+        {
+          "q": "Assertion (A): Every column or minimal subset of columns capable of uniquely identifying each row in a table qualifies as a **Candidate Key** (e.g. both RollNo and AadhaarNo in Student).\nReasoning (R): Choosing RollNo as the **Primary Key** automatically makes AadhaarNo an **Alternate Key**.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and picking one Primary Key from Candidate Keys defines Alternate Keys cleanly (Candidate - Primary = Alternate).\nMarking Scheme: 1M.",
+          "hint": "Recall Candidate, Primary, Alternate Key relationship."
+        },
+        {
+          "q": "Assertion (A): A **Composite Primary Key** combines two or more columns together (e.g. PRIMARY KEY (OrderID, ItemID)) when no single column alone uniquely identifies a row.\nReasoning (R): A table can define TWO separate standalone PRIMARY KEY clauses (PRIMARY KEY (A) and PRIMARY KEY (B)) simultaneously inside one CREATE TABLE statement.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because a table strictly has AT MOST ONE Primary Key (though that single PK may span multiple columns as one composite key!).\nMarking Scheme: 1M.",
+          "hint": "Distinguish ONE Composite Primary Key vs TWO separate Primary Keys."
+        },
+        {
+          "q": "Assertion (A): A **Foreign Key** (child table column) references a PRIMARY KEY (or UNIQUE key) in a parent table to enforce Referential Integrity.\nReasoning (R): Unlike a PRIMARY KEY, a Foreign Key column CAN contain duplicate values AND NULL (unless NOT NULL is explicitly attached) cleanly (e.g. multiple employees in one DeptID).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe Foreign Key integrity and multiplicity cleanly.\nMarking Scheme: 1M.",
+          "hint": "Can a Foreign Key repeat values (e.g. 10 students in Dept 'CS')?"
+        },
+        {
+          "q": "Assertion (A): Referential Integrity prevents inserting an Order row with CustID = 999 when customer 999 does not exist inside the parent Customer table.\nReasoning (R): Deleting parent row CustID = 101 while active child Order rows still point to 101 fails by default (unless ON DELETE CASCADE / SET NULL is set).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately reflect Referential Integrity enforcement rules.\nMarking Scheme: 1M.",
+          "hint": "Notice parent-child orphan prevention by Foreign Keys!"
+        },
+        {
+          "q": "Assertion (A): A Relational DBMS (RDBMS) stores unrelated data strictly as isolated flat text documents without any links between tables.\nReasoning (R): Foreign keys link related tables cleanly (eliminating redundant data duplication across records via normalization).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (linking tables cleanly is the core strength of RDBMS!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast flat-file redundancy vs RDBMS multi-table links."
+        },
+        {
+          "q": "Assertion (A): NULL in SQL represents zero (0) for integer columns and empty string '' for VARCHAR columns.\nReasoning (R): NULL in SQL signifies missing, unknown, or inapplicable value (distinct from numeric 0 and empty string '').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (NULL != 0 and NULL != ''). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check NULL vs 0 vs ''!"
+        },
+        {
+          "q": "Assertion (A): Testing WHERE Marks = NULL in SQL accurately retrieves all rows having missing Marks.\nReasoning (R): NULL is never equal to anything (not even NULL == NULL), so Marks = NULL evaluates to UNKNOWN (falsy), requiring WHERE Marks IS NULL!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (WHERE Marks = NULL returns 0 rows!). Reasoning (R) explains why IS NULL is mandatory.\nMarking Scheme: 1M.",
+          "hint": "Never use = or != with NULL in SQL—use IS NULL / IS NOT NULL!"
+        },
+        {
+          "q": "Assertion (A): Data Redundancy (repeating Department Name, Manager, & Office Address across 500 employee rows) wastes storage and causes Update/Insertion/Deletion Anomalies.\nReasoning (R): Splitting into Employee(EmpID, ..., DeptID) and Department(DeptID, DName, Location) removes duplication cleanly while linking via DeptID.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and splitting via Foreign Key directly eliminates repeating-group anomalies.\nMarking Scheme: 1M.",
+          "hint": "Why divide data across Employee and Department?"
+        },
+        {
+          "q": "Assertion (A): If Employee has Degree = 0 (no columns), it is still a valid SQL relation.\nReasoning (R): In SQL/RDBMS, every relation MUST contain at least 1 attribute (Degree >= 1), whereas Cardinality CAN validly be 0 (an empty table with 0 rows!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (0-column tables aren't allowed). Reasoning (R) states valid bounds: Degree >= 1, Cardinality >= 0.\nMarking Scheme: 1M.",
+          "hint": "Compare min Degree (1) vs min Cardinality (0)."
+        },
+        {
+          "q": "Assertion (A): A **Super Key** is any set of attributes containing a Candidate Key (capable of uniquely identifying tuples), even if it contains extra redundant columns like (EmpID, Name).\nReasoning (R): Every Candidate Key is a minimal Super Key (removing any attribute destroys uniqueness).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and minimality defines the exact distinction between Super Key and Candidate Key.\nMarking Scheme: 1M.",
+          "hint": "Distinguish Super Key (any unique superset) vs Candidate Key (minimal unique)."
+        },
+        {
+          "q": "Assertion (A): Tuple ordering inside an SQL table (e.g. Row 1 vs Row 2) is permanently fixed by key sort order even without ORDER BY.\nReasoning (R): Mathematically, a relation is an **unordered** set of tuples, so ORDER BY MUST be used whenever deterministic output sorting is needed.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (always supply ORDER BY when sorted order matters). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Does SELECT * FROM Student; guarantee sorted output without ORDER BY?"
+        },
+        {
+          "q": "Assertion (A): MySQL is a popular open-source RDBMS adhering cleanly to SQL (Structured Query Language).\nReasoning (R): SQL statements (keywords like SELECT, FROM, WHERE) are strictly case-sensitive in MySQL (requiring exact uppercase letters).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because SQL keywords (select, SELECT, Select) are case-insensitive (though uppercase is style convention).\nMarking Scheme: 1M.",
+          "hint": "Are SQL keywords case-sensitive?"
+        },
+        {
+          "q": "Assertion (A): CHAR(10) reserves fixed 10-character storage padding shorter strings (ideal for fixed-length codes like State='WB' or PIN), whereas VARCHAR(10) allocates variable length only up to actual text + length prefix.\nReasoning (R): Storing 'Hi' in CHAR(10) uses more padded character width than VARCHAR(10) (~2 chars).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and fixed padding vs variable sizing explains choosing CHAR vs VARCHAR.\nMarking Scheme: 1M.",
+          "hint": "Classic 1-mark distinction: CHAR(n) vs VARCHAR(n)!"
+        },
+        {
+          "q": "Assertion (A): Selecting Marks + Bonus in SQL when Bonus is NULL (e.g. 85 + NULL) produces 85 cleanly.\nReasoning (R): Any standard arithmetic expression involving NULL (+, -, *, /) evaluates to NULL (NULL propagation).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (85 + NULL evaluates to NULL, NOT 85!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What does 85 + NULL return in MySQL (NULL vs 85)?"
+        },
+        {
+          "q": "Assertion (A): In a Cartesian Product (CROSS JOIN) between Table A (4 rows, 3 cols) and Table B (5 rows, 2 cols), resulting Degree = 5 and Cardinality = 20.\nReasoning (R): Cartesian Product multiplies rows (Cardinality = R_A * R_B) and sums columns (Degree = C_A + C_B).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (Degree: 3 + 2 = 5, Cardinality: 4 * 5 = 20 — perennial CBSE Section A 1-mark favorite!).\nMarking Scheme: 1M.",
+          "hint": "Formula for Cartesian Product: Sum Degree, Multiply Cardinality!"
+        },
+        {
+          "q": "[CBSE SQP 2024-25] Assertion (A): A primary key must be unique and cannot have NULL values.\nReasoning (R): The primary key uniquely identifies each row in the table.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and row uniqueness identity explains why Primary Key enforces both UNIQUE and NOT NULL constraints.\nReference: CBSE SQP 2024-25 | Marking Scheme: 1M.",
+          "hint": "Recall Entity Integrity rule for a SQL Primary Key."
+        }
+      ]
+    }
+  ]
+}

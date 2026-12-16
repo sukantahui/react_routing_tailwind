@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-10",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 10 — Text File Handling I: Open Modes, Buffers, Contexts & Line Endings",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Text File Handling I: Open Modes, Buffers, Contexts & Line Endings. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Text files store characters encoded via ASCII/UTF-8 with human-readable newline translation ('\\n' <-> '\\r\\n'), whereas Binary files store raw bytes without translation.\nReasoning (R): Opening a pickle binary file in 'r' text mode can corrupt byte streams (like 0x0A or 0x1A) due to encoding/EOF/newline translation.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (CBSE core Text vs Binary theory!), and text translation explains why binary 'rb'/'wb' flags are mandatory for binary files.\nMarking Scheme: 1M.",
+          "hint": "Why can't we read pickle .dat files in 'r' text mode?"
+        },
+        {
+          "q": "Assertion (A): Opening an existing file 'data.txt' in 'a' (append) mode erases existing text before writing at the start.\nReasoning (R): Append mode 'a' creates the file if absent and positions the write pointer strictly at the end of existing contents (preserving old text).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false ('a' preserves existing text; 'w' erases). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare 'w' vs 'a' on an existing file."
+        },
+        {
+          "q": "Assertion (A): Trying to write using f.write('Hi') on a file opened strictly in 'r' mode raises io.UnsupportedOperation (not writable).\nReasoning (R): Default file mode when omitting the second argument in open('a.txt') is 'rt' (read text).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are independently true file facts (write fails on read-only vs default mode is 'r').\nMarking Scheme: 1M.",
+          "hint": "Check default mode of open('a.txt') and 'r' permissions."
+        },
+        {
+          "q": "Assertion (A): When writing to a file in 'w' mode without closing it cleanly before program crash, recent short lines may stay missing on disk.\nReasoning (R): Output writes wait in an in-memory RAM buffer until the buffer fills, f.flush() runs, or f.close() flushes bytes physically to disk.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and output buffering explains why close() / with open prevents data loss.\nMarking Scheme: 1M.",
+          "hint": "Recall role of file output buffers and flush() / close()."
+        },
+        {
+          "q": "Assertion (A): Relative file path 'data/info.txt' resolves relative to the user's current working directory, whereas 'C:\\Users\\info.txt' is an absolute path.\nReasoning (R): Inside Python Windows file paths, 'C:\\new\\test.txt' fails unless backslashes are escaped (\\\\) or raw string r'C:\\new\\test.txt' (or forward slashes) is used because '\\n' is parsed as newline!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (relative vs absolute vs raw string / escape trap), without '\\n' escaping causing relative vs absolute definitions.\nMarking Scheme: 1M.",
+          "hint": "Watch out for '\\t' and '\\n' inside unescaped Windows path strings!"
+        },
+        {
+          "q": "Assertion (A): Opening a file in 'x' (exclusive creation) mode raises FileExistsError if the file already exists.\nReasoning (R): Unlike 'w' (which silently truncates existing files), 'x' protects existing data by failing unless the file is brand-new.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and 'x' safety guarantees explain FileExistsError.\nMarking Scheme: 1M.",
+          "hint": "Check Python 'x' exclusive create mode."
+        },
+        {
+          "q": "Assertion (A): f.write(123) writes integer 123 directly into a text file cleanly.\nReasoning (R): f.write() on a text file strictly expects a str argument (requiring f.write(str(123))), throwing TypeError on integers.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (TypeError: write() argument must be str, not int). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Does file.write() accept raw integers like print()?"
+        },
+        {
+          "q": "Assertion (A): Using print('Hello', file=f) writes 'Hello\\n' directly into open file f and accepts integers like print(123, file=f) cleanly.\nReasoning (R): print(..., file=f) converts arguments via str() automatically and appends '\\n' by default (unlike f.write()).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and automatic string conversion explains why print(..., file=f) handles integers effortlessly.\nMarking Scheme: 1M.",
+          "hint": "Compare f.write() vs print(..., file=f)."
+        },
+        {
+          "q": "Assertion (A): Mode 'w+' opens a file for reading and writing AND preserves existing content when opening.\nReasoning (R): Mode 'w+' truncates existing files to zero bytes immediately upon opening (use 'r+' to read and modify without truncating).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false ('w+' wipes existing data immediately). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare 'w+' vs 'r+' truncation behavior."
+        },
+        {
+          "q": "Assertion (A): Calling f.read() immediately after opening an existing file in 'a+' mode returns '' unless f.seek(0) moves the pointer first.\nReasoning (R): Opening a file in 'a+' mode places the initial file pointer at End-Of-File (EOF).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and starting at EOF explains why f.seek(0) is required before reading in 'a+' mode.\nMarking Scheme: 1M.",
+          "hint": "Where does the file pointer start when opening in 'a+' mode?"
+        },
+        {
+          "q": "Assertion (A): f.closed is a boolean attribute returning True after with open(...) as f: exits.\nReasoning (R): f.mode and f.name inspect the opened mode string and file path on a file stream object.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true TextIOWrapper attributes cleanly without f.mode explaining f.closed.\nMarking Scheme: 1M.",
+          "hint": "Recall file object attributes (name, mode, closed)."
+        },
+        {
+          "q": "Assertion (A): f.write('Line1\\n') followed by f.write('Line2') writes both onto TWO separate lines, whereas omitting '\\n' joins 'Line1Line2' onto one line.\nReasoning (R): write() does NOT insert newline characters automatically at the end of strings (unlike print()).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and no auto-newline explains why '\\n' must be appended manually.\nMarking Scheme: 1M.",
+          "hint": "Does f.write('A') advance to a new line by itself?"
+        },
+        {
+          "q": "Assertion (A): Standard streams sys.stdin, sys.stdout, and sys.stderr represent standard keyboard input, console output, and error output streams respectively.\nReasoning (R): Every Python file operation requires importing import io before calling open().\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because open() is a built-in Python function requiring zero import.\nMarking Scheme: 1M.",
+          "hint": "Does open() need any module import?"
+        },
+        {
+          "q": "Assertion (A): File 'log.txt' has 3 lines: 'Hi\\n', 'By\\n', 'End'. Iterating for line in f: reads line-by-line cleanly even for multi-gigabyte text files.\nReasoning (R): Iterating directly over file object for line in f: streams one line at a time lazily (O(1) memory) rather than loading the entire file into RAM like f.readlines().\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and lazy line-by-line iteration explains memory safety on huge logs.\nMarking Scheme: 1M.",
+          "hint": "Contrast for line in f: vs f.readlines() on huge files."
+        },
+        {
+          "q": "Assertion (A): Passing encoding='utf-8' explicitly inside open('doc.txt', 'r', encoding='utf-8') guarantees portable decoding across Windows (cp1252) and Linux (utf-8).\nReasoning (R): Omitting encoding falls back to OS locale defaults (causing UnicodeDecodeError across platforms on special symbols like ₹ or emojis).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and platform-dependent defaults explain why explicit UTF-8 ensures portability.\nMarking Scheme: 1M.",
+          "hint": "Notice Windows default encoding cp1252 vs UTF-8!"
+        },
+        {
+          "q": "Assertion (A): os.path.exists('notes.txt') checks whether a file or directory exists before calling open(..., 'r').\nReasoning (R): os.remove('notes.txt') permanently renames 'notes.txt' into a backup file.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because os.remove() deletes a file permanently (os.rename() renames!).\nMarking Scheme: 1M.",
+          "hint": "Contrast os.remove() vs os.rename()."
+        },
+        {
+          "q": "Assertion (A): f.writelines(['One', 'Two', 'Three']) writes 'OneTwoThree' all on a single line without automatic separators.\nReasoning (R): f.writelines(seq) simply iterates over strings in seq and writes each verbatim (requiring explicit '\\n' inside each element for separate lines).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (classic CBSE Section A/B trick!), and verbatim writing explains 'OneTwoThree'.\nMarking Scheme: 1M.",
+          "hint": "Does writelines(['A', 'B']) add '\\n' automatically?"
+        },
+        {
+          "q": "Assertion (A): Opening 'story.txt' twice in a row with 'w' writes both batches safely cumulatively if closed between opens.\nReasoning (R): Opening any file in 'w' mode truncates previous contents completely (requiring 'a' mode to keep earlier writes across separate open calls).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (second 'w' open erases the first batch!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What happens the second time you call open('story.txt', 'w')?"
+        },
+        {
+          "q": "Assertion (A): Checking if a word starts with 'A' or 'a' in a text file word-scan handles 'and' cleanly via word[0] in 'Aa' (assuming non-empty word).\nReasoning (R): Splitting a line with line.split() separates words cleanly by whitespace and strips trailing '\\n' automatically.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true CBSE text-analytics facts without .split() explaining word[0] in 'Aa'.\nMarking Scheme: 1M.",
+          "hint": "Think about CBSE Text File word/line counting questions."
+        },
+        {
+          "q": "Assertion (A): In 'r+' mode, calling f.read() followed immediately by f.write('END') writes 'END' at the end of the file rather than overwriting byte 0.\nReasoning (R): Reading the entire file advances the shared file pointer to End-Of-File (EOF), where the subsequent write begins.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and shared-pointer advancement to EOF explains why writing immediately after f.read() appends to the end.\nMarking Scheme: 1M.",
+          "hint": "Where does the single file pointer sit after f.read() finishes in 'r+'?"
+        }
+      ]
+    }
+  ]
+}

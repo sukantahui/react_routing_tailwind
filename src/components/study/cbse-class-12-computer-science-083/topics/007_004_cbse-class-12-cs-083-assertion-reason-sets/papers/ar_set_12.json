@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-12",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 12 — Binary Files & pickle Module (dump, load, EOFError & Serialization)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Binary Files & pickle Module (dump, load, EOFError & Serialization). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): pickle.dump(obj, file) serializes Python objects (lists, dicts, tuples) into a raw byte stream stored on binary files.\nReasoning (R): Converting live in-memory Python data structures into storable byte sequences is known as serialization (pickling).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and serialization defines precisely what pickle.dump() achieves.\nMarking Scheme: 1M.",
+          "hint": "Recall Serialization (Pickling) vs Deserialization (Unpickling)."
+        },
+        {
+          "q": "Assertion (A): Deserializing (unpickling) binary records stored by pickle.dump() requires pickle.load(file) on a file opened in 'rb' mode.\nReasoning (R): Passing a text-mode file 'r' into pickle.load() raises TypeError because pickle strictly operates on bytes streams.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and byte-stream strictness explains why 'rb' is required alongside pickle.load().\nMarking Scheme: 1M.",
+          "hint": "Can you pass 'r' mode handle to pickle.load()?"
+        },
+        {
+          "q": "Assertion (A): Reading all records written by multiple pickle.dump(rec, f) calls can always be done by calling pickle.load(f) once (which automatically merges everything into one list).\nReasoning (R): Each pickle.load(f) call reconstructs strictly ONE pickled object at a time (requiring a loop until EOFError when multiple separate dumps were written).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (single load reads only the 1st object). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare 1 dump of list-of-records vs N separate dumps!"
+        },
+        {
+          "q": "Assertion (A): Standard CBSE try-except EOFError: loop (while True: rec = pickle.load(f)) exits gracefully when all pickled objects have been read.\nReasoning (R): pickle.load() signals end of binary stream explicitly by raising EOFError rather than returning empty string ''.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and EOFError signaling makes try-except EOFError mandatory.\nMarking Scheme: 1M.",
+          "hint": "Recall CBSE binary display/search loop structure."
+        },
+        {
+          "q": "Assertion (A): Calling pickle.dumps(obj) (notice trailing s) writes obj directly into a file without opening any file handle.\nReasoning (R): pickle.dump(obj, file) writes to an open binary file stream, whereas pickle.dumps(obj) returns an in-memory bytes object without taking a file argument.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (dumps stands for 'dump string/bytes' in memory!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast pickle.dump() vs pickle.dumps()."
+        },
+        {
+          "q": "Assertion (A): A file 'emp.dat' created with 'wb' containing 3 dumped records (E1, E2, E3) loses E1..E3 if reopened later in 'wb' to dump E4.\nReasoning (R): 'wb' truncates existing binary files cleanly to 0 bytes on open (mode 'ab' must be used to append E4 while keeping E1..E3).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and truncation explains why appending records requires 'ab'.\nMarking Scheme: 1M.",
+          "hint": "Trace adding a new record to an existing .dat file."
+        },
+        {
+          "q": "Assertion (A): Binary files serialized via pickle are directly human-readable in plain Windows Notepad cleanly without garbled bytes.\nReasoning (R): pickle stores Python type tags and opcodes in compact binary byte format rather than plain human-readable ASCII CSV/text.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Notepad shows garbled non-ASCII binary symbols). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast human-readable CSV/TXT vs binary .dat."
+        },
+        {
+          "q": "Assertion (A): Using pickle preserves Python data types cleanly (lists stay lists, dicts stay dicts, floats stay floats) upon pickle.load(), unlike plain text files where everything reads back as str.\nReasoning (R): Plain text / CSV .reader() parses every field strictly as strings unless manually type-cast via int()/float().\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (type preservation in pickle vs str behavior in text/CSV), without CSV behavior explaining how pickle encodes Python type opcodes.\nMarking Scheme: 1M.",
+          "hint": "Compare pickle type fidelity vs csv.reader strings."
+        },
+        {
+          "q": "Assertion (A): Inside try: while True: rec = pickle.load(f) except EOFError: f.close(), if a bug triggers ValueError inside the loop body (like int('abc')), EOFError handler catches it silently.\nReasoning (R): except EOFError: catches strictly EOFError (not unrelated ValueError/KeyError exceptions), letting other bugs surface cleanly!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (specifically catching EOFError avoids masking real bugs). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Why write except EOFError: rather than bare except:?"
+        },
+        {
+          "q": "Assertion (A): pickle requires explicit import pickle at the top of the Python module because pickle is part of the Standard Library (not built-in namespace).\nReasoning (R): Using with open('data.dat', 'rb') as f: works cleanly with pickle.load(f) and closes binary streams automatically.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true binary file coding standards without with open explaining why import pickle is required.\nMarking Scheme: 1M.",
+          "hint": "Check import pickle + with open(..., 'rb') pattern."
+        },
+        {
+          "q": "Assertion (A): When storing a custom dictionary [{'id': 1, 'sal': 50000}] via pickle.dump, loading retrieves the exact dictionary keys ('id', 'sal') cleanly (rec['sal']).\nReasoning (R): pickle serializes Python dictionaries, sets, lists, and tuples natively.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and native dictionary support preserves keys/values cleanly.\nMarking Scheme: 1M.",
+          "hint": "Recall CBSE binary records structured as lists OR dictionaries."
+        },
+        {
+          "q": "Assertion (A): Writing 3 separate pickle.dump() records (using mode 'ab' in different runs) can still be read sequentially inside ONE single 'rb' loop until EOFError.\nReasoning (R): pickle writes self-contained framing (PROTO..STOP) per dumped object, so consecutive pickle.load(f) calls read across 'wb' and 'ab' boundaries seamlessly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (essential reason 'ab' multi-append works cleanly with a single loop!).\nMarking Scheme: 1M.",
+          "hint": "Does appending later via 'ab' break single 'rb' reading loop?"
+        },
+        {
+          "q": "Assertion (A): Opening a non-existent .dat file in 'rb+' mode creates a blank empty binary file automatically without error.\nReasoning (R): 'rb+' requires the binary file to exist beforehand (raising FileNotFoundError if absent), unlike 'wb+' or 'ab+'.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (raises FileNotFoundError). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare 'rb+' vs 'wb+' vs 'ab+'."
+        },
+        {
+          "q": "Assertion (A): Inspecting record byte size (tell()) before vs after writing nested records allows fixed/variable record position tracking in 'rb+'.\nReasoning (R): Each pickle.dump() call advances the binary file pointer by the exact serialized byte length of that record.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and exact byte pointer advancement enables offset tracking via f.tell().\nMarking Scheme: 1M.",
+          "hint": "How does CBSE in-place binary update remember where a record started?"
+        },
+        {
+          "q": "Assertion (A): pickle.load(f) works smoothly even across mutually untrusted files downloaded from unknown strangers safely with zero risk.\nReasoning (R): pickle format is unsafe for untrusted external files (pickle.Unpickler can execute arbitrary Python constructor calls during load — use JSON cleanly for untrusted external feeds).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (classic security warning inside Python official docs). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check Python pickle security note."
+        },
+        {
+          "q": "Assertion (A): If data.dat is completely empty (0 bytes), running rec = pickle.load(f) raises EOFError immediately on the very first call.\nReasoning (R): Zero bytes leaves zero serialized object frames, hitting EOF instantaneously upon read.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and empty binary file triggers EOFError cleanly (which except EOFError catches without printing error!).\nMarking Scheme: 1M.",
+          "hint": "Trace while True: pickle.load(f) on a 0-byte empty .dat file."
+        },
+        {
+          "q": "Assertion (A): Appending an integer to a pickled file opened in text mode 'a' instead of binary mode 'ab' throws a TypeError immediately in pickle.dump(x, f).\nReasoning (R): pickle.dump writes raw bytes, which Python text-mode streams reject (requiring 'ab' binary stream).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (TypeError: write() argument must be str, not bytes), and (R) explains why.\nMarking Scheme: 1M.",
+          "hint": "Always include 'b' ('wb', 'rb', 'ab', 'rb+') with pickle!"
+        },
+        {
+          "q": "Assertion (A): In pickle.load(f), passing a single list records = [[1, 'A'], [2, 'B']] in ONE pickle.dump(records, f) means one single pickle.load(f) call loads all records at once.\nReasoning (R): Bundling all records inside one outer list eliminates the need for EOF loops (though rewriting any modification writes the entire list back via 'wb').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true independently (single-list pickle architecture vs how updates rewrite via 'wb'), making CBSE binary pattern trade-offs crystal clear.\nMarking Scheme: 1M.",
+          "hint": "Compare one outer list dump vs record-by-record dumps."
+        },
+        {
+          "q": "Assertion (A): f.flush() guarantees binary writes hit OS buffers immediately while f stays open without waiting for f.close().\nReasoning (R): pickle files contain zero bytes of metadata, storing raw unformatted C integers strictly identical to struct.pack.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because pickle embeds protocol headers, type opcodes, and length metadata around values.\nMarking Scheme: 1M.",
+          "hint": "Check whether pickle stores raw unformatted structs or protocol-framed objects."
+        },
+        {
+          "q": "Assertion (A): Checking if binary file 'book.dat' contains zero matches during a search uses a boolean flag (found = False) set to True upon match and checked AFTER the try-except EOFError loop exits.\nReasoning (R): Printing 'Not Found' inside the loop on every non-matching record would falsely print 'Not Found' multiple times for earlier mismatched records!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (huge CBSE coding best practice!), and avoiding premature false negatives explains the post-loop if not found: pattern.\nMarking Scheme: 1M.",
+          "hint": "Where should if not found: print('Not Found') be placed in binary search functions?"
+        }
+      ]
+    }
+  ]
+}

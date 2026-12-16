@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-03",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 3 — Python Revision Tour: Tokens, Precedence, Loops & Expressions",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Python Revision Tour: Tokens, Precedence, Loops & Expressions. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In Python, the expression 2 ** 3 ** 2 evaluates to 512 rather than 64.\nReasoning (R): The exponentiation operator ** is right-associative in Python, grouping as 2 ** (3 ** 2) = 2 ** 9.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and right-associativity of ** explains 2 ** 9 = 512.\nMarking Scheme: 1M.",
+          "hint": "Remember ** binds right-to-left (only arithmetic op with right associativity!)."
+        },
+        {
+          "q": "Assertion (A): In Python, -7 // 2 evaluates to -3.\nReasoning (R): Floor division // rounds results downward toward negative infinity (math.floor(-3.5) = -4).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Python floor division gives -4, unlike C truncation toward 0!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast -7 // 2 in Python (-4) vs integer division in C/Java (-3)."
+        },
+        {
+          "q": "Assertion (A): The identity operator 'is' always gives the exact same boolean result as '==' for two separately created large strings or lists.\nReasoning (R): '==' checks value equality whereas 'is' checks whether both variables point to the identical object memory address (id).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (e.g. [1, 2] == [1, 2] is True, while [1, 2] is [1, 2] is False). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast '==' (contents) vs 'is' (object identity id())."
+        },
+        {
+          "q": "Assertion (A): Reserved keywords like 'None', 'True', and 'False' begin with capital letters and cannot be used as Python variable names.\nReasoning (R): Python identifiers are case-insensitive (Total and total point to the same variable).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (True, False, None are the three capitalized keywords in Python 3), while Reasoning (R) is false because Python is strictly case-sensitive.\nMarking Scheme: 1M.",
+          "hint": "Check capitalization of Python keywords and case sensitivity."
+        },
+        {
+          "q": "Assertion (A): Chained relational comparisons like 10 < x < 20 are valid Python syntax equivalent to (10 < x) and (x < 20).\nReasoning (R): Python supports arbitrary chained comparisons where intermediate operands are evaluated once and joined by logical AND.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and Python comparison chaining explains why 10 < x < 20 works natively.\nMarking Scheme: 1M.",
+          "hint": "Note C/Java fail 10 < x < 20 conceptually, whereas Python supports it!"
+        },
+        {
+          "q": "Assertion (A): In 'for i in range(5, 1, -2):', the loop runs for values 5 and 3 only.\nReasoning (R): With negative step -2, range(start, stop, step) continues strictly while current value > stop (stopping before reaching 1).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (5, 3, next step 1 equals stop 1 and terminates), and (R) explains exclusive stop bound cleanly.\nMarking Scheme: 1M.",
+          "hint": "Trace descending range(5, 1, -2)."
+        },
+        {
+          "q": "Assertion (A): A Python 'for' loop attached to an 'else:' suite executes the 'else' block ONLY when the loop terminates via 'break'.\nReasoning (R): Loop 'else:' suites run strictly when the loop completes all iterations normally without encountering a 'break' statement.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (inverted logic: break SKIPS the else block!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Remember: 'else' on for/while = 'if no break occurred'."
+        },
+        {
+          "q": "Assertion (A): Evaluating 0 or 'CS083' returns 'CS083' and 5 and 0 returns 0 rather than strict True/False booleans.\nReasoning (R): Python's and and or short-circuit and return the actual deciding operand object rather than coercing it to True/False.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and short-circuit operand return rules explain why 'CS083' and 0 are returned directly.\nMarking Scheme: 1M.",
+          "hint": "Check return value of 10 and 20 vs 0 or 'Hi'."
+        },
+        {
+          "q": "Assertion (A): Python enforces indentation consistency strictly: mixing inconsistent spaces inside the same block causes IndentationError.\nReasoning (R): Python uses indentation blocks instead of curly braces { } to delimit compound statements like if, for, and def.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and indentation-based block grouping explains why mismatched spacing fails parsing.\nMarking Scheme: 1M.",
+          "hint": "Compare Python indentation blocks vs C/Java braces."
+        },
+        {
+          "q": "Assertion (A): The operator '/' always returns an int when dividing two even integers like 10 / 2.\nReasoning (R): In Python 3, true division '/' ALWAYS returns a float (5.0), whereas '//' performs floor integer division (5).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (10 / 2 produces float 5.0). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check type(10 / 2) in Python 3!"
+        },
+        {
+          "q": "Assertion (A): None == False evaluates to True in Python.\nReasoning (R): None is a distinct singleton of NoneType representing absence of value, equal only to itself and never equal to False or 0.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (bool(None) is False, yet None == False is False!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Distinguish bool(None) vs None == False."
+        },
+        {
+          "q": "Assertion (A): Multiplying a list by an integer ([0] * 4) produces [0, 0, 0, 0], whereas multiplying a string ('A' * 3) produces 'AAA'.\nReasoning (R): The repetition operator * works across all sequence types (str, list, tuple) cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and sequence repetition behavior explains both outputs.\nMarking Scheme: 1M.",
+          "hint": "Test sequence repetition operator *."
+        },
+        {
+          "q": "Assertion (A): Creating a 2D matrix grid using grid = [[0] * 3] * 3 then executing grid[0][0] = 9 leaves grid[1][0] still equal to 0.\nReasoning (R): [[0] * 3] * 3 duplicates references to the exact same inner row list 3 times, so mutating grid[0][0] alters all 3 rows!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (famous Python alias trap: grid[1][0] and grid[2][0] also turn 9!). Reasoning (R) accurately explains why.\nMarking Scheme: 1M.",
+          "hint": "Always use list comprehension [[0]*3 for _ in range(3)] for independent rows!"
+        },
+        {
+          "q": "Assertion (A): Writing a, b = b, a swaps the values of variables a and b cleanly without a temporary third variable.\nReasoning (R): Python evaluates the entire right-hand tuple (b, a) before unpacking its elements simultaneously into targets a and b.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and simultaneous RHS tuple packing + LHS unpacking explains safe swapping.\nMarking Scheme: 1M.",
+          "hint": "Trace Python tuple swap mechanics."
+        },
+        {
+          "q": "Assertion (A): Precedence dictates that arithmetic operators (*, +, -) execute BEFORE relational (<, ==) and logical (not, and, or) operators.\nReasoning (R): Logical or has higher priority than not and and.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because logical priority order is not (highest) > and > or (lowest).\nMarking Scheme: 1M.",
+          "hint": "Recall order: not > and > or."
+        },
+        {
+          "q": "Assertion (A): pass in Python exits the enclosing loop immediately just like break.\nReasoning (R): pass is a null placeholder statement that performs no action while satisfying required syntax blocks.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (pass does nothing and continues normally). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast pass, continue, and break."
+        },
+        {
+          "q": "Assertion (A): A variable storing integer 99999999999999999999999999 causes integer overflow in Python 3.\nReasoning (R): Python 3 integers possess arbitrary-precision storage scaling dynamically to available RAM (no 32/64-bit overflow).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (zero overflow in Python 3 int). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast Python int with C/Java 32-bit int."
+        },
+        {
+          "q": "Assertion (A): In Python, isinstance(True, int) returns True (since bool is a subclass of int), allowing True + True == 2.\nReasoning (R): Implicit input() function in Python 3 automatically converts digit inputs like '25' directly into integer 25.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (True acts as 1, False as 0), whereas Reasoning (R) is false because input() ALWAYS returns a str (requiring int(input())!).\nMarking Scheme: 1M.",
+          "hint": "Remember return type of input() in Python 3."
+        },
+        {
+          "q": "Assertion (A): Checking if x == 10 or 20: evaluates to True ONLY when x equals 10 or 20.\nReasoning (R): (x == 10) or (20) evaluates 20 as truthy (non-zero), making the entire condition ALWAYS True for every value of x!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (huge logical trap! Use if x in (10, 20): or x == 10 or x == 20:). Reasoning (R) accurately explains why.\nMarking Scheme: 1M.",
+          "hint": "Trace operator precedence of == vs or in x == 10 or 20!"
+        },
+        {
+          "q": "Assertion (A): Comment lines starting with # are ignored by the Python interpreter at execution time.\nReasoning (R): Docstrings enclosed in triple quotes (\"\"\"...\"\"\") right beneath def headers can be accessed via func.__doc__.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true without docstrings causing single-line # comments to be skipped.\nMarking Scheme: 1M.",
+          "hint": "Compare # comments vs function docstrings."
+        }
+      ]
+    }
+  ]
+}

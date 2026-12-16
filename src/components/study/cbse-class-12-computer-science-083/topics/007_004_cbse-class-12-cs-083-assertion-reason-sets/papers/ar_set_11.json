@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-11",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 11 — Text File Reading Methods (read, readline, readlines) & File Pointers (tell, seek)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Text File Reading Methods (read, readline, readlines) & File Pointers (tell, seek). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Calling f.read(10) on an open text file returns at most 10 characters as a string and advances the file pointer by 10 characters.\nReasoning (R): Without a size argument, f.read() reads from the current pointer position all the way to End-Of-File (EOF).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe f.read(n) vs f.read(), without EOF reading explaining why n=10 stops at 10 characters.\nMarking Scheme: 1M.",
+          "hint": "Compare f.read(10) vs f.read()."
+        },
+        {
+          "q": "Assertion (A): After f.read() reaches End-Of-File (EOF), calling f.read() a second time without seek(0) returns empty string '' rather than raising EOFError.\nReasoning (R): Text file methods return '' (for read/readline) or [] (for readlines) cleanly at EOF unlike pickle.load().\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains why second text reads emit '' safely instead of crashing.\nMarking Scheme: 1M.",
+          "hint": "Compare text .read() at EOF vs binary pickle.load() at EOF."
+        },
+        {
+          "q": "Assertion (A): f.readline() reads every single line of a text file simultaneously into a Python list.\nReasoning (R): f.readline() reads only ONE line up to and including the next '\\n' (as a str), whereas f.readlines() reads all lines into a list.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (confuses readline() with readlines()). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Notice singular readline() vs plural readlines()!"
+        },
+        {
+          "q": "Assertion (A): Calling f.readline(5) reads up to 5 characters from the current line (even if '\\n' hasn't occurred yet), returning the rest of the line on the next readline() call.\nReasoning (R): The optional integer parameter in f.readline(size) caps maximum bytes/characters read per call (stopping earlier if '\\n' is encountered).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains bounded f.readline(5).\nMarking Scheme: 1M.",
+          "hint": "Check behavior of optional size arg inside f.readline(n)."
+        },
+        {
+          "q": "Assertion (A): If 'poem.txt' holds 4 lines, calling len(f.read()) gives 4.\nReasoning (R): len(f.read()) counts total characters in the file, whereas len(f.readlines()) counts the total number of lines (4).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (len(f.read()) counts characters, not lines!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare len(f.read()) vs len(f.readlines())."
+        },
+        {
+          "q": "Assertion (A): Calling line.strip() before computing len(line) in a CBSE line-length check prevents trailing '\\n' from adding +1 to the character count.\nReasoning (R): f.readlines() and f.readline() preserve the trailing newline '\\n' at the end of every line except possibly the last line.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (classic CBSE Section C file tracing check!), and (R) explains why stripping '\\n' avoids off-by-1 counts.\nMarking Scheme: 1M.",
+          "hint": "Does f.readline() include '\\n'?"
+        },
+        {
+          "q": "Assertion (A): f.tell() returns an integer representing the current byte offset of the file pointer from the beginning of the file.\nReasoning (R): Right after opening a brand-new file in 'r' or 'w' mode (before reading or writing), f.tell() returns 0.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true facts about f.tell() without byte-0 startup explaining byte-offset semantics in general.\nMarking Scheme: 1M.",
+          "hint": "Check initial f.tell() value in 'r' and 'w' modes."
+        },
+        {
+          "q": "Assertion (A): In Python 3 text mode ('r'), calling f.seek(-4, 2) works reliably to jump 4 characters backward from End-Of-File.\nReasoning (R): Text mode permits non-zero relative seeks from current (whence=1) or end (whence=2) ONLY in binary mode ('rb'/'wb'), raising io.UnsupportedOperation in text mode (unless offset is 0)!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (can't do nonzero end-relative seek in text mode). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Remember whence=1 and whence=2 with non-zero offsets require binary mode ('rb') in Python 3!"
+        },
+        {
+          "q": "Assertion (A): f.seek(0) lets a program re-read an already read file from line 1 without closing and re-opening it.\nReasoning (R): f.seek(0) resets the file pointer cleanly back to byte offset 0 (the start of the file).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and resetting the file pointer to byte 0 explains why re-reading from line 1 works without re-opening.\nMarking Scheme: 1M.",
+          "hint": "Recall f.seek(offset, whence=0)."
+        },
+        {
+          "q": "Assertion (A): When iterating twice over the same open file handle f (for line in f: twice without f.seek(0)), the second loop prints nothing!\nReasoning (R): A Python file object is a stateful exhausted iterator whose pointer remains at EOF after the first full pass (requiring f.seek(0) to rewind).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and cursor exhaustion at EOF explains why the second loop executes zero times.\nMarking Scheme: 1M.",
+          "hint": "Does for line in f: reset pointer to 0 automatically?"
+        },
+        {
+          "q": "Assertion (A): Counting total words in a text file using data = f.read().split() fails cleanly if words are separated by multiple spaces or tabs.\nReasoning (R): Parameterless .split() automatically splits on arbitrary whitespace runs (spaces, tabs, newlines), returning exact non-empty word tokens!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (f.read().split() handles spaces, tabs, and newlines effortlessly!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare f.read().split(' ') vs f.read().split()."
+        },
+        {
+          "q": "Assertion (A): In CBSE text file analysis, counting sentences ending with '.' or lines starting with 'E' inspects line.strip()[-1] == '.' (guarding empty lines first!) cleanly.\nReasoning (R): Indexing s[0] or s[-1] on an empty blank line ('' after .strip()) raises IndexError unless guarded by if line.strip():.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and empty-line IndexError explains why guarding blank lines before checking s[0]/s[-1] is essential.\nMarking Scheme: 1M.",
+          "hint": "What happens to line.strip()[0] on a blank line?"
+        },
+        {
+          "q": "Assertion (A): f.readable() returns True for files opened in 'w' mode (since every file can be inspected).\nReasoning (R): f.readable() returns True strictly when the file mode permits reading ('r', 'r+', 'w+', 'a+'), returning False for write-only ('w', 'a').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns False in 'w' mode). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check .readable() and .writable() file predicates."
+        },
+        {
+          "q": "Assertion (A): Replacing every space with '#' when reading a text file (for ch in f.read(): print('#' if ch == ' ' else ch, end='')) inspects character-by-character without changing disk contents.\nReasoning (R): Reading in 'r' mode cannot mutate disk storage directly (modifying contents requires writing to a temp/output file).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and read-only 'r' protection explains why disk remains unaltered.\nMarking Scheme: 1M.",
+          "hint": "Recall CBSE 'Display words separated by #' Section C questions."
+        },
+        {
+          "q": "Assertion (A): On Windows, writing 'AB\\n' in text mode 'w' increases f.tell() by 4 bytes rather than 3.\nReasoning (R): Windows text-mode translation writes '\\r\\n' (2 bytes) for every '\\n' newline character.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (A, B, \\r, \\n = 4 bytes on disk), and CRLF translation explains why f.tell() jumps by 4.\nMarking Scheme: 1M.",
+          "hint": "Remember Windows CRLF (\\r\\n) vs Unix LF (\\n)."
+        },
+        {
+          "q": "Assertion (A): Executing list(f) on a newly opened text file produces the exact same list of line strings as f.readlines().\nReasoning (R): File streams implement Python's iterable protocol yielding one line string per step until EOF.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and the line-by-line iterator protocol explains list(f) == f.readlines().\nMarking Scheme: 1M.",
+          "hint": "Trace list(open('a.txt'))."
+        },
+        {
+          "q": "Assertion (A): Calling f.seek(20) on a 10-byte file opened in 'rb' or 'r+' throws ValueError immediately.\nReasoning (R): Python permits seeking past EOF safely (writing there creates a zero-byte gap/hole; reading there emits '').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (seeking past EOF raises no error). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Does f.seek(100) crash immediately if file is 10 bytes?"
+        },
+        {
+          "q": "Assertion (A): f.readline().rstrip('\\n') strips only the trailing newline character while preserving trailing spaces at the end of a line.\nReasoning (R): Plain .strip() with no arguments strips BOTH leading spaces and trailing spaces alongside '\\n'.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately distinguish .rstrip('\\n') vs .strip() cleanly without .strip() explaining .rstrip('\\n').\nMarking Scheme: 1M.",
+          "hint": "When do we need .rstrip('\\n') instead of .strip()?"
+        },
+        {
+          "q": "Assertion (A): To count vowels in a text file using Python, converting each read character with ch.lower() in 'aeiou' (or checking 'AEIOUaeiou') catches both upper and lower case.\nReasoning (R): The membership operator in performs case-sensitive comparisons on strings unless case is normalized first.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and case sensitivity explains why .lower() or 'AEIOUaeiou' is needed.\nMarking Scheme: 1M.",
+          "hint": "Notice 'E' in 'aeiou' is False!"
+        },
+        {
+          "q": "Assertion (A): If f reads a binary file via f.read(4), it returns a bytes object (e.g. b'PK\\x03\\x04') rather than a str.\nReasoning (R): Binary modes ('rb', 'wb') decode characters using UTF-8 automatically (producing str objects).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because binary modes strictly return/expect bytes, skipping all text decoding.\nMarking Scheme: 1M.",
+          "hint": "Check data type returned by open(..., 'rb').read()."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-13",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 13 — Binary File CRUD: Search, In-Place seek/tell Update & Safe Temp-File Deletion",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Binary File CRUD: Search, In-Place seek/tell Update & Safe Temp-File Deletion. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): To update a record inside a binary file 'rb+' in-place via f.seek(pos), the starting byte offset pos = f.tell() MUST be recorded BEFORE calling pickle.load(f)!\nReasoning (R): Once pickle.load(f) finishes reading a record, f.tell() points PAST that record (start of the NEXT record), so seeking back requires the saved pre-load offset pos.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (essential CBSE 5-mark CRUD pattern!), and post-load pointer advancement explains capturing pos = f.tell() BEFORE reading.\nMarking Scheme: 1M.",
+          "hint": "Trace pos = f.tell() placement relative to rec = pickle.load(f)."
+        },
+        {
+          "q": "Assertion (A): In-place binary overwrite (f.seek(pos); pickle.dump(updated_rec, f)) works safely EVEN IF the new pickled string (e.g. changing name 'Om' to 'Siddharth Sharma') becomes 15 bytes longer than the old record!\nReasoning (R): Overwriting a longer serialized record directly in-place overwrites and corrupts the start of the NEXT adjacent record (making temp-file rewrite safer whenever record byte length increases!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (classic corrupt-neighbor bug when variable-length pickle record grows!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What happens in 'rb+' if updated record uses more bytes than the old record slot?"
+        },
+        {
+          "q": "Assertion (A): Updating an integer field inside a pickled binary record (like increasing fixed salary 50000 -> 55000) typically keeps serialized byte length identical (safe for in-place rb+), whereas changing short string to long string shifts size.\nReasoning (R): Small vs large integers (like 100 (1 byte BININT1) vs 100000 (4-byte BININT4)) can ALSO alter pickle opcode byte size!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately clarify variable-length pickle sizing (even int magnitude changes pickle opcodes!), advising temp-file rewrite for general safety.\nMarking Scheme: 1M.",
+          "hint": "Why do many CBSE solutions prefer temp-file 'rb' + 'wb' update over 'rb+'?"
+        },
+        {
+          "q": "Assertion (A): Deleting selected records from 'emp.dat' (e.g. remove EmpID == 102) cleanly writes non-matching kept records into 'temp.dat', closes both files, removes 'emp.dat', and renames 'temp.dat' to 'emp.dat'.\nReasoning (R): Files must be closed (exiting both with blocks) BEFORE calling os.remove('emp.dat') and os.rename('temp.dat', 'emp.dat') on Windows.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and Windows file-locking prevents deleting/renaming an open file handle (causing PermissionError unless closed first!).\nMarking Scheme: 1M.",
+          "hint": "Why must os.remove and os.rename sit OUTSIDE with open(...) on Windows?"
+        },
+        {
+          "q": "Assertion (A): In 'rb+' update loops, reading inside while True: pos = f.tell(); rec = pickle.load(f), updating with f.seek(pos); pickle.dump(rec, f), then breaking (or continuing), fails unless f.seek precedes dump.\nReasoning (R): If f.seek(pos) is omitted after pickle.load(), calling pickle.dump(updated_rec, f) writes the modified duplicate AFTER the original record (corrupting or duplicating data!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains the exact consequence of omitting f.seek(pos) before re-dumping.\nMarking Scheme: 1M.",
+          "hint": "Trace what gets overwritten if you forget f.seek(pos) before pickle.dump!"
+        },
+        {
+          "q": "Assertion (A): Suppose a binary deletion writes ZERO kept records (all records matched delete criterion). Temp file approach still leaves a valid empty 0-byte 'emp.dat' cleanly.\nReasoning (R): Calling os.rename('temp.dat', 'emp.dat') fails on Windows if 'emp.dat' already exists (unless os.remove('emp.dat') runs first or os.replace() is used).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true CBSE/Windows file-management facts (empty 0-byte cleanup vs Windows os.rename collision).\nMarking Scheme: 1M.",
+          "hint": "Contrast os.remove + os.rename vs os.replace."
+        },
+        {
+          "q": "Assertion (A): In a CBSE binary CRUD function updating marks inside [roll, name, marks] stored as ONE outer list (pickle.dump(lst_of_lists, f)), updating loads the outer list (lst = pickle.load(f)), modifies rec[2] in memory, and re-opens 'wb' cleanly without needing os.remove.\nReasoning (R): Re-opening the same path in 'wb' mode truncates old bytes automatically before dumping the updated outer list.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (clean alternate single-list CBSE strategy!), and 'wb' truncation explains why no temp file is needed when one outer list wraps all records.\nMarking Scheme: 1M.",
+          "hint": "Compare record-by-record CRUD vs single-outer-list CRUD."
+        },
+        {
+          "q": "Assertion (A): Searching for multiple matching employees (e.g. Department == 'IT') should STOP via break immediately after finding the first 'IT' employee.\nReasoning (R): break should ONLY be placed after matching a unique Primary Key (like EmpID); non-unique attributes (like Department) require scanning until EOFError!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (breaking early misses remaining IT employees!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "When should you break vs scan until EOF in search functions?"
+        },
+        {
+          "q": "Assertion (A): Counting total records stored as separate pickled objects in 'stud.dat' cannot rely on len(f.readlines()).\nReasoning (R): Binary pickled records contain raw byte framing (possibly including 0x0A byte 10 inside integers/strings!) rather than newline-delimited text lines.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and arbitrary binary 0x0A bytes make readlines() completely invalid on .dat files.\nMarking Scheme: 1M.",
+          "hint": "Never count binary records via line count!"
+        },
+        {
+          "q": "Assertion (A): When creating 'temp.dat' during record deletion, opening 'temp.dat' in 'ab' across repeated function calls without clearing can accidentally append stale records from prior runs.\nReasoning (R): Temp staging files inside CRUD operations should always be opened fresh in 'wb' (truncating any leftover temp file from previous failed runs).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and 'wb' guarantees clean empty temp staging every execution.\nMarking Scheme: 1M.",
+          "hint": "Which mode ('wb' vs 'ab') should open a temporary file during delete/update?"
+        },
+        {
+          "q": "Assertion (A): A with open('emp.dat', 'rb') as f1, open('temp.dat', 'wb') as f2: statement safely opens BOTH files and guarantees BOTH close automatically before os.remove executes right outside the with block.\nReasoning (R): Python context managers support comma-separated multi-file management cleanly inside one with header.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and multi-file with closure guarantees unlocked handles for os.remove/os.rename.\nMarking Scheme: 1M.",
+          "hint": "Check Python multi-context with open(...) as f1, open(...) as f2:."
+        },
+        {
+          "q": "Assertion (A): In a binary file storing dictionaries {'bno': 101, 'price': 450}, filtering records with price > 500 safely inspects rec['price'] > 500 inside the EOFError loop.\nReasoning (R): Accessing rec[1] (integer index) on a dictionary record raises KeyError: 1 (unless 1 happens to be a dictionary key).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe dictionary binary record indexing vs positional list indexing (rec[1]).\nMarking Scheme: 1M.",
+          "hint": "Check rec['price'] vs rec[1]."
+        },
+        {
+          "q": "Assertion (A): Calling f.seek(0, 2) moves the binary file pointer directly to the very end of the file (EOF), letting f.tell() report total file size in bytes.\nReasoning (R): Mode whence=2 interprets offsets strictly relative to the end of the file (0 offset = exact EOF byte count!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and end-relative 0 offset reports total file length cleanly.\nMarking Scheme: 1M.",
+          "hint": "Trace f.seek(0, 2); size = f.tell()."
+        },
+        {
+          "q": "Assertion (A): If an update_record() function opens 'emp.dat' in 'rb+', writes changes cleanly via f.seek(pos); pickle.dump(...), and encounters FileNotFoundError when 'emp.dat' does not exist, a try-except FileNotFoundError: prevents a crash cleanly.\nReasoning (R): Opening missing files with 'rb+' never creates files automatically (raising FileNotFoundError).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and non-creation of 'rb+' explains guarding with except FileNotFoundError:.\nMarking Scheme: 1M.",
+          "hint": "Does 'rb+' create a missing file?"
+        },
+        {
+          "q": "Assertion (A): pickle.UnpicklingError is raised if someone tries calling pickle.load() on corrupted binary bytes or a plain CSV text file.\nReasoning (R): Opening plain .csv files with pickle.load() interprets CSV ASCII letters invalidly as corrupted pickle opcodes.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and opcode validation detects non-pickle text bytes immediately.\nMarking Scheme: 1M.",
+          "hint": "Remember .csv uses csv module, .dat uses pickle!"
+        },
+        {
+          "q": "Assertion (A): Modifying record list rec = [101, 'Amit', 75] inside rec[2] = 90 updates the file 'emp.dat' automatically on disk even without calling pickle.dump.\nReasoning (R): rec returned by pickle.load(f) is merely an isolated in-memory Python copy (never linked automatically to disk bytes; must call pickle.dump explicitly to save!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (must explicitly write updated object back to disk). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Does modifying loaded variable rec persist to disk automatically?"
+        },
+        {
+          "q": "Assertion (A): Inserting a brand-new record into a binary file sorted by Roll Number cleanly preserves sorted order using the temp-file merge strategy (dump new record right before the first record with rec['roll'] > new_roll).\nReasoning (R): Appending at EOF ('ab') cannot place a smaller Roll Number in the middle of previously serialized objects without rewriting.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and inability of 'ab' to insert mid-file explains sorted temp-file insertion.\nMarking Scheme: 1M.",
+          "hint": "Think about maintaining sorted binary records on insertion."
+        },
+        {
+          "q": "Assertion (A): Using os.path.getsize('emp.dat') == 0 checks instantaneously whether a binary file contains zero bytes without running pickle.load().\nReasoning (R): os.path.exists() returns True even on an empty 0-byte file (distinguishing existence from non-empty content!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately contrast getsize vs exists cleanly.\nMarking Scheme: 1M.",
+          "hint": "Contrast os.path.exists() vs os.path.getsize()."
+        },
+        {
+          "q": "Assertion (A): Using f.seek(-10, 1) (move 10 bytes backward from current position) raises SyntaxError in Python 'rb' binary mode.\nReasoning (R): In binary mode ('rb'), negative offsets from current (whence=1) and end (whence=2) are completely valid runtime seeks (provided they don't seek before byte 0).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (valid in binary mode!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare whence=1/2 negative seeks in text vs binary mode."
+        },
+        {
+          "q": "Assertion (A): When deleting 'emp.dat' and renaming 'temp.dat', accidentally writing os.rename('emp.dat', 'temp.dat') with reversed arguments raises FileNotFoundError (since emp.dat was just removed!).\nReasoning (R): os.rename(src, dst) takes existing source first and target name second (requiring os.rename('temp.dat', 'emp.dat')).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and src -> dst argument order explains why swapping arguments fails right after os.remove('emp.dat').\nMarking Scheme: 1M.",
+          "hint": "Check os.rename(source, destination) argument order."
+        }
+      ]
+    }
+  ]
+}

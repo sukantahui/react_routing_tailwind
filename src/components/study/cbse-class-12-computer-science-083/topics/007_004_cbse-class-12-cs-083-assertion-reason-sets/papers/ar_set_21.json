@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-21",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 21 — CBSE Networking Case Study Rules (Server Placement, Repeater, Switch, Firewall & WAN)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: CBSE Networking Case Study Rules (Server Placement, Repeater, Switch, Firewall & WAN). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In a CBSE Q34 Case Study where Wing C holds 110 computers while Wing A, B, and D hold 15, 25, and 40 computers respectively, Wing C is selected for the Main Server.\nReasoning (R): Housing the Server in the block with the largest workstation count keeps most client-server traffic intra-building and lowers inter-wing congestion.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and minimizing cross-wing traffic directly explains placing the Server inside Wing C.\nMarking Scheme: 1M.",
+          "hint": "Apply the 80-20 max-computer block rule."
+        },
+        {
+          "q": "Assertion (A): Between Server Wing C and distant Wing D sitting 145 meters apart, installing a Repeater keeps copper Ethernet transmission clean without signal drop.\nReasoning (R): Standard Twisted Pair Ethernet degrades significantly past 100 meters, so a Repeater regenerates signal strength cleanly beyond 100m.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and the 100m attenuation threshold explains placing a Repeater along the 145m run.\nMarking Scheme: 1M.",
+          "hint": "Check CBSE threshold distance (100 meters)."
+        },
+        {
+          "q": "Assertion (A): A Wing housing ONLY 1 standalone printer/reception PC (no multiple PCs) strictly still requires a Switch instead of connecting directly into the adjacent wing's Switch (distance 40m).\nReasoning (R): A Switch is placed in wings containing multiple devices (or needing fan-out ports), whereas a single isolated node links cleanly within 100m to a neighbor's Switch.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (single PC wings don't require a dedicated Switch). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check number of devices inside each wing before placing a Switch."
+        },
+        {
+          "q": "Assertion (A): Linking a Campus LAN in Kolkata directly to its Regional Branch in Delhi (~1,450 km) forms a Wide Area Network (WAN).\nReasoning (R): Connecting buildings separated strictly inside ONE campus (under 1 km) forms a WAN as well (if Optical Fibre is used).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (inter-city 1450 km = WAN), whereas Reasoning (R) is false because single-campus links remain a LAN regardless of copper vs fibre cable!\nMarking Scheme: 1M.",
+          "hint": "Does cable type (Fibre vs UTP) turn a 200m campus into a WAN?"
+        },
+        {
+          "q": "Assertion (A): To connect a company Head Office in Bengaluru directly with a newly acquired branch in Singapore (high-reliability uninterrupted enterprise link), **Dedicated Leased Line / Satellite** (WAN) outperforms plain campus Wi-Fi.\nReasoning (R): Standard Wi-Fi operates only over tens of meters (~30–100m) and cannot bridge international oceanic distances.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and short Wi-Fi coverage explains why international WAN links use leased fibre or satellites.\nMarking Scheme: 1M.",
+          "hint": "Never recommend Wi-Fi across cities/countries in Q34!"
+        },
+        {
+          "q": "Assertion (A): Installing an **Hardware/Software Firewall** between the School Server Switch and the ISP Internet Modem prevents unauthorized external scans and unwanted incoming traffic.\nReasoning (R): A Switch alone inspects IP-layer application ports and malware signatures (acting as an enterprise Firewall by default).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because standard Layer-2 Switches inspect MAC addresses only (requiring a dedicated Firewall/UTM for security filtering).\nMarking Scheme: 1M.",
+          "hint": "Distinguish Firewall security policy vs Layer-2 Switch forwarding."
+        },
+        {
+          "q": "Assertion (A): When Q34 asks which **protocol** ensures real-time voice communication between Delhi HQ and Chennai campus doctors cleanly, VoIP (Voice over IP) is recommended.\nReasoning (R): VoIP transmits packetized voice streams efficiently over existing IP networks rather than costly international PSTN toll calls.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and IP packet voice delivery explains choosing VoIP.\nMarking Scheme: 1M.",
+          "hint": "Match Q34 live audio/chat protocol -> VoIP."
+        },
+        {
+          "q": "Assertion (A): When building distances inside a compact campus are Admin->Finance: 45m, Finance->Lab: 55m, and Admin->Lab: 95m, running Admin->Finance->Lab (100m total) saves 45m cable over pulling direct spokes (140m from Admin).\nReasoning (R): Linking every wing directly in a closed triangle cycle (45 + 55 + 95 = 195m) saves the maximum money in CBSE Case Studies.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (Minimum Spanning Tree saves wire), whereas Reasoning (R) is false (closing cycles wastes cable + risk of switching loops!).\nMarking Scheme: 1M.",
+          "hint": "Always check minimum edge sum without cycles."
+        },
+        {
+          "q": "Assertion (A): An **Intercom / Fiber-Optic backbone** works reliably even beside a high-voltage Transformer substation room (heavy electrical noise), whereas unshielded UTP suffers interference.\nReasoning (R): Light waves travelling inside Optical Fibre glass core are unaffected by external magnetic/electrical fields from transformers.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and EMI immunity explains choosing Optical Fibre near heavy machinery/substation generators.\nMarking Scheme: 1M.",
+          "hint": "Think about running cable past heavy industrial motors."
+        },
+        {
+          "q": "Assertion (A): Connecting TWO hilltop weather stations 18 km apart (direct line-of-sight across a deep flooded river valley where digging trenches is impossible) calls for **Microwave Link** (or Radio).\nReasoning (R): Coaxial cable across 18 km river gorges requires zero repeaters (since coaxial carries cleanly to 50 km).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Coaxial degrades rapidly after ~500m and cannot cross an 18 km trenchless river gorge cheaply.\nMarking Scheme: 1M.",
+          "hint": "Match trenchless long hills/rivers -> Wireless (Microwave / Satellite / Radio)."
+        },
+        {
+          "q": "Assertion (A): Placing Printer and Scanner centrally inside a Star LAN permits sharing expensive peripherals across 40 computers from one node.\nReasoning (R): Resource sharing (hardware printers, database files, software licenses) reduces enterprise hardware costs significantly compared to standalone PCs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and cost-effective resource sharing explains centralized LAN peripherals.\nMarking Scheme: 1M.",
+          "hint": "Recall fundamental advantage of computer networking."
+        },
+        {
+          "q": "Assertion (A): When a Q34 Case Study requires **highest internet security** for online student fee transactions, selecting **HTTPS** over plain **HTTP** prevents plaintext interception.\nReasoning (R): HTTPS adds TLS/SSL encryption over TCP transport, protecting credit-card/password payloads in transit.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and transport encryption explains choosing HTTPS for confidential forms.\nMarking Scheme: 1M.",
+          "hint": "Match sensitive online payment/login -> HTTPS."
+        },
+        {
+          "q": "Assertion (A): A school wanting ultra-fast **wired gigabit** inter-building connectivity (distance 350m, high budget) picks **Optical Fibre** over Twisted Pair Cat-5e.\nReasoning (R): Cat-5e copper loses integrity past 100m, whereas Optical Fibre sustains gigabit speeds effortlessly across 350m (even up to tens of kilometers without EMI).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and 350m > 100m + gigabit speed explains Optical Fibre.\nMarking Scheme: 1M.",
+          "hint": "Budget-free high-speed > 100m wired = Optical Fibre."
+        },
+        {
+          "q": "Assertion (A): A company connecting its remote desert oil rig (zero terrestrial telecom cables anywhere within 300 km) connects via **Satellite Communication**.\nReasoning (R): Satellite dishes communicate directly with overhead orbital transponders independently of ground fibre trenches.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and independence from terrestrial cables explains remote Satellite links.\nMarking Scheme: 1M.",
+          "hint": "When is Satellite practically the ONLY workable option?"
+        },
+        {
+          "q": "Assertion (A): In a campus where Building A (20m to B), Building B (30m to C), and Building C (25m to D) are wired linearly via Star switches (Server in C), total inter-block cable used equals 75m.\nReasoning (R): Even with switches chaining A-B-C-D, **Repeater** placement is mandatory between A and B (20m).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (20 + 30 + 25 = 75m), whereas Reasoning (R) is false because 20m sits far below the 100m attenuation limit (so zero repeater is needed!).\nMarking Scheme: 1M.",
+          "hint": "Only recommend Repeaters on hops exceeding 70-100m (CBSE uses >100m!)."
+        },
+        {
+          "q": "Assertion (A): Troubleshooting a dead connection on PC-12 in a **Star Topology** campus is fast (checking PC-12's drop cable/port only) without disconnecting PC-1..PC-11.\nReasoning (R): However, troubleshooting a cable cut along a single **Bus Topology** coaxial trunk shuts down the entire LAN until isolated.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately contrast fault isolation in Star vs Bus Topologies.\nMarking Scheme: 1M.",
+          "hint": "Why do network admins dislike Bus topology faults?"
+        },
+        {
+          "q": "Assertion (A): Broadband (DSL/Fibre) achieves higher simultaneous frequency bandwidth than legacy 56 Kbps Dial-up.\nReasoning (R): Dial-up ties up voice telephone lines completely on narrow single voiceband channels (~3 kHz), unlike Broadband multiplexing.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and narrow voiceband tying explains Dial-up's low speed and line blocking.\nMarking Scheme: 1M.",
+          "hint": "Contrast Dial-up vs Broadband."
+        },
+        {
+          "q": "Assertion (A): Open-Source Software (OSS) like Linux, Python, and MySQL strictly forbids commercial organizations from using it.\nReasoning (R): Proprietary Software restricts access to original source code, whereas Open-Source licenses allow inspection, modification, and redistribution (under license terms).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Linux, Python, and MySQL power commercial tech giants worldwide!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Distinguish Open-Source vs Freeware vs Proprietary."
+        },
+        {
+          "q": "Assertion (A): Storing confidential school exam question papers safely on an internal LAN requires **strong role-based passwords, encryption, and firewall rules**.\nReasoning (R): An open unsecured Wi-Fi Access Point without WPA2/WPA3 password allows strangers nearby in cars outside the campus gate to sniff traffic!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe network access security risks and protections.\nMarking Scheme: 1M.",
+          "hint": "Think about external Wi-Fi eavesdropping."
+        },
+        {
+          "q": "Assertion (A): Whenever Switch vs Hub is offered for interconnecting 40 computers inside one CS Computer Lab (high lab traffic during practical exams), **Switch** is always recommended.\nReasoning (R): Switch creates dedicated full-bandwidth micro-segmented paths per port without collisions, unlike Hub broadcasting.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (CBSE Q34 staple!), and per-port unicast switching explains choosing Switch over Hub.\nMarking Scheme: 1M.",
+          "hint": "Always pick Switch (not Hub) for modern multi-PC labs!"
+        }
+      ]
+    }
+  ]
+}

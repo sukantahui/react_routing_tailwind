@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-05",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 5 — Lists: Indexing, Methods, Shallow Copy & In-Place vs Sorted",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Lists: Indexing, Methods, Shallow Copy & In-Place vs Sorted. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Given L = [10, 20, 30], executing L.append([40, 50]) results in len(L) == 5.\nReasoning (R): append(x) inserts x as a single nested element at the end (leaving L = [10, 20, 30, [40, 50]] of length 4), whereas extend() flattens iterable elements individually.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (len(L) becomes 4, not 5). Reasoning (R) clearly contrasts .append() and .extend().\nMarking Scheme: 1M.",
+          "hint": "Distinguish .append([40, 50]) vs .extend([40, 50])."
+        },
+        {
+          "q": "Assertion (A): Executing x = [3, 1, 2].sort() stores [1, 2, 3] inside x.\nReasoning (R): list.sort() sorts the list in-place and returns None (use sorted(list) to return a newly sorted copy).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (x becomes None!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Never assign the return value of L.sort() or L.reverse()!"
+        },
+        {
+          "q": "Assertion (A): Calling L.pop() removes and returns the last element, whereas L.remove(20) removes the first occurrence of value 20 and returns None.\nReasoning (R): pop(idx) deletes by integer position index (default -1), whereas remove(val) searches and deletes by matching element value.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and index-vs-value deletion explains the difference cleanly.\nMarking Scheme: 1M.",
+          "hint": "Contrast pop(index) vs remove(value) vs del L[slice]."
+        },
+        {
+          "q": "Assertion (A): L.remove(99) does nothing silently when 99 is absent from list L.\nReasoning (R): list.remove(val) raises ValueError: list.remove(x): x not in list if the target value is not present.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (raises ValueError unless guarded by if 99 in L:). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What happens when .remove() misses its target?"
+        },
+        {
+          "q": "Assertion (A): In L = [10, 20, 30, 40], del L[1:3] removes both 20 and 30, leaving [10, 40].\nReasoning (R): The del keyword can remove a single index or an entire slice range in-place cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and slice deletion handles indices 1 and 2 cleanly.\nMarking Scheme: 1M.",
+          "hint": "Check del L[start:stop] behavior."
+        },
+        {
+          "q": "Assertion (A): L.clear() deletes the list variable L completely from memory so referencing L afterward raises NameError.\nReasoning (R): L.clear() empties all elements inside the existing list object (leaving L == []), whereas del L unbinds the variable name.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (L still exists as []). Reasoning (R) accurately distinguishes .clear() from del L.\nMarking Scheme: 1M.",
+          "hint": "Compare L.clear() vs del L."
+        },
+        {
+          "q": "Assertion (A): Using L.insert(100, 50) on a 3-element list [1, 2, 3] raises IndexError.\nReasoning (R): list.insert(idx, val) clamps indices exceeding len(L) cleanly to the end (emitting [1, 2, 3, 50]), without throwing IndexError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (clamps to end without error). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Notice .insert() behavior when index > len(L)!"
+        },
+        {
+          "q": "Assertion (A): If A = [1, [2, 3]] and B = A.copy(), mutating B[1][0] = 99 also alters A[1][0] to 99.\nReasoning (R): .copy() (and slice A[:]) creates a shallow copy duplicating outer references only, sharing nested inner lists with A.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and shallow copying explains shared nested mutables (requiring copy.deepcopy() for independence).\nMarking Scheme: 1M.",
+          "hint": "Compare shallow copy vs deep copy on nested lists."
+        },
+        {
+          "q": "Assertion (A): list('CBSE') creates ['C', 'B', 'S', 'E'], whereas ['CBSE'] creates a 1-element list.\nReasoning (R): list(iterable) unpacks every element/character of an iterable individually (whereas [x] wraps x literally as one item).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and iterable unpacking explains the 4-element vs 1-element result.\nMarking Scheme: 1M.",
+          "hint": "Contrast list('ABC') vs ['ABC']."
+        },
+        {
+          "q": "Assertion (A): Evaluating sorted(['banana', 'Apple', 'cherry']) places 'Apple' BEFORE 'banana'.\nReasoning (R): Default ASCII/Unicode lexicographical comparison orders all uppercase letters (65–90) before lowercase letters (97–122).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true ('A' 65 < 'b' 98), explaining case-sensitive default sorting.\nMarking Scheme: 1M.",
+          "hint": "Check 'A' (65) vs 'b' (98) in ASCII sort."
+        },
+        {
+          "q": "Assertion (A): Iterating forward over a list while removing items directly inside the loop (for x in L: if x % 2 == 0: L.remove(x)) can silently skip consecutive even items.\nReasoning (R): Removing elements shrinks the list and shifts subsequent elements one index left while the internal loop cursor advances unconditionally.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (classic CBSE debugging problem!: [2, 4, 5] removes 2, 4 slides to index 0, cursor moves to index 1 '5' skipping 4!).\nMarking Scheme: 1M.",
+          "hint": "Trace [2, 4, 5] when modifying a list mid-iteration!"
+        },
+        {
+          "q": "Assertion (A): In [1, 2] + [3, 4], + returns a new list [1, 2, 3, 4], whereas [1, 2] + 3 raises TypeError.\nReasoning (R): List concatenation via + strictly requires both operands to be lists.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (use .append(3) or + [3]), and type strictness explains the TypeError.\nMarking Scheme: 1M.",
+          "hint": "Check [1, 2] + 3 vs [1, 2] + [3]."
+        },
+        {
+          "q": "Assertion (A): Calling max([10, '20', 30]) returns '20' (or 30) cleanly in Python 3.\nReasoning (R): Python 3 forbids inequality comparisons (< / >) between incompatible int and str objects (raising TypeError).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (TypeError: '>' not supported between instances of 'str' and 'int'). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Can Python 3 max() compare int and str?"
+        },
+        {
+          "q": "Assertion (A): Slice assignment nums[1:3] = [100] can shrink or expand a Python list length (turning [1, 2, 3, 4] into [1, 100, 4]).\nReasoning (R): Python lists are mutable dynamically sized containers supporting variable-length slice replacement.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and mutable dynamic resizing allows slice lengths to differ.\nMarking Scheme: 1M.",
+          "hint": "Trace nums = [1, 2, 3, 4]; nums[1:3] = [100]."
+        },
+        {
+          "q": "Assertion (A): Statement x = [1, 2, 3] and x.extend('ABC') updates x to [1, 2, 3, 'A', 'B', 'C'].\nReasoning (R): Because strings are iterable sequences of single characters, .extend('ABC') iterates over 'A', 'B', and 'C' individually.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (trap when students expect [..., 'ABC']), and (R) explains why!\nMarking Scheme: 1M.",
+          "hint": "Remember 'ABC' is an iterable of 3 chars when passed to .extend()!"
+        },
+        {
+          "q": "Assertion (A): Expressions L += (4, 5) and L = L + (4, 5) behave identically when L is a list.\nReasoning (R): L += iterable delegates to in-place extend() (accepting tuples cleanly!), whereas L + (4, 5) raises TypeError because + strictly requires a list on the RHS.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (L += (4, 5) succeeds; L + (4, 5) crashes!). Reasoning (R) explains this classic Python distinction.\nMarking Scheme: 1M.",
+          "hint": "Test list += tuple vs list + tuple."
+        },
+        {
+          "q": "Assertion (A): A list comprehension [x**2 for x in range(4)] produces [0, 1, 4, 9].\nReasoning (R): sorted(L, reverse=True) sorts L permanently in-place.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because sorted() always builds and returns a NEW sorted list leaving L untouched.\nMarking Scheme: 1M.",
+          "hint": "Contrast sorted(L) vs L.sort()."
+        },
+        {
+          "q": "Assertion (A): L.index(20, 2) searches list L for value 20 starting from index 2 onward.\nReasoning (R): If 20 exists strictly at index 0 and not at index >= 2, L.index(20, 2) returns -1.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because list.index() raises ValueError when absent (lists do NOT have a .find() method!).\nMarking Scheme: 1M.",
+          "hint": "Do Python lists have .find()?"
+        },
+        {
+          "q": "Assertion (A): sum([True, True, False, True]) evaluates to 3 in Python.\nReasoning (R): bool inherits from int (True == 1, False == 0), allowing sum() to add booleans cleanly (useful for counting matching conditions).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and bool-as-int explains why sum returns 3.\nMarking Scheme: 1M.",
+          "hint": "Test sum([True, False, True])."
+        },
+        {
+          "q": "Assertion (A): For L = [5, 6], print(L.append(7)) outputs [5, 6, 7] on screen.\nReasoning (R): list.append() mutates L in-place and returns None, so print(L.append(7)) prints None.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (prints None). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Watch return value of in-place mutators inside print()!"
+        }
+      ]
+    }
+  ]
+}

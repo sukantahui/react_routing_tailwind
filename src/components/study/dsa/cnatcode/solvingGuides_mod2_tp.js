@@ -1,0 +1,190 @@
+// How-to-Solve Guides — Module 2 Track A (17 Two-Pointer Problems keyed by slug)
+export const GUIDES_MOD2_TP = {
+  "valid-palindrome-alpha": {
+    intuition: "Characters that aren't letters or digits are invisible spacers. Instead of creating a filtered string copy in O(n) RAM, place left and right fingers at opposite ends and skip over spaces/punctuation in place.",
+    logicSteps: [
+      "Initialize l = 0 and r = s.length - 1.",
+      "Move l++ inward while l < r and s[l] is NOT alphanumeric (a-z, A-Z, 0-9).",
+      "Move r-- inward while l < r and s[r] is NOT alphanumeric.",
+      "Compare lowercase characters s[l] vs s[r]; mismatch returns false immediately, otherwise advance l++, r--.",
+    ],
+    whyItWorks: "Each pointer advances strictly inward across n characters once, skipping irrelevant punctuation in O(1) space without regex allocations.",
+    exampleWalkthrough: 'On "race a car": r vs r match -> a vs a match -> c vs c match -> e vs a (after skipping space) mismatch -> false!',
+  },
+  "valid-palindrome-one-skip": {
+    intuition: "Walk inward greedily as long as mirror characters match. The VERY FIRST mismatch forces your one-deletion budget to be spent either deleting the left char OR deleting the right char — check if either surviving inner slice is a strict palindrome!",
+    logicSteps: [
+      "Write small helper isPal(l, r) checking strict mirror equality with zero skips.",
+      "Sweep l = 0, r = n - 1 inward while s[l] === s[r].",
+      "On first mismatch s[l] !== s[r], return isPal(l + 1, r) || isPal(l, r - 1).",
+      "If outer loop finishes with zero mismatches, return true.",
+    ],
+    whyItWorks: "Trying BOTH skip branches (skip l OR skip r) covers ambiguous cases where skipping either locally matches yet only one continues matching inside, while still running in O(n)!",
+    exampleWalkthrough: 'On "abca": a==a passes -> mismatch at b vs c triggers isPal("c") || isPal("b") -> true!',
+  },
+  "two-sum-sorted": {
+    intuition: "Because numbers are ALREADY sorted ascending, numbers[l] + numbers[r] tells you which direction moves closer to target: too small means increase sum with l++, too large means shrink sum with r--.",
+    logicSteps: [
+      "Place l = 0 (minimum) and r = numbers.length - 1 (maximum).",
+      "Compute s = numbers[l] + numbers[r].",
+      "If s === target return 1-based indices [l + 1, r + 1].",
+      "If s < target increment l++; else decrement r--.",
+    ],
+    whyItWorks: "When numbers[l] + numbers[r] > target, pairing numbers[r] with any element to the right of l is even larger, safely eliminating r in O(1).",
+    exampleWalkthrough: "For [2, 7, 11, 15], target=9: 2+15=17 > 9 (r--) -> 2+11=13 > 9 (r--) -> 2+7=9 -> return [1, 2]!",
+  },
+  "reverse-string-inplace": {
+    intuition: "Reversing simply swaps every mirrored pair (0 with n-1, 1 with n-2, ...) stopping cleanly at the middle!",
+    logicSteps: [
+      "Initialize l = 0 and r = s.length - 1.",
+      "While l < r, swap s[l] and s[r] using a single temporary variable.",
+      "Move pointers inward: l++, r--.",
+      "Return s once l >= r.",
+    ],
+    whyItWorks: "Each swap moves two characters straight into final positions in O(n/2) swaps and O(1) space.",
+    exampleWalkthrough: 'For ["h","e","l","l","o"]: swap (0,4)->o..h, swap (1,3)->l..e, center l stays -> ["o","l","l","e","h"].',
+  },
+  "reverse-vowels-string": {
+    intuition: "Treat consonants as pinned statues and run symmetric Two Pointers that pause ONLY whenever each finger rests on a vowel (a, e, i, o, u, lower or upper case).",
+    logicSteps: [
+      "Store all 10 vowels 'aeiouAEIOU' in a Set and split string into mutable char array.",
+      "Advance l++ while l < r and arr[l] is not a vowel.",
+      "Decrement r-- while l < r and arr[r] is not a vowel.",
+      "Swap arr[l] <-> arr[r], move l++, r--, and join array back to string.",
+    ],
+    whyItWorks: "Selective pointer advancement reverses strictly the vowel subsequence while keeping every consonant's index untouched.",
+    exampleWalkthrough: 'For "IceCreAm": l hits \'I\' (0), r hits \'A\' (6) -> swap -> l hits \'e\' (2), r hits \'e\' (5) -> swap -> "AceCreIm".',
+  },
+  "sorted-squares": {
+    intuition: "Negatives flip positive when squared, turning a sorted array's squares into a U-shape high at BOTH edges! Picking whichever endpoint has bigger square fills the sorted output smoothly from index n-1 down to 0.",
+    logicSteps: [
+      "Allocate result array res of length n; keep l = 0 and r = n - 1.",
+      "Iterate write position k backward from n - 1 down to 0.",
+      "Compare Math.abs(nums[l]) vs Math.abs(nums[r]).",
+      "Place the larger square at res[k] and step that endpoint inward.",
+    ],
+    whyItWorks: "The largest remaining squared value in any remaining range [l..r] is mathematically forced to live at either l or r.",
+    exampleWalkthrough: "For [-4, -1, 0, 3, 10]: 10^2=100 goes last, (-4)^2=16 next, 3^2=9 next, (-1)^2=1, 0 -> [0,1,9,16,100].",
+  },
+  "move-zeroes-end": {
+    intuition: "Maintain a slow writer w marking where the NEXT non-zero belongs. Every time reader r spots a non-zero, swap it forward to w, keeping relative non-zero order intact.",
+    logicSteps: [
+      "Initialize slow write pointer w = 0.",
+      "Loop fast reader r from 0 to nums.length - 1.",
+      "Whenever nums[r] !== 0, swap nums[w] and nums[r] (if w !== r) and increment w++.",
+      "Return nums — all trailing positions >= w naturally hold zeros!",
+    ],
+    whyItWorks: "Every element inside [w .. r - 1] is guaranteed to be 0, so swapping never reorders non-zeros and pushes all 0s right.",
+    exampleWalkthrough: "For [0, 1, 0, 3]: r=1 swaps 1->idx0 -> [1, 0, 0, 3]; r=3 swaps 3->idx1 -> [1, 3, 0, 0].",
+  },
+  "remove-duplicates-sorted": {
+    intuition: "Since duplicates sit side-by-side in a sorted array, simply compare incoming reader r against the last retained unique element at w - 1.",
+    logicSteps: [
+      "Handle empty array check; keep first element at index 0 by starting writer w = 1.",
+      "Loop reader r from 1 to nums.length - 1.",
+      "Whenever nums[r] !== nums[w - 1], write nums[w++] = nums[r].",
+      "Return the deduplicated prefix slice nums.slice(0, w).",
+    ],
+    whyItWorks: "Sorted order guarantees any unseen number strictly differs from nums[w - 1], deduplicating cleanly in O(1) extra space.",
+    exampleWalkthrough: "For [0,0,1,1,2]: w starts 1. r=1 matches 0 (skip); r=2 sees 1 != 0 -> nums[1]=1 (w=2); r=4 sees 2 != 1 -> nums[2]=2 -> [0,1,2].",
+  },
+  "remove-element-inplace": {
+    intuition: "Treat non-val elements as keepers copying sequentially onto slow frontier w — every matching val gets overwritten cleanly as r moves ahead.",
+    logicSteps: [
+      "Initialize writer pointer w = 0.",
+      "Scan every element at index r = 0..nums.length - 1.",
+      "If nums[r] !== val, copy nums[w++] = nums[r].",
+      "Return nums.slice(0, w).",
+    ],
+    whyItWorks: "Because writer w <= r always trails or matches reader r, copying surviving items never overwrites unread elements.",
+    exampleWalkthrough: "For [3, 2, 2, 3], val=3: r=0 skips 3, r=1 writes 2 at 0, r=2 writes 2 at 1, r=3 skips 3 -> returns [2, 2].",
+  },
+  "merge-sorted-backward": {
+    intuition: "Merging from index 0 overwrites unvisited nums1 elements! Look where empty buffer 0s sit: at the END! Placing the LARGER tail items backwards avoids collisions completely.",
+    logicSteps: [
+      "Initialize three tail pointers: i = m - 1 (last real item in nums1), j = n - 1 (last in nums2), and k = m + n - 1 (back buffer end).",
+      "Loop while j >= 0 (while unplaced nums2 elements remain).",
+      "If i >= 0 AND nums1[i] > nums2[j], write nums1[k--] = nums1[i--]; else write nums1[k--] = nums2[j--].",
+      "Return nums1.",
+    ],
+    whyItWorks: "Since k >= i always holds (because j >= 0 adds at least 1 offset slot), writing to nums1[k] never overwrites unread values at nums1[i]!",
+    exampleWalkthrough: "[1,2,3,0,0,0] + [2,5,6]: writes 6->5, 5->4, 3->3, 2->2, leaving [1,2,2,3,5,6] seamlessly!",
+  },
+  "sort-array-by-parity": {
+    intuition: "Just like Move Zeroes, swap even numbers cleanly left onto frontier w so odds accumulate passively behind w.",
+    logicSteps: [
+      "Initialize even frontier pointer w = 0.",
+      "Scan r from 0 to nums.length - 1.",
+      "Check parity safely using (nums[r] & 1) === 0 (avoiding negative % 2 == -1 bugs!).",
+      "If even, swap nums[w] and nums[r] and increment w++; return nums.",
+    ],
+    whyItWorks: "All indices < w hold evens and [w..r-1] hold odds, partitioning cleanly in a single pass.",
+    exampleWalkthrough: "For [3, 1, 2, 4]: skips 3, 1 -> r=2 sees 2 -> swaps idx 0 -> [2, 1, 3, 4] -> r=3 sees 4 -> swaps idx 1 -> [2, 4, 3, 1].",
+  },
+  "backspace-string-compare": {
+    intuition: "Going left-to-right can't foresee upcoming '#' erasures without a Stack. Walking BACKWARDS tells you immediately how many upcoming characters must be skipped!",
+    logicSteps: [
+      "Write helper nextValid(str, i) maintaining skip = 0: '#' increments skip, non-'#' decrements skip > 0, breaking on surviving char.",
+      "Start pointers i = s.length - 1, j = t.length - 1.",
+      "Find next surviving indices i = nextValid(s, i) and j = nextValid(t, j).",
+      "Return false if characters differ OR one string runs out first; continue inward until both finish!",
+    ],
+    whyItWorks: "Every surviving character is compared right-to-left on the fly with strictly O(1) extra memory.",
+    exampleWalkthrough: 'For "a##c" vs "#a#c": backward skips past a## and #a# leave only surviving index "c" matching "c" -> true!',
+  },
+  "is-subsequence-check": {
+    intuition: "Match each character of s against the EARLIEST available matching letter in t moving strictly left-to-right.",
+    logicSteps: [
+      "Set i = 0 (pointer in s) and j = 0 (pointer in t).",
+      "Loop while i < s.length && j < t.length.",
+      "Whenever s[i] === t[j], advance i++. Always advance j++.",
+      "Return i === s.length (true iff all characters matched in order).",
+    ],
+    whyItWorks: "Always grabbing the earliest match in t leaves the largest possible tail of t for remaining letters in s.",
+    exampleWalkthrough: 's="axc", t="ahbgdc": i matches "a" at j=0, waits for "x" until t runs out (i=1 < 3 -> false!).',
+  },
+  "assign-cookies-two-pointers": {
+    intuition: "To maximize happy children, satisfy the LEAST greedy child using the SMALLEST cookie big enough for them — saving larger cookies for greedier kids!",
+    logicSteps: [
+      "Sort BOTH g and s numerically ascending (a, b) => a - b.",
+      "Start pointers i = 0 (child) and j = 0 (cookie).",
+      "While both stay in bounds: if s[j] >= g[i], assign cookie cleanly (i++). Either way discard/consume cookie j++.",
+      "Return i (number of satisfied children).",
+    ],
+    whyItWorks: "By sorting, if cookie s[j] is too small for child g[i], it is too small for EVERY remaining child >= i, so discarding it is 100% optimal.",
+    exampleWalkthrough: "g=[1,2,3], s=[1,1]: s[0]=1 >= g[0]=1 -> happy=1 (i=1, j=1). s[1]=1 < g[1]=2 -> exhausted -> returns 1.",
+  },
+  "boats-to-save-people": {
+    intuition: "Since each boat holds AT MOST 2 people, start with the HEAVIEST remaining person: they MUST ride either solo OR paired with the LIGHTEST remaining person (if even the lightest doesn't fit, nobody lighter exists!).",
+    logicSteps: [
+      "Sort people numerically ascending.",
+      "Set l = 0 (lightest), r = n - 1 (heaviest), and boats = 0.",
+      "While l <= r: check if (people[l] + people[r] <= limit) — if yes, seat lightest l++ alongside heaviest.",
+      "Always seat heaviest r-- and increment boats++; return boats.",
+    ],
+    whyItWorks: "Greedy exchange proves pairing the heaviest person with the lightest feasible partner never decreases total pairs achievable.",
+    exampleWalkthrough: "Sorted [1, 2, 2, 3], limit=3: 3 rides alone (boats=1); then (1, 2) share (boats=2); finally solo 2 rides (boats=3)!",
+  },
+  "four-sum-sorted": {
+    intuition: "Fix TWO sorted outer pivots (i, j) and reduce the remaining pair c + d = target - nums[i] - nums[j] directly into classic Two Pointers l < r while skipping duplicate values at all 4 positions.",
+    logicSteps: [
+      "Sort nums ascending (a, b) => a - b.",
+      "Loop outer pivot i skipping duplicates (i > 0 && nums[i] === nums[i-1]).",
+      "Loop inner pivot j = i + 1 skipping duplicates (j > i + 1 && nums[j] === nums[j-1]).",
+      "Run sorted Two Pointers l = j + 1, r = n - 1 skipping equal adjacent l and r on every sum match.",
+    ],
+    whyItWorks: "Sorting makes sum adjustment monotonic in the innermost loop (O(n) per (i, j) pair), solving 4Sum in O(n^3) cleanly.",
+    exampleWalkthrough: "Sorted [-2,-1,0,0,1,2], target=0: fixes (-2,-1) finding (1,2), (-2,0) finding (0,2), and (-1,0) finding (0,1).",
+  },
+  "three-sum-closest": {
+    intuition: "Sort first so fixing nums[i] lets Two Pointers steer sum monotonically toward target, keeping track of whichever sum achieved smallest absolute distance |sum - target|.",
+    logicSteps: [
+      "Sort nums ascending; initialize best = nums[0] + nums[1] + nums[2].",
+      "Loop pivot i = 0..n-3 and set l = i + 1, r = n - 1.",
+      "At each step s = nums[i] + nums[l] + nums[r]: if s === target return immediately; if closer, update best = s.",
+      "Move l++ if s < target else r--; return best.",
+    ],
+    whyItWorks: "Even though exact match may not exist, Two Pointers visits every boundary transition closest to target in O(n^2) time without missing closer pairs.",
+    exampleWalkthrough: "Sorted [-4, -1, 1, 2], target=1: pivot -4 checks -3, -1 -> pivot -1 checks -1+1+2 = 2 (distance 1 beats 2) -> returns 2!",
+  },
+};

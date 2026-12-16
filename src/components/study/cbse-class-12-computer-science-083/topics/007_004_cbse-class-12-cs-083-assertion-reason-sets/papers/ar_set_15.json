@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-15",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 15 — Data Structures: Linear Stack Architecture (LIFO, Push, Pop, Peek & Underflow)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Data Structures: Linear Stack Architecture (LIFO, Push, Pop, Peek & Underflow). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): A Stack enforces Last-In First-Out (LIFO) ordering, meaning the most recently inserted element is the first element removed.\nReasoning (R): Both insertion (Push) and deletion (Pop) in a Stack occur strictly at one single designated end called TOP.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and restricting both operations to TOP directly guarantees LIFO ordering.\nMarking Scheme: 1M.",
+          "hint": "Contrast Stack (LIFO, 1 end) vs Queue (FIFO, 2 ends)."
+        },
+        {
+          "q": "Assertion (A): Removing an element from an empty Stack (len(stk) == 0) triggers Stack Overflow.\nReasoning (R): Attempting to Pop or Peek from an empty stack represents **Stack Underflow**, whereas attempting to Push into a full fixed-capacity stack represents **Stack Overflow**.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (empty pop = Underflow, full push = Overflow). Reasoning (R) accurately defines both.\nMarking Scheme: 1M.",
+          "hint": "Keep Underflow (empty) and Overflow (full) distinct!"
+        },
+        {
+          "q": "Assertion (A): Evaluating Peek (top inspection) on a Stack returns stk[-1] WITHOUT removing that element (keeping len(stk) unchanged).\nReasoning (R): Unlike pop(), peek inspects the TOP element non-destructively.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and non-destructive read explains why stack length stays unchanged after Peek.\nMarking Scheme: 1M.",
+          "hint": "Contrast Pop (removes) vs Peek (reads only)."
+        },
+        {
+          "q": "Assertion (A): In a Python list Stack, executing stk.pop(0) pops the TOP element pushed most recently via stk.append(val).\nReasoning (R): stk.append(val) inserts at tail index -1, so tail-based stk.pop() (no argument) pops the latest element (stk.pop(0) would pop the oldest index 0 like a FIFO Queue!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (mixing tail append + head pop turns Stack into Queue!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Keep both ends consistent: tail append + tail pop()!"
+        },
+        {
+          "q": "Assertion (A): Reversing a string or sequence of characters ('CS083' -> '380SC') works naturally by pushing every character onto a Stack and then popping until empty.\nReasoning (R): Because Stack operates in LIFO order, popping reverses the exact chronological push sequence automatically.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and LIFO reversal explains why stacks naturally reverse strings and check balanced parentheses.\nMarking Scheme: 1M.",
+          "hint": "Trace pushing 'A','B','C' then popping three times."
+        },
+        {
+          "q": "Assertion (A): If Push(10), Push(20), Pop(), Push(30), Push(40), Pop(), Pop() execute sequentially on an initially empty Stack, only 10 remains on the Stack.\nReasoning (R): Each Pop() removes strictly the single most recent active TOP item (20, then 40, then 30).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (10 -> [10,20] -> [10] -> [10,30] -> [10,30,40] -> [10,30] -> [10]), and (R) traces the exact LIFO pops.\nMarking Scheme: 1M.",
+          "hint": "Trace step by step: [10], [10, 20], [10], [10, 30], [10, 30, 40], ...!"
+        },
+        {
+          "q": "Assertion (A): Browser Back history navigation and Code Editor Undo (Ctrl+Z) actions are real-world applications of the Stack data structure.\nReasoning (R): Print job scheduling (first submitted prints first) uses a FIFO Queue rather than a LIFO Stack.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true real-world DS classifications without Print Queues explaining Browser Back/Undo stacks.\nMarking Scheme: 1M.",
+          "hint": "Match Stack (Undo, Back, Call Stack) vs Queue (Print Spooler)."
+        },
+        {
+          "q": "Assertion (A): In evaluating postfix expressions (RPN, like 5 3 + 2 *), operands are pushed onto a Stack (and popping two operands when hitting an operator).\nReasoning (R): Parentheses are completely unnecessary in unambiguous postfix (Reverse Polish) expressions.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true facts about Postfix evaluation cleanly (RPN eliminates parentheses vs operand stack evaluation).\nMarking Scheme: 1M.",
+          "hint": "Trace 5 3 + 2 * on a stack (-> 16)."
+        },
+        {
+          "q": "Assertion (A): Function call invocation and recursion in Python runtime rely internally on a system Call Stack.\nReasoning (R): The most recently invoked helper function must finish and return BEFORE its suspended caller resumes.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and LIFO return order explains why runtime activation frames form a Call Stack.\nMarking Scheme: 1M.",
+          "hint": "Connect nested function return order to LIFO."
+        },
+        {
+          "q": "Assertion (A): Checking balanced brackets '{[()]}' uses a Stack (pushing opening brackets and verifying each closing bracket matches the popped TOP opening bracket).\nReasoning (R): If the Stack is non-empty when the expression finishes (e.g. '(()'), the brackets are STILL considered balanced.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because leftover unclosed brackets on the Stack prove mismatch/unbalanced input!\nMarking Scheme: 1M.",
+          "hint": "What must be true about the Stack at the end of a balanced bracket string?"
+        },
+        {
+          "q": "Assertion (A): When printing Stack elements from TOP down to bottom, iterating for i in range(len(stk) - 1, -1, -1): print(stk[i]) visits TOP first.\nReasoning (R): Element at index -1 (len(stk) - 1) holds the TOP element when append()/pop() manage the stack.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and tail-TOP placement explains why reverse display loops downward from len(stk)-1 to 0.\nMarking Scheme: 1M.",
+          "hint": "Trace index 0 (Bottom) to len(stk)-1 (Top)."
+        },
+        {
+          "q": "Assertion (A): A Linear Stack permits inserting or deleting elements safely right from the middle (index len//2) in standard ADT specification.\nReasoning (R): Abstract Data Type (ADT) Stack strictly limits modifications to the single TOP end (only Push, Pop, Peek, isEmpty).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (random middle deletion violates Stack ADT). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Recall Stack ADT allowed operations."
+        },
+        {
+          "q": "Assertion (A): Implementing Pop(stk) directly via return stk.pop() without guarding if stk == []: raises IndexError on empty stack underflow.\nReasoning (R): Checking if len(stk) == 0: print('Underflow') before calling stk.pop() prevents unhandled IndexError crashes.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and explicit empty-check handles Stack Underflow gracefully.\nMarking Scheme: 1M.",
+          "hint": "Why do CBSE Stack solutions check if len(stk) == 0: before pop()?"
+        },
+        {
+          "q": "Assertion (A): Inserting items at index 0 via stk.insert(0, item) and deleting via stk.pop(0) ALSO preserves LIFO ordering cleanly (even though O(N) slower than tail append/pop).\nReasoning (R): insert(0, ...) and pop(0) both operate strictly at the SAME front end (index 0), satisfying LIFO semantics (despite shifting remaining elements).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and operating at the exact same head end preserves LIFO (while tail -1 is O(1) faster!).\nMarking Scheme: 1M.",
+          "hint": "Both ends same = LIFO; opposite ends = FIFO!"
+        },
+        {
+          "q": "Assertion (A): If Stack S = [10, 20, 30] where 30 is at TOP, after Pop() then Push(40), S equals [10, 20, 40].\nReasoning (R): Pop() removes 30, and Push(40) appends 40 cleanly onto the new TOP.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) traces exact state transition.\nMarking Scheme: 1M.",
+          "hint": "Verify [10, 20, 30] -> [10, 20] -> [10, 20, 40]."
+        },
+        {
+          "q": "Assertion (A): A fixed-size circular or static array Stack can experience Overflow, whereas standard Python list Stacks rarely encounter fixed size Overflow unless artificial max capacity is coded.\nReasoning (R): Python list dynamically reallocates memory behind the scenes as elements grow.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and dynamic reallocation explains why CBSE Python list Stacks normally check only Underflow unless an explicit capacity limit is specified.\nMarking Scheme: 1M.",
+          "hint": "Why don't basic Python list Stack programs fail Overflow unless bounded?"
+        },
+        {
+          "q": "Assertion (A): Stack elements in Python MUST strictly all share identical data types (e.g. all integers only, never strings or nested dictionaries).\nReasoning (R): Python lists are heterogeneous containers, allowing CBSE Stack items to store dicts ({'Roll':1}), [Name, Marks] lists, or strings.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (CBSE Section B frequently stacks [BookID, BookName] lists or dicts!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Recall heterogeneous Python list Stacks in CBSE Q30!"
+        },
+        {
+          "q": "Assertion (A): Writing while len(stk) > 0: print(stk.pop(), end=' ') empties the stack completely while displaying elements top-to-bottom.\nReasoning (R): Unlike passive loop for item in reversed(stk):, stk.pop() deletes every element permanently as it prints!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (destructive pop-loop vs non-destructive display), and (R) explains why the stack ends empty ([]).\nMarking Scheme: 1M.",
+          "hint": "Does while stk: print(stk.pop()) leave elements in stk afterward?"
+        },
+        {
+          "q": "Assertion (A): Infix-to-Postfix conversion uses a Stack primarily to temporarily hold operands (numbers/variables) while printing operators immediately.\nReasoning (R): In Infix-to-Postfix conversion, the Stack holds **operators and parentheses** (according to precedence/associativity), while operands pass straight to output!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (inverts operand vs operator Stack role!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check what goes on the Stack in Infix->Postfix vs Postfix evaluation!"
+        },
+        {
+          "q": "Assertion (A): isEmpty(stk) can be implemented cleanly as return len(stk) == 0 (or return not stk).\nReasoning (R): An empty Python list [] evaluates to truthy True in boolean context.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because an empty list [] is falsy (False), so not [] == True!\nMarking Scheme: 1M.",
+          "hint": "Check bool([]) in Python!"
+        }
+      ]
+    }
+  ]
+}

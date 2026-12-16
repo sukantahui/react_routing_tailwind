@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-23",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 23 — SQL DDL (CREATE, ALTER, DROP) & Constraints (PRIMARY KEY, UNIQUE, CHECK, DEFAULT)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: SQL DDL (CREATE, ALTER, DROP) & Constraints (PRIMARY KEY, UNIQUE, CHECK, DEFAULT). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): DDL (Data Definition Language) commands include CREATE, ALTER, DROP, and TRUNCATE, defining database structure (auto-committing transactions in MySQL), whereas DML commands (INSERT, UPDATE, DELETE) manipulate row data.\nReasoning (R): SELECT is strictly classified as a DDL command because it displays column schemas.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because SELECT belongs to DQL/DML (Querying data, never DDL).\nMarking Scheme: 1M.",
+          "hint": "Classify DDL vs DML/DQL commands!"
+        },
+        {
+          "q": "Assertion (A): Executing CREATE DATABASE IF NOT EXISTS SchoolDB; followed by USE SchoolDB; safely activates SchoolDB without failing if the database already exists.\nReasoning (R): Without selecting an active schema via USE, running bare CREATE TABLE Stud(...) raises ERROR 1046: No database selected.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and avoiding schema-selection errors explains USE SchoolDB;.\nMarking Scheme: 1M.",
+          "hint": "Why execute USE db_name; before CREATE TABLE?"
+        },
+        {
+          "q": "Assertion (A): ALTER TABLE Employee ADD Email VARCHAR(50); adds a new column onto an existing table without dropping existing employee rows.\nReasoning (R): However, ALTER TABLE can ONLY add columns; removing a column later requires dropping and recreating the entire table.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because ALTER TABLE Employee DROP COLUMN Email; drops unwanted columns directly cleanly!\nMarking Scheme: 1M.",
+          "hint": "Check ALTER TABLE subcommands (ADD, MODIFY, DROP COLUMN)."
+        },
+        {
+          "q": "Assertion (A): ALTER TABLE Stud MODIFY Name VARCHAR(40) NOT NULL; changes the width/constraint of existing column Name cleanly (assuming existing rows have no NULL names).\nReasoning (R): MODIFY (or CHANGE when renaming too) alters column datatype/width/constraints on live tables.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains ALTER TABLE ... MODIFY.\nMarking Scheme: 1M.",
+          "hint": "Distinguish ALTER TABLE ... MODIFY (alter column) vs UPDATE (alter row value)!"
+        },
+        {
+          "q": "Assertion (A): Using UPDATE Student ADD Column... modifies table column definitions in MySQL.\nReasoning (R): ALTER TABLE modifies table structure (DDL), whereas UPDATE modifies existing row cell values (DML).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (huge CBSE student mistake: confusing ALTER TABLE with UPDATE!). Reasoning (R) cleanly distinguishes both.\nMarking Scheme: 1M.",
+          "hint": "Remember: Structure = ALTER, Row Values = UPDATE!"
+        },
+        {
+          "q": "Assertion (A): DECIMAL(7, 2) stores up to 7 total significant digits, with strictly 2 digits after the decimal point (max value 99999.99).\nReasoning (R): Trying to insert 123456.78 into DECIMAL(7, 2) throws an out-of-range error (because 6 integral digits + 2 fractional = 8 > 7).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (very common SQL schema trap: M = total digits including D, not M + D!), and (R) explains the overflow.\nMarking Scheme: 1M.",
+          "hint": "In DECIMAL(M, D), M is TOTAL digits (M - D before decimal)!"
+        },
+        {
+          "q": "Assertion (A): CHECK (Marks >= 0 AND Marks <= 100) inside CREATE TABLE enforces valid score domain bounds automatically at insert/update time (MySQL 8.0+).\nReasoning (R): DEFAULT 0 automatically populates column value 0 when an INSERT omits that column without specifying NULL.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe CHECK and DEFAULT constraints independently.\nMarking Scheme: 1M.",
+          "hint": "Contrast CHECK constraint vs DEFAULT constraint."
+        },
+        {
+          "q": "Assertion (A): A UNIQUE constraint permits duplicate 'NULL' entries inside MySQL (two rows can both hold NULL in an optional Email UNIQUE column), yet rejects duplicate non-null values (like two 'a@b.com').\nReasoning (R): UNIQUE treats multiple NULLs as distinct unknown values (unlike PRIMARY KEY which forbids NULL completely).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and distinct-NULL semantics explains why UNIQUE accepts multiple NULLs while enforcing uniqueness on real values.\nMarking Scheme: 1M.",
+          "hint": "Compare UNIQUE vs PRIMARY KEY regarding NULL."
+        },
+        {
+          "q": "Assertion (A): Running DROP TABLE Emp; followed by ROLLBACK; restores the deleted Emp table and all its rows in MySQL (just like DELETE).\nReasoning (R): DROP TABLE (DDL) issues an implicit commit cleanly removing schema and data permanently, whereas uncommitted DELETE (DML) rows can be rolled back.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (DROP TABLE cannot be rolled back). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast DELETE (DML, reversible) vs DROP (DDL, permanent)."
+        },
+        {
+          "q": "Assertion (A): If OrderDetails references Orders(OrderID) via FOREIGN KEY (OrderID) REFERENCES Orders(OrderID), Orders must already exist (with indexed/PRIMARY KEY OrderID) before OrderDetails is created.\nReasoning (R): Child Foreign Keys cannot reference non-unique, unindexed ordinary columns cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and parent-key indexing requirements explain creation ordering (Parent before Child).\nMarking Scheme: 1M.",
+          "hint": "Which table creates first: Parent (Customer) or Child (Orders)?"
+        },
+        {
+          "q": "Assertion (A): DESC Student; (DESCRIBE Student;) outputs table column names, datatypes, NULL permissions, Key types, and Default values (schema inspection).\nReasoning (R): DESC inside ORDER BY Marks DESC sorts query results in descending numeric order (serving a completely different syntactic role!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately clarify the two unrelated meanings of DESC in SQL (DESCRIBE schema vs DESCENDING sort).\nMarking Scheme: 1M.",
+          "hint": "Distinguish DESC TableName; vs ORDER BY col DESC;!"
+        },
+        {
+          "q": "Assertion (A): SHOW TABLES; lists every table existing inside the currently active USEd database.\nReasoning (R): SHOW DATABASES; displays all schemas accessible on the MySQL server instance.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe two distinct MySQL discovery commands cleanly.\nMarking Scheme: 1M.",
+          "hint": "Check SHOW DATABASES; vs SHOW TABLES;."
+        },
+        {
+          "q": "Assertion (A): Adding a PRIMARY KEY later to an existing table Item (forgot during CREATE) works via ALTER TABLE Item ADD PRIMARY KEY (ItemID); (if ItemID has no duplicates or NULLs).\nReasoning (R): ALTER TABLE allows adding constraints post-creation provided existing data already satisfies the constraint.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains post-hoc Primary Key addition.\nMarking Scheme: 1M.",
+          "hint": "Can you add PRIMARY KEY via ALTER TABLE after creating the table?"
+        },
+        {
+          "q": "Assertion (A): CHAR(5) stores strings using right-padded spaces (e.g. 'AB' -> 'AB   '), whereas in MySQL equality checks (WHERE Code = 'AB'), trailing padding comparisons normally match cleanly.\nReasoning (R): However, DATE values strictly use 'YYYY-MM-DD' format (such as '2026-12-16') enclosed in quotes.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true SQL datatype rules cleanly.\nMarking Scheme: 1M.",
+          "hint": "Remember MySQL DATE format: 'YYYY-MM-DD'!"
+        },
+        {
+          "q": "Assertion (A): Defining ID INT AUTO_INCREMENT PRIMARY KEY automatically assigns unique ascending IDs (1, 2, 3...) whenever INSERT omits ID.\nReasoning (R): Multiple non-key columns in the same MySQL table can simultaneously carry AUTO_INCREMENT.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because MySQL allows strictly **one** AUTO_INCREMENT column per table (and it must be indexed/keyed).\nMarking Scheme: 1M.",
+          "hint": "Check limits on AUTO_INCREMENT."
+        },
+        {
+          "q": "Assertion (A): DROP DATABASE College; removes every table, view, and record stored inside College simultaneously.\nReasoning (R): CREATE TABLE Backup AS SELECT * FROM Emp; clones structure and existing data rows into a new table (though without copying PK/FK constraints cleanly in MySQL).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true SQL DDL behaviors.\nMarking Scheme: 1M.",
+          "hint": "Verify effect of DROP DATABASE."
+        },
+        {
+          "q": "Assertion (A): Declaring PRIMARY KEY (DeptID) cleanly on an empty column ensures zero NULL values can ever be inserted into DeptID.\nReasoning (R): NOT NULL alone guarantees both uniqueness and non-nullability (identical to PRIMARY KEY).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because NOT NULL permits duplicates cleanly (only forbidding NULL).\nMarking Scheme: 1M.",
+          "hint": "Can two rows share the same value inside a NOT NULL column?"
+        },
+        {
+          "q": "Assertion (A): ALTER TABLE Book DROP PRIMARY KEY; removes the primary key constraint from Book cleanly (if not referenced by active child FKs).\nReasoning (R): Dropping the Primary Key constraint automatically deletes all data rows inside Book too.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because dropping a key constraint keeps all table data intact.\nMarking Scheme: 1M.",
+          "hint": "Does dropping a constraint erase table rows?"
+        },
+        {
+          "q": "Assertion (A): TRUNCATE TABLE Logs; removes every row quickly (resetting AUTO_INCREMENT counter) while keeping the table schema structure.\nReasoning (R): TRUNCATE TABLE is normally classified as DDL (unlike DELETE DML), making it non-rollbackable in MySQL.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe TRUNCATE TABLE cleanly (behavior vs DDL classification).\nMarking Scheme: 1M.",
+          "hint": "Compare DELETE, TRUNCATE, and DROP!"
+        },
+        {
+          "q": "Assertion (A): Creating table Marks with Roll INT UNIQUE, Aadhar CHAR(12) UNIQUE fails compilation (only 1 UNIQUE allowed).\nReasoning (R): Unlike PRIMARY KEY (limit 1 per table), a table may declare MULTIPLE independent UNIQUE columns.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (multiple UNIQUE constraints work cleanly). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "How many UNIQUE constraints vs PRIMARY KEY constraints can one table hold?"
+        }
+      ]
+    }
+  ]
+}

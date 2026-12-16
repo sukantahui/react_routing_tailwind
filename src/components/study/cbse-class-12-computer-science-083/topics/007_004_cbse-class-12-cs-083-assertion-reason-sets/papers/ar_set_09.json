@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-09",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 9 — Exception Handling (try, except, else, finally, raise) & Exceptions",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Exception Handling (try, except, else, finally, raise) & Exceptions. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In Python try-except, the finally: block executes ONLY when an exception is raised inside try:.\nReasoning (R): The finally: clause executes unconditionally (whether an exception occurred, was caught, or did not occur), ensuring reliable cleanup.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (finally always executes). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast else: vs finally: in Python exception handling!"
+        },
+        {
+          "q": "Assertion (A): In Python try-except-else, the else: block runs ONLY when the try: block completes cleanly WITHOUT raising any exception.\nReasoning (R): Placing post-success logic inside else: keeps normal code out of try: so unexpected errors inside post-success lines aren't accidentally masked by except.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (CBSE Class 12 Exception Handling Unit I concept!), and (R) explains why else: exists alongside try-except.\nMarking Scheme: 1M.",
+          "hint": "When does else: run in try-except-else-finally?"
+        },
+        {
+          "q": "Assertion (A): Attempting int('12.5') raises TypeError in Python.\nReasoning (R): '12.5' has the valid str type expected by int(), yet its decimal character fails integer conversion—raising ValueError instead.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (raises ValueError, not TypeError). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Distinguish ValueError (right type, bad content) vs TypeError (wrong type like int([1]))."
+        },
+        {
+          "q": "Assertion (A): '5' + 3 raises TypeError (unsupported operand type(s) for +: 'str' and 'int').\nReasoning (R): Incompatible argument types (such as adding str directly to int) raise TypeError in Python.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and type incompatibility explains TypeError.\nMarking Scheme: 1M.",
+          "hint": "Check '5' + 3 exception type."
+        },
+        {
+          "q": "Assertion (A): Placing a bare except: (or except Exception:) FIRST above except ZeroDivisionError: prevents except ZeroDivisionError: from ever executing.\nReasoning (R): Python matches except clauses top-to-bottom sequentially, entering the first matching handler and skipping subsequent siblings.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and top-down matching explains why specific exceptions MUST precede general Exception handlers.\nMarking Scheme: 1M.",
+          "hint": "Order specific except clauses before generic except."
+        },
+        {
+          "q": "Assertion (A): A single except (ValueError, ZeroDivisionError) as e: header can catch multiple exception types cleanly using a tuple.\nReasoning (R): Grouping related error classes in a tuple avoids duplicating identical fallback recovery code.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and tuple grouping simplifies shared exception handling.\nMarking Scheme: 1M.",
+          "hint": "Can one except handle two exceptions using parentheses?"
+        },
+        {
+          "q": "Assertion (A): The raise statement lets user code trigger exceptions deliberately (such as raise ValueError('Negative age')) when domain invariants fail.\nReasoning (R): assert cond, msg also raises AssertionError(msg) at runtime whenever cond evaluates to False.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe throwing exceptions (explicit raise vs assert check), without assert explaining raise.\nMarking Scheme: 1M.",
+          "hint": "Recall raise and assert statements in CBSE CS 083."
+        },
+        {
+          "q": "Assertion (A): Trying to read from a closed file object (f.close(); f.read()) raises EOFError in Python 3.\nReasoning (R): Once a file stream closes, further read/write operations fail cleanly with ValueError: I/O operation on closed file. rather than corrupting disk buffers.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Python 3 specifically raises ValueError: I/O operation on closed file). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Notice exact exception raised by f.read() after f.close() in Python 3!"
+        },
+        {
+          "q": "Assertion (A): open('nonexistent_file.txt', 'r') raises FileNotFoundError (a subclass of OSError).\nReasoning (R): 'r' mode requires an existing file (never creating missing files automatically like 'w' or 'a').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and read-only non-creation explains FileNotFoundError.\nMarking Scheme: 1M.",
+          "hint": "Which file modes raise FileNotFoundError vs create missing files?"
+        },
+        {
+          "q": "Assertion (A): In def f(): try: return 1; finally: return 2, calling f() actually returns 1.\nReasoning (R): Because finally: MUST execute before leaving try, a return 2 placed inside finally: overrides any pending return 1 (returning 2)!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns 2—best practice: avoid return inside finally:!). Reasoning (R) accurately explains why.\nMarking Scheme: 1M.",
+          "hint": "Trace execution priority when finally: contains return!"
+        },
+        {
+          "q": "Assertion (A): Accessing dictionary key d['age'] when 'age' is absent raises IndexError.\nReasoning (R): Missing dictionary keys raise KeyError, whereas out-of-range sequence indices (lists/tuples/strings) raise IndexError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (dict raises KeyError, sequences raise IndexError). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Match KeyError (dict) vs IndexError (list/tuple/str)."
+        },
+        {
+          "q": "Assertion (A): Syntax errors (like missing ':' after if x > 5) are runtime exceptions that can be caught via try-except placed inside the same script.\nReasoning (R): Syntax parsing converts source text into bytecode BEFORE execution begins, so SyntaxError halts compilation before try ever runs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (caught only if passed dynamically to eval()/exec()). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Separate Parse-time SyntaxError from Run-time Exceptions."
+        },
+        {
+          "q": "Assertion (A): Calling print(total) when total has never been assigned throws NameError.\nReasoning (R): Referencing an unbound identifier outside any active LEGB scope triggers NameError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) defines NameError accurately.\nMarking Scheme: 1M.",
+          "hint": "Check NameError vs AttributeError."
+        },
+        {
+          "q": "Assertion (A): Calling (10, 20).append(30) raises AttributeError ('tuple' object has no attribute 'append').\nReasoning (R): Attempting to access or call a nonexistent method or field on an object raises AttributeError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and missing method lookup explains AttributeError.\nMarking Scheme: 1M.",
+          "hint": "Check exception when calling .append() on a tuple or int."
+        },
+        {
+          "q": "Assertion (A): ZeroDivisionError triggers for BOTH 10 / 0, 10 // 0, and 10 % 0 (and 10.0 / 0.0!).\nReasoning (R): Unlike C/Java floats returning Infinity, Python raises ZeroDivisionError across both integer and floating-point zero divisions.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (10.0 / 0.0 raises ZeroDivisionError in Python unlike IEEE Infinity in Java!). Reasoning (R) explains why!\nMarking Scheme: 1M.",
+          "hint": "Contrast 10.0 / 0.0 in Python vs Java!"
+        },
+        {
+          "q": "Assertion (A): A try: block in Python is valid standalone without any except: or finally: clause.\nReasoning (R): Every try: block MUST pair with at least one except: or finally: clause to pass syntax parsing.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (SyntaxError without except or finally). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Can you write bare try: x = 1 alone?"
+        },
+        {
+          "q": "Assertion (A): ImportError / ModuleNotFoundError occurs when executing import nonexistent_pkg.\nReasoning (R): ModuleNotFoundError is a subclass of ImportError raised when Python fails to locate a module along sys.path.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and failing sys.path module lookup explains ModuleNotFoundError.\nMarking Scheme: 1M.",
+          "hint": "Recall exception hierarchy for missing import."
+        },
+        {
+          "q": "[CBSE 2022] Assertion (A): When executing try: 1/0 except ZeroDivisionError: print('Div0') else: print('Clean'), Python prints BOTH 'Div0' and 'Clean'.\nReasoning (R): The else: branch is skipped whenever an exception occurs inside try: (printing ONLY 'Div0').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false ('Clean' does NOT print). Reasoning (R) is true.\nReference: CBSE 2022 | Marking Scheme: 1M.",
+          "hint": "Trace else: carefully when except: handles an error!"
+        },
+        {
+          "q": "Assertion (A): KeyboardInterrupt inherits directly from BaseException rather than Exception (so except Exception: does NOT accidentally swallow Ctrl+C!).\nReasoning (R): Writing bare except: catches BaseException (including Ctrl+C KeyboardInterrupt), which is discouraged compared to except Exception:.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (BaseException vs Exception distinction) without bare except: warning causing KeyboardInterrupt's parent class.\nMarking Scheme: 1M.",
+          "hint": "Prefer except Exception: over bare except:."
+        },
+        {
+          "q": "Assertion (A): Logical errors (such as using + instead of - in net_salary) never raise any built-in Python exception.\nReasoning (R): Syntactically valid wrong formulas execute silently without crash while emitting incorrect computed results.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and valid syntax + wrong formula logic explains silent incorrect output.\nMarking Scheme: 1M.",
+          "hint": "Distinguish Logical Errors from Runtime Exceptions."
+        }
+      ]
+    }
+  ]
+}

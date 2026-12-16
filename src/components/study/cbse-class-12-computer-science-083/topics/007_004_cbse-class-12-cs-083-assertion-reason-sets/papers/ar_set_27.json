@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-27",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 27 — Python–MySQL Connectivity (mysql.connector, cursor, execute, fetch*, rowcount, commit)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Python–MySQL Connectivity (mysql.connector, cursor, execute, fetch*, rowcount, commit). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Establishing a Python-to-MySQL link via mysql.connector.connect(host='localhost', user='root', password='...', database='school') returns a Connection object (not directly a Cursor).\nReasoning (R): Executing SQL queries requires calling cur = con.cursor() on that open Connection object first.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (CBSE Q35 staple!), and Connection->Cursor architecture explains why con.cursor() precedes cur.execute().\nMarking Scheme: 1M.",
+          "hint": "Follow exact sequence: connect() -> cursor() -> execute() -> fetch/commit -> close()."
+        },
+        {
+          "q": "Assertion (A): Calling con.is_connected() verifies cleanly whether the MySQL Connection object established a live active database link.\nReasoning (R): Always check con.is_connected() (or wrap connect inside try-except mysql.connector.Error) before querying.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains using con.is_connected() to confirm healthy connectivity.\nMarking Scheme: 1M.",
+          "hint": "Recall if con.is_connected(): check."
+        },
+        {
+          "q": "Assertion (A): cur.fetchall() returns a list of tuples (e.g. [(101, 'Asha'), (102, 'Rohan')]), where each tuple represents one table row.\nReasoning (R): Calling cur.fetchall() a SECOND time immediately after without re-executing cur.execute() returns the identical list again.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because fetchall() drains the cursor result buffer completely (so calling it twice emits []).\nMarking Scheme: 1M.",
+          "hint": "What does a second cur.fetchall() return without another execute()?"
+        },
+        {
+          "q": "Assertion (A): cur.fetchmany(3) fetches at most the next 3 unread rows (returning fewer if < 3 remain), advancing the cursor cleanly.\nReasoning (R): cur.fetchone() returns strictly a single tuple representing the next row (or None when zero unread rows remain).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately contrast fetchmany(n) and fetchone() return behaviors cleanly.\nMarking Scheme: 1M.",
+          "hint": "Compare fetchone() (1 tuple / None), fetchmany(n) (list of <=n tuples), fetchall() (all remaining tuples)."
+        },
+        {
+          "q": "Assertion (A): Right after calling cur.execute(\"SELECT * FROM Emp\"), reading cur.rowcount reliably equals the exact total number of rows even BEFORE any fetch* call in unbuffered cursors.\nReasoning (R): In standard mysql.connector unbuffered cursors, cur.rowcount starts at -1 right after SELECT execution until rows are actually fetched (whereas buffered=True or post-fetchall updates rowcount cleanly)!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (notoriously tricky CBSE connectivity trap: unbuffered SELECT leaves rowcount == -1 until fetched!). Reasoning (R) explains why!\nMarking Scheme: 1M.",
+          "hint": "Verify cur.rowcount after SELECT (pre-fetch) vs UPDATE/DELETE!"
+        },
+        {
+          "q": "Assertion (A): Calling con.commit() is mandatory after INSERT, UPDATE, or DELETE, whereas SELECT queries require NO con.commit().\nReasoning (R): SELECT performs read-only retrieval without mutating stored database state (whereas DML writes stay pending in a transaction until committed).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and read-only vs transactional write guarantees explain when commit() is required.\nMarking Scheme: 1M.",
+          "hint": "Does SELECT need con.commit()?"
+        },
+        {
+          "q": "Assertion (A): Executing a SELECT on a cursor and then running a NEW cur.execute(...) without fetching all rows from the first SELECT raises InternalError: Unread result found in unbuffered mysql.connector!\nReasoning (R): Either fetch remaining rows (cur.fetchall()), open con.cursor(buffered=True), or close the cursor before reusing it for the next query.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (real mysql.connector runtime trap!), and (R) states the exact fixes.\nMarking Scheme: 1M.",
+          "hint": "Why does mysql.connector raise Unread result found?"
+        },
+        {
+          "q": "Assertion (A): Building SQL queries via Python string f-strings (f\"SELECT * FROM Users WHERE Name = '{u}'\") leaves applications vulnerable to **SQL Injection** attacks (e.g. ' OR '1'='1).\nReasoning (R): Passing parameterized placeholders (cur.execute(\"SELECT * FROM Users WHERE Name = %s\", (u,))) lets the driver escape parameters safely (preventing SQL Injection).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and driver parameter binding explains why %s tuple parameters beat f-strings!\nMarking Scheme: 1M.",
+          "hint": "Contrast unsafe string formatting vs %s tuple parameters ((u,))."
+        },
+        {
+          "q": "Assertion (A): In cur.execute(\"SELECT * FROM Emp WHERE Dept = %s\", ('IT')) (missing trailing comma inside ('IT')!), Python raises ProgrammingError or TypeError because 'IT' is a bare string (iterable of 2 chars 'I', 'T'), NOT a 1-element tuple!\nReasoning (R): Parameterized cur.execute(sql, params) expects a sequence/tuple (like ('IT',) with mandatory trailing comma for 1 parameter).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (single-element tuple ('IT',) trap strikes Python-SQL code constantly!), and (R) explains why.\nMarking Scheme: 1M.",
+          "hint": "Always check trailing comma in ('IT',) for 1 SQL parameter!"
+        },
+        {
+          "q": "Assertion (A): cur.execute() strictly accepts ONLY SELECT, INSERT, UPDATE, and DELETE (never DDL commands like CREATE TABLE or DROP).\nReasoning (R): cur.execute() passes any valid SQL statement cleanly to MySQL (including CREATE DATABASE, CREATE TABLE, ALTER, and DESC).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (CREATE TABLE executes cleanly via cur.execute()!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Can Python execute CREATE TABLE via cur.execute()?"
+        },
+        {
+          "q": "Assertion (A): If UPDATE Emp SET Sal = Sal + 1000 modifies 0 rows (because WHERE Dept = 'None' matches nobody), cur.rowcount returns 0 cleanly.\nReasoning (R): On DML commands (INSERT, UPDATE, DELETE), cur.rowcount accurately reports the integer count of affected rows.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and DML affected-row reporting explains why cur.rowcount == 0 reliably detects unmatched updates.\nMarking Scheme: 1M.",
+          "hint": "How do you print 'No record matched' after an UPDATE or DELETE in Python-MySQL?"
+        },
+        {
+          "q": "Assertion (A): Executing con.rollback() reverts all uncommitted INSERT/UPDATE/DELETE operations made since the last commit().\nReasoning (R): However, once con.commit() finishes executing, calling con.rollback() afterward restores those previously committed changes cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because commit() makes transaction changes permanent (subsequent rollback() cannot undo committed writes).\nMarking Scheme: 1M.",
+          "hint": "Can rollback() undo changes AFTER commit()?"
+        },
+        {
+          "q": "Assertion (A): Closing database resources cleanly closes the **Cursor first (cur.close())** and then the **Connection (con.close())**.\nReasoning (R): Releasing cursors and connections prevents dangling MySQL server sessions and socket leaks.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and resource-cleanup lifecycle explains closing both cleanly in a finally: block.\nMarking Scheme: 1M.",
+          "hint": "Order: open Connection -> Cursor; close Cursor -> Connection."
+        },
+        {
+          "q": "Assertion (A): Calling cur.executemany(\"INSERT INTO Emp VALUES (%s, %s)\", [(1, 'A'), (2, 'B'), (3, 'C')]) inserts multiple rows cleanly in one call.\nReasoning (R): executemany() takes a parameterized SQL query plus a list of parameter tuples (faster and cleaner than manual Python insert loops).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains batch parameter execution via executemany().\nMarking Scheme: 1M.",
+          "hint": "Compare execute() (1 param set) vs executemany() (list of param tuples)."
+        },
+        {
+          "q": "Assertion (A): Passing database='unknown_db' inside mysql.connector.connect(...) raises a connection error (ProgrammingError: Unknown database).\nReasoning (R): mysql.connector.connect() automatically creates any missing database schema on the MySQL server if absent.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false (must CREATE DATABASE first or connect without database=...).\nMarking Scheme: 1M.",
+          "hint": "Does connect(database='xyz') auto-create database xyz?"
+        },
+        {
+          "q": "Assertion (A): In MySQL %s placeholder style (cur.execute(\"INSERT INTO Score VALUES (%s, %s)\", (name, score))), you STILL write %s (never %d) even when passing an int or float variable score!\nReasoning (R): mysql.connector uses %s universally as its SQL parameter marker (quoting/formatting Python ints, floats, strings, and None -> NULL automatically), unlike Python %-string formatting.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (huge CBSE CS 083 connectivity trap!), and universal %s marker behavior explains why %d fails!\nMarking Scheme: 1M.",
+          "hint": "Never write %d in mysql.connector SQL placeholders — ALWAYS %s without quotes!"
+        },
+        {
+          "q": "Assertion (A): Wrapping %s in quotes inside SQL (WHERE Name = '%s') prevents parameterized binding cleanly and searches literally for the two characters '%' and 's' (or raises ProgrammingError).\nReasoning (R): Placeholder %s MUST sit bare WITHOUT surrounding single quotes (WHERE Name = %s) because mysql.connector adds quotes automatically around string arguments.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (putting '%s' inside quotes is one of the top student MySQL mistakes!), and (R) explains why.\nMarking Scheme: 1M.",
+          "hint": "Write WHERE Name = %s, NEVER WHERE Name = '%s'!"
+        },
+        {
+          "q": "Assertion (A): When passing Python None as a parameter in cur.execute(\"INSERT INTO Emp (ID, Bonus) VALUES (%s, %s)\", (10, None)), MySQL stores NULL cleanly in Bonus.\nReasoning (R): Connector driver translates Python None automatically into SQL NULL (and maps SQL NULL back to Python None on fetchall()).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and bidirectional None <-> NULL mapping explains seamless NULL handling.\nMarking Scheme: 1M.",
+          "hint": "What does Python receive in fetchone() when an SQL column holds NULL?"
+        },
+        {
+          "q": "Assertion (A): Using autocommit=True inside connect(..., autocommit=True) automatically commits every DML statement immediately without needing manual con.commit() calls.\nReasoning (R): By default in Python DB-API 2.0 (mysql.connector), autocommit starts as False (requiring explicit con.commit()).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately explain explicit vs automatic commit modes in mysql.connector.\nMarking Scheme: 1M.",
+          "hint": "Remember default autocommit is False!"
+        },
+        {
+          "q": "Assertion (A): Calling cur.fetchone() on a SELECT query matching 0 rows raises EOFError (identical to pickle.load()).\nReasoning (R): cur.fetchone() cleanly returns None when zero rows match (or upon reaching the end of fetched rows).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns None, never EOFError!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare cur.fetchone() at end (None) vs pickle.load() (EOFError)."
+        }
+      ]
+    }
+  ]
+}

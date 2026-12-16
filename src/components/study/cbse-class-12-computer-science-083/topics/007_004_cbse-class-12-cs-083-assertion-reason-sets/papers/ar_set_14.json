@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-14",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 14 — CSV File Handling (csv.reader, csv.writer, writerows, Delimiters & Types)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: CSV File Handling (csv.reader, csv.writer, writerows, Delimiters & Types). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): A CSV (Comma Separated Values) file is fundamentally a structured plain-text file where tabular rows are separated by newlines and fields by commas (or custom delimiters).\nReasoning (R): Unlike .dat binary pickle files, CSV files open legibly in spreadsheets (Excel/Calc) and plain text editors.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and plain-text comma formatting explains cross-tool spreadsheet/text compatibility.\nMarking Scheme: 1M.",
+          "hint": "Recall why CBSE uses CSV for tabular import/export."
+        },
+        {
+          "q": "Assertion (A): When reading CSV records via csv.reader(f), numeric fields like '95' or '450.5' are automatically converted back to Python int and float ([101, 'Asha', 95]).\nReasoning (R): csv.reader() reads EVERY row strictly as a list of str strings (['101', 'Asha', '95']), requiring explicit int() / float() casting before numeric arithmetic!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (numeric comparison row[2] > 90 throws TypeError unless cast via int(row[2])!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What Python type are all items inside row returned by csv.reader(f)?"
+        },
+        {
+          "q": "Assertion (A): Skipping the header row ['EmpID', 'Name', 'Salary'] cleanly during csv.reader processing uses next(reader) before looping for row in reader:.\nReasoning (R): next(reader) consumes and advances the CSV reader iterator by exactly one row (preventing int('Salary') crash on the header row!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (essential CBSE CSV pattern!), and iterator advancement explains why next(reader) protects numeric parsing.\nMarking Scheme: 1M.",
+          "hint": "Why call next(reader) right before summing a salary column?"
+        },
+        {
+          "q": "Assertion (A): csv.writer(f).writerow(['E101', 'Riya', 50000]) writes a single row cleanly, whereas .writerows(rows) writes a nested sequence of multiple rows in one call.\nReasoning (R): writerow() accepts a flat 1D iterable (list/tuple), while writerows() expects a 2D list of rows (each nested row representing one CSV line).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and 1D vs 2D expectations explain writerow() vs writerows() cleanly.\nMarking Scheme: 1M.",
+          "hint": "Notice singular writerow vs plural writerows!"
+        },
+        {
+          "q": "Assertion (A): Passing delimiter='\\t' in csv.writer(f, delimiter='\\t') creates a Tab-Separated (TSV) formatted file cleanly.\nReasoning (R): However, csv.reader(f) still defaults to delimiter=',' unless delimiter='\\t' is ALSO passed when reading that file back!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (matching writer and reader delimiters), without reader default explaining how tab writer produces TSV.\nMarking Scheme: 1M.",
+          "hint": "Must csv.reader match the custom delimiter used by csv.writer?"
+        },
+        {
+          "q": "Assertion (A): When reading CSV files in with open('data.csv', 'r', newline='') as f:, forgetting newline='' on csv.reader fails to parse multi-line quoted CSV fields safely.\nReasoning (R): Python official csv documentation strictly recommends newline='' for BOTH reading (csv.reader) and writing (csv.writer) so csv manages universal newlines cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains Python docs' newline='' rule for both 'r' and 'w'.\nMarking Scheme: 1M.",
+          "hint": "Remember newline='' applies cleanly to both read and write in csv!"
+        },
+        {
+          "q": "Assertion (A): Calling writer.writerow('HELLO') writes one single-column row containing 'HELLO'.\nReasoning (R): Because a string 'HELLO' is an iterable of characters, writerow('HELLO') writes 5 comma-separated columns 'H,E,L,L,O' (must wrap in a list: writerow(['HELLO'])!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (writes H,E,L,L,O across 5 cells!). Reasoning (R) explains why!\nMarking Scheme: 1M.",
+          "hint": "What happens if you pass a bare string instead of [string] to writerow()?"
+        },
+        {
+          "q": "Assertion (A): Suppose a CSV file has trailing empty lines causing occasional row == [] inside for row in reader:. Guarding with if not row: continue prevents IndexError on row[0].\nReasoning (R): Blank empty lines yield empty list [] (length 0) inside csv.reader.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and row == [] explains empty-line IndexError prevention.\nMarking Scheme: 1M.",
+          "hint": "Guard if len(row) > 0: before checking row[2] in CBSE CSV programs!"
+        },
+        {
+          "q": "Assertion (A): CSV files support storing arbitrary commas INSIDE a field (like 'Kolkata, WB') cleanly by quoting '\"Kolkata, WB\"'.\nReasoning (R): csv.reader() automatically respects quotes (so '101,\"Kolkata, WB\",700001' splits into 3 columns rather than 4), whereas naive line.split(',') breaks it into 4 wrong columns!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (huge reason CBSE teaches the csv module over naive split(',')!), and quote parsing explains why csv.reader beats line.split(',').\nMarking Scheme: 1M.",
+          "hint": "Compare csv.reader vs line.split(',') on '\"Kolkata, WB\"'."
+        },
+        {
+          "q": "Assertion (A): Calling f.write('101,Amit,500\\n') directly without import csv cannot create a valid .csv text file.\nReasoning (R): csv files are plain text delimited lines, so manual formatted string writes technically produce valid CSV (though csv.writer is preferred for proper quoting/escaping).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (csv module handles quoting cleanly, though text writes produce plain CSV too). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Are CSV files readable/writable as plain text files?"
+        },
+        {
+          "q": "Assertion (A): csv.writer() automatically rejects non-string numbers inside writerow([101, 'Sam', 88.5]) unless wrapped with str(101).\nReasoning (R): csv.writer.writerow() converts numeric int/float entries automatically via str() before writing (unlike plain text f.write(101)).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (csv.writer handles [101, 'Sam', 88.5] seamlessly!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare passing ints directly to f.write(101) vs writer.writerow([101])."
+        },
+        {
+          "q": "Assertion (A): Calling len(list(csv.reader(f))) (after next(reader) skips header) returns the exact count of data records.\nReasoning (R): csv.reader exhausts its file pointer upon first full iteration (so calling list(reader) a second time without f.seek(0) returns []).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe csv.reader list conversion and single-pass iterator exhaustion.\nMarking Scheme: 1M.",
+          "hint": "Trace calling list(reader) twice without rewinding f.seek(0)."
+        },
+        {
+          "q": "Assertion (A): If 'items.csv' is completely empty (0 bytes), calling header = next(reader) right away without try-except StopIteration: crashes with StopIteration!\nReasoning (R): next() raises StopIteration when an iterator contains no remaining rows (safe idiom: next(reader, None)).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and exhausted iterator behavior explains why next(reader, None) prevents StopIteration crash.\nMarking Scheme: 1M.",
+          "hint": "Check next(reader) vs next(reader, None) on empty CSV."
+        },
+        {
+          "q": "Assertion (A): import csv provides DictReader (mapping header names to row dicts) alongside standard list-based csv.reader.\nReasoning (R): Every CSV file MUST have extension .csv strictly, otherwise csv.reader() throws FileFormatError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because csv.reader() works on any open text stream (regardless of .txt or .csv extension, and Python has no FileFormatError).\nMarking Scheme: 1M.",
+          "hint": "Does csv.reader() reject a comma-delimited .txt file?"
+        },
+        {
+          "q": "Assertion (A): Appending new student rows onto existing 'stud.csv' without erasing old records opens 'stud.csv' in 'a' mode with newline=''.\nReasoning (R): Adding rows via 'a' should NOT re-write the header row (['Roll', 'Name']), otherwise duplicate header rows appear inside the data!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (append mode 'a' vs avoiding duplicate headers), without duplicate-header warning explaining why 'a' preserves existing records.\nMarking Scheme: 1M.",
+          "hint": "Compare 'w' (writes header once) vs 'a' (appends data rows only)."
+        },
+        {
+          "q": "Assertion (A): Calling writer.writerows([['A', 1], ['B', 2]]) writes two multi-column CSV rows in one step without an explicit Python loop.\nReasoning (R): writerows() iterates automatically over the outer sequence and calls writerow() internally for each inner row sequence.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains how writerows() batches multi-row CSV writing cleanly.\nMarking Scheme: 1M.",
+          "hint": "Distinguish 1D writerow() vs 2D writerows()."
+        },
+        {
+          "q": "Assertion (A): To update marks of 'Anil' in 'marks.csv', reading rows into a list (rows = list(reader)), modifying the matching row[2], and writing all rows back via 'w' (with newline='') updates cleanly.\nReasoning (R): csv files (variable-length comma strings) do not safely support fixed-byte 'r+' in-place replacement when digit lengths change (like '9' -> '100').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and length shift ('9' -> '100') explains why CSV updates rewrite cleanly via 'w' or temp file.\nMarking Scheme: 1M.",
+          "hint": "Why does changing '9' to '100' break fixed-offset 'r+' CSV edits?"
+        },
+        {
+          "q": "Assertion (A): When counting lines/rows in a CSV (ignoring header), sum(1 for row in reader) after next(reader, None) efficiently handles large files.\nReasoning (R): CSV reading parses rows iteratively rather than serializing Python types (unlike pickle).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true independently.\nMarking Scheme: 1M.",
+          "hint": "Check causal link."
+        },
+        {
+          "q": "Assertion (A): Using delimiter=':' when reading /etc/passwd-style text ('root:x:0:0') cleanly separates colon fields via csv.reader(f, delimiter=':').\nReasoning (R): The delimiter argument in csv.reader and csv.writer strictly accepts ONLY , and ;.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because any single-character string ('|', '\\t', ':', ' ') is valid as delimiter.\nMarking Scheme: 1M.",
+          "hint": "Which characters are valid CSV delimiters?"
+        },
+        {
+          "q": "Assertion (A): Converting numeric CSV column '85.5' to integer via int('85.5') succeeds cleanly as 85.\nReasoning (R): Python's int() rejects decimal points in strings (requiring int(float('85.5')) or float('85.5') instead).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (raises ValueError: invalid literal for int() with base 10: '85.5'). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Test int('85.5') vs float('85.5')."
+        }
+      ]
+    }
+  ]
+}

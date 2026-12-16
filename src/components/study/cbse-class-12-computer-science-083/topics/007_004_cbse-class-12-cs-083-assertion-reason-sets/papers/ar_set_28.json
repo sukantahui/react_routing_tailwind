@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-28",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 28 — CBSE Pre-Board Intensive Mix I (Python Runtime Traps, Files & Stack HOTS)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: CBSE Pre-Board Intensive Mix I (Python Runtime Traps, Files & Stack HOTS). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In d = {'A': 1, 'B': 2}; print(d.pop('C', 0)), Python raises KeyError.\nReasoning (R): Providing the fallback second argument (0) makes d.pop('C', 0) return 0 safely without throwing KeyError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (fallback second arg suppresses KeyError). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare d.pop('C') vs d.pop('C', 0)."
+        },
+        {
+          "q": "Assertion (A): Executing def test(x, y=10): return x * y followed by test(3) returns 30, whereas test(y=5, x=2) returns 10.\nReasoning (R): Python evaluates keyword arguments by matching parameter names regardless of position and falls back cleanly on omitted default parameters.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains both call patterns cleanly.\nMarking Scheme: 1M.",
+          "hint": "Verify both test(3) and test(y=5, x=2)."
+        },
+        {
+          "q": "Assertion (A): Given text = '2026-CS-083', calling text.split('-', 1) returns ['2026', 'CS-083'] (strictly 2 elements).\nReasoning (R): The optional second argument maxsplit=1 stops splitting cleanly after the first occurrence of separator '-'.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and maxsplit=1 explains preserving 'CS-083' intact.\nMarking Scheme: 1M.",
+          "hint": "Recall str.split(sep, maxsplit)!"
+        },
+        {
+          "q": "Assertion (A): If file.txt contains 'Hello\\nWorld', calling f.seek(0) followed by len(f.readlines()) returns 2.\nReasoning (R): Calling f.readlines() strips '\\n' automatically from every element in the returned list.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (2 lines), whereas Reasoning (R) is false because readlines() retains trailing '\\n' on 'Hello\\n'.\nMarking Scheme: 1M.",
+          "hint": "Does f.readlines() strip '\\n'?"
+        },
+        {
+          "q": "Assertion (A): In L = [2, 4, 6, 8], executing print(L[-1:-4:-1]) outputs [8, 6, 4].\nReasoning (R): Negative step -1 starts at index -1 (8), moves backward toward -4 (2, exclusive!), collecting indices -1, -2, -3 ([8, 6, 4]).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) traces negative stop exclusion cleanly.\nMarking Scheme: 1M.",
+          "hint": "Index -4 (2) is EXCLUSIVE stop bound!"
+        },
+        {
+          "q": "Assertion (A): Using open('notes.bin', 'wb') twice in a row in separate scripts leaves both sets of dumped records intact.\nReasoning (R): 'wb' wipes existing file bytes on each open (requiring 'ab' in the second run to keep the first run's binary records).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (second 'wb' overwrites completely). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Notice 'wb' vs 'ab' across separate script runs."
+        },
+        {
+          "q": "Assertion (A): In a Stack S = [100, 200], executing S.append(300) then val = S.pop() leaves S == [100, 200] and val == 300.\nReasoning (R): LIFO guarantees the last value pushed onto TOP (300) pops immediately next.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and LIFO explains state + returned value.\nMarking Scheme: 1M.",
+          "hint": "Check Stack state after Push then Pop."
+        },
+        {
+          "q": "Assertion (A): Executing bool('False') in Python returns boolean False.\nReasoning (R): Any non-empty string (including 'False' and ' ' and '0') evaluates to truthy True in Python boolean conversions (bool('') alone is False).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false ('False' is a 5-char non-empty string -> True!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Classic Python truthiness check: bool('False') vs bool('')!"
+        },
+        {
+          "q": "Assertion (A): Writing try: x = int(input()) except ValueError: print('Invalid') avoids program termination on non-numeric input 'abc'.\nReasoning (R): Handling ValueError lets user code prompt again cleanly rather than printing a traceback.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and graceful recovery explains catching ValueError around int(input()).\nMarking Scheme: 1M.",
+          "hint": "What exception does int('abc') raise?"
+        },
+        {
+          "q": "Assertion (A): In csv.writer(f), passing delimiter='|' separates fields with pipe symbols '101|Amit|90', preventing errors when field descriptions contain commas.\nReasoning (R): csv.writer() escapes commas automatically with double quotes (\"a, b\") even under default , delimiter (no error occurs with commas either!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe custom delimiters and default quote-escaping (using | works cleanly, though default csv.writer already safely quotes commas!).\nMarking Scheme: 1M.",
+          "hint": "Check how default csv.writer handles commas inside fields."
+        },
+        {
+          "q": "Assertion (A): t = (10, 20, 30); t = t + (40,) raises TypeError because tuples cannot grow.\nReasoning (R): t + (40,) creates a brand-new 4-element tuple (10, 20, 30, 40) and rebinds name t cleanly without mutating the old tuple.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (re-binding works cleanly). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast t[0] = 9 vs t = t + (40,)."
+        },
+        {
+          "q": "Assertion (A): When tracing for k in range(1, 10, 3):, variable k iterates over 1, 4, 7 (3 times) rather than reaching 10.\nReasoning (R): range(start, stop, step) excludes stop (10) strictly (stopping as soon as k >= 10).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and exclusive stop explains why 7 + 3 = 10 exits before running the body.\nMarking Scheme: 1M.",
+          "hint": "Check 10 < 10 fails!"
+        },
+        {
+          "q": "Assertion (A): A global variable cnt = 0 incremented via cnt += 1 inside def inc(): requires global cnt declaration.\nReasoning (R): cnt += 1 assigns back to cnt, making cnt strictly local (raising UnboundLocalError) unless global cnt is declared.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and assignment localization explains needing global cnt.\nMarking Scheme: 1M.",
+          "hint": "Remember += counts as variable assignment inside a function scope!"
+        },
+        {
+          "q": "Assertion (A): math.pow(3, 2) returns integer 9 (same type as 3 ** 2).\nReasoning (R): math.pow() ALWAYS returns a float (9.0), whereas operator ** preserves int (9) when both operands are non-negative integers.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (math.pow(3, 2) returns float 9.0). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare 3 ** 2 (int) vs math.pow(3, 2) (float)!"
+        },
+        {
+          "q": "Assertion (A): In binary file search while True: pos = f.tell(); rec = pickle.load(f), pos holds the starting byte of rec cleanly for rb+ overwrite.\nReasoning (R): f.seek(pos) before pickle.dump(rec, f) jumps back cleanly to that exact record start.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (pre-load tell() + pre-dump seek(pos)), and (R) explains the exact overwrite jump.\nMarking Scheme: 1M.",
+          "hint": "Trace pos = f.tell() + f.seek(pos)."
+        },
+        {
+          "q": "Assertion (A): [1, 2, 3] * 2 creates [1, 2, 3, 1, 2, 3], whereas [1, 2, 3] * [2] raises TypeError.\nReasoning (R): Sequence repetition * multiplies strictly by an integer scalar (never by another list).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and integer-multiplier rule explains TypeError on list*list.\nMarking Scheme: 1M.",
+          "hint": "Check [1, 2] * 2 vs [1, 2] * [2]."
+        },
+        {
+          "q": "Assertion (A): sorted(d) on dictionary d = {'z': 1, 'a': 2} returns [('a', 2), ('z', 1)].\nReasoning (R): Iterating or passing d directly into sorted(d) operates strictly on dictionary KEYS (returning sorted key list ['a', 'z']; use sorted(d.items()) for pairs!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns ['a', 'z']). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What does sorted(my_dict) sort and return?"
+        },
+        {
+          "q": "Assertion (A): Calling f.read() cleanly handles non-ASCII Rupee symbols (₹) if opened with matching encoding='utf-8'.\nReasoning (R): Text files decode bytes into Unicode str cleanly according to the encoding parameter.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and matching UTF-8 codec decoding explains error-free ₹ reads.\nMarking Scheme: 1M.",
+          "hint": "Verify UTF-8 encoding advantage."
+        },
+        {
+          "q": "Assertion (A): 'abc'.upper() and 'ABC'.lower() create new strings without changing original 'abc'/'ABC' literal objects (preserving string immutability).\nReasoning (R): list.sort() also leaves the original list completely unchanged (like sorted()).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because list.sort() mutates the list directly in-place!\nMarking Scheme: 1M.",
+          "hint": "Keep immutable strings vs mutable .sort() clear!"
+        },
+        {
+          "q": "Assertion (A): random.choice(['Red', 'Blue', 'Green']) can return 'Green' cleanly (and raises IndexError on an empty sequence []).\nReasoning (R): random.choice(seq) picks uniformly among all valid indices 0 .. len(seq) - 1.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and uniform index range 0..len-1 explains both 'Green' selection and empty-sequence IndexError.\nMarking Scheme: 1M.",
+          "hint": "Check random.choice() on non-empty vs empty sequences."
+        }
+      ]
+    }
+  ]
+}

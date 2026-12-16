@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-17",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 17 — Computer Networks I: Evolution (ARPANET), Switching & Data Communication Terms",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Computer Networks I: Evolution (ARPANET), Switching & Data Communication Terms. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): ARPANET (1969, US Department of Defense) is recognized as the pioneering precursor packet-switched network that evolved into the modern Internet (followed by NSFNET).\nReasoning (R): Internetworking (Inter-Networking) connects diverse independent networks worldwide using the unified TCP/IP protocol suite.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe network history and Internet definition without TCP/IP causing ARPANET's 1969 creation (TCP/IP came in 1974/1983).\nMarking Scheme: 1M.",
+          "hint": "Recall ARPANET (1969) -> NSFNET (1986) -> Internet."
+        },
+        {
+          "q": "Assertion (A): In **Circuit Switching**, an unbroken dedicated physical circuit path is reserved between sender and receiver for the entire session (e.g. classic PSTN landline calls).\nReasoning (R): Because bandwidth remains exclusively reserved even during silent pauses, Circuit Switching utilizes shared backbone links less efficiently for bursty web traffic than Packet Switching.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and exclusive reservation during idle pauses explains why Circuit Switching is less efficient than Packet Switching.\nMarking Scheme: 1M.",
+          "hint": "Contrast reserved PSTN phone circuits vs bursty internet web packets."
+        },
+        {
+          "q": "Assertion (A): In **Packet Switching**, all packets of a single large file strictly follow identical fixed physical paths and always arrive in exact order.\nReasoning (R): Packet-switched IP routers forward independent packets dynamically across available routes, so packets may arrive via different paths and get reordered cleanly at the receiver via sequence numbers.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (packets route dynamically and may arrive out-of-order!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Why do IP packets carry sequence numbers in TCP?"
+        },
+        {
+          "q": "Assertion (A): Bandwidth specifies the maximum range of frequencies or bit capacity (bps / Mbps / Gbps) a communication channel can carry.\nReasoning (R): Throughput (actual achieved data transfer rate) is frequently slightly lower than theoretical peak Bandwidth due to protocol overhead and congestion.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately distinguish theoretical Bandwidth vs real-world Throughput.\nMarking Scheme: 1M.",
+          "hint": "Compare Bandwidth (max capacity) vs Throughput (actual speed)."
+        },
+        {
+          "q": "Assertion (A): 1 Mbps (Megabit per second) transfers data at exact speed 1 MegaByte per second (1 MB/s).\nReasoning (R): One Byte equals 8 bits (b vs B), so 8 Mbps equals 1 MB/s (while 1 Mbps = 125 KB/s).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (bits b vs Bytes B differ by 8x!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Notice lowercase b (bits) vs uppercase B (Bytes)!"
+        },
+        {
+          "q": "Assertion (A): A PAN (Personal Area Network) spans a few meters around an individual (e.g. Bluetooth earbuds paired to a smartphone), whereas a LAN spans a room, building, or school campus.\nReasoning (R): A WAN (Wide Area Network) spans cities, countries, or continents (like the global Internet).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately classify PAN < LAN < MAN < WAN coverage scopes without WAN causing PAN range.\nMarking Scheme: 1M.",
+          "hint": "Order PAN -> LAN -> MAN -> WAN by physical radius."
+        },
+        {
+          "q": "Assertion (A): Connecting 4 branch offices scattered across different parts of one single city (~15–40 km radius, like Cable TV or city-wide campus links) forms a MAN (Metropolitan Area Network).\nReasoning (R): An office network wholly contained inside a single 100 m building is a PAN.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (city-wide = MAN), whereas Reasoning (R) is false because an office building Ethernet network is a LAN (Local Area Network), not PAN.\nMarking Scheme: 1M.",
+          "hint": "Match scope: room/building = LAN, city = MAN, global = WAN."
+        },
+        {
+          "q": "Assertion (A): Baud rate measures number of signal level changes (symbols) transmitted per second, whereas bps (bits per second) measures raw bits transferred per second.\nReasoning (R): When each signal symbol encodes multiple bits (e.g. 4 bits per symbol), bps exceeds Baud rate numerically.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and multi-bit encoding explains how bps differs from baud rate.\nMarking Scheme: 1M.",
+          "hint": "Check bps vs baud definitions."
+        },
+        {
+          "q": "Assertion (A): Noise and Attenuation degrade signals differently: Attenuation is progressive signal weakening over distance, whereas Noise is unwanted external electromagnetic interference.\nReasoning (R): Adding a Repeater cleanly removes original semantic file corruption (wrong SQL logic) from inside user files.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Repeaters strictly regenerate physical/electrical/optical signals cleanly, never fixing user application bugs.\nMarking Scheme: 1M.",
+          "hint": "Distinguish Attenuation (signal loss over length) vs Noise (EMI interference)."
+        },
+        {
+          "q": "Assertion (A): Full-Duplex communication allows both sender and receiver to transmit simultaneously (e.g. telephone call or modern Ethernet switch links).\nReasoning (R): Half-Duplex allows two-way communication strictly one direction at a time (like walkie-talkies), whereas Simplex transmits solely in one fixed direction (like keyboard/TV broadcast).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately define Simplex, Half-Duplex, and Full-Duplex modes.\nMarking Scheme: 1M.",
+          "hint": "Think: Walkie-Talkie (Half) vs Phone Call (Full) vs Radio Broadcast (Simplex)."
+        },
+        {
+          "q": "Assertion (A): Client-Server networks centralize files, authentication, and shared resources on dedicated servers rather than scattering identical copies across Peer-to-Peer (P2P) desktops.\nReasoning (R): Every computer in a Peer-to-Peer (P2P) setup acts solely as a client (never acting as a resource provider).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because in P2P, every peer acts equally as BOTH client and server.\nMarking Scheme: 1M.",
+          "hint": "Contrast centralized Server vs equal-role P2P."
+        },
+        {
+          "q": "Assertion (A): An IPv4 address consists of 32 bits written as 4 decimal octets (0–255 each, separated by dots, e.g. 192.168.1.10).\nReasoning (R): An IPv6 address expands addressing to 128 bits (written as hexadecimal groups separated by colons) to overcome IPv4 address exhaustion.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (IPv4 32-bit vs IPv6 128-bit), without IPv6 causing IPv4's 4-octet syntax.\nMarking Scheme: 1M.",
+          "hint": "Compare bit sizes: IPv4 = 32 bits, IPv6 = 128 bits."
+        },
+        {
+          "q": "Assertion (A): 192.168.1.300 is a valid IPv4 address assigned commonly on home routers.\nReasoning (R): Each of the 4 decimal octets in IPv4 spans 8 bits (strictly 0 to 255), rejecting 300 as invalid.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (300 > 255 makes it invalid!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check max octet value (255) in IPv4!"
+        },
+        {
+          "q": "Assertion (A): Message Switching (store-and-forward) stores entire complete messages temporarily at intermediate nodes before forwarding without splitting into fixed packets (unlike Packet Switching).\nReasoning (R): Packet Switching suffers lower end-to-end latency than Message Switching because routers forward early smaller packets sequentially while later packets still transmit.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and smaller pipelined packets explain why Packet Switching beats whole-message Store-and-Forward latency.\nMarking Scheme: 1M.",
+          "hint": "Compare Circuit vs Message vs Packet Switching."
+        },
+        {
+          "q": "Assertion (A): Packet loss or excessive network jitter hurts live VoIP / video conferencing calls noticeably more than non-real-time email transfers.\nReasoning (R): Real-time interactive voice streams prioritize low continuous latency (over waiting seconds for retransmissions).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and real-time latency sensitivity explains why jitter disrupts VoIP immediately.\nMarking Scheme: 1M.",
+          "hint": "Contrast live VoIP calls vs buffered email delivery."
+        },
+        {
+          "q": "Assertion (A): Data rate 1 Gbps equals 1000 (or 1024) Kbps directly.\nReasoning (R): 1 Gbps = 1000 Mbps = 1,000,000 Kbps (each network SI prefix step scales by 10^3 = 1000).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (off by 1000x: misses the Mbps tier!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Recall bps -> Kbps -> Mbps -> Gbps (x1000 per step)."
+        },
+        {
+          "q": "Assertion (A): An Intranet is a private organizational network using standard TCP/IP web tools (accessible only inside authorized organization walls), whereas the Internet is public worldwide.\nReasoning (R): An Extranet extends controlled portions of an organization's private Intranet securely to trusted external partners or suppliers.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately classify Internet vs Intranet vs Extranet.\nMarking Scheme: 1M.",
+          "hint": "Distinguish public Internet vs private Intranet vs partner Extranet."
+        },
+        {
+          "q": "Assertion (A): MAC addresses (48-bit physical hardware IDs burned into NICs) change automatically every time you connect to a different Wi-Fi router.\nReasoning (R): IP addresses serve as changeable logical network locations (varying across Wi-Fi/ISP networks), whereas physical MAC addresses remain fixed hardware identifiers (unless manually spoofed).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (IP changes per network; MAC stays burned onto NIC hardware). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast logical IP address vs physical MAC address."
+        },
+        {
+          "q": "Assertion (A): Higher carrier frequency (like Infrared or Microwave) generally supports wider data bandwidth while losing penetration power through thick solid walls compared to low-frequency Radio waves.\nReasoning (R): Infrared signals (e.g. TV remote) penetrate solid brick walls effortlessly across whole campuses.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Infrared strictly requires unobstructed short line-of-sight and is completely blocked by solid walls!\nMarking Scheme: 1M.",
+          "hint": "Can your TV infrared remote work through a concrete brick wall?"
+        },
+        {
+          "q": "Assertion (A): Cyber security measures including strong firewalls, encrypted HTTPS, and updated antivirus reduce unauthorized network intrusion risk significantly.\nReasoning (R): A Firewall filters incoming and outgoing network traffic based on predefined security rules (blocking unauthorized port connections).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and rule-based traffic filtering explains how Firewalls protect private LANs against unauthorized access.\nMarking Scheme: 1M.",
+          "hint": "Recall role of Firewall between LAN and external Internet."
+        }
+      ]
+    }
+  ]
+}

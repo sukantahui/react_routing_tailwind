@@ -1,0 +1,190 @@
+// How-to-Solve Guides — Module 2 Track C (17 Binary Search Problems keyed by slug)
+export const GUIDES_MOD2_BS = {
+  "binary-search-classic": {
+    intuition: "Every comparison with the midpoint of a sorted list immediately rules out HALF the remaining candidates—either everything to the left or everything to the right!",
+    logicSteps: [
+      "Set inclusive search range lo = 0, hi = nums.length - 1.",
+      "Loop while lo <= hi computing overflow-safe mid = lo + Math.floor((hi - lo) / 2).",
+      "If nums[mid] === target, return mid immediately.",
+      "If nums[mid] < target move lo = mid + 1; else move hi = mid - 1.",
+    ],
+    whyItWorks: "Doubling halving reduces 1,000,000 items to under 20 comparisons in O(log n) time and O(1) extra space.",
+    exampleWalkthrough: "On [-1,0,3,5,9,12], target=9: mid=2 (3 < 9) moves lo=3; next mid=4 (9 === 9) hits immediately!",
+  },
+  "search-insert-position": {
+    intuition: "Run standard binary search for target: even if target is missing, the loop naturally exits with lo sitting right on the first index strictly >= target!",
+    logicSteps: [
+      "Keep inclusive bounds lo = 0, hi = nums.length - 1.",
+      "While lo <= hi compute mid; return mid directly if nums[mid] === target.",
+      "Move lo = mid + 1 when nums[mid] < target, else hi = mid - 1.",
+      "Return lo after loop termination.",
+    ],
+    whyItWorks: "Invariant guarantees nums[0..lo-1] < target and nums[hi+1..n-1] > target; upon exit lo = hi + 1 is the exact sorted slot.",
+    exampleWalkthrough: "On [1,3,5,6], target=2: mid=1 (3 > 2 -> hi=0), mid=0 (1 < 2 -> lo=1), loop ends -> returns lo = 1!",
+  },
+  "sqrtx-integer": {
+    intuition: "Rather than dividing or calling floating-point sqrt, guess integer candidate roots between 0 and x! Squares rise monotonically so binary search homes in fast.",
+    logicSteps: [
+      "Initialize lo = 0, hi = x, ans = 0.",
+      "Test mid = lo + Math.floor((hi - lo) / 2).",
+      "If mid * mid <= x, save ans = mid and push lo = mid + 1 trying a bigger root.",
+      "Else push hi = mid - 1.",
+    ],
+    whyItWorks: "At most 32 iterations locate floor(sqrt(x)) for any 32-bit integer cleanly without floats.",
+    exampleWalkthrough: "For x = 8: mid=4 fails (16>8), mid=1 passes (ans=1), mid=2 passes (ans=2), mid=3 fails -> returns 2.",
+  },
+  "valid-perfect-square": {
+    intuition: "An integer num is a perfect square iff some whole number mid in [1..num] satisfies mid * mid === num—a pure exact-hit binary search!",
+    logicSteps: [
+      "Initialize lo = 1, hi = num.",
+      "Compute mid = lo + Math.floor((hi - lo) / 2) and sq = mid * mid.",
+      "Return true if sq === num; move lo = mid + 1 if sq < num else hi = mid - 1.",
+      "Return false if the search interval becomes empty.",
+    ],
+    whyItWorks: "f(k) = k^2 is strictly increasing on positive integers, guaranteeing O(log num) exact decision.",
+    exampleWalkthrough: "For num = 16: mid=8 (64>16 -> hi=7), mid=4 (16 === 16 -> true!).",
+  },
+  "smallest-letter-greater-than-target": {
+    intuition: "Unlike lower bound (>= target), here you want strictly GREATER (> target) with wrap-around—so any match <= target gets skipped via lo = mid + 1!",
+    logicSteps: [
+      "Set lo = 0, hi = letters.length - 1.",
+      "If letters[mid] <= target, move lo = mid + 1 (we strictly need > target!).",
+      "Else move hi = mid - 1.",
+      "Return letters[lo % letters.length] to handle past-end wraparound automatically.",
+    ],
+    whyItWorks: "If all characters are <= target, lo walks to n, and n % n === 0 cleanly picks letters[0].",
+    exampleWalkthrough: 'For ["c","f","j"], target="j": every element <= "j", lo walks to 3, 3 % 3 = 0 -> returns "c".',
+  },
+  "arranging-coins": {
+    intuition: "Instead of subtracting 1, 2, 3... coins one row at a time, notice k complete rows need exact formula k * (k + 1) / 2 coins—binary search k cleanly!",
+    logicSteps: [
+      "Search complete row count k in [1..n] with ans = 0.",
+      "Compute coinsNeeded = mid * (mid + 1) / 2.",
+      "If coinsNeeded <= n, save ans = mid and explore higher rows (lo = mid + 1).",
+      "Else reduce rows (hi = mid - 1).",
+    ],
+    whyItWorks: "Triangular sums increase monotonically, resolving up to 2^31 - 1 coins in under 32 checks.",
+    exampleWalkthrough: "For n = 8: row 4 needs 10 (too high), row 3 needs 6 <= 8 -> returns 3 complete rows.",
+  },
+  "peak-index-mountain": {
+    intuition: "Pick a midpoint and peek one step to its right! Going UP (arr[mid] < arr[mid + 1]) means the summit is still ahead on your right; going DOWN means you passed or sit on the summit.",
+    logicSteps: [
+      "Initialize lo = 0, hi = arr.length - 1.",
+      "Loop while lo < hi (strict inequality prevents infinite loop and guarantees mid + 1 exists).",
+      "If arr[mid] < arr[mid + 1], move lo = mid + 1 (peak lies right).",
+      "Else keep hi = mid (mid itself may be the peak!).",
+    ],
+    whyItWorks: "Unimodal mountain guarantees every slope comparison cuts the search range in half without skipping the summit.",
+    exampleWalkthrough: "On [0,10,5,2]: mid=1 (10 vs 5 descending -> hi=1), mid=0 (0 < 10 -> lo=1) -> returns index 1!",
+  },
+  "first-and-last-position-sorted": {
+    intuition: "Run TWO focused binary searches! When you spot target in the Leftmost search, keep pushing LEFT (hi = mid - 1); in the Rightmost search, keep pushing RIGHT (lo = mid + 1)!",
+    logicSteps: [
+      "Create helper findBound(isFirst) tracking ans = -1.",
+      "When nums[mid] === target, record ans = mid instead of returning early.",
+      "If isFirst is true shift hi = mid - 1, else shift lo = mid + 1.",
+      "Return [findBound(true), findBound(false)].",
+    ],
+    whyItWorks: "Eliminates O(n) linear expansion on duplicate-filled arrays while guaranteeing true O(log n) bounds.",
+    exampleWalkthrough: "For [5,7,7,8,8,10], target=8: leftmost finds index 3, rightmost finds index 4 -> returns [3, 4].",
+  },
+  "find-min-rotated-sorted": {
+    intuition: "Compare nums[mid] against the RIGHT boundary nums[hi]! If the middle value exceeds the rightmost value, the wrap-around drop MUST live in the right half!",
+    logicSteps: [
+      "Keep range lo = 0, hi = nums.length - 1 while lo < hi.",
+      "If nums[mid] > nums[hi], discard left half including mid (lo = mid + 1).",
+      "Else [mid..hi] is cleanly sorted, so minimum sits at mid or left (hi = mid).",
+      "Return nums[lo] when lo === hi.",
+    ],
+    whyItWorks: "Checking against nums[hi] works equally well on rotated AND completely unrotated sorted arrays!",
+    exampleWalkthrough: "On [4,5,6,7,0,1,2]: mid=3 (7 > 2) pushes lo=4; mid=5 (1 <= 2) pulls hi=5; mid=4 (0 <= 1) pulls hi=4 -> nums[4]=0.",
+  },
+  "find-peak-element": {
+    intuition: "Climb uphill! Whenever nums[mid] < nums[mid + 1], moving right guarantees you cannot fall off forever because the array border drops to -Infinity—forcing a peak to exist ahead!",
+    logicSteps: [
+      "Initialize lo = 0, hi = nums.length - 1.",
+      "Loop while lo < hi comparing nums[mid] vs nums[mid + 1].",
+      "If nums[mid] < nums[mid + 1], step uphill right (lo = mid + 1).",
+      "Else step left keeping mid (hi = mid); return lo at convergence.",
+    ],
+    whyItWorks: "Even with multiple hills/valleys, always following an upward step traps a local maximum inside [lo..hi].",
+    exampleWalkthrough: "On [1,2,3,1]: mid=1 (2 < 3) steps lo=2; mid=2 (3 > 1) stops at hi=2 -> peak index 2!",
+  },
+  "single-element-sorted-array": {
+    intuition: "Pairs naturally align on EVEN-ODD index couples (0,1), (2,3)... until the lonely element knocks every later pair into ODD-EVEN! Snap mid even and check if its right twin matches.",
+    logicSteps: [
+      "Initialize lo = 0, hi = nums.length - 1.",
+      "Loop while lo < hi; force mid even via if (mid & 1) mid--.",
+      "If nums[mid] === nums[mid + 1], all pairs before mid are intact so set lo = mid + 2.",
+      "Otherwise the alignment already broke at or before mid, so set hi = mid.",
+    ],
+    whyItWorks: "Every step discards a balanced even number of elements, tightening lo === hi directly onto the lone number.",
+    exampleWalkthrough: "On [1,1,2,3,3]: even mid=2 (nums[2]=2 != nums[3]=3) sets hi=2; next mid=0 pairs -> lo=2 -> returns 2!",
+  },
+  "search-2d-matrix": {
+    intuition: "Imagine flattening every row back-to-back in memory—you get ONE big sorted array of length rows * cols, and virtual math (mid / cols, mid % cols) translates indices in O(1) without extra RAM!",
+    logicSteps: [
+      "Read rows = matrix.length and cols = matrix[0].length.",
+      "Binary search virtual index range lo = 0 to hi = rows * cols - 1.",
+      "Map mid -> matrix[Math.floor(mid / cols)][mid % cols].",
+      "Adjust lo or hi normally until matched or range empties.",
+    ],
+    whyItWorks: "Zero flattening array allocation while achieving optimal O(log(m * n)) time.",
+    exampleWalkthrough: "In a 3x4 matrix, virtual mid = 6 decodes to row floor(6/4)=1, col 6%4=2 -> matrix[1][2].",
+  },
+  "koko-eating-bananas": {
+    intuition: "Don't binary search the piles—binary search Koko's eating SPEED k directly! Faster speed always reduces eating hours monotonically, letting us pinpoint the minimum passing speed.",
+    logicSteps: [
+      "Set search range lo = 1 (slowest), hi = max(piles) (1 pile per hour).",
+      "For candidate speed mid, sum total hours using Math.ceil(pile / mid).",
+      "If hours <= h, record ans = mid and try even slower speeds (hi = mid - 1).",
+      "Else speed is too slow, raise lo = mid + 1.",
+    ],
+    whyItWorks: "Monotonic feasibility in Answer Space turns exponential trial into O(n log M).",
+    exampleWalkthrough: "piles=[3,6,7,11], h=8: k=3 takes 1+2+3+4=10 hrs (too slow); k=4 takes 1+2+2+3=8 hrs -> returns 4!",
+  },
+  "capacity-to-ship-packages-d-days": {
+    intuition: "Think in terms of Answer Space again: ship capacity MUST be at least max(weights) (to fit the heaviest box) and at most sum(weights) (1 trip). Binary search the lowest feasible weight cap!",
+    logicSteps: [
+      "Initialize lo = max(weights), hi = sum(weights), ans = hi.",
+      "Simulate loading sequentially day by day under cap = mid: overflow starts a fresh day (daysUsed++).",
+      "If daysUsed <= days, cap mid works—save ans = mid and try smaller cap (hi = mid - 1).",
+      "Else increase cap (lo = mid + 1).",
+    ],
+    whyItWorks: "Conveyor order fixes greedy packing, making daysUsed monotonically non-increasing as capacity rises.",
+    exampleWalkthrough: "weights=[3,2,2,4,1,4], days=3: cap=6 ships [3,2], [2,4], [1,4] in 3 days; cap=5 fails in 4 days -> returns 6.",
+  },
+  "split-array-largest-sum": {
+    intuition: "This classic partition/allocation puzzle wears the exact same engine as Ship Packages: instead of shipping days, limit the number of contiguous chunks to k while minimizing the chunk cap!",
+    logicSteps: [
+      "Bound answer between lo = max(nums) and hi = sum(nums).",
+      "Greedily pack elements left-to-right starting a new chunk whenever cur + x > mid.",
+      "If chunks needed <= k, record ans = mid and search smaller limits (hi = mid - 1).",
+      "Else increase limit (lo = mid + 1).",
+    ],
+    whyItWorks: "Any valid <= k greedy partition can be split further to exact k subarrays without raising the largest subarray sum.",
+    exampleWalkthrough: "[7,2,5,10,8], k=2: cap=18 yields [7,2,5]=14 and [10,8]=18 (2 parts <= 2); cap=17 splits into 3 parts -> 18.",
+  },
+  "magnetic-force-between-two-balls": {
+    intuition: "Sort basket positions first! Rather than minimizing a ceiling, here we MAXIMIZE minimum spacing d—whenever greedy placement fits >= m balls spaced >= d apart, push lo UP to hunt larger gaps!",
+    logicSteps: [
+      "Sort position ascending.",
+      "Search gap range lo = 1, hi = pos[last] - pos[0].",
+      "Greedily put ball 1 at pos[0], then place a ball whenever pos[i] - lastPos >= mid.",
+      "If placed balls >= m, save ans = mid and push lo = mid + 1; else hi = mid - 1.",
+    ],
+    whyItWorks: "If spacing d fits m balls, every smaller spacing d - 1 also fits m balls, creating clean upper-bound monotonicity.",
+    exampleWalkthrough: "[1,2,3,4,7], m=3: gap=3 places at 1 -> 4 -> 7 (3 balls OK!), gap=4 places at 1 -> 7 (only 2) -> answer 3.",
+  },
+  "find-k-closest-elements": {
+    intuition: "Because arr is sorted, the k closest numbers ALWAYS sit side-by-side in a length-k window! Binary search ONLY the window's start index lo in [0 .. n - k] by pitting arr[mid] vs arr[mid + k]!",
+    logicSteps: [
+      "Set lo = 0 and hi = arr.length - k (last valid start index).",
+      "Loop while lo < hi; test mid.",
+      "If x - arr[mid] > arr[mid + k] - x, shifting window right improves distance so set lo = mid + 1.",
+      "Else keep hi = mid; return arr.slice(lo, lo + k).",
+    ],
+    whyItWorks: "Comparing signed differences avoids duplicate-element traps and preserves strict smaller-value tie-breaking automatically.",
+    exampleWalkthrough: "[1,2,3,4,5], k=4, x=3: x-1 = 2 ties 5-3 = 2 so hi shifts left -> window [0..4] = [1,2,3,4] wins tie!",
+  },
+};

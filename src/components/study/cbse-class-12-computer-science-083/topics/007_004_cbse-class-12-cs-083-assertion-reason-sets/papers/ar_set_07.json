@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-07",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 7 — User-Defined Functions: Parameters, Return Mechanics & Mutable Defaults",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: User-Defined Functions: Parameters, Return Mechanics & Mutable Defaults. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Writing def add_item(x, items=[]): items.append(x); return items causes successive calls add_item(1) then add_item(2) to return [1] and [1, 2]!\nReasoning (R): Default argument expressions in Python ([]) are evaluated ONCE when def executes (not freshly on each call), sharing the same list across calls!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (famous CBSE Python function HOTS question!; use items=None and initialize if items is None: items = [] inside body).\nMarking Scheme: 1M.",
+          "hint": "When does Python evaluate default parameter values (at def time or at call time)?"
+        },
+        {
+          "q": "Assertion (A): In a function call calc(a=10, 20), Python binds 20 to the second parameter cleanly.\nReasoning (R): Positional arguments must strictly precede keyword arguments in every Python function call (SyntaxError: positional argument follows keyword argument).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (fails with SyntaxError). Reasoning (R) accurately states the call-site ordering rule.\nMarking Scheme: 1M.",
+          "hint": "Compare calc(10, b=20) (valid) vs calc(a=10, 20) (invalid)."
+        },
+        {
+          "q": "Assertion (A): A function statement return a, b, c returns multiple values cleanly (allowing x, y, z = f()).\nReasoning (R): Python packs multiple comma-separated expressions after return automatically into a single tuple (a, b, c).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and automatic tuple packing explains multi-value return & unpacking.\nMarking Scheme: 1M.",
+          "hint": "Check type(f()) when f() executes return 1, 2."
+        },
+        {
+          "q": "Assertion (A): In Python def f(*args):, parameter args collects any arbitrary number of positional arguments into a tuple.\nReasoning (R): In def f(**kwargs):, kwargs collects arbitrary keyword arguments (key=val) into a dict.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true parameter packing specifications without **kwargs causing *args behavior.\nMarking Scheme: 1M.",
+          "hint": "Contrast *args (tuple) vs **kwargs (dict)."
+        },
+        {
+          "q": "Assertion (A): Formal parameters exist only inside the function header, while actual arguments are the values/expressions passed at the call site.\nReasoning (R): Changing a formal parameter n = 99 (int) inside def test(n): also mutates the caller's num variable passed via test(num).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because rebinding immutable int parameter n leaves the caller's num unchanged.\nMarking Scheme: 1M.",
+          "hint": "Contrast rebinding n = 99 vs mutating lst.append(99)."
+        },
+        {
+          "q": "Assertion (A): Calling greet(msg='Hello', name='Ria') on def greet(name, msg='Hi'): runs cleanly even though argument order is reversed.\nReasoning (R): Keyword arguments match values by parameter name rather than positional order (allowing callers to pass keyword args in any order).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and parameter-name matching explains why keyword order reversal works cleanly.\nMarking Scheme: 1M.",
+          "hint": "Do keyword arguments need to keep header order?"
+        },
+        {
+          "q": "Assertion (A): Code lines placed directly inside a def body execute immediately when Python reads the function definition before any call.\nReasoning (R): Function bodies execute ONLY when explicitly invoked (e.g. my_func()), whereas the def header alone stores the compiled function object.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (except default values in header, body waits until called!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast function definition time vs call time."
+        },
+        {
+          "q": "Assertion (A): If def compute(x): return x + 1; return x + 2, calling compute(5) outputs 7 (last return wins).\nReasoning (R): Executing a return statement terminates the function immediately, making subsequent lines unreachable (returning 6 here).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns 6 on first return). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What happens immediately after the first return executes?"
+        },
+        {
+          "q": "Assertion (A): Default arguments allow a function power(base, exp=2) to be invoked either as power(5) (returning 25) or power(5, 3) (returning 125).\nReasoning (R): Parameters assigned default values become optional at call time (falling back cleanly when omitted).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and optional fallback explains flexible call arity.\nMarking Scheme: 1M.",
+          "hint": "Recall CBSE default argument usage."
+        },
+        {
+          "q": "Assertion (A): A function calling another function (nested call) maintains an execution Call Stack (LIFO).\nReasoning (R): Returning from an inner helper pops its stack frame and resumes execution immediately in the caller right after the call expression.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and stack frame LIFO resumption explains nested calls & recursion.\nMarking Scheme: 1M.",
+          "hint": "Trace Call Stack push/pop across nested functions."
+        },
+        {
+          "q": "Assertion (A): Void functions (returning None) can never contain a bare return keyword.\nReasoning (R): A bare return (equivalent to return None) exits a function early cleanly at any point (e.g. if len(stk) == 0: print('Empty'); return).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (bare return exits cleanly without error). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Is bare return valid inside a Python def?"
+        },
+        {
+          "q": "Assertion (A): If a function def mod(L): L = [100, 200] runs on caller list A = [1, 2], A changes to [100, 200] after mod(A).\nReasoning (R): Assigning L = [100, 200] rebinds only the local parameter name L to a brand-new list, leaving caller's A still pointing to [1, 2].\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (A remains [1, 2]). Reasoning (R) explains local name rebinding vs in-place mutation (L[:] = [100, 200]).\nMarking Scheme: 1M.",
+          "hint": "Contrast L = [100, 200] vs L.append(100) or L[:] = [100, 200]."
+        },
+        {
+          "q": "Assertion (A): Writing print(f) instead of print(f()) prints <function f at 0x...> (the function object's memory representation) without invoking f.\nReasoning (R): Functions are first-class objects in Python (parentheses () trigger the actual call execution).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and omitting () treats f as an object reference rather than invoking it.\nMarking Scheme: 1M.",
+          "hint": "Notice parentheses () trigger execution!"
+        },
+        {
+          "q": "Assertion (A): In Python def test(a, b=5, c=10):, calling test(2, c=9) binds a=2, b=5, c=9 cleanly.\nReasoning (R): Named keyword arguments allow skipping intermediate default parameters (b) while overriding later ones (c).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains skipping b via keyword c=9.\nMarking Scheme: 1M.",
+          "hint": "Can you pass c=9 without passing b?"
+        },
+        {
+          "q": "Assertion (A): Python supports classic C++/Java-style compile-time function overloading (writing two def area(x): and def area(x, y): blocks in the same module so both coexist).\nReasoning (R): In Python, the second def area(...) simply overwrites/rebinds the name area in the module dictionary, erasing the first definition!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (calling area(5) raises TypeError missing 1 arg!). Reasoning (R) explains why (use default args / *args instead).\nMarking Scheme: 1M.",
+          "hint": "Does Python keep both def area(x): and def area(x, y):?"
+        },
+        {
+          "q": "Assertion (A): Using return inside a loop terminates ONLY the current loop iteration while continuing the rest of the function.\nReasoning (R): return exits the entire enclosing function immediately (leaving any enclosing loops cleanly), unlike break or continue.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (return exits the whole function, not just one loop pass!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast continue vs break vs return."
+        },
+        {
+          "q": "Assertion (A): Lambda expressions (square = lambda x: x * x) create compact anonymous single-expression functions.\nReasoning (R): Unlike def functions, lambda bodies cannot contain multi-statement loops (for/while) or return keywords directly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true facts about lambda, without statement restrictions explaining why lambda builds single-expression functions.\nMarking Scheme: 1M.",
+          "hint": "Check lambda constraints (single expression only)."
+        },
+        {
+          "q": "Assertion (A): Passing an immutable tuple (1, 2, 3) into a function guarantees the tuple's outer elements cannot be added or replaced inside the function.\nReasoning (R): Tuples have no mutator methods (no append/pop/item assignment), protecting caller data integrity.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and lack of mutators protects immutable tuples.\nMarking Scheme: 1M.",
+          "hint": "Compare passing list vs tuple to functions."
+        },
+        {
+          "q": "Assertion (A): def calc(x): return x * 2, x + 2 enables a, b = calc(5) to store a = 10 and b = 7.\nReasoning (R): Modular function decomposition eliminates code duplication (DRY) across large CBSE programs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true cleanly (tuple return unpacking vs DRY engineering benefit).\nMarking Scheme: 1M.",
+          "hint": "Check causal link between (R) and (10, 7) unpacking."
+        },
+        {
+          "q": "Assertion (A): Recursive calls lacking a reachable base case continue indefinitely without raising any runtime error in Python.\nReasoning (R): Python enforces a default recursion depth limit (typically ~1000 frames via sys.getrecursionlimit()), raising RecursionError to prevent crashing the C stack.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (raises RecursionError). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What exception stops infinite Python recursion?"
+        }
+      ]
+    }
+  ]
+}

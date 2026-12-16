@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-01",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 1 — Official CBSE CS (083) Board Style Mix I (2023-2026 Pattern)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Official CBSE CS (083) Board Style Mix I (2023-2026 Pattern). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "[CBSE 2026] Assertion (A): In Python, opening an existing binary file 'records.dat' in 'wb' mode preserves previous records and appends new objects at the end.\nReasoning (R): Mode 'wb' truncates any existing file to zero length on open, whereas mode 'ab' appends new records to the end.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false because 'wb' overwrites the file from byte 0. Reasoning (R) accurately explains why 'ab' must be used for appending.\nReference: CBSE 2026 | Marking Scheme: 1M.",
+          "hint": "Contrast 'wb' truncation with 'ab' append mode."
+        },
+        {
+          "q": "[CBSE 2025] Assertion (A): The SQL query SELECT Name, AVG(Salary) FROM Employee; raises an error in MySQL strict SQL mode unless GROUP BY Name is included.\nReasoning (R): Mixing a non-aggregated column with an aggregate function requires grouping rows by that non-aggregated column.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both Assertion (A) and Reasoning (R) are true, and (R) is the exact relational rule behind GROUP BY errors.\nReference: CBSE 2025 | Marking Scheme: 1M.",
+          "hint": "Check grouping rule for non-aggregated columns alongside AVG()."
+        },
+        {
+          "q": "[CBSE 2025] Assertion (A): Calling def calc(rate=5, amount): in Python raises a SyntaxError at compile time.\nReasoning (R): In Python function headers, non-default parameters cannot follow default parameters.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains why all parameters without defaults must precede parameters with default values.\nReference: CBSE 2025 | Marking Scheme: 1M.",
+          "hint": "Look at parameter ordering: default vs non-default."
+        },
+        {
+          "q": "[CBSE 2026] Assertion (A): In SQL, WHERE Marks > MAX(Marks) is valid syntax for fetching the highest scorer.\nReasoning (R): WHERE filters individual row tuples before GROUP BY and aggregate values are computed.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false because aggregate functions cannot appear in WHERE clauses. Reasoning (R) correctly explains why HAVING or a subquery is required instead.\nReference: CBSE 2026 | Marking Scheme: 1M.",
+          "hint": "Does WHERE run before or after aggregation?"
+        },
+        {
+          "q": "[CBSE 2018] Assertion (A): A Python tuple t = (10, 20, 10, 30) permits duplicate elements.\nReasoning (R): Unlike Python sets, tuples are ordered indexed sequences rather than unique-keyed collections.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and ordered sequence indexing allows identical values at distinct indices.\nReference: CBSE 2018 | Marking Scheme: 1M.",
+          "hint": "Contrast tuple indexing with mathematical sets."
+        },
+        {
+          "q": "[CBSE 2017] Assertion (A): Writing s[0] = 'P' on string s = 'Python' alters its first character cleanly in-place.\nReasoning (R): Python strings are immutable sequence objects whose characters cannot be reassigned after creation.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false because item assignment raises TypeError: 'str' object does not support item assignment. Reasoning (R) is true.\nReference: CBSE 2017 | Marking Scheme: 1M.",
+          "hint": "Remember str is immutable in Python."
+        },
+        {
+          "q": "[CBSE 2020] Assertion (A): Optical fibre cables achieve vastly higher bandwidth and longer repeater distances than twisted-pair cables.\nReasoning (R): Optical fibre transmits modulated light pulses through glass strands, offering immunity to electromagnetic interference.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and light-pulse transmission without EMI loss explains optical fibre's superiority.\nReference: CBSE 2020 | Marking Scheme: 1M.",
+          "hint": "Compare guided media: light pulses vs electrical copper signals."
+        },
+        {
+          "q": "Assertion (A): Opening a text file with the 'with open(\"notes.txt\", \"r\") as f:' block eliminates the need to call f.close() manually.\nReasoning (R): Python context managers invoke __exit__() automatically upon exiting the with block even if an exception occurs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and context-manager automatic cleanup explains why 'with open' is safest.\nMarking Scheme: 1M.",
+          "hint": "Recall automatic file closing in context managers."
+        },
+        {
+          "q": "[CBSE 2019] Assertion (A): In Bus topology, if the main central backbone cable breaks, all remaining workstations keep communicating normally.\nReasoning (R): Every workstation in a Bus topology taps directly into the same shared single linear backbone cable.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false because a break on the shared backbone disrupts the bus completely. Reasoning (R) is true.\nReference: CBSE 2019 | Marking Scheme: 1M.",
+          "hint": "What happens when the single shared bus backbone cuts?"
+        },
+        {
+          "q": "[CBSE 2023] Assertion (A): In Python csv.writer(f), omitting newline='' on Windows causes extra blank rows between CSV records.\nReasoning (R): The csv module writes its own '\\r\\n' terminator, and Python's text translation replaces '\\n' with '\\r\\n' again unless newline='' disables translation.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and double CRLF translation explains why newline='' is mandatory in CBSE CSV programs.\nReference: CBSE 2023 | Marking Scheme: 1M.",
+          "hint": "Recall why open('file.csv', 'w', newline='') is taught."
+        },
+        {
+          "q": "Assertion (A): The SQL command DROP TABLE Student; deletes only the data rows while leaving the table structure intact.\nReasoning (R): DROP TABLE is a DDL command that permanently removes both records and the table schema definition from the database.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (confuses DELETE FROM Student; with DROP TABLE). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare DML DELETE vs DDL DROP TABLE."
+        },
+        {
+          "q": "Assertion (A): A Python dictionary cannot use a list [1, 2] as a dictionary key.\nReasoning (R): Dictionary keys must be hashable (immutable types such as int, str, or tuples of immutables), whereas lists are mutable and unhashable.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and mutability makes lists unhashable ('TypeError: unhashable type: list').\nMarking Scheme: 1M.",
+          "hint": "Check hashability requirements for dict keys."
+        },
+        {
+          "q": "Assertion (A): In mysql.connector, calling cur.execute(\"INSERT INTO EMP VALUES(1, 'Raj')\") automatically persists the row permanently even if con.commit() is omitted.\nReasoning (R): DML writes via python-mysql connector run inside an uncommitted transaction until con.commit() saves them.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false because closing the connection without commit() rolls back the INSERT. Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Remember autocommit is disabled by default in mysql.connector."
+        },
+        {
+          "q": "Assertion (A): Implementing a Stack using a Python list pushes elements at index -1 via stk.append(val) and pops from index -1 via stk.pop().\nReasoning (R): Both append() and pop() without arguments operate at the end of a list in O(1) time while maintaining LIFO ordering.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and O(1) tail operations explain standard Stack implementation in CBSE Python.\nMarking Scheme: 1M.",
+          "hint": "Verify LIFO behavior of append() + pop()."
+        },
+        {
+          "q": "Assertion (A): SMTP is primarily used for fetching stored email messages interactively from a mail server to a client inbox.\nReasoning (R): SMTP (Simple Mail Transfer Protocol) handles outgoing mail relay/sending, whereas POP3/IMAP retrieve incoming mail.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false because SMTP handles sending, not fetching mail. Reasoning (R) accurately differentiates SMTP vs POP3/IMAP.\nMarking Scheme: 1M.",
+          "hint": "Contrast SMTP vs POP3/IMAP."
+        },
+        {
+          "q": "Assertion (A): In Python, expressions evaluating to False inside if/while include 0, 0.0, '', [], {}, (), and None.\nReasoning (R): bool('0') evaluates to False because the character inside is digit zero.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because '0' is a non-empty string whose bool('0') is True!\nMarking Scheme: 1M.",
+          "hint": "Does a non-empty string containing '0' evaluate to True or False?"
+        },
+        {
+          "q": "Assertion (A): When executing random.randrange(10, 20), integer 20 can never be returned.\nReasoning (R): random.randint(10, 20) includes both endpoints 10 and 20.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true facts about the random module, though randint() behavior does not explain randrange()'s exclusive upper limit.\nMarking Scheme: 1M.",
+          "hint": "Compare inclusive randint(a, b) vs half-open randrange(a, b)."
+        },
+        {
+          "q": "Assertion (A): The Degree of a relation equals its number of attributes (columns), while Cardinality equals its number of tuples (rows).\nReasoning (R): Adding a new student row using INSERT increases the Degree of the table by 1.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, while Reasoning (R) is false because inserting a row increases Cardinality by 1, leaving Degree unchanged.\nMarking Scheme: 1M.",
+          "hint": "Keep Columns (Degree) and Rows (Cardinality) straight."
+        },
+        {
+          "q": "Assertion (A): A Gateway connects dissimilar networks using different protocol architectures by translating data formats at network boundaries.\nReasoning (R): A Hub broadcasts every incoming packet frame out of all other ports indiscriminately.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe two distinct networking devices without one causing the other.\nMarking Scheme: 1M.",
+          "hint": "Check Gateway protocol translation vs Hub broadcasting."
+        },
+        {
+          "q": "Assertion (A): pickle.load(f) returns None automatically when the file pointer reaches End-Of-File (EOF).\nReasoning (R): pickle.load(f) raises EOFError at the end of a binary file, which must be handled via try-except EOFError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (pickle.load raises EOFError rather than returning None). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Recall the standard CBSE while True + try-except EOFError pickle loop."
+        }
+      ]
+    }
+  ]
+}

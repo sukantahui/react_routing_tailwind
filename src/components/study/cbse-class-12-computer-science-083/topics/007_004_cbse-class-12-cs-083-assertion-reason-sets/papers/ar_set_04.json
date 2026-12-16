@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-04",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 4 — Strings: Slicing, Built-In Methods & Immutability",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Strings: Slicing, Built-In Methods & Immutability. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In s = 'COMPUTER', s[-1] accesses 'R' while s[-8] accesses 'C'.\nReasoning (R): Python supports negative indexing from -1 (last character) backward down to -len(s) (first character).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and negative indexing explains accessing from right to left cleanly.\nMarking Scheme: 1M.",
+          "hint": "Check bounds of negative indexing (-1 to -len(s))."
+        },
+        {
+          "q": "Assertion (A): Evaluating s[::-1] on s = 'CBSE' yields 'ESBC' cleanly.\nReasoning (R): Negative step -1 in s[start:stop:step] defaults start to the end and stop before index 0, stepping backward across the entire string.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and negative-step slice defaults explain full string reversal.\nMarking Scheme: 1M.",
+          "hint": "Trace slice defaults when step is -1."
+        },
+        {
+          "q": "Assertion (A): 'CBSE'[10:20] raises an IndexError (string index out of range) at runtime.\nReasoning (R): Unlike single-element indexing s[10], Python string slicing clamps out-of-range boundaries gracefully and emits '' (empty string).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (slicing never throws IndexError on out-of-bounds bounds). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast s[10] (IndexError) vs s[10:20] ('')."
+        },
+        {
+          "q": "Assertion (A): 'Python'.find('z') returns -1, whereas 'Python'.index('z') raises ValueError.\nReasoning (R): find() and index() behave identically when substring is found, differing strictly on failure (-1 vs ValueError).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) states the exact contract separating find() and index().\nMarking Scheme: 1M.",
+          "hint": "Check CBSE failure difference between .find() and .index()."
+        },
+        {
+          "q": "Assertion (A): Calling 'banana'.split('a') returns ['b', 'n', 'n'] (3 items).\nReasoning (R): When delimiter 'a' appears at the end of 'banana', .split('a') produces an empty string '' after the final separator, yielding ['b', 'n', 'n', ''] (4 items!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (split with explicit delimiter retains trailing empty string!). Reasoning (R) explains why.\nMarking Scheme: 1M.",
+          "hint": "Trace 'banana'.split('a') vs '  a  b  '.split()!"
+        },
+        {
+          "q": "Assertion (A): '  hello   world  '.split() (with no argument) returns ['hello', 'world'] cleanly without empty strings.\nReasoning (R): Zero-argument .split() treats any run of consecutive whitespace as a single separator and strips leading/trailing spaces.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains why .split() avoids empty tokens unlike .split(' ').\nMarking Scheme: 1M.",
+          "hint": "Compare s.split() vs s.split(' ')."
+        },
+        {
+          "q": "Assertion (A): 'exam'.partition('x') returns a 2-element list ['e', 'am'].\nReasoning (R): .partition(sep) always returns a 3-element tuple (before, sep, after) containing ('e', 'x', 'am').\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (partition returns a 3-tuple keeping 'x', unlike split!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast split() (list, drops sep) vs partition() (3-tuple, keeps sep)."
+        },
+        {
+          "q": "Assertion (A): '123'.isdigit() returns True, whereas '12.3'.isdigit() returns False.\nReasoning (R): Decimal point '.' is not a numeric digit character, causing .isdigit() to return False.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains why float strings fail .isdigit().\nMarking Scheme: 1M.",
+          "hint": "Check .isdigit() behavior on '12.3' or '-5'."
+        },
+        {
+          "q": "Assertion (A): '  '.isspace() returns True, while ''.isspace() returns False.\nReasoning (R): String character predicates (isspace, isalpha, isdigit, isalnum) return True only when the string has AT LEAST 1 character and all characters match.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (empty string '' fails the >=1 char check!), and (R) explains why ''.isspace() is False.\nMarking Scheme: 1M.",
+          "hint": "Does empty string '' satisfy .isalpha() or .isspace()?"
+        },
+        {
+          "q": "Assertion (A): In s = 'cs_083_python', s.lstrip('cs_') produces '083_python' (leaving right unchanged), whereas s.lstrip('sc_') STILL produces '083_python'!\nReasoning (R): .strip(chars) / .lstrip(chars) strips any characters belonging to the unordered character SET chars, not strictly matching the exact ordered prefix string!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (famous Python strip pitfall!; use removeprefix for exact prefix removal). Reasoning (R) accurately explains why!\nMarking Scheme: 1M.",
+          "hint": "Remember .lstrip('ab') removes any combination of 'a' and 'b' from the left!"
+        },
+        {
+          "q": "Assertion (A): 'python programming'.title() returns 'Python Programming', whereas 'python programming'.capitalize() returns 'Python programming'.\nReasoning (R): .title() capitalizes the first letter of every word, whereas .capitalize() capitalizes strictly the first character of the whole string and lowercases the rest.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) defines the exact difference cleanly.\nMarking Scheme: 1M.",
+          "hint": "Compare .capitalize() vs .title()."
+        },
+        {
+          "q": "Assertion (A): '-'.join(['A', 'B', 'C']) evaluates to 'A-B-C'.\nReasoning (R): .join(iterable) joins string elements seamlessly; however passing integers [1, 2, 3] raises TypeError.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true facts about str.join(), though TypeError on integers does not cause '-'.join(['A','B','C']) == 'A-B-C'.\nMarking Scheme: 1M.",
+          "hint": "Verify argument requirements of .join()."
+        },
+        {
+          "q": "Assertion (A): 'Hello World'.swapcase() returns 'hELLO wORLD' while leaving original string variable unchanged.\nReasoning (R): All string methods in Python mutate the original string only if stored inside a dictionary.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because strings remain immutable regardless of context (must reassign s = s.swapcase()).\nMarking Scheme: 1M.",
+          "hint": "Are strings ever mutable?"
+        },
+        {
+          "q": "Assertion (A): ord('A') returns 65 and chr(66) returns 'B'.\nReasoning (R): ord(char) converts a single character into its integer Unicode code point, and chr(int) performs the inverse mapping.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains both conversions cleanly.\nMarking Scheme: 1M.",
+          "hint": "Recall ord() <-> chr() pair."
+        },
+        {
+          "q": "Assertion (A): 'apple' in 'pineapple' returns True, while 'pea' not in 'pineapple' returns True.\nReasoning (R): Membership operators in and not in inspect contiguous substring presence in strings.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true ('pea' is not contiguous inside 'pineapple'), and contiguous substring matching explains why 'pea' not in 'pineapple' evaluates to True.\nMarking Scheme: 1M.",
+          "hint": "Check contiguous substring letters inside 'pineapple'."
+        },
+        {
+          "q": "Assertion (A): 'MALAYALAM'.count('A', 2, 7) returns 2.\nReasoning (R): Three-argument .count(sub, start, end) searches slice s[start:end] (indices 2..6: 'LAYAL', containing two 'A's cleanly!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (M(0) A(1) L(2) A(3) Y(4) A(5) L(6) A(7) M(8) -> s[2:7] = 'LAYAL' has 'A' at 3 and 5 = 2 occurrences).\nMarking Scheme: 1M.",
+          "hint": "Trace s[2:7] in 'MALAYALAM'."
+        },
+        {
+          "q": "Assertion (A): 'India'.startswith(('In', 'Us')) raises TypeError because startswith expects only one string.\nReasoning (R): Python .startswith() and .endswith() accept either a single string OR a tuple of candidate prefix/suffix strings (returning True if any matches).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (tuples of prefixes/suffixes work natively in Python!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check tuple support in str.startswith()."
+        },
+        {
+          "q": "Assertion (A): 'Data2026'.isalnum() returns True, whereas 'Data 2026'.isalnum() returns False.\nReasoning (R): Space ' ' is neither alphabetic nor numeric, causing .isalnum() to fail on strings containing spaces.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and space exclusion explains why 'Data 2026' fails .isalnum().\nMarking Scheme: 1M.",
+          "hint": "Watch out for spaces inside .isalnum() checks!"
+        },
+        {
+          "q": "Assertion (A): 'ABCDE'[4:1] returns 'EDCB' automatically when start > stop.\nReasoning (R): With default positive step +1, slicing with start > stop evaluates to empty string '' unless an explicit negative step ([4:1:-1]) is supplied.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns ''). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Always check step sign when start > stop!"
+        },
+        {
+          "q": "Assertion (A): Concatenating strings 'Py' + 'thon' produces 'Python', while 'Py' + 3 raises TypeError.\nReasoning (R): Unlike Java, Python refuses implicit int-to-str coercion on +, requiring explicit str(3).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and explicit typing explains why 'Py' + str(3) is required.\nMarking Scheme: 1M.",
+          "hint": "Remember Python is strongly typed ('Py' + 3 fails!)."
+        }
+      ]
+    }
+  ]
+}

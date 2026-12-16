@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-06",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 6 — Tuples & Dictionaries: Unpacking, Keys, Hashing & Methods",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Tuples & Dictionaries: Unpacking, Keys, Hashing & Methods. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Writing t = (5) creates a 1-element tuple containing integer 5.\nReasoning (R): Parentheses without a trailing comma simply group arithmetic (5) as int; a single-element tuple requires t = (5,).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (type((5)) is int). Reasoning (R) accurately explains the mandatory trailing comma rule.\nMarking Scheme: 1M.",
+          "hint": "Always check trailing comma in single-element tuples!"
+        },
+        {
+          "q": "Assertion (A): If t = (1, [2, 3]), executing t[1].append(4) raises TypeError because tuples are immutable.\nReasoning (R): A tuple stores fixed object references; if one element inside is a mutable list, that inner list's contents CAN be modified via t[1].append(4)!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (t ends up as (1, [2, 3, 4])!). Reasoning (R) explains tuple reference immutability vs inner object mutability.\nMarking Scheme: 1M.",
+          "hint": "Distinguish reassigning t[1] = ... (fails) vs mutating t[1].append(...) (works!)."
+        },
+        {
+          "q": "Assertion (A): Unlike lists, tuples only expose two built-in public methods: .count() and .index() (ignoring dunder methods).\nReasoning (R): Because tuples are immutable, mutator methods such as append(), extend(), pop(), remove(), and sort() do not exist on tuples.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and immutability directly explains why mutator methods are absent from tuple.\nMarking Scheme: 1M.",
+          "hint": "List all public methods of tuple (only 2!)."
+        },
+        {
+          "q": "Assertion (A): Dictionary d = {1: 'One', 1.0: 'FloatOne'} ends up containing 2 distinct keys (1 and 1.0).\nReasoning (R): In Python 1 == 1.0 and hash(1) == hash(1.0), so 1.0 overwrites key 1's value cleanly (len(d) == 1)!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (famous CBSE HOTS MCQ! Value updates to 'FloatOne' while keeping original key 1). Reasoning (R) explains hash + equality collision.\nMarking Scheme: 1M.",
+          "hint": "Notice 1 == 1.0 == True in Python dict hashing!"
+        },
+        {
+          "q": "Assertion (A): Accessing a missing key via d.get('City', 'NA') returns 'NA' safely without modifying dictionary d.\nReasoning (R): d[missingKey] raises KeyError, whereas .get() returns a fallback default (None if omitted) cleanly without error.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) contrasts d[k] vs d.get(k, default) accurately.\nMarking Scheme: 1M.",
+          "hint": "Contrast d['missing'] vs d.get('missing', 'NA')."
+        },
+        {
+          "q": "Assertion (A): Executing d.setdefault('Score', 0) when 'Score' is missing inserts 'Score': 0 into d and returns 0.\nReasoning (R): Unlike .get(), .setdefault() mutates dictionary d by inserting the default key-value entry if the key was absent.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains .setdefault() insertion behavior.\nMarking Scheme: 1M.",
+          "hint": "Compare .get() (read-only) vs .setdefault() (inserts if absent)."
+        },
+        {
+          "q": "Assertion (A): In Python 3.7+, dictionaries strictly maintain insertion order (printing keys in the order first added).\nReasoning (R): Dictionaries allow duplicate keys cleanly if assigned different values.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (insertion-ordered since Python 3.7), whereas Reasoning (R) is false because duplicate keys overwrite prior values cleanly (keys are strictly unique).\nMarking Scheme: 1M.",
+          "hint": "Can one dictionary contain two identical keys?"
+        },
+        {
+          "q": "Assertion (A): d.pop('Math') removes key 'Math' and returns its associated value, whereas d.popitem() removes and returns the last inserted (key, value) tuple.\nReasoning (R): d.clear() deletes all entries cleanly, leaving {}.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are accurately true dict statements without .clear() causing .pop()/.popitem() mechanics.\nMarking Scheme: 1M.",
+          "hint": "Compare .pop(key), .popitem(), and .clear()."
+        },
+        {
+          "q": "Assertion (A): In for k in d:, the loop variable k iterates directly over the dictionary's VALUES (not keys).\nReasoning (R): Iterating directly over a dictionary (for x in d:) defaults to keys; .values() or .items() must be specified for values or pairs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (default iteration yields keys cleanly). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What does 'val' in dict check (keys or values)?"
+        },
+        {
+          "q": "Assertion (A): Checking 'Apple' in {'Apple': 10, 'Mango': 20} returns True, whereas 10 in {'Apple': 10, 'Mango': 20} returns False.\nReasoning (R): The in membership operator checks strictly against dictionary KEYS (requiring 10 in d.values() to check values).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and key-only lookup explains 10 in d == False!\nMarking Scheme: 1M.",
+          "hint": "Remember in searches dictionary keys in O(1)!"
+        },
+        {
+          "q": "Assertion (A): Using tuple (10, 20) as a dictionary key is completely valid.\nReasoning (R): A tuple containing strictly immutable elements is hashable (unlike tuples holding lists such as (10, [20])), making it valid as a dictionary key.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and immutability-based hashability explains why (10, 20) works cleanly as a dictionary key.\nMarking Scheme: 1M.",
+          "hint": "Check nested list inside a tuple used as a dict key."
+        },
+        {
+          "q": "Assertion (A): Converting two parallel lists names = ['A', 'B'] and scores = [90, 80] into a dict cleanly uses dict(zip(names, scores)).\nReasoning (R): zip() pairs corresponding elements cleanly into (key, value) tuples consumed directly by dict().\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains dict(zip(...)) construction.\nMarking Scheme: 1M.",
+          "hint": "Recall dict(zip(keys, vals))."
+        },
+        {
+          "q": "Assertion (A): Tuple sorted((30, 10, 20)) returns a sorted Tuple (10, 20, 30).\nReasoning (R): Built-in sorted() ALWAYS returns a Python list regardless of whether the input iterable is a tuple, string, or set.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns [10, 20, 30], a list!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check return type of sorted(tuple)!"
+        },
+        {
+          "q": "Assertion (A): t1 = (1, 2) and t1 += (3,) executes without TypeError (re-binding t1 to a new tuple (1, 2, 3)).\nReasoning (R): Even though tuples are immutable, augmented t1 += (3,) constructs a brand-new tuple and re-assigns variable name t1.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (contrasts with trying t1[0] = 9), and (R) explains why t1 += (3,) succeeds.\nMarking Scheme: 1M.",
+          "hint": "Does t += (3,) mutate in-place or rebind t?"
+        },
+        {
+          "q": "Assertion (A): dict.fromkeys(['A', 'B'], 0) creates {'A': 0, 'B': 0} cleanly.\nReasoning (R): However, dict.fromkeys(['A', 'B'], []) shares the exact SAME mutable list [] across both 'A' and 'B' (mutating A mutates B!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (classic dict.fromkeys trap), without the shared-list pitfall explaining why fromkeys(..., 0) works cleanly.\nMarking Scheme: 1M.",
+          "hint": "Never pass a mutable [] default to dict.fromkeys()!"
+        },
+        {
+          "q": "Assertion (A): Unpacking a, *b, c = (1, 2, 3, 4, 5) stores [2, 3, 4] inside variable b.\nReasoning (R): Starred unpacking target *b captures any middle remaining elements into a list cleanly (never a tuple).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains starred tuple unpacking cleanly.\nMarking Scheme: 1M.",
+          "hint": "Trace type of *rest in unpacking a, *b, c = ...."
+        },
+        {
+          "q": "Assertion (A): len({'a': 1, 'b': 2, 'c': 3}) returns 6 (3 keys + 3 values).\nReasoning (R): len(dict) counts the number of key-value pairs (entries) stored in the dictionary (3), not individual keys plus values.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (returns 3). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "What does len(d) count?"
+        },
+        {
+          "q": "[CBSE 2021] Assertion (A): Tuples typically consume less memory and iterate slightly faster than equivalent fixed Python lists.\nReasoning (R): Python allocates fixed exact size for immutable tuples without reserving extra over-allocated growth slots (unlike lists).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and fixed allocation explains tuple space/speed efficiency.\nReference: CBSE 2021 | Marking Scheme: 1M.",
+          "hint": "Why do immutable tuples use less RAM than dynamic lists?"
+        },
+        {
+          "q": "Assertion (A): Dictionary key lookup d[key] runs in average O(1) constant time regardless of dictionary size.\nReasoning (R): Dictionaries organize keys using an internal Hash Table (mapping key hashes directly to table slots).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and hash table indexing explains O(1) lookup speed vs O(N) list linear scan.\nMarking Scheme: 1M.",
+          "hint": "Why is dict lookup faster than list in search?"
+        },
+        {
+          "q": "Assertion (A): del d['missing_key'] fails silently without throwing an error if 'missing_key' is not present.\nReasoning (R): Deleting a nonexistent key with del d[k] raises KeyError, whereas d.pop(k, None) deletes safely if present.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (raises KeyError). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast del d[k] vs d.pop(k, None)."
+        }
+      ]
+    }
+  ]
+}

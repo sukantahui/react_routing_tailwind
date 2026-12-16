@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-26",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 26 — SQL Multi-Table Joins (Cartesian Product, Equi-Join, Natural Join & Table Aliases)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: SQL Multi-Table Joins (Cartesian Product, Equi-Join, Natural Join & Table Aliases). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Executing SELECT * FROM Emp, Dept; without any WHERE join condition produces an **Unfiltered Cartesian Product (CROSS JOIN)** combining every employee with every department.\nReasoning (R): Every row in Emp (m rows) pairs with all n rows in Dept, yielding m * n total tuples (mostly meaningless mismatches until Equi-Join filters matching keys!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and pairing every combination explains why omitting WHERE Emp.DeptID = Dept.DeptID triggers a Cartesian explosion.\nMarking Scheme: 1M.",
+          "hint": "Always check whether a WHERE or ON join condition is present!"
+        },
+        {
+          "q": "Assertion (A): An **Equi-Join** (SELECT EName, DName FROM Emp E, Dept D WHERE E.DID = D.DID;) uses equality = on shared key columns while retaining BOTH E.DID and D.DID if * is selected.\nReasoning (R): A **Natural Join** (SELECT * FROM Emp NATURAL JOIN Dept;) merges identically named common columns automatically into ONE single shared column rather than duplicating DID twice!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately contrast Equi-Join (retains duplicate join col) vs Natural Join (eliminates duplicate common col).\nMarking Scheme: 1M.",
+          "hint": "Memorize CBSE exact difference: Equi-Join vs Natural Join!"
+        },
+        {
+          "q": "Assertion (A): Writing SELECT Name, DeptID FROM Emp, Dept WHERE Emp.DeptID = Dept.DeptID; raises an ambiguous column name error when BOTH Emp and Dept contain column DeptID.\nReasoning (R): Common column names appearing in multiple joined tables MUST be qualified with table names or aliases (Emp.DeptID or E.DeptID) in SELECT and WHERE.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains qualifying duplicate column names during joins.\nMarking Scheme: 1M.",
+          "hint": "Fix ambiguity using Table.Col or Alias.Col!"
+        },
+        {
+          "q": "Assertion (A): If Emp has 3 rows (DeptID: 10, 20, 10) and Dept has 2 rows (DeptID: 10, 30), Equi-Join WHERE Emp.DeptID = Dept.DeptID returns 2 rows (only DeptID 10 matches!).\nReasoning (R): Equi-Join (Inner Join) drops unmatched rows (Emp row with 20 and Dept row with 30) from result output cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (two rows match DeptID=10; 20 and 30 have no match), and inner matching explains the 2-row count.\nMarking Scheme: 1M.",
+          "hint": "Trace matching keys {10, 20, 10} x {10, 30} carefully!"
+        },
+        {
+          "q": "Assertion (A): If Student has RollNo, Name, DID (5 cols total when counting?) — suppose Student has 4 columns (including DID) and Dept has 3 columns (including DID). SELECT * FROM Student NATURAL JOIN Dept has 7 columns.\nReasoning (R): NATURAL JOIN merges the identical DID column once (yielding 4 + 3 - 1 = 6 columns rather than 7!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (NATURAL JOIN emits 6 columns; Equi-Join SELECT * emits 7!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare column count: Equi-Join = C1 + C2, Natural Join = C1 + C2 - k!"
+        },
+        {
+          "q": "Assertion (A): Assigning short table aliases (FROM Employee E, Department D) improves query readability while shortening column qualifiers to E.DeptID = D.DeptID.\nReasoning (R): Once table alias E is defined inside FROM Employee E, referencing full original table name Employee.DeptID in the same SELECT still works interchangeably alongside E.DeptID.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because aliasing renames the table inside that query scope (so referencing Employee.DeptID after FROM Employee E triggers Unknown column 'Employee.DeptID' in WHERE clause!).\nMarking Scheme: 1M.",
+          "hint": "After defining alias E, stick cleanly to E.col!"
+        },
+        {
+          "q": "Assertion (A): Self Join joins a table with ITSELF (e.g. FROM Emp E, Emp M WHERE E.MgrID = M.EmpID) requiring mandatory distinct table aliases (E and M).\nReasoning (R): Without two separate aliases, SQL cannot differentiate employee column EmpID from manager column EmpID inside the same table.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and disambiguation explains why table aliases are strictly mandatory in Self Joins.\nMarking Scheme: 1M.",
+          "hint": "Think about Employee -> Manager inside one single Employee table."
+        },
+        {
+          "q": "Assertion (A): NATURAL JOIN relies strictly on identically named columns across the two tables (automatically equating ALL matching column names).\nReasoning (R): If two unrelated columns accidentally share the name Name (Student.Name and Course.Name) alongside CID, NATURAL JOIN compares BOTH CID and Name, often emitting 0 unintended rows!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (subtle NATURAL JOIN risk vs explicit JOIN ... ON!), and multi-name equality explains unintended empty outputs.\nMarking Scheme: 1M.",
+          "hint": "Contrast NATURAL JOIN (implicit all matching names) vs JOIN ... ON (explicit key)."
+        },
+        {
+          "q": "Assertion (A): To list EVERY employee including a newly hired trainee whose DeptID is NULL (using matching Dept names where present), an **Inner/Equi Join** displays the NULL-DeptID trainee cleanly.\nReasoning (R): Standard Equi-Join / INNER JOIN drops rows whose join key is NULL or unmatched (requiring LEFT OUTER JOIN to preserve all left-table employees).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (INNER JOIN excludes unmatched NULL keys). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare INNER JOIN vs LEFT JOIN when join keys are NULL."
+        },
+        {
+          "q": "Assertion (A): Joining 3 tables (Student S, Enrollment E, Course C) cleanly requires at least 2 join conditions (e.g. S.SID = E.SID AND E.CID = C.CID).\nReasoning (R): Joining N tables generally requires at least N - 1 linking join predicates to avoid partial Cartesian products.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and N - 1 spanning links explains why 3 tables need 2 join conditions.\nMarking Scheme: 1M.",
+          "hint": "Formula: Joining N tables -> minimum N - 1 join conditions!"
+        },
+        {
+          "q": "Assertion (A): A **Foreign Key** column in table Orders MUST carry the exact same column identifier name (e.g. CID) as its referenced Primary Key in table Customer (Customer.CID).\nReasoning (R): A Foreign Key requires compatible data types and valid referenced values (NOT identical column naming — CustomerID in Orders can cleanly reference CID in Customer).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (matching types matter cleanly, names can differ — though NATURAL JOIN does require identical names!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Distinguish Foreign Key rule (compatible type) vs NATURAL JOIN rule (same column name)."
+        },
+        {
+          "q": "Assertion (A): Equi-Join can only use = (WHERE A.x = B.y), whereas a Non-Equi Join joins tables using range comparisons like WHERE Emp.Sal BETWEEN Grade.MinSal AND Grade.MaxSal.\nReasoning (R): Every Equi-Join is a special case of Theta Join (join using any comparison operator).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe Equi-Join vs Non-Equi / Theta Join cleanly.\nMarking Scheme: 1M.",
+          "hint": "Recall Equi (=) vs Non-Equi (BETWEEN / < / >) Joins."
+        },
+        {
+          "q": "Assertion (A): Combining GROUP BY with an Equi-Join (SELECT D.DName, COUNT(*) FROM Emp E, Dept D WHERE E.DID = D.DID GROUP BY D.DName) counts employees per department name cleanly.\nReasoning (R): SQL evaluates FROM -> JOIN/WHERE -> GROUP BY -> SELECT, making grouped counts across joined tables standard and safe.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (favorite CBSE 4M/5M SQL Join + Aggregate combo!), and execution pipeline explains how it works.\nMarking Scheme: 1M.",
+          "hint": "Trace CBSE Join + GROUP BY query!"
+        },
+        {
+          "q": "Assertion (A): SELECT Name, City FROM Buyers UNION SELECT Name, City FROM Sellers; eliminates duplicate (Name, City) rows automatically (unlike UNION ALL).\nReasoning (R): UNION requires matching column counts and compatible column types across the combined SELECT queries.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately state SQL UNION vs UNION ALL and union-compatibility rules.\nMarking Scheme: 1M.",
+          "hint": "Compare UNION (deduplicates) vs UNION ALL (keeps duplicates)."
+        },
+        {
+          "q": "Assertion (A): If TableA has 0 rows and TableB has 10 rows, SELECT * FROM TableA, TableB; (Cartesian Product) returns 10 rows.\nReasoning (R): Cardinality of Cartesian Product is 0 * 10 = 0 (multiplying empty set by anything yields 0 rows!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (0 * 10 = 0, NOT 10!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check 0 * 10 = 0!"
+        },
+        {
+          "q": "Assertion (A): Writing SELECT A.id, B.id FROM A JOIN B ON A.id = B.id; (explicit ANSI JOIN syntax) behaves identically to comma-join FROM A, B WHERE A.id = B.id while cleanly separating join links from WHERE filters.\nReasoning (R): Separating ON join predicates from WHERE row filters (like WHERE B.Salary > 50000) prevents accidental cross-joins when forgetting a condition.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and cleaner separation prevents accidental Cartesian joins.\nMarking Scheme: 1M.",
+          "hint": "Compare JOIN ... ON vs comma-separated FROM A, B WHERE ...."
+        },
+        {
+          "q": "Assertion (A): In a Cartesian Product A x B, column count (Degree) ALWAYS equals Degree(A) * Degree(B).\nReasoning (R): Degree adds (Degree(A) + Degree(B)), whereas Cardinality multiplies (Card(A) * Card(B)).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (classic Degree vs Cardinality swap trap!). Reasoning (R) states the exact formulas.\nMarking Scheme: 1M.",
+          "hint": "Verify: Degree ADDS, Cardinality MULTIPLIES!"
+        },
+        {
+          "q": "Assertion (A): WHERE E.DID = D.DID must hold true for a pair of rows to appear in an Equi-Join, even if E.DID and D.DID are both NULL.\nReasoning (R): Because NULL = NULL evaluates to UNKNOWN (falsy) in SQL WHERE/ON comparisons, rows with NULL join keys NEVER match each other in Equi-Join!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (two NULLs do NOT join together in Equi-Join). Reasoning (R) accurately explains why.\nMarking Scheme: 1M.",
+          "hint": "Does NULL = NULL match rows in an INNER/EQUI JOIN?"
+        },
+        {
+          "q": "Assertion (A): Filtering joined results further (WHERE E.DID = D.DID AND D.Loc = 'Delhi') restricts matched employee-department pairs strictly to Delhi.\nReasoning (R): Any non-ambiguous column (like Loc existing only in Dept) can omit table prefix (Loc = 'Delhi'), though D.Loc remains good readable practice.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe multi-condition joins and non-ambiguous column qualification.\nMarking Scheme: 1M.",
+          "hint": "Must non-shared unique columns use table prefixes (optional vs best practice)?"
+        },
+        {
+          "q": "Assertion (A): Foreign Key constraint ON DELETE CASCADE deletes matching child rows automatically whenever a referenced parent row is deleted.\nReasoning (R): Setting ON DELETE CASCADE helps avoid orphan child records automatically without manual two-step child-then-parent deletes (when cascading deletion is desired).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and orphan cleanup explains ON DELETE CASCADE behavior.\nMarking Scheme: 1M.",
+          "hint": "Recall ON DELETE CASCADE vs ON DELETE RESTRICT."
+        }
+      ]
+    }
+  ]
+}

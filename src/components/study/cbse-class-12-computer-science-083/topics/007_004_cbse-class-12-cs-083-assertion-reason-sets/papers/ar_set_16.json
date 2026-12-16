@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-16",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 16 — CBSE Section-B Stack Algorithms (Dictionary/List Filtering Push, Pop Traces & Edge Cases)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: CBSE Section-B Stack Algorithms (Dictionary/List Filtering Push, Pop Traces & Edge Cases). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In a CBSE problem PushBook(Books) pushing [bname, price] onto stack strictly when price > 500, the function must initialize stack = [] locally INSIDE PushBook instead of using module-level stack.\nReasoning (R): Resetting stack = [] locally inside PushBook() destroys previous pushed items across successive calls (returning nothing persistently unless returned or declared at outer scope).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (resetting inside Push wipes prior stack entries!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Where should stack = [] live relative to Push and Pop functions?"
+        },
+        {
+          "q": "Assertion (A): For CBSE dict D = {'Aarav': 92, 'Diya': 68, 'Kabir': 81}, executing Push(S, k) for k in D if D[k] > 75 pushes 'Aarav' first then 'Kabir' (with 'Kabir' at TOP).\nReasoning (R): Python dicts iterate in insertion order, and each append() places the newest matching key onto TOP.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (standard CBSE Q30 3-mark pattern!), and insertion order + append explains why 'Kabir' sits at TOP.\nMarking Scheme: 1M.",
+          "hint": "Trace push order across 'Aarav', 'Diya', 'Kabir'!"
+        },
+        {
+          "q": "Assertion (A): Continuing S = ['Aarav', 'Kabir'] ('Kabir' at TOP), calling PopAll(S) using while S: print(S.pop()) prints 'Aarav' first followed by 'Kabir'.\nReasoning (R): LIFO removal pops TOP first ('Kabir' then 'Aarav'), reversing push order.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (prints Kabir, then Aarav). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Verify LIFO output order!"
+        },
+        {
+          "q": "Assertion (A): To push only vowels from 'EDUCATION' onto VowelStk avoiding duplicates ('E', 'U', 'A', 'I', 'O'), guarding if ch in 'AEIOUaeiou' and ch not in VowelStk: guarantees uniqueness cleanly.\nReasoning (R): Checking ch not in VowelStk prevents pushing already-stacked vowels a second time.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and membership guard ensures unique vowel stack entries.\nMarking Scheme: 1M.",
+          "hint": "Notice duplicate prevention inside filtered Stack pushes."
+        },
+        {
+          "q": "Assertion (A): Calling Pop_Disp(Stk) using for i in range(len(Stk)): print(Stk.pop()) safely pops ALL elements (without skipping).\nReasoning (R): Evaluating range(len(Stk)) once at loop entry fixes iteration count N (e.g. 0..N-1), so Stk.pop() from the end executes cleanly N times (unlike iterating for x in Stk: Stk.pop()!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true: unlike direct for x in Stk:, fixing iteration bounds with range(len(Stk)) safely executes all N pops from the tail.\nMarking Scheme: 1M.",
+          "hint": "Contrast for i in range(len(S)): S.pop() vs for x in S: S.pop()!"
+        },
+        {
+          "q": "Assertion (A): Running for x in Stk: print(Stk.pop()) on Stk = [10, 20, 30, 40] pops and prints all 4 numbers.\nReasoning (R): Mutating list Stk via .pop() while iterating directly for x in Stk: stops after just 2 pops (index 0 and 1 hit shrinking length 2 -> stops at [10, 20] left unpopped!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (classic loop-mutation bug leaves [10, 20] inside Stk!). Reasoning (R) explains why (always use while Stk:!).\nMarking Scheme: 1M.",
+          "hint": "Trace for x in [10, 20, 30, 40]: pop() iteration by iteration!"
+        },
+        {
+          "q": "Assertion (A): In a Stack storing Hostel records [HostelNo, TotalStudents, Rooms], pushing [Hno, Rooms] ONLY when TotalStudents > 200 uses if rec[1] > 200: Stk.append([rec[0], rec[2]]).\nReasoning (R): Indexing rec[1] accesses the second field (TotalStudents) of each nested list record cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and 0-based nested list indexing (0: Hno, 1: Students, 2: Rooms) ensures accurate filtering.\nMarking Scheme: 1M.",
+          "hint": "Verify 0-based field indices [0, 1, 2]."
+        },
+        {
+          "q": "Assertion (A): In while True: pop_item(), if Pop() prints 'Stack Empty' upon len(Stk) == 0 AND returns None (without breaking), a caller looping while True: Pop() creates an infinite loop!\nReasoning (R): Infinite while loops require break on None return (or looping while len(Stk) > 0:).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and returning cleanly without termination signal explains why caller loops must inspect while len(Stk) > 0: or if item is None: break.\nMarking Scheme: 1M.",
+          "hint": "Avoid infinite while True: Pop() loops!"
+        },
+        {
+          "q": "Assertion (A): If push(stk, item) stores stk.append(item), pushing an integer 0 followed by while stk.pop(): stops prematurely right when encountering 0!\nReasoning (R): Using return-value falsiness 0 (falsey in Python) instead of checking while len(stk) > 0: terminates on valid integer 0!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (subtle Pythonic falsy trap!), and checking len(stk) > 0 (or is not None) protects numeric 0 payloads cleanly.\nMarking Scheme: 1M.",
+          "hint": "Beware while x: failing on legitimate payload 0!"
+        },
+        {
+          "q": "Assertion (A): Stack sorting (or finding max inside a Stack without direct index access) can temporarily pop elements into a second auxiliary Stack (helper_stk).\nReasoning (R): An empty [] Python list occupies 0 bytes (sys.getsizeof([]) == 0) in memory.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (classic auxiliary-stack algorithm), whereas Reasoning (R) is false because an empty Python list still carries base PyListObject header overhead (~56 bytes).\nMarking Scheme: 1M.",
+          "hint": "Does [] use 0 bytes in Python RAM?"
+        },
+        {
+          "q": "Assertion (A): Given sentence 'India is Great', pushing words longer than 4 chars (for w in s.split(): if len(w) > 4: stk.append(w)) stacks ['India', 'Great'].\nReasoning (R): Calling stk.pop() right afterward outputs 'India' first.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true ('India'=5, 'is'=2 skipped, 'Great'=5), whereas Reasoning (R) is false because 'Great' sits at TOP and pops FIRST!\nMarking Scheme: 1M.",
+          "hint": "Which word was pushed last (TOP)?"
+        },
+        {
+          "q": "Assertion (A): Passing stk = [] to def PushEven(N, stk): (where N is a list of ints) populates stk in-place so the caller can invoke PopEven(stk) afterward cleanly.\nReasoning (R): Passing an empty list reference stk lets PushEven mutate it via .append() without needing global stk.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and mutable list passing enables clean parameter-driven CBSE Stack functions.\nMarking Scheme: 1M.",
+          "hint": "Compare global stack vs explicit stk parameter passing."
+        },
+        {
+          "q": "Assertion (A): stk.extend([5, 6]) pushes 5 then 6 leaving 6 at TOP, whereas stk.append([5, 6]) pushes the nested list [5, 6] as ONE single stack frame!\nReasoning (R): append(x) adds x verbatim as one element, whereas extend(seq) iterates and pushes each item individually.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) clarifies .append() vs .extend() on Stacks.\nMarking Scheme: 1M.",
+          "hint": "Trace TOP after stk.append([5,6]) vs stk.extend([5,6])."
+        },
+        {
+          "q": "Assertion (A): Writing def push(el): Stk = Stk + [el] on outer global Stk = [] works cleanly WITHOUT declaring global Stk.\nReasoning (R): Stk = Stk + [el] reassigns Stk rather than mutating in-place, raising UnboundLocalError unless global Stk (or Stk.append(el)) is used!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (UnboundLocalError: local variable 'Stk' referenced before assignment). Reasoning (R) explains why .append() is always safer!\nMarking Scheme: 1M.",
+          "hint": "Never use Stk = Stk + [el] inside a def without global!"
+        },
+        {
+          "q": "Assertion (A): A binary string (or palindrome check) can verify palindromes cleanly by pushing first half / all characters onto a stack and popping to compare character-by-character.\nReasoning (R): Popping characters sequentially yields the exact reversed string automatically.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and LIFO reversal enables stack-based palindrome matching.\nMarking Scheme: 1M.",
+          "hint": "Connect stack reversal with palindrome comparison."
+        },
+        {
+          "q": "Assertion (A): When pushing odd digits from integer n = 4729, iterating while n > 0: d = n % 10; n //= 10 pushes 9 first then 7 (leaving 7 at TOP).\nReasoning (R): Repeated % 10 extracts digits right-to-left (units first), so the leftmost odd digit (7) gets pushed last onto TOP.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (4729 % 10 -> 9 -> 2 -> 7 -> 4, pushing 9 then 7), and (R) explains why 7 lands on TOP!\nMarking Scheme: 1M.",
+          "hint": "Trace 4729 % 10 and 4729 // 10 step by step."
+        },
+        {
+          "q": "Assertion (A): In CBSE Stack display functions, if len(Stk) == 0, printing 'Stack is Empty' cleanly informs the user before returning.\nReasoning (R): Peek on a non-empty stack deletes the top element after printing it.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Peek is read-only and never deletes elements.\nMarking Scheme: 1M.",
+          "hint": "Does Peek delete anything?"
+        },
+        {
+          "q": "Assertion (A): Two independent Stacks (EvenStk and OddStk) can safely co-exist inside one Python program partitioning a single input list.\nReasoning (R): Each Python list object manages its own independent memory buffer and len().\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and separate list instances stay cleanly isolated.\nMarking Scheme: 1M.",
+          "hint": "Trace partitioning numbers into two separate Stacks."
+        },
+        {
+          "q": "Assertion (A): Calling Stk.reverse() converts a Stack's TOP (index -1) directly to the bottom (index 0) in-place.\nReasoning (R): Stk.sort() pushes the largest element automatically to TOP (index -1) regardless of original insertion order, which alters Stack LIFO history!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true in Python list mechanics without sort() causing reverse() behavior.\nMarking Scheme: 1M.",
+          "hint": "Remember normal Stack ADT never calls sort() or reverse() directly!"
+        },
+        {
+          "q": "Assertion (A): In a CBSE 3-mark Stack question requiring PushCustomer(Clist) (pushing names of customers living in 'Delhi') and PopCustomer(), forgetting to return or use the shared stack variable causes PopCustomer() to see an empty stack.\nReasoning (R): Clean separation between Push (producer) and Pop (consumer) requires passing the identical mutable stack list or sharing a module-level list.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and shared stack reference explains why disconnected local lists fail.\nMarking Scheme: 1M.",
+          "hint": "Check variable sharing between Push and Pop helpers."
+        }
+      ]
+    }
+  ]
+}

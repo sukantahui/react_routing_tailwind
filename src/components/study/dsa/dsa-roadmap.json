@@ -2819,6 +2819,479 @@
           ]
         }
       ]
+    },
+    {
+      "segmentId": "segment-11-cnatcode-arena",
+      "title": "Segment 11 - CnatCode Arena: Algorithmic Patterns, Solving Logic & Live Judge",
+      "level": "Easy -> Medium -> Hard (Interview & Contest Practice)",
+      "summary": "CnatCode interactive problem-solving workspace inside the DSA roadmap: 205 sequential interview challenges (#1–#205) across 5 core algorithmic patterns (35 Arrays/Hashing + 55 Two Pointers/Sliding Window/Binary Search + 55 Stacks/Queues/Monotonic + 55 Dynamic Programming/Greedy + 5 Graphs/Intervals). Every problem includes a How-to-Solve Intuition & Discussion guide, interactive step-by-step Dry Run traces, Graphical Problem + Solution SVG previews, C/Python/JS reference solutions, and an instant Live Test Judge (1230 sample + hidden edge cases).",
+      "modules": [
+        {
+          "moduleId": "dsa-cnatcode-arrays-hashing",
+          "slug": "011_001_cnatcode-arrays-hashing-and-prefix-sum",
+          "title": "CnatCode Pattern I: Arrays, Hashing, Matrix & Prefix Sums (35 Problems)",
+          "level": "Easy to Hard",
+          "estimatedHours": 28,
+          "tags": [
+            "cnatcode",
+            "hash-map",
+            "kadane",
+            "prefix-sum",
+            "boyer-moore",
+            "cyclic-sort",
+            "matrix",
+            "arrays"
+          ],
+          "difficulty": "Beginner to Advanced",
+          "difficultyIndex": 1,
+          "summary": "Flagship 35-problem Arrays, Hashing, Matrix & Prefix Sum mastery sheet: Hash Maps/Sets, Prefix & Modulo Sums, Boyer-Moore Voting, XOR Symmetry, Bucket Sort, Cyclic Sort, Floyd Cycle Array, Dutch National Flag, In-Place Matrices (Spiral, Rotate 90°, Set Zeroes), Next Permutation & Two-Pass Slope Greedy.",
+          "learningOutcomes": [
+            "Understand the underlying pattern intuition & step-by-step logic before writing a single line of code",
+            "Verify invariants on interactive dry-run state tables and pass both sample and hidden edge test cases",
+            "Master equivalent JavaScript, C, and Python implementations cleanly"
+          ],
+          "topics": [
+            "#1. Two Sum [Easy] — Hash Map Complement",
+            "#2. Best Time to Buy and Sell Stock [Easy] — Single Pass Prefix Min",
+            "#3. Maximum Subarray (Kadane's Algorithm) [Medium] — Kadane's Running Sum",
+            "#4. Product of Array Except Self [Medium] — Prefix/Suffix Two-Pass",
+            "#5. Subarray Sum Equals K [Medium] — Prefix Sum + HashMap",
+            "#6. Contains Duplicate [Easy] — Hash Set Seen Tracking",
+            "#7. Valid Anagram [Easy] — Fixed-Alphabet Frequency Balance",
+            "#8. Majority Element (Boyer-Moore Voting) [Easy] — Pair-Cancellation Voting",
+            "#9. Missing Number (XOR / Gauss Formula) [Easy] — Bitwise XOR Symmetry",
+            "#10. Group Anagrams [Medium] — Frequency Key Hashing",
+            "#11. Top K Frequent Elements (Bucket Sort O(n)) [Medium] — Frequency Map + Frequency Buckets",
+            "#12. Longest Consecutive Sequence [Medium] — Hash Set Sequence-Head Guard",
+            "#13. Rotate Array Right by K Steps (O(1) Space) [Medium] — In-Place Triple Reversal",
+            "#14. Sort Colors (Dutch National Flag) [Medium] — Dutch National Flag (3 Pointers)",
+            "#15. First Missing Positive (Cyclic In-Place Hashing) [Hard] — Cyclic Sort (Index-Value Alignment)",
+            "#16. Contains Duplicate II (Nearby Within Distance k) [Easy] — Hash Map Last-Seen Index",
+            "#17. Single Number (Bitwise XOR Symmetry) [Easy] — Self-Inverse XOR Accumulation",
+            "#18. Intersection of Two Arrays [Easy] — Hash Set Deduplication",
+            "#19. Find Pivot Index (Equilibrium Index) [Easy] — Total Sum - Left Prefix Balance",
+            "#20. Ransom Note (Supply & Demand Frequency Array) [Easy] — 26-Letter Supply Array",
+            "#21. Isomorphic Strings (One-to-One Bijection) [Easy] — Dual Bijection Map",
+            "#22. Word Pattern (Char-to-Word Bijection) [Easy] — Char <-> Word Bijection Map",
+            "#23. Find All Numbers Disappeared in Array [Easy] — In-Place Sign Negation Hashing",
+            "#24. Pascal's Triangle (2D Combinatorial Array) [Easy] — 2D Dynamic Row Sum",
+            "#25. Plus One (Arbitrary-Precision Array Increment) [Easy] — Digit Carry Ripple",
+            "#26. Find Duplicate Number (Floyd Cycle O(1) Space) [Medium] — Floyd Cycle Entrance Detection",
+            "#27. Subarray Sums Divisible by K [Medium] — Prefix Remainder Congruence",
+            "#28. Contiguous Array (Equal 0s and 1s Max Length) [Medium] — Sign-Encoded Prefix Earliest Index",
+            "#29. Maximum Product Subarray [Medium] — Track Both Running Max & Running Min",
+            "#30. Insert Interval (3-Phase Linear Merge) [Medium] — Three-Phase Disjoint / Merge Sweep",
+            "#31. Spiral Matrix (4-Boundary Peel) [Medium] — 4-Wall Matrix Traversal",
+            "#32. Rotate Image 90° Clockwise (Transpose + Reverse) [Medium] — Transpose + Horizontal Flip",
+            "#33. Set Matrix Zeroes (O(1) In-Place Markers) [Medium] — In-Place Header Row/Col Flags",
+            "#34. Next Permutation (Lexicographic Next) [Medium] — Rightmost Dip + Suffix Reversal",
+            "#35. Candy Distribution (Two-Pass Greedy Slope) [Hard] — Left-to-Right + Right-to-Left Max Pass"
+          ],
+          "miniProjects": [
+            "Live Problem Solving Sprint: Pass All 210 Test Cases Across CnatCode Pattern I: Arrays, Hashing, Matrix & Prefix Sums (35 Problems)"
+          ],
+          "exercises": {
+            "mcq": 35,
+            "coding": 35,
+            "testCases": 210
+          },
+          "assessment": {
+            "type": "Live Multi-Case Test Judge",
+            "passScore": 80
+          },
+          "useCases": [
+            "Product-Company Technical Coding Interviews",
+            "Competitive Programming & OA Prep"
+          ],
+          "careerSkills": [
+            "Pattern Recognition Under Time Constraints",
+            "First-Principles Complexity Design"
+          ],
+          "commonMistakes": [
+            "Two Sum: Inserting all elements into a map up front fails on duplicate values like nums = [3, 3], target = 6 unless you check seen indices i !== j.",
+            "Best Time to Buy and Sell Stock: Finding global max - global min fails because you cannot sell BEFORE buying (e.g., [7, 1, 5] cannot yield 7 - 1 = 6).",
+            "Maximum Subarray (Kadane's Algorithm): Initializing best = 0 instead of nums[0] returns wrong 0 when ALL numbers in nums are negative!",
+            "Product of Array Except Self: Computing totalProduct / nums[i] crashes or misbehaves when nums contains zeros!"
+          ]
+        },
+        {
+          "moduleId": "dsa-cnatcode-two-pointers-sliding-window",
+          "slug": "011_002_cnatcode-two-pointers-sliding-window-and-binary-search",
+          "title": "CnatCode Pattern II: Two Pointers, Sliding Window & Binary Search Mastery (55 Problems)",
+          "level": "Easy to Hard",
+          "estimatedHours": 42,
+          "tags": [
+            "cnatcode",
+            "two-pointers",
+            "sliding-window",
+            "binary-search",
+            "answer-space",
+            "trapping-rain-water"
+          ],
+          "difficulty": "Beginner to Advanced",
+          "difficultyIndex": 2,
+          "summary": "Comprehensive 55-problem mastery track across Three Tracks: Two Pointers (palindromes, 3Sum/4Sum, Water, Boats), Sliding Window (fixed averages, flips, char replacement, Anagrams, At-Most-K difference, Hard Min Window), and Binary Search (Bounds, Rotated Arrays, Peaks, Virtual 2D Matrix, Answer-Space Koko/Ship/Allocation/Magnetic Force).",
+          "learningOutcomes": [
+            "Understand the underlying pattern intuition & step-by-step logic before writing a single line of code",
+            "Verify invariants on interactive dry-run state tables and pass both sample and hidden edge test cases",
+            "Master equivalent JavaScript, C, and Python implementations cleanly"
+          ],
+          "topics": [
+            "#36. Container With Most Water [Medium] — Opposite Ends Two Pointers",
+            "#37. 3Sum [Medium] — Sorted Pivot + Two Pointers",
+            "#38. Longest Substring Without Repeating Characters [Medium] — Sliding Window + Last Index Map",
+            "#39. Search in Rotated Sorted Array [Medium] — Half-Sorted Binary Search",
+            "#40. Trapping Rain Water [Hard] — Two-Pointer Running Max Boundary",
+            "#41. Valid Palindrome (Alphanumeric Two Pointers) [Easy] — Converging Two Pointers (Skip Non-Alnum)",
+            "#42. Valid Palindrome II (At Most One Deletion) [Easy] — Two Pointers + 1-Skip Split",
+            "#43. Two Sum II (Sorted Array, O(1) Space) [Medium] — Opposite Ends Sum Squeeze",
+            "#44. Reverse String In-Place (Character Array) [Easy] — In-Place Pointer Swap",
+            "#45. Reverse Vowels of a String [Easy] — Conditional Two Pointers",
+            "#46. Squares of a Sorted Array (O(n) Ends Compare) [Easy] — Extreme Magnitude Comparison",
+            "#47. Move Zeroes to End (Stable In-Place Partition) [Easy] — Slow/Fast Swap Partition",
+            "#48. Remove Duplicates from Sorted Array [Easy] — Slow/Fast Read-Write Pointers",
+            "#49. Remove Element In-Place (Swap-With-End / Write Pointer) [Easy] — In-Place Filter Pointers",
+            "#50. Merge Sorted Array (Reverse Two Pointers O(1)) [Easy] — Backward In-Place Two Pointers",
+            "#51. Sort Array By Parity (Even First, Odd Last) [Easy] — In-Place Opposite Swap Partition",
+            "#52. Backspace String Compare (Reverse O(1) Space) [Easy] — Reverse Two Pointers + Skip Budget",
+            "#53. Is Subsequence (Dual-String Two Pointers) [Easy] — Greedy Leftmost Match",
+            "#54. Assign Cookies (Sorted Greedy Two Pointers) [Easy] — Sort Both + Greedy Match",
+            "#55. Boats to Save People (Greedy Pair Heavy + Light) [Medium] — Sort + Heaviest-Lightest Pair",
+            "#56. 4Sum (Unique Quadruplets via Two Pointers) [Medium] — 2 Fixed Pivots + Two Pointers",
+            "#57. 3Sum Closest (Minimize Target Distance) [Medium] — Sort + Closest Distance Update",
+            "#58. Maximum Average Subarray I [Easy] — Fixed Window Sum of Size k",
+            "#59. Subarrays of Size K with Average >= Threshold [Medium] — Fixed Window Sum Target",
+            "#60. Minimum Difference Between Highest and Lowest of K Scores [Easy] — Sort + Size-k Span Minimization",
+            "#61. Minimum Recolors to Get K Consecutive Black Blocks [Easy] — Fixed Window Character Count",
+            "#62. Minimum Size Subarray Sum [Medium] — Dynamic Two-Pointer Window",
+            "#63. Max Consecutive Ones III (Flip At Most K Zeros) [Medium] — Dynamic Constraint Sliding Window",
+            "#64. Longest Repeating Character Replacement [Medium] — Frequency Tracked Sliding Window",
+            "#65. Fruit Into Baskets (Longest Subarray At Most 2 Types) [Medium] — Hash Map Sliding Window",
+            "#66. Permutation in String [Medium] — 26-Letter Frequency Matching",
+            "#67. Find All Anagrams in a String [Medium] — Fixed Window Frequency Array",
+            "#68. Subarray Product Less Than K [Medium] — Counting Subarrays with Product Window",
+            "#69. Maximum Points You Can Obtain from Cards [Medium] — Minimize Leftover Middle Window",
+            "#70. Grumpy Bookstore Owner [Medium] — Fixed Window Gain Over Baseline",
+            "#71. Binary Subarrays With Sum [Medium] — Exact-K via At-Most-K Window Difference",
+            "#72. Count Number of Nice Subarrays [Medium] — Parity Reduction + At-Most-K Window",
+            "#73. Minimum Window Substring [Hard] — Need-vs-Have Shrinking Window",
+            "#74. Binary Search (Exact Target Lookup) [Easy] — Halving Search Space [lo, hi]",
+            "#75. Search Insert Position (Lower Bound) [Easy] — First Index >= Target",
+            "#76. Sqrt(x) (Floor Integer Square Root) [Easy] — Binary Search on Non-Negative Integers",
+            "#77. Valid Perfect Square [Easy] — Binary Search on Integer Domain",
+            "#78. Find Smallest Letter Greater Than Target [Easy] — Strict Upper Bound + Modulo Wrap",
+            "#79. Arranging Coins (Complete Staircase Rows) [Easy] — Monotonic Formula Search",
+            "#80. Peak Index in a Mountain Array [Medium] — Slope Comparison Binary Search",
+            "#81. Find First and Last Position in Sorted Array [Medium] — Leftmost + Rightmost Binary Search",
+            "#82. Find Minimum in Rotated Sorted Array [Medium] — Pivot Halving vs nums[hi]",
+            "#83. Find Peak Element [Medium] — Climb Rising Slope O(log n)",
+            "#84. Single Element in a Sorted Array [Medium] — Even-Odd Pair Alignment (mid ^ 1)",
+            "#85. Search a 2D Matrix [Medium] — 2D Index Mapping row=mid/cols, col=mid%cols",
+            "#86. Koko Eating Bananas (Minimum Eating Speed) [Medium] — BS on Answer [1..max(piles)]",
+            "#87. Capacity To Ship Packages Within D Days [Medium] — Greedy Simulation + BS on Capacity",
+            "#88. Split Array Largest Sum (Painters / Book Allocation) [Hard] — Minimize Largest Contiguous Partition Sum",
+            "#89. Magnetic Force Between Two Balls (Aggressive Cows) [Medium] — Sort + Greedy Placement Upper BS",
+            "#90. Find K Closest Elements (Window Start BS) [Medium] — BS Left Bound of Fixed Window [mid..mid+k]"
+          ],
+          "miniProjects": [
+            "Live Problem Solving Sprint: Pass All 330 Test Cases Across CnatCode Pattern II: Two Pointers, Sliding Window & Binary Search Mastery (55 Problems)"
+          ],
+          "exercises": {
+            "mcq": 55,
+            "coding": 55,
+            "testCases": 330
+          },
+          "assessment": {
+            "type": "Live Multi-Case Test Judge",
+            "passScore": 80
+          },
+          "useCases": [
+            "Product-Company Technical Coding Interviews",
+            "Competitive Programming & OA Prep"
+          ],
+          "careerSkills": [
+            "Pattern Recognition Under Time Constraints",
+            "First-Principles Complexity Design"
+          ],
+          "commonMistakes": [
+            "Container With Most Water: Moving the taller pointer instead of the shorter pointer misses optimal pairs because the shorter wall caps water level.",
+            "3Sum: In JavaScript, 'nums.sort()' WITHOUT '(a, b) => a - b' sorts numbers lexicographically as strings ('[-1, -4]' wrong order)!",
+            "Longest Substring Without Repeating Characters: Writing left = lastSeen + 1 without Math.max(left, ...) moves left BACKWARD inside strings like \"abba\"!",
+            "Search in Rotated Sorted Array: Using '<' instead of '<=' in 'nums[lo] <= nums[mid]' breaks 2-element arrays like '[3, 1]' where 'lo === mid'!"
+          ]
+        },
+        {
+          "moduleId": "dsa-cnatcode-stacks-monotonic",
+          "slug": "011_003_cnatcode-stacks-queues-and-monotonic-patterns",
+          "title": "CnatCode Pattern III: Stacks, Queues, Deques & Monotonic Mastery (55 Problems)",
+          "level": "Easy to Hard",
+          "estimatedHours": 42,
+          "tags": [
+            "cnatcode",
+            "stack",
+            "monotonic-stack",
+            "queue",
+            "deque",
+            "rpn",
+            "bfs",
+            "interview-prep"
+          ],
+          "difficulty": "Beginner to Advanced",
+          "difficultyIndex": 2,
+          "summary": "Comprehensive 55-problem mastery track across Three Tracks: Expression & LIFO Stacks (Parentheses, Calculators, Unix Paths, Decode String, Exclusive Time, Asteroid Collision), Monotonic Stacks (Next Greater/Circular, Stock Span, Ocean View, Car Fleet, Visible Queue, Subarray Mins/Ranges, Max Chunks, Maximal Rectangle), and FIFO Queues / Circular Deques & Grid BFS (Recent Calls, Moving Average, Josephus, Dota2, Sliding Window Max, Negative-Sum Shortest Subarray, Rotting Oranges).",
+          "learningOutcomes": [
+            "Understand the underlying pattern intuition & step-by-step logic before writing a single line of code",
+            "Verify invariants on interactive dry-run state tables and pass both sample and hidden edge test cases",
+            "Master equivalent JavaScript, C, and Python implementations cleanly"
+          ],
+          "topics": [
+            "#91. Valid Parentheses [Easy] — Matching Bracket Stack",
+            "#92. Min Stack Operations (O(1) Running Minimum) [Medium] — Pair / Shadow Min Stack",
+            "#93. Evaluate Reverse Polish Notation (Postfix) [Medium] — Expression Operand Stack",
+            "#94. Daily Temperatures (Next Greater Element) [Medium] — Monotonic Index Stack",
+            "#95. Largest Rectangle in Histogram [Hard] — Increasing Monotonic Stack + Sentinel",
+            "#96. Remove All Adjacent Duplicates In String [Easy] — Pairwise Top-Match Pop Stack",
+            "#97. Remove All Adjacent Duplicates in String II (Length K) [Medium] — Pair [Char, RunCount] Stack",
+            "#98. Make The String Great (Opposite-Case Stack) [Easy] — ASCII Delta 32 Stack Pop",
+            "#99. Crawler Log Folder (Directory Depth Stack) [Easy] — Simulated Stack Depth",
+            "#100. Simplify Path (Canonical Unix Directory) [Medium] — Directory Segment Stack",
+            "#101. Baseball Game Scoreboard Stack [Easy] — History Stack Operations",
+            "#102. Build an Array With Stack Operations [Medium] — Greedy Stream Push/Pop Emitter",
+            "#103. Validate Stack Sequences [Medium] — Greedy Pop Simulation",
+            "#104. Remove Outermost Parentheses [Easy] — Balance Depth Counter (O(1) Aux Logic)",
+            "#105. Minimum Add to Make Parentheses Valid [Medium] — Open & Excess-Close Counters",
+            "#106. Minimum Remove to Make Valid Parentheses [Medium] — Stack Unmatched Indices + Mark Delete",
+            "#107. Score of Parentheses [Medium] — Frame Accumulator Stack / Depth Pow2",
+            "#108. Longest Valid Parentheses (Sentinel Stack) [Hard] — Base Sentinel Stack [-1]",
+            "#109. Decode String (Nested Multipliers k[...]) [Medium] — String & Multiplier Stack",
+            "#110. Basic Calculator II (+, -, *, / Precedence) [Medium] — Deferred Add Stack / Immediate Mul-Div",
+            "#111. Basic Calculator I (+, -, Unary Minus & Parentheses) [Hard] — Result + Sign Scope Stack",
+            "#112. Exclusive Time of Functions (Call Stack Profiler) [Medium] — Call Stack + Timestamp Delta",
+            "#113. Asteroid Collision (Signed Direction Stack) [Medium] — Positive Right vs Negative Left Stack",
+            "#114. Clear Digits (Delete Digit & Nearest Non-Digit) [Easy] — Backtracking Character Stack",
+            "#115. Minimum Swaps to Make String Balanced [Medium] — Math.ceil(maxUnmatchedClose / 2)",
+            "#116. Check If Word Is Valid After Substitutions (abc) [Medium] — 3-Char Pattern Collapse Stack",
+            "#117. Implement Queue Using Two Stacks (Simulation) [Easy] — In-Stack + Out-Stack Reversal",
+            "#118. Reverse Substrings Between Each Pair of Parentheses [Medium] — Stack Frame Save & Reverse (or Portal)",
+            "#119. Next Greater Element I (Subset Map + Monotonic Stack) [Easy] — Monotonic Decreasing Stack + Lookup Map",
+            "#120. Next Greater Element II (Circular Array Wrap) [Medium] — Circular Double-Pass Decreasing Stack",
+            "#121. Final Prices With a Special Discount (Next Smaller/Equal) [Easy] — Next Less-Than-or-Equal Right Neighbor",
+            "#122. Online Stock Span (Previous Greater Span Collapse) [Medium] — Aggregated Weight Monotone Decreasing Stack",
+            "#123. Buildings With an Ocean View [Medium] — Strictly Decreasing Monotonic Stack",
+            "#124. Car Fleet Arrival Collision Stack [Medium] — Sort Descending Start + Monotone Arrival Times",
+            "#125. Number of Visible People in a Queue [Hard] — Pop Shorter (+1) + Blocker (+1) Stack",
+            "#126. Remove K Digits (Smallest Possible Number) [Medium] — Pop Larger Leading Digits While k > 0",
+            "#127. Remove Duplicate Letters (Smallest Lexicographical Order) [Medium] — In-Stack Set + Future Occurrence Check",
+            "#128. 132 Pattern (Monotone Reverse Stack) [Medium] — Reverse Scan Decreasing Stack + Popped Max '2'",
+            "#129. Sum of Subarray Minimums (Contribution Monotonic Stack) [Medium] — Element Contribution = val * leftCount * rightCount",
+            "#130. Sum of Subarray Ranges (Max Sum - Min Sum) [Medium] — Total(subarrayMax) - Total(subarrayMin)",
+            "#131. Max Chunks To Make Sorted II (Monotonic Max Stack) [Hard] — Chunk Maximum Monotone Non-Decreasing Stack",
+            "#132. Maximal Rectangle in Binary Matrix [Hard] — Row-by-Row Heights + Largest Histogram Stack",
+            "#133. Number of Recent Calls (Time-Window FIFO Queue) [Easy] — FIFO Eviction Queue [t - 3000, t]",
+            "#134. Moving Average from Data Stream [Easy] — Size-Capped Queue with Running Sum",
+            "#135. Time Needed to Buy Tickets [Easy] — One-Pass Min(tickets[i], tickets[k] - delta) Math",
+            "#136. Number of Students Unable to Eat Lunch [Easy] — Preference Counter + Stack Top Block",
+            "#137. Reveal Cards In Increasing Order [Medium] — Simulate Index Queue Placement",
+            "#138. Find the Winner of the Circular Game (Josephus Queue) [Medium] — Josephus Recurrence / Circular Rotation Queue",
+            "#139. Dota2 Senate (Twin Turn-Index Queues) [Medium] — Two-Queue Greedy Index Duel",
+            "#140. Design Circular Queue (Ring Buffer Simulation) [Medium] — Modulo Head/Count Fixed Capacity Queue",
+            "#141. Design Circular Deque (Double-Ended Ring Buffer) [Medium] — Circular Deque (+/- Index Modulo)",
+            "#142. Sliding Window Maximum (Hard Monotonic Deque) [Hard] — Monotonic Deque of Indices [O(n)]",
+            "#143. First Negative Integer in Every Window of Size K [Medium] — FIFO Filtered Index Queue",
+            "#144. Shortest Subarray with Sum at Least K (Monotonic Deque + Prefix) [Hard] — Prefix Sums + Increasing Monotone Deque",
+            "#145. Rotting Oranges (Multi-Source BFS Level Queue) [Medium] — Multi-Source FIFO Queue Wave"
+          ],
+          "miniProjects": [
+            "Live Problem Solving Sprint: Pass All 330 Test Cases Across CnatCode Pattern III: Stacks, Queues, Deques & Monotonic Mastery (55 Problems)"
+          ],
+          "exercises": {
+            "mcq": 55,
+            "coding": 55,
+            "testCases": 330
+          },
+          "assessment": {
+            "type": "Live Multi-Case Test Judge",
+            "passScore": 80
+          },
+          "useCases": [
+            "Product-Company Technical Coding Interviews",
+            "Competitive Programming & OA Prep"
+          ],
+          "careerSkills": [
+            "Pattern Recognition Under Time Constraints",
+            "First-Principles Complexity Design"
+          ],
+          "commonMistakes": [
+            "Valid Parentheses: Forgetting the final `stack.length === 0` check wrongly accepts unclosed strings like `\"(((\"`!",
+            "Min Stack Operations (O(1) Running Minimum): Pushing to minStk strictly when 'x < minTop' (missing equality '<=') pops the only copy when duplicates occur!",
+            "Evaluate Reverse Polish Notation (Postfix): In JS/Python, 'Math.floor(-3 / 2)' returns '-2', whereas C / Standard Postfix spec requires truncating toward 0 ('-1')!",
+            "Daily Temperatures (Next Greater Element): Pushing temperatures instead of indices loses day distances ('i - prevIdx')."
+          ]
+        },
+        {
+          "moduleId": "dsa-cnatcode-dp-greedy",
+          "slug": "011_004_cnatcode-dynamic-programming-and-greedy",
+          "title": "CnatCode Pattern IV: Dynamic Programming, Knapsack & Greedy Mastery (55 Problems)",
+          "level": "Easy to Hard",
+          "estimatedHours": 45,
+          "tags": [
+            "cnatcode",
+            "dynamic-programming",
+            "knapsack",
+            "greedy",
+            "grid-dp",
+            "lcs",
+            "intervals"
+          ],
+          "difficulty": "Beginner to Advanced",
+          "difficultyIndex": 3,
+          "summary": "Comprehensive 55-problem mastery track with deep discussions, state-transition recurrences, and dual Problem + Solution visualizations across Three Tracks: 1D Rolling & Stock State-Machine DP (Stairs, Robber I/II, Delete & Earn, Decode Ways, Squares, Word Break, Cooldown/Fee Stocks, Paint House), 2D Grid/Knapsack/String DP (Unique Paths/Obstacles, Min Path/Falling/Triangle Grids, Maximal Square, Dungeon Reverse DP, LCS/Uncrossed Lines, Distinct Subsequences, 0/1 Knapsack Partition/Target Sum), and Greedy Scheduling (Jump Game I/II, Gas Station, Two City, Intervals, Balloon Arrows, Queue Reconstruction, Task Scheduler, Hand of Straights, Wildcard Parens, Video Stitching, Circular Kadane).",
+          "learningOutcomes": [
+            "Understand the underlying pattern intuition & step-by-step logic before writing a single line of code",
+            "Verify invariants on interactive dry-run state tables and pass both sample and hidden edge test cases",
+            "Master equivalent JavaScript, C, and Python implementations cleanly"
+          ],
+          "topics": [
+            "#146. Climbing Stairs [Easy] — Fibonacci State Rolling DP",
+            "#147. House Robber [Medium] — Include / Exclude 1D DP",
+            "#148. Coin Change (Minimum Coins) [Medium] — 1D Bottom-Up Min-Coin DP",
+            "#149. Longest Increasing Subsequence (LIS) [Medium] — Tail Array + Binary Search",
+            "#150. Edit Distance (Levenshtein Distance) [Medium] — 2D Alignment Matrix DP",
+            "#151. Min Cost Climbing Stairs [Easy] — dp[i] = cost[i] + min(dp[i-1], dp[i-2])",
+            "#152. N-th Tribonacci Number (3-State Rolling DP) [Easy] — T(n) = T(n-1) + T(n-2) + T(n-3)",
+            "#153. Fibonacci Number (Bottom-Up State Compression) [Easy] — F(n) = F(n-1) + F(n-2) O(1) Space",
+            "#154. House Robber II (Circular Neighborhood DP) [Medium] — max(rob(0..n-2), rob(1..n-1))",
+            "#155. Delete and Earn (Bucket Transformation -> House Robber) [Medium] — Aggregate Sum[val] Then Non-Adjacent DP",
+            "#156. Decode Ways (Digit String -> A..Z Combinations) [Medium] — dp[i] = valid1*dp[i-1] + valid2*dp[i-2]",
+            "#157. Perfect Squares (Unbounded Coin DP on Squares) [Medium] — dp[i] = min(dp[i - k*k] + 1)",
+            "#158. Integer Break (Maximize Split Product) [Medium] — dp[i] = max(j*(i-j), j*dp[i-j])",
+            "#159. Word Break (Dictionary Prefix Segmentation DP) [Medium] — dp[i] = any(dp[j] && s[j..i] in dict)",
+            "#160. Arithmetic Slices (Streak Extension Rolling DP) [Medium] — if diff matches prev: cur = prev + 1; sum += cur",
+            "#161. Longest Palindromic Subsequence (Interval DP) [Medium] — dp[i][j] Expand Ends / Shrink Both Sides",
+            "#162. Palindromic Substrings (Center Expansion & DP Count) [Medium] — Count All Valid Substring Centers",
+            "#163. Best Time to Buy and Sell Stock with Cooldown [Medium] — Hold / Just-Sold / Rest State Machine",
+            "#164. Best Time to Buy and Sell Stock with Transaction Fee [Medium] — Cash vs Hold State Machine With Fee",
+            "#165. Combination Sum IV (Ordered Permutation Ways DP) [Medium] — Target Outer Loop, Coins Inner Loop",
+            "#166. Minimum Cost For Tickets (1/7/30-Day Calendar DP) [Medium] — Calendar Day DP With Lookback Jumps",
+            "#167. Number of Longest Increasing Subsequences [Medium] — Track Parallel len[i] and ways[i] Arrays",
+            "#168. Paint House (3-Color Adjacent Transition DP) [Medium] — dp[c] = cost[c] + min(prevOtherColors)",
+            "#169. Unique Paths (2D Grid Combinatorial DP) [Medium] — dp[c] += dp[c - 1] (1D Compressed Grid)",
+            "#170. Unique Paths II (Obstacle Grid DP) [Medium] — Zero Out dp[c] = 0 Whenever grid[r][c] === 1",
+            "#171. Minimum Path Sum (Weighted Grid DP) [Medium] — dp[c] = grid[r][c] + min(top dp[c], left dp[c-1])",
+            "#172. Triangle Minimum Path Sum (Bottom-Up Collapse DP) [Medium] — dp[i] = row[i] + min(dp[i], dp[i+1]) Walking Up",
+            "#173. Minimum Falling Path Sum (3-Neighbor Downward DP) [Medium] — dp[c] = cell + min(leftUp, up, rightUp)",
+            "#174. Maximal Square Area (2D Corner Minimum DP) [Medium] — dp[r][c] = 1 + min(up, left, diag)",
+            "#175. Dungeon Game (Bottom-Right Reverse Survival DP) [Hard] — dp[r][c] = max(1, min(right, down) - dungeon[r][c])",
+            "#176. Longest Common Subsequence (LCS 2D DP) [Medium] — a==b ? 1 + dp[i-1][j-1] : max(dp[i-1][j], dp[i][j-1])",
+            "#177. Uncrossed Lines (Geometric Disguised LCS) [Medium] — Non-Intersecting Chords === LCS(nums1, nums2)",
+            "#178. Delete Operation for Two Strings (via LCS) [Medium] — m + n - 2 * LCS(word1, word2)",
+            "#179. Distinct Subsequences (Reverse-Col String Counting DP) [Hard] — if s[i]==t[j]: dp[j] += dp[j-1] (Reverse j Loop!)",
+            "#180. Interleaving String (2D Dual-Prefix Boolean DP) [Medium] — dp[i][j] = fromUp(s1) || fromLeft(s2)",
+            "#181. Partition Equal Subset Sum (0/1 Subset Knapsack) [Medium] — dp[s] |= dp[s - x] (Reverse s Loop!)",
+            "#182. Target Sum (+/- Expression Ways -> Subset Count) [Medium] — Count Subsets Summing to (total + target) / 2",
+            "#183. Coin Change II (Unordered Combinations DP) [Medium] — Coins Outer Loop, Amount Forward Loop",
+            "#184. Last Stone Weight II (Minimize Two-Group Difference Knapsack) [Medium] — total - 2 * maxReachableSubset(<= total / 2)",
+            "#185. Jump Game (Greedy Max Reach Frontier) [Medium] — if i > farthest return false; farthest = max(farthest, i + nums[i])",
+            "#186. Jump Game II (Minimum Jumps Greedy BFS) [Medium] — Implicit BFS Window [curEnd .. farthest]",
+            "#187. Gas Station (Circular Tank Deficit Reset Greedy) [Medium] — Reset start = i + 1 Whenever tank < 0; Check total >= 0",
+            "#188. Lemonade Change (Priority Denomination Greedy) [Easy] — Spend Rare $10 Bills Before Flexible $5 Bills",
+            "#189. Two City Scheduling (Opportunity Cost Difference Sort) [Medium] — Sort By (costA - costB) Ascending",
+            "#190. Partition Labels (Greedy Furthest Last-Seen Span) [Medium] — Stretch end = max(end, last[s[i]]); Cut when i === end",
+            "#191. Non-overlapping Intervals (Earliest End-Time Greedy) [Medium] — Sort by END Time Ascending (Keep Earliest Finishing)",
+            "#192. Minimum Number of Arrows to Burst Balloons [Medium] — Sort by END Ascending; Shoot at Right Edge",
+            "#193. Queue Reconstruction by Height (Tallest-First Insert) [Medium] — Sort Tallest Desc (k Asc), Splice at Index k",
+            "#194. Task Scheduler (Max-Frequency Frame Packing Greedy) [Medium] — max(tasks.length, (maxFreq - 1) * (n + 1) + numMaxFreq)",
+            "#195. Hand of Straights (Min-Card Group Forming Greedy) [Medium] — Sort Keys + Always Start Group From Smallest Remaining",
+            "#196. Merge Triplets to Form Target Triplet [Medium] — Discard Overshooting Triplets; Union Component Hits",
+            "#197. Valid Parenthesis String With Wildcard '*' (Range Balance Greedy) [Medium] — Track Tight Open-Count Interval [lo, hi]",
+            "#198. Maximum Units on a Truck (Fractional Knapsack Greedy) [Easy] — Sort Descending by Units/Box; Fill truckSize",
+            "#199. Video Stitching (Minimum Clips Cover [0, T]) [Medium] — Sort Clips Start Asc; Reach curEnd -> Furthest Next",
+            "#200. Maximum Sum Circular Subarray (Kadane Min Complement) [Medium] — max(maxKadane, totalSum - minKadane) + All-Negative Guard"
+          ],
+          "miniProjects": [
+            "Live Problem Solving Sprint: Pass All 330 Test Cases Across CnatCode Pattern IV: Dynamic Programming, Knapsack & Greedy Mastery (55 Problems)"
+          ],
+          "exercises": {
+            "mcq": 55,
+            "coding": 55,
+            "testCases": 330
+          },
+          "assessment": {
+            "type": "Live Multi-Case Test Judge",
+            "passScore": 80
+          },
+          "useCases": [
+            "Product-Company Technical Coding Interviews",
+            "Competitive Programming & OA Prep"
+          ],
+          "careerSkills": [
+            "Pattern Recognition Under Time Constraints",
+            "First-Principles Complexity Design"
+          ],
+          "commonMistakes": [
+            "Climbing Stairs: Computing dp with recursion without memoization freezes at n = 45 (> 1 billion recursive calls!).",
+            "House Robber: Summing only alternating indices 'evenSum' vs 'oddSum' fails on '[2, 1, 1, 2]'!",
+            "Coin Change (Minimum Coins): Using Greedy biggest-first fails on '[1, 3, 4]' target '6' ('returns 3 instead of 2')!",
+            "Longest Increasing Subsequence (LIS): Using upper_bound ('>' instead of '>=') inserts duplicate values into 'tails', breaking STRICTLY increasing!"
+          ]
+        },
+        {
+          "moduleId": "dsa-cnatcode-graphs-backtracking",
+          "slug": "011_005_cnatcode-graphs-trees-and-backtracking",
+          "title": "CnatCode Pattern V: Intervals, Grid Graphs, Backtracking & Hard Partitions (5 Problems)",
+          "level": "Medium to Hard",
+          "estimatedHours": 8,
+          "tags": [
+            "cnatcode",
+            "graphs",
+            "bfs",
+            "backtracking",
+            "topological-sort",
+            "intervals"
+          ],
+          "difficulty": "Advanced",
+          "difficultyIndex": 3,
+          "summary": "Tackle interval sweep merges, grid flood-fill connected components, backtracking power sets, Kahn's BFS cycle detection, and O(log min(m,n)) Median Partition.",
+          "learningOutcomes": [
+            "Understand the underlying pattern intuition & step-by-step logic before writing a single line of code",
+            "Verify invariants on interactive dry-run state tables and pass both sample and hidden edge test cases",
+            "Master equivalent JavaScript, C, and Python implementations cleanly"
+          ],
+          "topics": [
+            "#201. Merge Intervals [Medium] — Sort by Start + Linear Merge",
+            "#202. Number of Islands (Grid Graph Flood Fill) [Medium] — Connected Components Flood Fill",
+            "#203. Subsets (Power Set Backtracking) [Medium] — Choose / Skip DFS Backtracking",
+            "#204. Course Schedule (Directed Cycle / Topo Sort) [Medium] — DAG Indegree BFS (Kahn's)",
+            "#205. Median of Two Sorted Arrays [Hard] — Binary Search on Smaller Partition"
+          ],
+          "miniProjects": [
+            "Live Problem Solving Sprint: Pass All 30 Test Cases Across CnatCode Pattern V: Intervals, Grid Graphs, Backtracking & Hard Partitions (5 Problems)"
+          ],
+          "exercises": {
+            "mcq": 5,
+            "coding": 5,
+            "testCases": 30
+          },
+          "assessment": {
+            "type": "Live Multi-Case Test Judge",
+            "passScore": 80
+          },
+          "useCases": [
+            "Product-Company Technical Coding Interviews",
+            "Competitive Programming & OA Prep"
+          ],
+          "careerSkills": [
+            "Pattern Recognition Under Time Constraints",
+            "First-Principles Complexity Design"
+          ],
+          "commonMistakes": [
+            "Merge Intervals: Setting 'last[1] = next[1]' blindly shrinks '[1, 10]' into '[1, 5]' when '[2, 5]' sits inside it!",
+            "Number of Islands (Grid Graph Flood Fill): In iterative BFS, marking visited upon dequeue instead of enqueue inserts exponential duplicate queue items -> Memory Limit / Time Limit Exceeded!",
+            "Subsets (Power Set Backtracking): Writing 'res.push(path)' instead of 'res.push([...path])' pushes 8 references to the exact same mutated array ending empty '[[],[],[],...]'!",
+            "Course Schedule (Directed Cycle / Topo Sort): Reversing edge direction ('a -> b' vs 'b -> a' doesn't break cycle detection, wait!) — actually using 2-color 'visited' instead of 3-color '(unvisited, visiting, visited)' in DFS breaks directed DAG diamond graphs!"
+          ]
+        }
+      ]
     }
   ]
 }

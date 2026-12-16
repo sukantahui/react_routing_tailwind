@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-02",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 2 — Official CBSE CS (083) Board Style Mix II (PYQ HOTS & Conceptual Traps)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Official CBSE CS (083) Board Style Mix II (PYQ HOTS & Conceptual Traps). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In Python, def add(a, b): print(a + b) returns None implicitly if no return statement is executed.\nReasoning (R): A Python function lacking an explicit return value automatically returns None by default.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains why printing result = add(2, 3) prints 5 followed by None.\nMarking Scheme: 1M.",
+          "hint": "What does a void-like Python function return when assigned?"
+        },
+        {
+          "q": "Assertion (A): Executing COUNT(*) and COUNT(Bonus) on an Employee table having NULL values in Bonus always emits identical counts.\nReasoning (R): COUNT(*) counts all rows including NULLs, whereas COUNT(column) ignores NULL entries in that column.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false whenever Bonus contains any NULL entries. Reasoning (R) accurately explains the difference.\nMarking Scheme: 1M.",
+          "hint": "Remember how SQL aggregate functions handle NULL."
+        },
+        {
+          "q": "Assertion (A): Star topology isolates single-cable breaks so other computers attached to the central switch remain operational.\nReasoning (R): Every node in a Star topology connects via its own dedicated point-to-point link to the central hub or switch.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and dedicated point-to-point spokes prevent a single cable fault from isolating other nodes.\nMarking Scheme: 1M.",
+          "hint": "Contrast Star dedicated cables vs Bus shared backbone."
+        },
+        {
+          "q": "Assertion (A): Passing a Python list L to a function that calls L.append(99) mutates the caller's list object outside the function.\nReasoning (R): Lists are mutable objects passed by object reference, allowing in-place methods to modify the shared heap list.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and shared mutable object reference explains why caller sees 99 appended.\nMarking Scheme: 1M.",
+          "hint": "Does L.append(99) rebind L or mutate the shared list?"
+        },
+        {
+          "q": "Assertion (A): In SQL, PRIMARY KEY allows one NULL entry per column as long as all other values are unique.\nReasoning (R): PRIMARY KEY enforces BOTH NOT NULL and UNIQUE constraints simultaneously on the key column(s).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (PRIMARY KEY rejects NULL completely; UNIQUE allows NULLs in MySQL). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast PRIMARY KEY vs UNIQUE constraints."
+        },
+        {
+          "q": "Assertion (A): Python evaluates 'BOOK' > 'APPLE' to True without requiring character-by-character loops.\nReasoning (R): Strings compare lexicographically by ASCII/Unicode values from left to right ('B' 66 > 'A' 65).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and Unicode code ordering explains relational string comparisons.\nMarking Scheme: 1M.",
+          "hint": "Compare ord('B') vs ord('A')."
+        },
+        {
+          "q": "Assertion (A): f.seek(-5, 0) in Python attempts to move 5 bytes backward before the beginning of the file and succeeds by wrapping to EOF.\nReasoning (R): Whence value 0 sets offset relative to file start, so negative offsets raise ValueError (cannot seek before start).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (OSError/ValueError). Reasoning (R) is true (negative offsets apply cleanly to whence=1 or 2 in binary mode).\nMarking Scheme: 1M.",
+          "hint": "Verify whence values 0 (BOF), 1 (current), 2 (EOF)."
+        },
+        {
+          "q": "Assertion (A): Packet Switching splits data into small numbered packets that may travel independent routes and reassemble at the destination.\nReasoning (R): Circuit Switching establishes a dedicated physical communication path for the entire duration before data flows.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately define Packet vs Circuit Switching, without Circuit Switching causing Packet Switching behavior.\nMarking Scheme: 1M.",
+          "hint": "Distinguish Packet Switching vs Circuit Switching."
+        },
+        {
+          "q": "Assertion (A): In Python, x = 5, 10, 15 creates a Python list [5, 10, 15].\nReasoning (R): Comma-separated expressions on the right-hand side without brackets pack automatically into a Tuple (5, 10, 15).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (tuple packing creates a tuple, not a list). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Recall Tuple Packing in Python."
+        },
+        {
+          "q": "Assertion (A): f.readlines() returns a Python list where each element is one line string retaining its trailing '\\n' character.\nReasoning (R): f.read() returns the entire file contents as a single unified string.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true descriptions of Python text reading methods without one causing the other.\nMarking Scheme: 1M.",
+          "hint": "Compare read() vs readlines() return types."
+        },
+        {
+          "q": "Assertion (A): An Alternate Key in a relational table is any Candidate Key that was not selected as the Primary Key.\nReasoning (R): A table can possess multiple Candidate Keys but at most one Primary Key.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and selecting one Primary Key out of multiple Candidate Keys automatically leaves the remaining ones as Alternate Keys.\nMarking Scheme: 1M.",
+          "hint": "Formula: Alternate Keys = Candidate Keys - {Primary Key}."
+        },
+        {
+          "q": "Assertion (A): Coaxial cable experiences more signal attenuation and slower speeds over 5 km than shielded Optical Fibre.\nReasoning (R): Repeater devices regenerate weakened digital signals over long cable spans before attenuation corrupts packets.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both are true independently (media comparison vs purpose of a repeater), without repeaters explaining why coaxial lags optical fibre.\nMarking Scheme: 1M.",
+          "hint": "Check repeater function vs coaxial vs optical."
+        },
+        {
+          "q": "Assertion (A): In Python, 'r+' mode opens an existing file for both reading and writing, raising FileNotFoundError if the file does not exist.\nReasoning (R): 'w+' mode creates a missing file automatically while truncating any existing contents.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true statements contrasting 'r+' and 'w+' accurately without 'w+' explaining 'r+' failure.\nMarking Scheme: 1M.",
+          "hint": "Compare 'r+' (must exist, preserves data) vs 'w+' (creates/truncates)."
+        },
+        {
+          "q": "[CBSE 2024] Assertion (A): The expression \"HELLO\".sort() in Python will raise an error.\nReasoning (R): sort() does not exist as a built-in method for strings in Python.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and strings are immutable sequences lacking an in-place .sort() method (use sorted(\"HELLO\") instead).\nReference: CBSE 2024 | Marking Scheme: 1M.",
+          "hint": "Does Python str have a .sort() method like lists?"
+        },
+        {
+          "q": "Assertion (A): Using try-except blocks allows Python programs to recover gracefully from runtime exceptions without abrupt termination.\nReasoning (R): A SyntaxError inside a try block is caught smoothly by except SyntaxError: during the exact same single module load.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Python parses syntax of the whole file BEFORE runtime try-except executes (only dynamically compiled/eval syntax errors can be caught inside try).\nMarking Scheme: 1M.",
+          "hint": "Can runtime try-except catch a missing colon SyntaxError in the same script?"
+        },
+        {
+          "q": "Assertion (A): A Switch operates more intelligently than a Hub because it inspects destination MAC addresses and forwards frames only to the intended port.\nReasoning (R): Hubs reduce network collisions more effectively than Switches on busy office LANs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Hubs broadcast blindly and share collision domains, whereas Switches isolate per-port traffic cleanly.\nMarking Scheme: 1M.",
+          "hint": "Compare smart Switch filtering vs dumb Hub broadcasting."
+        },
+        {
+          "q": "Assertion (A): If L1 = [1, 2, 3] and L2 = L1, then L2.pop() removes 3 from L1 as well.\nReasoning (R): Simple assignment L2 = L1 creates an alias referencing the exact same list object rather than a shallow copy.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and reference aliasing explains why mutating L2 changes L1.\nMarking Scheme: 1M.",
+          "hint": "Contrast L2 = L1 vs L2 = L1.copy() / L1[:]."
+        },
+        {
+          "q": "[CBSE SQP 2024-25] Assertion (A): The expression (1, 2, 3, 4).append(5) in Python will modify the original sequence datatype.\nReasoning (R): The append() method adds an element to the end of a list and modifies the list in place.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false because (1, 2, 3, 4) is an immutable tuple having no append() attribute (throws AttributeError). Reasoning (R) is true for lists.\nReference: CBSE SQP 2024-25 | Marking Scheme: 1M.",
+          "hint": "Check whether (1, 2, 3, 4) is a list or an immutable tuple."
+        },
+        {
+          "q": "Assertion (A): HTTPS encrypts web data traffic using SSL/TLS certificates unlike plain unencrypted HTTP.\nReasoning (R): Port 443 is the default standard port for HTTPS, whereas Port 80 is standard for HTTP.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true protocol facts without port numbering explaining cryptographic SSL/TLS protection.\nMarking Scheme: 1M.",
+          "hint": "Distinguish HTTP (80) vs HTTPS (443 + TLS)."
+        },
+        {
+          "q": "Assertion (A): When pushing onto a Stack using Python list, checking for stack overflow before push is rarely triggered dynamically because Python lists resize automatically until system RAM fills.\nReasoning (R): Stack Underflow occurs when trying to pop or peek from an empty stack (len(stk) == 0).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both (A) and (R) are true statements about Python Stack limits cleanly without Underflow explaining dynamic list resizing.\nMarking Scheme: 1M.",
+          "hint": "Contrast dynamic Python list capacity vs fixed-size stack Underflow."
+        }
+      ]
+    }
+  ]
+}

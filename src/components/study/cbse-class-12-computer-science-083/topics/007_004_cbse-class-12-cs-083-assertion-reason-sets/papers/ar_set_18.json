@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-18",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 18 — Guided Media (Twisted Pair, Coaxial, Optical Fibre) & Unguided Wireless Media",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Guided Media (Twisted Pair, Coaxial, Optical Fibre) & Unguided Wireless Media. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Twisted Pair (UTP / STP Cat-5e/Cat-6) twists copper wire pairs together around each other rather than running them purely parallel.\nReasoning (R): Twisting pairs balances electromagnetic coupling and cancels external interference (crosstalk) cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (classic CISCE/CBSE hardware concept!), and crosstalk cancellation explains why pairs are twisted.\nMarking Scheme: 1M.",
+          "hint": "Why are Ethernet pairs twisted instead of straight?"
+        },
+        {
+          "q": "Assertion (A): STP (Shielded Twisted Pair) adds metallic foil braiding around pairs, reducing EMI noise better than UTP (Unshielded Twisted Pair) at higher cost.\nReasoning (R): However, standard copper Ethernet (UTP/STP) still degrades beyond ~100 meters, requiring switches or repeaters for longer runs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true twisted-pair facts without the 100m attenuation limit explaining STP's metallic shield advantage.\nMarking Scheme: 1M.",
+          "hint": "Compare UTP (cheap, flexible, office LANs) vs STP (shielded, costlier) + 100m ceiling."
+        },
+        {
+          "q": "Assertion (A): Coaxial Cable carries higher bandwidth and stronger noise shielding than standard UTP due to its concentric copper core, insulating layer, and braided metallic mesh.\nReasoning (R): Optical Fibre is cheaper to terminate and splice than plain UTP RJ-45 Ethernet connectors.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Optical Fibre termination/splicing is significantly MORE expensive and delicate than plain copper UTP.\nMarking Scheme: 1M.",
+          "hint": "Compare installation cost/complexity: UTP < Coaxial < Optical Fibre."
+        },
+        {
+          "q": "Assertion (A): Optical Fibre transmits data via total internal reflection of modulated light pulses through glass/silica core.\nReasoning (R): Because photons carry zero electrical charge, Optical Fibre is completely immune to electromagnetic interference (EMI) and lightning spikes near power lines.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and photon/glass non-conductive transmission explains complete EMI immunity.\nMarking Scheme: 1M.",
+          "hint": "Connect glass light pulses with EMI immunity."
+        },
+        {
+          "q": "Assertion (A): Radio Waves are omnidirectional (propagating cleanly across buildings and walls over kilometers), making them ideal for Wi-Fi hotspots and mobile radio broadcasts.\nReasoning (R): Microwave transmission uses tightly focused directional parabolic dish antennas requiring clear line-of-sight between tall towers (blocked by hills/curvature).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately contrast Radio Waves (omnidirectional, penetrates walls) vs Microwave (directional line-of-sight).\nMarking Scheme: 1M.",
+          "hint": "Compare omnidirectional Radio vs line-of-sight Microwave!"
+        },
+        {
+          "q": "Assertion (A): In a CBSE Networking Case Study linking TWO buildings separated by 80 km across hilly terrain (with no direct underground cable trenching feasible), Infrared is recommended as the fastest medium.\nReasoning (R): Infrared strictly spans a few meters (~5m) indoors without penetrating rain/fog/hills; **Satellite** or **Microwave towers** (line-of-sight on hilltops) suit long 80 km cross-region links!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Infrared fails completely over 80 km hills). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Match 80 km hilly wireless link -> Satellite/Microwave (never Infrared!)."
+        },
+        {
+          "q": "Assertion (A): To connect 4 buildings inside ONE compact school campus (max inter-building distance 65 meters) with high-speed reliable wiring at modest budget, Ethernet / Twisted Pair (Cat-6) or Optical Fibre cleanly serves the LAN.\nReasoning (R): Leased Satellite links are strictly mandatory whenever buildings sit 50 meters apart.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (65m sits easily within 100m Ethernet/Fibre LAN limits!), while Reasoning (R) is false because Satellite is strictly for huge/remote distances (never 50m LANs!).\nMarking Scheme: 1M.",
+          "hint": "Don't pick Satellite for short 50m–100m campus runs!"
+        },
+        {
+          "q": "Assertion (A): Connecting 3 regional campuses situated 150 km apart across thick ocean/desert terrain where cable laying is impossible justifies **Satellite** communication.\nReasoning (R): Geostationary satellites relay line-of-sight microwave beams across huge global footprints (despite ~250–600 ms propagation latency).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and global line-of-sight relay explains Satellite choice across 150+ km unreachable terrain.\nMarking Scheme: 1M.",
+          "hint": "When does CBSE Case Study answer Satellite cleanly?"
+        },
+        {
+          "q": "Assertion (A): Optical Fibre cables cannot handle bidirectional full-duplex traffic at all (supporting strictly half-duplex).\nReasoning (R): Paired dual-fibre (or different light wavelengths WDM) carries high-speed full-duplex gigabit/terabit communication seamlessly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (fiber backbones power modern full-duplex internet!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Think about modern Optical Fibre internet capacity."
+        },
+        {
+          "q": "Assertion (A): Bluetooth operates cleanly using low-power short-range 2.4 GHz Radio frequencies (rather than line-of-sight Infrared).\nReasoning (R): Wireless earphones/mice stay paired smoothly inside a pocket or bag without needing clear optical line-of-sight.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and radio penetration explains why Bluetooth works inside pockets (unlike older IrDA infrared remotes).\nMarking Scheme: 1M.",
+          "hint": "Why does Bluetooth work inside a pocket unlike an Infrared TV remote?"
+        },
+        {
+          "q": "Assertion (A): Weather phenomena (heavy rain / fog / clouds) noticeably degrade high-frequency Microwave and Satellite links (rain fade), whereas buried Optical Fibre stays unaffected by weather.\nReasoning (R): Unguided atmospheric waves travel openly through air/moisture, whereas guided glass fibre isolates light inside protective cladding/jacket.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and shielded glass confinement explains weather immunity over atmospheric beams.\nMarking Scheme: 1M.",
+          "hint": "Contrast atmospheric unguided attenuation vs protected guided fibre."
+        },
+        {
+          "q": "Assertion (A): In CBSE Case Studies choosing wired media strictly (for Economic / Budget vs Very High Speed): Twisted Pair (UTP) wins Economic within 100m, while Optical Fibre wins High Speed / Long Distance > 100m.\nReasoning (R): Coaxial cable achieves 10x faster speed than Single-Mode Optical Fibre.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true (standard CBSE marking scheme rule!), while Reasoning (R) is false because Optical Fibre far exceeds Coaxial bandwidth (up to Tbps).\nMarking Scheme: 1M.",
+          "hint": "Know CBSE's classic pair: Economic <=100m -> UTP, Fast/Long -> Optical Fibre."
+        },
+        {
+          "q": "Assertion (A): RJ-45 (Registered Jack 45) is an 8-pin modular connector crimped cleanly onto Twisted Pair Ethernet cables.\nReasoning (R): BNC (Bayonet Neill-Concelman) connectors traditionally attach Coaxial cables (NOT standard RJ-45 Ethernet).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately distinguish RJ-45 (Twisted Pair) vs BNC (Coaxial) connectors.\nMarking Scheme: 1M.",
+          "hint": "Match RJ-45 -> Ethernet UTP/STP, BNC -> Coaxial."
+        },
+        {
+          "q": "Assertion (A): Comparing security against wiretapping: Copper UTP radiates faint electromagnetic signals easier to tap externally than Optical Fibre.\nReasoning (R): Optical Fibre carries zero electrical current, and physically cutting/bending glass drops light levels triggering immediate link-loss alerts.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and zero EM leakage + immediate cut detection explain Fibre's superior physical tap resistance.\nMarking Scheme: 1M.",
+          "hint": "Which wired medium is hardest to tap stealthily?"
+        },
+        {
+          "q": "Assertion (A): Radio Wave communication requires strictly zero government frequency licensing (any individual may legally broadcast megawatt FM channels across entire cities freely).\nReasoning (R): Public ISM bands (like 2.4/5 GHz Wi-Fi) are license-free at strictly capped low power, whereas commercial broadcast/telecom spectrum requires strict government licensing.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (licensed spectrum is tightly regulated). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Compare low-power Wi-Fi vs licensed broadcast/telecom Radio spectrum."
+        },
+        {
+          "q": "Assertion (A): Subsea intercontinental Optical Fibre cables carry over 95% of real global Internet data (faster and lower latency than Satellites).\nReasoning (R): Even though satellites cover wide regions globally, orbital distance (~35,786 km geostationary round-trip!) introduces much higher latency than undersea light fibres.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and lower round-trip propagation latency + huge fibre capacity explain why undersea fibre dominates global traffic.\nMarking Scheme: 1M.",
+          "hint": "Compare ~35,786 km satellite round-trip vs direct fibre paths."
+        },
+        {
+          "q": "Assertion (A): Infrared waves work effectively for outdoor city-wide 10 km wireless MAN networks in bright sunlight.\nReasoning (R): Sunlight contains massive infrared background radiation, and atmospheric scattering plus solid obstacles limit Infrared strictly to short indoor rooms (~5m).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Infrared fails outdoor km links). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Remember Infrared limits (short indoor line-of-sight)."
+        },
+        {
+          "q": "Assertion (A): Laser (free-space optical wireless) and Infrared share line-of-sight directional constraints (blocked cleanly by opaque objects).\nReasoning (R): Coaxial cable is an **unguided** wireless medium (since signals radiate freely).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Coaxial (copper core + shield) is a **guided** wired medium!\nMarking Scheme: 1M.",
+          "hint": "Classify guided (Twisted Pair, Coax, Fibre) vs unguided (Radio, Microwave, IR, Satellite)."
+        },
+        {
+          "q": "Assertion (A): Wi-Fi (IEEE 802.11) connects laptops/phones wirelessly inside a building to a LAN Access Point using Radio waves.\nReasoning (R): WiMAX covers broader metropolitan distances (kilometers) compared to indoor Wi-Fi (tens of meters).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately differentiate Wi-Fi (LAN) vs WiMAX (MAN) wireless standards.\nMarking Scheme: 1M.",
+          "hint": "Contrast Wi-Fi (LAN) vs WiMAX (MAN)."
+        },
+        {
+          "q": "Assertion (A): In a CBSE campus with Building A (50m from B) and Building C (220m from B), UTP Cat-6 works directly without repeaters for BOTH A<->B and B<->C.\nReasoning (R): Standard Twisted Pair Ethernet degrades severely beyond 100 meters, requiring Optical Fibre or a Repeater for 220m links (while 50m works directly on UTP).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (220m exceeds UTP's 100m threshold!). Reasoning (R) explains the standard CBSE 100m rule.\nMarking Scheme: 1M.",
+          "hint": "Always inspect 100 meters threshold in CBSE Networking layouts!"
+        }
+      ]
+    }
+  ]
+}

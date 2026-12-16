@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-29",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 29 — CBSE Pre-Board Intensive Mix II (SQL Aggregates, Joins, MySQL Connectivity & Networks)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: CBSE Pre-Board Intensive Mix II (SQL Aggregates, Joins, MySQL Connectivity & Networks). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In MySQL, SELECT Dept, COUNT(*) FROM Emp GROUP BY Dept HAVING COUNT(*) >= 3; ignores departments having 1 or 2 employees.\nReasoning (R): HAVING filters aggregated group rows using COUNT(*) >= 3 AFTER GROUP BY Dept summarizes each department.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and post-group HAVING filtering explains excluding tiny departments.\nMarking Scheme: 1M.",
+          "hint": "Trace GROUP BY followed by HAVING >= 3."
+        },
+        {
+          "q": "Assertion (A): Table Book has 5 rows (3 in 'Fiction', 1 in 'Science', 1 in 'History'), and SELECT DISTINCT Category FROM Book; outputs 3 rows.\nReasoning (R): DISTINCT removes duplicate category appearances across output rows without affecting stored rows.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (Fiction, Science, History), and (R) explains deduplication cleanly.\nMarking Scheme: 1M.",
+          "hint": "Count unique categories in Book."
+        },
+        {
+          "q": "Assertion (A): DELETE FROM Temp; (without WHERE) drops table Temp's schema completely (so INSERT INTO Temp afterwards fails).\nReasoning (R): Unfiltered DELETE FROM Temp; deletes all existing rows (leaving Cardinality = 0), while preserving table columns so subsequent INSERT succeeds cleanly (unlike DROP TABLE).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (DELETE leaves table schema alive). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Contrast DELETE FROM T; vs DROP TABLE T;."
+        },
+        {
+          "q": "Assertion (A): In mysql.connector, writing cur.execute(\"INSERT INTO Marks VALUES (%s, %s)\", (roll, score)) followed by con.commit() persists the row permanently.\nReasoning (R): Omitting con.commit() causes Python's uncommitted INSERT to vanish cleanly when the connection closes.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (committing finalizes the transaction), explaining why con.commit() is mandatory.\nMarking Scheme: 1M.",
+          "hint": "Remember: DML + mysql.connector -> con.commit()!"
+        },
+        {
+          "q": "Assertion (A): WHERE Email LIKE '%@%.com' matches 'user@mail.com' and 'a@b.com' cleanly.\nReasoning (R): % matches arbitrary sequences (0+ chars) surrounding literal '@' and '.com'.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and wildcard matching explains email suffix filtering.\nMarking Scheme: 1M.",
+          "hint": "Check pattern '%@%.com'."
+        },
+        {
+          "q": "Assertion (A): In a Cartesian Product A (3 rows, 4 cols) x B (6 rows, 2 cols), total tuples equal 9 and total columns equal 8.\nReasoning (R): Cartesian Product multiplies tuples (3 * 6 = 18) and sums columns (4 + 2 = 6).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (swapped add/multiply: right answer is 18 rows, 6 cols!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check: Rows Multiply (3*6=18), Cols Add (4+2=6)!"
+        },
+        {
+          "q": "Assertion (A): HTTPS encrypts data strictly at the Application/Transport layer using TLS, whereas FTP transmits commands and passwords in plain text (unless FTPS/SFTP).\nReasoning (R): SSH similarly encrypts remote terminal logins unlike plain TELNET.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately contrast insecure legacy (FTP/TELNET) vs encrypted counterparts (HTTPS/SSH).\nMarking Scheme: 1M.",
+          "hint": "Pair secure protocols cleanly (HTTPS, SSH, SFTP)."
+        },
+        {
+          "q": "Assertion (A): Installing a **Switch** inside a block with 25 computers running Star topology prevents packet collisions much better than using a Hub.\nReasoning (R): Unlike a Hub which broadcasts to every port, a Switch establishes direct MAC-addressed point-to-point frame switching between sender and receiver ports.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and MAC-based switching explains collision elimination.\nMarking Scheme: 1M.",
+          "hint": "Why pick Switch over Hub for 25 computers?"
+        },
+        {
+          "q": "Assertion (A): In SELECT * FROM Student ORDER BY Name;, NULL values (if Name is NULL) sort alongside 'Z' at the very end in ascending order in MySQL.\nReasoning (R): In MySQL ascending ORDER BY, NULL values are treated as the lowest/smallest sort position (appearing FIRST in ASC, LAST in DESC).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (MySQL places NULLs FIRST on ASC sort!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Note MySQL NULL sort position (first in ASC, last in DESC)."
+        },
+        {
+          "q": "Assertion (A): A Router inspects IP packet headers and selects optimal forwarding routes across distinct networks (like interconnecting school LAN with ISP Internet WAN).\nReasoning (R): A Repeater acts on physical cables merely regenerating weak signals across >100m spans (without reading IP headers).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately define Router vs Repeater without Repeater explaining IP routing.\nMarking Scheme: 1M.",
+          "hint": "Compare Router (Layer 3 IP routing) vs Repeater (Layer 1 regeneration)."
+        },
+        {
+          "q": "Assertion (A): In SQL, SELECT CONCAT('CBSE', '-', '083'); outputs 'CBSE-083'.\nReasoning (R): LEFT('COMPUTER', 3) returns 'COM', and LENGTH('CS 083') returns 6 (counting the space).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately report SQL string functions (CONCAT, LEFT, LENGTH).\nMarking Scheme: 1M.",
+          "hint": "Verify SQL CONCAT, LEFT, and LENGTH outputs."
+        },
+        {
+          "q": "Assertion (A): In Employee(EID, Name, DeptID) and Department(DeptID, DName), DeptID serves as Primary Key in Department and Foreign Key in Employee.\nReasoning (R): Multiple employees inside Employee can validly hold identical DeptID = 10, whereas Department cannot have two rows with DeptID = 10.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and 1-to-Many PK->FK constraint explains why DeptID stays unique in Parent Department yet repeats in Child Employee.\nMarking Scheme: 1M.",
+          "hint": "Contrast Parent PRIMARY KEY uniqueness vs Child FOREIGN KEY multiplicity."
+        },
+        {
+          "q": "Assertion (A): POP3 downloads email locally onto a single client device (frequently deleting copies on server), whereas IMAP syncs state continuously across phone, tablet, and laptop.\nReasoning (R): Email sending from client (SMTP) runs completely independently from HTTP web surfing.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true networking protocol facts.\nMarking Scheme: 1M.",
+          "hint": "Review IMAP vs POP3 vs SMTP."
+        },
+        {
+          "q": "Assertion (A): Calling cur.fetchone() twice on a 3-row result set retrieves Row 1 then Row 2, leaving Row 3 still inside the cursor buffer.\nReasoning (R): Calling cur.fetchall() right afterward fetches strictly [Row 3] (ONLY remaining unread rows).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (cursor consumes sequentially forward), and sequential cursor position explains why fetchall() returns only Row 3.\nMarking Scheme: 1M.",
+          "hint": "Trace progressive cursor movement across fetchone() + fetchall()!"
+        },
+        {
+          "q": "Assertion (A): For 2 offices located inside the SAME 1 km city block connected via Optical Fibre, the network type is a **WAN** (Wide Area Network) solely because Optical Fibre was selected.\nReasoning (R): Network geographical scope (PAN < LAN < MAN < WAN) classifies distance/area (room/campus = LAN, city = MAN, multi-city/country = WAN), NEVER cable material!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (distance decides LAN vs MAN vs WAN, not Fibre vs UTP!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Never classify LAN/WAN based on cable type alone!"
+        },
+        {
+          "q": "Assertion (A): Executing SELECT * FROM Fees WHERE PaidDate IS NOT NULL; retrieves strictly rows containing recorded payment dates.\nReasoning (R): Using WHERE PaidDate != NULL fails cleanly (returning 0 rows due to UNKNOWN NULL comparison).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (IS NOT NULL works; != NULL fails), explaining proper NULL filtering.\nMarking Scheme: 1M.",
+          "hint": "Always pair IS NULL / IS NOT NULL with NULL tests."
+        },
+        {
+          "q": "Assertion (A): MOD(x, y) in SQL computes division remainder (like 25 MOD 4 = 1), whereas POW(3, 3) returns 27.\nReasoning (R): A PRIMARY KEY column automatically implies NOT NULL and UNIQUE without needing to type both keywords.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (SQL functions vs PRIMARY KEY implication).\nMarking Scheme: 1M.",
+          "hint": "Check SQL MOD/POW and PRIMARY KEY constraints."
+        },
+        {
+          "q": "Assertion (A): When building a SELECT query joining Doctor and Patient on matching DocID, FROM Doctor D, Patient P WHERE D.DocID = P.DocID omits any column named strictly only once in one table safely without error.\nReasoning (R): D.DocID qualifier MUST be specified explicitly on shared DocID (preventing Column 'DocID' in where clause is ambiguous).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains qualifying shared DocID.\nMarking Scheme: 1M.",
+          "hint": "Check ambiguity rule during WHERE joins."
+        },
+        {
+          "q": "Assertion (A): DNS poisoning/spoofing redirects a valid domain URL (like bank.com) to a fake attacker IP address silently.\nReasoning (R): DNS maps human domain names to numeric IP addresses.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and DNS's domain-to-IP resolution role explains how corrupting DNS maps victims to rogue IPs.\nMarking Scheme: 1M.",
+          "hint": "Connect DNS domain-to-IP mapping with DNS security risks."
+        },
+        {
+          "q": "Assertion (A): ALTER TABLE Student DROP Column Marks; requires COMMIT; afterwards before column removal applies permanently in MySQL.\nReasoning (R): ALTER TABLE is a DDL command carrying an implicit auto-commit (taking immediate permanent effect without needing COMMIT).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (DDL commands auto-commit automatically). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Do DDL statements (CREATE, ALTER, DROP) need manual COMMIT?"
+        }
+      ]
+    }
+  ]
+}

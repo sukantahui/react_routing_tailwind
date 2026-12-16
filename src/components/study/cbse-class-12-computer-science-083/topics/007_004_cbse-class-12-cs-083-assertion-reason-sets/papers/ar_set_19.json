@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-19",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 19 — Network Topologies (Star, Bus, Tree, Mesh) & Networking Devices",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Network Topologies (Star, Bus, Tree, Mesh) & Networking Devices. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): In **Mesh Topology**, every node maintains a direct dedicated link (fully connected: n*(n-1)/2 links for n nodes), yielding maximum fault tolerance.\nReasoning (R): However, full Mesh cabling cost scales quadratically (O(n^2) links + n-1 ports per machine), making it impractical for typical 50-PC school labs compared to Star.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe Mesh topology's reliability benefit AND quadratic cabling drawback.\nMarking Scheme: 1M.",
+          "hint": "Recall Mesh link formula n*(n-1)/2!"
+        },
+        {
+          "q": "Assertion (A): **Star Topology** wins most CBSE office/school LAN design questions (connecting 25–150 computers inside each building) cleanly using a central Switch.\nReasoning (R): Star makes fault diagnosis trivial, isolates single-cable breaks, and lets new nodes plug into spare Switch ports without halting active traffic.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains why Star (+ Switch) is CBSE's standard recommended topology!\nMarking Scheme: 1M.",
+          "hint": "Think about why Star topology beats Bus in CBSE Case Studies."
+        },
+        {
+          "q": "Assertion (A): Even though **Star Topology** isolates individual workstation cable faults cleanly, the entire Star segment still fails if the central Switch / Hub itself powers off or dies.\nReasoning (R): All star spokes pass through that single central hub/switch (single point of failure).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and single central hub/switch dependency explains the central point-of-failure trade-off.\nMarking Scheme: 1M.",
+          "hint": "Identify the single weak point of Star Topology."
+        },
+        {
+          "q": "Assertion (A): **Bus Topology** uses less total cable length initially than Star (1 shared linear drop cable), yet locating a cable fault along the shared trunk is difficult.\nReasoning (R): At both open ends of a linear Bus coaxial cable, **Terminators** must absorb signals to prevent signal bounce/reflection.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately state Bus Topology properties without Terminators explaining why Bus fault localization is hard.\nMarking Scheme: 1M.",
+          "hint": "Why do Bus backbones require Terminators?"
+        },
+        {
+          "q": "Assertion (A): **Tree Topology** integrates multiple Star clusters linked together along a shared hierarchical backbone (combining Star + Bus traits).\nReasoning (R): Tree suits multi-floor buildings or multi-block school campuses where each wing runs a Star connected to a central server block.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and hierarchical wing-to-campus integration explains Tree Topology.\nMarking Scheme: 1M.",
+          "hint": "Recall Tree Topology (Star of Stars / Hierarchical Bus)."
+        },
+        {
+          "q": "[CBSE 2022] Assertion (A): A **Hub** is faster and smarter than a **Switch** (sending data strictly to the intended destination MAC).\nReasoning (R): A **Hub** broadcasts every incoming signal frame out of ALL other ports (creating bandwidth waste and collisions), whereas a **Switch** forwards unicast frames strictly to the destination MAC port!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Switch is smarter and faster; Hub is dumb broadcast). Reasoning (R) is true.\nReference: CBSE 2022 | Marking Scheme: 1M.",
+          "hint": "Never confuse Hub vs Switch in CBSE device questions!"
+        },
+        {
+          "q": "Assertion (A): A **Modem** (Modulator-Demodulator) converts digital computer bits into analog signals over telephone/cable lines (modulation) and recovers digital bits at reception (demodulation).\nReasoning (R): A **Router** examines destination **IP addresses** using routing tables to forward packets efficiently across distinct networks (like LAN <-> ISP/Internet).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately define Modem (analog<->digital) vs Router (IP network forwarding).\nMarking Scheme: 1M.",
+          "hint": "Match: Modem = Modulate/Demodulate, Router = IP path selection."
+        },
+        {
+          "q": "Assertion (A): A **Repeater** amplifies (or regenerates) weakened signals cleanly along long cables (> 100m Ethernet) to restore original signal shape.\nReasoning (R): Repeaters convert incompatible protocols (like TCP/IP into AppleTalk/HTTP format) between dissimilar enterprise networks.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because protocol translation is the job of a **Gateway**, never a physical-layer Repeater!\nMarking Scheme: 1M.",
+          "hint": "Distinguish Repeater (signal regeneration) vs Gateway (protocol translation)."
+        },
+        {
+          "q": "Assertion (A): An **NIC** (Network Interface Card / Ethernet Card) provides each computer with the physical transceiver circuitry and unique burned-in MAC address needed to join a network.\nReasoning (R): A Gateway sits at the boundary connecting dissimilar network architectures (protocol translator).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe NIC and Gateway independently.\nMarking Scheme: 1M.",
+          "hint": "Know role of NIC (hardware interface + MAC) in every PC!"
+        },
+        {
+          "q": "Assertion (A): In a 6-node fully connected Mesh network, exact total number of bidirectional links required is 15 (= 6 * 5 / 2).\nReasoning (R): Formula n * (n - 1) / 2 counts unique point-to-point pairs among n vertices (every node connects directly to n - 1 others).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and 6 * 5 / 2 = 15 follows directly from (R).\nMarking Scheme: 1M.",
+          "hint": "Calculate n*(n-1)/2 for n = 6."
+        },
+        {
+          "q": "Assertion (A): In a CBSE office layout (4 wings, each holding 30–60 computers), placing ONE **Switch** inside every wing with >=2 PCs directly implements intra-wing connectivity cleanly.\nReasoning (R): Installing one dedicated **Repeater** (without a Switch) cannot split one wire into 60 dedicated Star workstation ports.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and multi-port Star switching explains why **Switch** (not Repeater) is always placed inside blocks containing multiple computers.\nMarking Scheme: 1M.",
+          "hint": "Standard CBSE rule: Multiple PCs in a block -> Switch / Hub; Long distance > 100m -> Repeater."
+        },
+        {
+          "q": "Assertion (A): **Wi-Fi Card** (Wireless NIC) enables laptops or desktops to access a wireless LAN (Access Point / Router) without running physical Ethernet RJ-45 cables.\nReasoning (R): A wired desktop without wireless hardware still requires a **Wi-Fi Card** (or USB Wi-Fi dongle) if no Ethernet drop reaches its desk.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe Wireless NIC usage.\nMarking Scheme: 1M.",
+          "hint": "Check hardware needed for wireless LAN connection."
+        },
+        {
+          "q": "Assertion (A): A **Router** works exclusively within a single isolated LAN (never checking IP addresses across networks) while a **Switch** routes across continents over IP.\nReasoning (R): **Switch** connects devices within a local **LAN** via **MAC** addresses (Layer 2), whereas **Router** interconnects **different networks** via **IP** addresses (Layer 3).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) inverts them (false!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Layer 2 Switch (MAC / intra-LAN) vs Layer 3 Router (IP / inter-network)."
+        },
+        {
+          "q": "Assertion (A): Ring Topology passes data unidirectionally (or via dual counter-rotating ring) sequentially node-to-node via token/frames.\nReasoning (R): In a simple single-ring setup, failure of ONE intermediate workstation or break disrupts transmission around the ring (unless dual-ring bypass exists).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe Ring Topology flow and failure sensitivity cleanly.\nMarking Scheme: 1M.",
+          "hint": "Compare Bus, Star, Ring, Tree, and Mesh."
+        },
+        {
+          "q": "Assertion (A): Installing an **Active Hub** regenerates signals across attached ports cleanly (unlike passive hubs which simply split wires physically without power).\nReasoning (R): Even an Active Hub still forwards frames out of all ports (never filtering destination MACs like a Switch).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe Active Hub vs Switch behavior cleanly.\nMarking Scheme: 1M.",
+          "hint": "Contrast Passive Hub, Active Hub, and Switch."
+        },
+        {
+          "q": "Assertion (A): **Bridge** joins two LAN segments operating on the identical protocol while filtering MAC frames cleanly between segment A and segment B (reducing unnecessary cross-segment traffic).\nReasoning (R): A Switch essentially functions as an advanced multi-port Bridge.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements are accurately true (Bridge 2-segment MAC filter vs Switch multi-port evolution).\nMarking Scheme: 1M.",
+          "hint": "Recall role of a Bridge between two similar LAN segments."
+        },
+        {
+          "q": "Assertion (A): Adding a **5th node** to an existing 4-node **Star** network requires pulling only 1 new cable to the central switch (without modifying existing 4 cables).\nReasoning (R): Adding a **5th node** to a 4-node fully-connected **Mesh** requires adding 4 new direct cables (4*3/2 = 6 -> 5*4/2 = 10 links).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately demonstrate scaling simplicity (Star +1 link vs Mesh +n links).\nMarking Scheme: 1M.",
+          "hint": "Count additional cables when adding 1 node to Star vs Mesh!"
+        },
+        {
+          "q": "Assertion (A): Whenever a CBSE Question asks where to house the **Main Server** among 4 campus blocks (e.g. Admin: 15 PCs, HR: 20 PCs, Training: 120 PCs, Sales: 30 PCs), **Training** (120 PCs) is always chosen.\nReasoning (R): According to the 80-20 traffic rule, placing the Server inside the building with the **MAXIMUM number of computers** keeps most client-server traffic local and cuts external backbone load!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (100% standard CBSE 5-mark Case Study rule!), and (R) explains why max-PC block gets the Server!\nMarking Scheme: 1M.",
+          "hint": "CBSE Rule #1 in Q34 Case Studies: Server goes in block with MAXIMUM computers!"
+        },
+        {
+          "q": "Assertion (A): If Modem is omitted completely on a home **ADSL** landline phone network, plain digital Ethernet PC packets travel natively directly along old voice phone pairs cleanly.\nReasoning (R): Copper voice lines carry analog audio frequencies, requiring a Modem (or DSL router-modem) to modulate digital bits cleanly over the line.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Modem is needed for analog telephone/DSL conversion). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check role of ADSL Modem."
+        },
+        {
+          "q": "Assertion (A): When designing inter-building cable layouts in CBSE Case Studies, linking each building along the shortest distances (forming a Minimum Spanning Tree without cycles) minimizes total cable cost.\nReasoning (R): Connecting every pair of blocks directly in redundant loops adds unnecessary cable expense without improving basic reachability.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and avoiding redundant cycles explains why shortest-distance tree layouts starting from the Server block minimize cable cost.\nMarking Scheme: 1M.",
+          "hint": "Think about avoiding redundant cycles when drawing shortest-distance CBSE building layouts!"
+        }
+      ]
+    }
+  ]
+}

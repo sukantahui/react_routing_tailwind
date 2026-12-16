@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-25",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 25 — SQL Aggregates (COUNT, SUM, AVG, MAX, MIN), GROUP BY & HAVING vs WHERE",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: SQL Aggregates (COUNT, SUM, AVG, MAX, MIN), GROUP BY & HAVING vs WHERE. Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): Suppose table Sales has 5 rows with column Amount = [100, 200, NULL, 300, NULL]. Executing SELECT AVG(Amount) FROM Sales; returns 200 (NOT 120!).\nReasoning (R): Aggregate functions SUM, AVG, MAX, MIN, and COUNT(col) automatically ignore NULL values (600 / 3 = 200).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (top CBSE 083 SQL MCQ!), and ignoring NULLs divides 600 by 3 (= 200), never by 5 (120).\nMarking Scheme: 1M.",
+          "hint": "Divide SUM(Amount) by count of NON-NULL rows, NOT total rows!"
+        },
+        {
+          "q": "Assertion (A): Continuing Amount = [100, 200, NULL, 300, NULL], SELECT COUNT(*) FROM Sales; outputs 3 (matching COUNT(Amount)).\nReasoning (R): COUNT(*) counts ALL table rows regardless of NULL values (returning 5), whereas COUNT(Amount) excludes NULLs (returning 3).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (COUNT(*) returns 5). Reasoning (R) explains why.\nMarking Scheme: 1M.",
+          "hint": "Always check COUNT(*) (5) vs COUNT(col) (3)!"
+        },
+        {
+          "q": "Assertion (A): SELECT SUM(Marks) / COUNT(*) FROM Stud; always produces the exact same value as SELECT AVG(Marks) FROM Stud; even when Marks has NULL entries.\nReasoning (R): AVG(Marks) divides by COUNT(Marks) (excluding NULLs), whereas dividing SUM(Marks) by COUNT(*) divides by total rows (including NULLs), shrinking the average!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false whenever Marks contains any NULL (since COUNT(*) > COUNT(Marks)). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Notice this classic SUM/COUNT(*) vs AVG mismatch under NULLs!"
+        },
+        {
+          "q": "Assertion (A): HAVING filters grouped summaries AFTER GROUP BY creates groups, whereas WHERE filters individual raw rows BEFORE grouping occurs.\nReasoning (R): Filtering individual rows like WHERE City = 'Delhi' BEFORE GROUP BY Dept runs faster and reduces rows needing aggregation compared to putting non-aggregate row filters in HAVING.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (pre-group WHERE reduces group work!), explaining SQL evaluation order FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY.\nMarking Scheme: 1M.",
+          "hint": "Trace SQL order: WHERE -> GROUP BY -> HAVING!"
+        },
+        {
+          "q": "Assertion (A): Using SELECT Dept, SUM(Salary) FROM Emp HAVING SUM(Salary) > 100000; (without GROUP BY!) divides employees into per-department sums automatically.\nReasoning (R): Without GROUP BY, MySQL treats the entire table as ONE single summary group (failing or outputting 1 single overall row, never one per Dept).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (GROUP BY Dept is mandatory to form department buckets!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Can HAVING automatically split rows by Dept without GROUP BY Dept?"
+        },
+        {
+          "q": "Assertion (A): SELECT COUNT(DISTINCT Dept) FROM Employee; counts how many unique non-null departments exist in Employee.\nReasoning (R): Placing DISTINCT inside aggregate functions (like SUM(DISTINCT Fee) or COUNT(DISTINCT Dept)) deduplicates values within each group prior to aggregating.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and inside-aggregate DISTINCT explains unique department counting cleanly.\nMarking Scheme: 1M.",
+          "hint": "Check COUNT(DISTINCT col) behavior."
+        },
+        {
+          "q": "Assertion (A): If Category column contains NULL in two rows, GROUP BY Category omits those NULL rows silently from query output.\nReasoning (R): GROUP BY gathers all NULL entries together into ONE single NULL summary group (treated equal for grouping purposes).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (unlike WHERE = NULL, GROUP BY retains a NULL bucket!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Check whether GROUP BY col includes a NULL group!"
+        },
+        {
+          "q": "Assertion (A): MAX(JoinDate) and MIN(Name) work validly on DATE and VARCHAR columns (not solely numeric INT/FLOAT columns).\nReasoning (R): MAX() and MIN() work across any orderable data type (numeric, alphabetical string, or chronological date), whereas SUM() and AVG() require numeric values.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains MAX/MIN versatility vs SUM/AVG numeric-only scope.\nMarking Scheme: 1M.",
+          "hint": "Can you execute MIN(Name) or MAX(JoinDate) in SQL?"
+        },
+        {
+          "q": "Assertion (A): In SELECT Stream, MAX(Marks), COUNT(*) FROM Student GROUP BY Stream HAVING COUNT(*) > 2 ORDER BY MAX(Marks) DESC;, only streams having 3 or more students appear, ordered highest top score first.\nReasoning (R): HAVING COUNT(*) > 2 restricts group output strictly (> 2 means >= 3) before ORDER BY sorts surviving groups.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true (standard CBSE 4-mark SQL pattern!), and (R) verifies exact execution cleanly.\nMarking Scheme: 1M.",
+          "hint": "Check strict inequality > 2 (>= 3 students)."
+        },
+        {
+          "q": "Assertion (A): WHERE and HAVING can appear together seamlessly inside ONE single SQL query (e.g., filtering Gender='M' in WHERE, grouping by City, filtering COUNT(*) >= 5 in HAVING).\nReasoning (R): WHERE narrows individual rows first, GROUP BY aggregates surviving rows, and HAVING prunes resulting groups cleanly.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and pipeline stages explain combining WHERE + GROUP BY + HAVING.\nMarking Scheme: 1M.",
+          "hint": "Verify combining WHERE and HAVING in one SELECT."
+        },
+        {
+          "q": "Assertion (A): Aggregate query SELECT MAX(Salary) - MIN(Salary) FROM Emp; computes the salary spread across employees cleanly.\nReasoning (R): Multiple aggregate functions (MAX, MIN, SUM, COUNT) can appear side by side inside a single SELECT arithmetic expression.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains combining MAX() - MIN() in one projection.\nMarking Scheme: 1M.",
+          "hint": "Can SELECT MAX(x) - MIN(x) compute range in one SQL statement?"
+        },
+        {
+          "q": "Assertion (A): On an empty table (Cardinality = 0), SELECT COUNT(*) FROM EmptyTbl; returns NULL.\nReasoning (R): On an empty table, COUNT(*) cleanly returns 0, whereas SUM, AVG, MAX, and MIN return NULL.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (COUNT(*) returns 0 on empty tables!). Reasoning (R) accurately contrasts COUNT (0) vs SUM/AVG/MAX/MIN (NULL).\nMarking Scheme: 1M.",
+          "hint": "Huge distinction on 0-row tables: COUNT = 0, SUM/AVG/MAX/MIN = NULL!"
+        },
+        {
+          "q": "Assertion (A): GROUP BY Dept, City creates separate aggregate groups for every unique (Dept, City) pair (not summing Dept alone).\nReasoning (R): Multi-column GROUP BY c1, c2 partitions rows by composite key tuples (c1, c2) identically to multi-column sorting hierarchies.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and composite (c1, c2) partitioning explains two-level grouping cleanly.\nMarking Scheme: 1M.",
+          "hint": "Trace GROUP BY Stream, Gender."
+        },
+        {
+          "q": "[CBSE 2023] Assertion (A): Executing SELECT Dept, COUNT(*) FROM Emp WHERE COUNT(*) > 3 GROUP BY Dept; passes cleanly without error.\nReasoning (R): Aggregate functions like COUNT(*) are strictly forbidden inside WHERE (requiring HAVING COUNT(*) > 3 after GROUP BY Dept).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Error 1111: Invalid use of group function). Reasoning (R) is true.\nReference: CBSE 2023 | Marking Scheme: 1M.",
+          "hint": "Always reject aggregates inside WHERE!"
+        },
+        {
+          "q": "Assertion (A): Writing SELECT Name, MAX(Marks) FROM Stud; (no GROUP BY) returns the exact Name of whichever student scored MAX(Marks) reliably across all SQL databases.\nReasoning (R): Because MAX(Marks) collapses rows into a single scalar summary without grouping Name, SQL forbids mixing ungrouped Name (or emits an arbitrary non-deterministic row under relaxed MySQL modes — use ORDER BY Marks DESC LIMIT 1 or subquery instead!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (classic exam bug: Name doesn't match the max scorer automatically!). Reasoning (R) explains why.\nMarking Scheme: 1M.",
+          "hint": "Never assume SELECT Name, MAX(Marks) pairs Name with MAX(Marks)!"
+        },
+        {
+          "q": "Assertion (A): When every value in column Discount is NULL, SELECT SUM(Discount) outputs NULL (NOT 0).\nReasoning (R): SUM() over zero non-null operands emits NULL cleanly in standard SQL (requiring IFNULL(SUM(Discount), 0) when 0 is wanted).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) explains SUM(all NULL) -> NULL.\nMarking Scheme: 1M.",
+          "hint": "Does SUM() over all-NULL values give 0 or NULL?"
+        },
+        {
+          "q": "Assertion (A): HAVING City = 'Kolkata' works when City IS the GROUP BY City column (though WHERE City = 'Kolkata' is preferred), yet HAVING Salary > 50000 fails when Salary is neither in GROUP BY nor aggregated.\nReasoning (R): HAVING inspects post-group summary values (either grouped-by columns or aggregate expressions).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) clarifies valid vs invalid HAVING expressions.\nMarking Scheme: 1M.",
+          "hint": "What columns can appear safely in HAVING?"
+        },
+        {
+          "q": "Assertion (A): Nested aggregate SELECT MAX(AVG(Salary)) FROM Emp GROUP BY Dept; executes directly cleanly in standard MySQL.\nReasoning (R): MySQL forbids directly nesting aggregate functions inside another aggregate (MAX(AVG(...))), requiring a subquery or ORDER BY AVG(Salary) DESC LIMIT 1.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (Invalid use of group function). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Can you nest MAX(AVG(x)) directly in MySQL?"
+        },
+        {
+          "q": "Assertion (A): Adding a LIMIT 1 clause after ORDER BY AvgScore DESC fetches strictly the top-scoring department after GROUP BY Dept.\nReasoning (R): LIMIT N executes at the very end of SQL evaluation (after ORDER BY sorting completes).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and final-stage LIMIT truncation returns the top sorted group cleanly.\nMarking Scheme: 1M.",
+          "hint": "Check ORDER BY ... DESC LIMIT 1 position."
+        },
+        {
+          "q": "Assertion (A): A query SELECT COUNT(Name) FROM Stud; counts empty string '' (length 0 string) as NULL and skips it.\nReasoning (R): SQL distinguishes empty string '' (a real valid non-null character string, counted by COUNT(Name)) from NULL (missing value, skipped by COUNT(Name)).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false ('' IS counted by COUNT(Name)!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Is empty string '' skipped by COUNT(col)?"
+        }
+      ]
+    }
+  ]
+}

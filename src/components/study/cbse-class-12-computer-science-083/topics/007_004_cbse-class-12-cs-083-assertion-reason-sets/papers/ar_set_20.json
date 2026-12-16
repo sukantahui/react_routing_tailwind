@@ -1,0 +1,144 @@
+{
+  "paperId": "CBSE-XII-CS083-AR-SET-20",
+  "title": "CBSE Class XII CS (083) Assertion & Reason Set 20 — Network Protocols (HTTP, FTP, SMTP, POP3, IMAP, VoIP, TCP/IP) & Web Tech (DNS, URL)",
+  "duration": "30 Minutes",
+  "totalMarks": 20,
+  "prerequisites": "CBSE Class XII Computer Science (083) Board Level Assertion & Reasoning Practice",
+  "instructions": [
+    "Every question follows the official CBSE Class XII Computer Science (083) Assertion (A) and Reasoning (R) pattern strictly.",
+    "Read both Assertion (A) and Reasoning (R) independently first to judge whether each statement is true or false.",
+    "If both A and R are true, verify carefully whether Reasoning (R) provides the valid causal/logical explanation for Assertion (A).",
+    "Choose strictly one option from (A), (B), (C), or (D). Each question carries 1 mark (20 × 1 = 20 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A (Assertion & Reason)",
+      "type": "CBSE Board Level Assertion-Reasoning Objective Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 20,
+      "description": "Topic Focus: Network Protocols (HTTP, FTP, SMTP, POP3, IMAP, VoIP, TCP/IP) & Web Tech (DNS, URL). Attempt all 20 questions (20 × 1 = 20 Marks).",
+      "questions": [
+        {
+          "q": "Assertion (A): TCP/IP actually combines two core layered protocols: **TCP** (reliable ordered packet delivery, error checking, retransmission) and **IP** (logical addressing and packet routing).\nReasoning (R): Breaking messages into numbered packets and reassembling lost/reordered packets is handled cleanly by **TCP**, while **IP** handles hop-by-hop routing.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and role division explains TCP/IP reliability + routability.\nMarking Scheme: 1M.",
+          "hint": "Distinguish TCP (reliable reassembly) vs IP (logical addressing/routing)."
+        },
+        {
+          "q": "Assertion (A): **HTTP** (HyperText Transfer Protocol) uses stateless request-response communication between web browsers (clients) and web servers.\nReasoning (R): Because HTTP is stateless (forgetting past page requests), websites use cookies or session tokens to remember logged-in shopping carts.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and statelessness explains why cookies/sessions exist.\nMarking Scheme: 1M.",
+          "hint": "Why do websites rely on HTTP cookies?"
+        },
+        {
+          "q": "Assertion (A): **FTP** (File Transfer Protocol) uses TCP connections reliably to upload and download files between a local computer and a remote server.\nReasoning (R): **SMTP** (Simple Mail Transfer Protocol) also transfers files directly onto HTML web pages inside browsers instead of HTTP.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because SMTP transfers **email**, never browser HTML webpages (HTTP/HTTPS).\nMarking Scheme: 1M.",
+          "hint": "Match: FTP = files, HTTP = web pages, SMTP = outgoing email."
+        },
+        {
+          "q": "Assertion (A): Both **POP3** (Post Office Protocol v3) and **IMAP** (Internet Message Access Protocol) retrieve incoming emails from a mail server.\nReasoning (R): **IMAP** keeps emails synchronized directly on the server (letting phones and laptops view identical folders), whereas classic **POP3** downloads emails locally and often deletes server copies.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe POP3 vs IMAP (sync vs local download), without IMAP-vs-POP3 sync explaining how both fetch mail.\nMarking Scheme: 1M.",
+          "hint": "Contrast IMAP (multi-device server sync) vs POP3 (download-oriented)."
+        },
+        {
+          "q": "Assertion (A): **TELNET** encrypts remote terminal logins strongly (superior to SSH for secure banking administration).\nReasoning (R): **TELNET** transmits all keystrokes and passwords in unencrypted plain text, whereas **SSH** (Secure Shell) encrypts remote sessions cleanly!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (TELNET is insecure plain text). Reasoning (R) accurately contrasts TELNET vs SSH.\nMarking Scheme: 1M.",
+          "hint": "Compare plain-text TELNET vs encrypted SSH."
+        },
+        {
+          "q": "Assertion (A): **VoIP** (Voice over Internet Protocol) converts analog voice audio into compressed digital IP packets routed across the Internet (powering apps like WhatsApp Voice, Zoom, Skype).\nReasoning (R): Sending voice over shared packet-switched IP lines slashes international calling charges dramatically compared to dedicated PSTN circuit switching.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and IP packet sharing explains VoIP's low cost over traditional phone circuits.\nMarking Scheme: 1M.",
+          "hint": "Recall VoIP expansion and mechanism."
+        },
+        {
+          "q": "Assertion (A): **PPP** (Point-to-Point Protocol) establishes direct encapsulation, authentication (PAP/CHAP), and error detection across a dedicated point-to-point serial/ISP link.\nReasoning (R): PPP is used strictly inside local 50-PC Star office switches instead of Ethernet (802.3).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because Ethernet (IEEE 802.3) serves Star office LANs, while PPP serves direct link connections (e.g. ISP dial-up / PPPoE DSL).\nMarking Scheme: 1M.",
+          "hint": "Notice CBSE PPP vs Ethernet usage."
+        },
+        {
+          "q": "Assertion (A): When you type https://www.codernaccotax.co.in into a browser, **DNS** (Domain Name System) resolves that human-readable domain name into a numeric **IP address**.\nReasoning (R): Underlying IP routers route packets exclusively using numeric IP addresses rather than English domain strings.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and router IP-numeric dependency explains why **DNS** resolution runs first!\nMarking Scheme: 1M.",
+          "hint": "Think of DNS as the Internet's phonebook (Domain -> IP)."
+        },
+        {
+          "q": "Assertion (A): In a URL https://portal.school.edu:8443/cs/notes.html, https is the protocol scheme, portal.school.edu is the domain host, 8443 is the port, and /cs/notes.html is the resource path.\nReasoning (R): A **URL** (Uniform Resource Locator) uniquely identifies the network location and access protocol of any web resource.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and (R) defines URL structure matching (A)'s breakdown.\nMarking Scheme: 1M.",
+          "hint": "Dissect parts of a complete URL cleanly."
+        },
+        {
+          "q": "Assertion (A): **HTML** (HyperText Markup Language) focuses on **defining custom user tags describing arbitrary data meaning**, whereas **XML** (eXtensible Markup Language) offers strictly fixed presentation formatting tags like <h1> and <b>.\nReasoning (R): **HTML** uses fixed predefined presentation/structure tags (to display web pages), whereas **XML** (case-sensitive, strict closing tags) stores and transports structured self-describing data using user-defined tags!\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) completely swaps HTML and XML (false!). Reasoning (R) gives the textbook CBSE HTML vs XML distinction.\nMarking Scheme: 1M.",
+          "hint": "Remember: HTML = displays data (fixed tags), XML = carries/describes data (custom tags)!"
+        },
+        {
+          "q": "Assertion (A): Web Browsers (like Chrome, Firefox, Edge) act as client programs requesting and rendering HTML/CSS/JS pages from remote Web Servers (like Apache, Nginx).\nReasoning (R): Web servers store static files and execute server scripts to generate HTTP responses upon incoming client requests.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately describe Client Browser vs Web Server roles independently without server file execution explaining browser rendering.\nMarking Scheme: 1M.",
+          "hint": "Contrast Web Browser (Client) vs Web Server (Host)."
+        },
+        {
+          "q": "Assertion (A): Web Hosting leases server disk space, bandwidth, and uptime so public websites stay reachable 24/7 across the Internet.\nReasoning (R): Storing an index.html file strictly inside C:\\Desktop\\site\\index.html on an unplugged home PC without web server software/public routing makes it immediately accessible worldwide via .com.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because global public access requires a live web server, public IP/DNS mapping, and hosting uptime.\nMarking Scheme: 1M.",
+          "hint": "Understand purpose of Web Hosting."
+        },
+        {
+          "q": "Assertion (A): **Static Web Pages** deliver identical fixed HTML content to every visitor (stored unchanged on disk), whereas **Dynamic Web Pages** generate customized HTML per user/request (e.g. exam marksheet from MySQL).\nReasoning (R): Dynamic pages frequently use server-side code (Python/PHP/Node) plus database queries before replying to the browser.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and database-driven server generation explains how dynamic pages differ from fixed static files.\nMarking Scheme: 1M.",
+          "hint": "Compare Static vs Dynamic web pages (marksheet portal vs static brochure)."
+        },
+        {
+          "q": "Assertion (A): SMTP transmits outgoing mail directly (typically port 25/587), whereas HTTP never runs on TCP/IP.\nReasoning (R): HTTP, HTTPS, FTP, SMTP, POP3, IMAP, and SSH are all Application-Layer protocols riding atop TCP/IP.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (claiming HTTP never runs on TCP/IP is wrong!). Reasoning (R) is true.\nMarking Scheme: 1M.",
+          "hint": "Remember ALL these classic protocols sit inside TCP/IP's Application Layer!"
+        },
+        {
+          "q": "Assertion (A): NFC (Near Field Communication, ~4 cm contactless tap payments) has shorter range than standard Bluetooth (~10m).\nReasoning (R): SMS and VoIP require dedicated optical fibre cables wired straight into handheld phones.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because smartphones use cellular/Wi-Fi wireless radio links (never direct fiber cables plugged into phones!).\nMarking Scheme: 1M.",
+          "hint": "Check NFC contactless range vs cellular/Wi-Fi."
+        },
+        {
+          "q": "Assertion (A): HTTPS eliminates 100% of phishing attacks (since a valid SSL padlock guarantees the site owner is completely honest).\nReasoning (R): HTTPS encrypts transport between browser and server (protecting eavesdropping in transit), yet a malicious phishing site (like amaz0n-login.xyz) can STILL obtain an HTTPS padlock certificate (requiring URL domain vigilance!).\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Assertion (A) is false (HTTPS encrypts the wire, doesn't guarantee business legitimacy!). Reasoning (R) explains why cleanly.\nMarking Scheme: 1M.",
+          "hint": "Important cyber-safety check: HTTPS padlock = encrypted pipe, check domain name!"
+        },
+        {
+          "q": "Assertion (A): In **Cookies**, small key-value text tokens reside cleanly inside the user's **Web Browser** (sent along with subsequent HTTP requests to remember state).\nReasoning (R): Cookies are massive executable binary programs running unrestricted OS admin tasks silently.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because HTTP cookies are strictly small passive text key-value entries (not executable programs).\nMarking Scheme: 1M.",
+          "hint": "Verify what a browser HTTP Cookie actually stores (text strings only)."
+        },
+        {
+          "q": "Assertion (A): Top-Level Domains (TLDs) like .edu, .gov, .org, .in, and .com classify organizational category or country on the right side of a domain name.\nReasoning (R): Domain names resolve strictly left-to-right from root zone downward without hierarchy.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true but R is false.\nExplanation: Assertion (A) is true, whereas Reasoning (R) is false because DNS hierarchy places the broadest top-level root/TLD on the **rightmost** end (and most specific host/subdomain on the left).\nMarking Scheme: 1M.",
+          "hint": "Trace DNS hierarchy order (subdomain.domain.tld.)."
+        },
+        {
+          "q": "Assertion (A): When CBSE Case Studies ask Which protocol is best for live audio/video conferencing across branches?, the expected answer is **VoIP** (or Video Conferencing protocol over IP).\nReasoning (R): When transferring heavy bulk CAD/backup files across servers cleanly, **FTP** (or SFTP) is specifically designed for file transfer.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both A and R are true and R is not the correct explanation for A.\nExplanation: Both statements accurately map standard CBSE Q34 protocol questions (live voice -> VoIP, file transfer -> FTP).\nMarking Scheme: 1M.",
+          "hint": "Review CBSE Q34(iv/v) protocol answers (VoIP vs FTP vs HTTP/HTTPS)."
+        },
+        {
+          "q": "Assertion (A): MAC Address (e.g. 00:1A:2B:3C:4D:5E) occupies 6 bytes (48 bits written in hexadecimal), whereas IPv4 occupies 4 bytes (32 bits).\nReasoning (R): Hexadecimal notation compresses 48 bits cleanly into 12 hex digits grouped in pairs.\n(A) Both A and R are true and R is the correct explanation for A.\n(B) Both A and R are true and R is not the correct explanation for A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation for A.\nExplanation: Both (A) and (R) are true, and hex pairing (2 hex chars = 1 byte x 6 pairs = 48 bits) explains why MAC addresses write cleanly as 6 colon-separated hex pairs.\nMarking Scheme: 1M.",
+          "hint": "Count bits in 00:1A:2B:3C:4D:5E (6 bytes = 48 bits)."
+        }
+      ]
+    }
+  ]
+}

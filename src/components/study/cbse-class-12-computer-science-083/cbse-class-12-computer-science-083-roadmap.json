@@ -9,7 +9,7 @@
     "location": "25(10/A) Shibtala Road, PO – N. C. Pukur, Barrackpore, West Bengal, India",
     "trackType": "CBSE Class XII Computer Science (Code 083) Master Tutorial Roadmap",
     "version": "2.1.0",
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-12-16"
   },
   "folder": "cbse-class-12-computer-science-083",
   "subject": "Computer Science (083)",
@@ -1158,9 +1158,9 @@
     },
     {
       "segmentId": "segment-7-cbse-class-12-cs-083-examination-mastery",
-      "title": "Segment 7 – Examination Mastery: Solved Sample Papers, Suggested Mock Sets & Practical Lab Bank",
+      "title": "Segment 7 – Examination Mastery: Solved Sample Papers, Mock Lab Sets, 10-Yr PYQs & 30 Assertion-Reason Sets",
       "level": "Advanced / Board Mastery",
-      "summary": "Dedicated examination mastery hub featuring solved CBSE board question papers, suggested mock examination papers aligned with the official 70-mark blueprint, and a comprehensive 20+ program practical laboratory repository with viva voce guidance.",
+      "summary": "Dedicated examination mastery hub featuring solved CBSE board question papers, 10-year Board PYQ archives (2017–2026), practical sample papers, and 30 dedicated Board-Level Assertion & Reason Question Sets (600 unique questions covering Python, File Handling, Stack, Networks, SQL, and MySQL Connectivity).",
       "modules": [
         {
           "moduleId": "cs-083-sample-question-papers",
@@ -1345,8 +1345,88 @@
             "Foundation Python Track Archive (2019–2017): Classic Text/Stack Loops, Campus Networking & RDBMS"
           ],
           "previousModule": "007_002_cbse-class-12-cs-083-lab-practical-question-bank",
-          "nextModule": null,
+          "nextModule": "007_004_cbse-class-12-cs-083-assertion-reason-sets",
           "badge": "CBSE 10-Year PYQ Champion Badge"
+        },
+        {
+          "moduleId": "cs-083-assertion-reason-sets",
+          "slug": "007_004_cbse-class-12-cs-083-assertion-reason-sets",
+          "title": "CBSE Board Pattern: 30 Assertion & Reason Question Sets (20 Questions Each)",
+          "level": "Board Exam Special",
+          "estimatedHours": 20,
+          "tags": [
+            "assertion-reason",
+            "cbse-section-a",
+            "code-083",
+            "python-files-stack",
+            "sql-mysql",
+            "computer-networks"
+          ],
+          "topics": [
+            "Set 1: Official CBSE CS (083) Board Style Mix I (2023-2026 Pattern)",
+            "Set 2: Official CBSE CS (083) Board Style Mix II (PYQ HOTS & Conceptual Traps)",
+            "Set 3: Python Revision Tour: Tokens, Precedence, Loops & Expressions",
+            "Set 4: Strings: Slicing, Built-In Methods & Immutability",
+            "Set 5: Lists: Indexing, Methods, Shallow Copy & In-Place vs Sorted",
+            "Set 6: Tuples & Dictionaries: Unpacking, Keys, Hashing & Methods",
+            "Set 7: User-Defined Functions: Parameters, Return Mechanics & Mutable Defaults",
+            "Set 8: Variable Scope (LEGB), global Keyword, Modules & Standard Libraries",
+            "Set 9: Exception Handling (try, except, else, finally, raise) & Exceptions",
+            "Set 10: Text File Handling I: Open Modes, Buffers, Contexts & Line Endings",
+            "Set 11: Text File Reading Methods (read, readline, readlines) & File Pointers",
+            "Set 12: Binary Files & pickle Module (dump, load, EOFError & Serialization)",
+            "Set 13: Binary File CRUD: Search, In-Place seek/tell Update & Safe Temp Deletion",
+            "Set 14: CSV File Handling (csv.reader, csv.writer, writerows & Delimiters)",
+            "Set 15: Data Structures: Linear Stack Architecture (LIFO, Push, Pop, Peek)",
+            "Set 16: CBSE Section-B Stack Algorithms (Dictionary/List Filtering Push & Trace)",
+            "Set 17: Computer Networks I: Evolution (ARPANET), Switching & Data Communication",
+            "Set 18: Guided Media (Twisted Pair, Coaxial, Fibre) & Unguided Wireless Media",
+            "Set 19: Network Topologies (Star, Bus, Tree, Mesh) & Networking Devices",
+            "Set 20: Network Protocols (HTTP, FTP, SMTP, POP3, IMAP, VoIP, TCP/IP) & Web Tech",
+            "Set 21: CBSE Networking Case Study Rules (Server, Repeater, Switch, Firewall, WAN)",
+            "Set 22: Relational Database Concepts: Relations, Tuples, Domains, Degree & Keys",
+            "Set 23: SQL DDL (CREATE, ALTER, DROP) & Constraints (PK, UNIQUE, CHECK, DEFAULT)",
+            "Set 24: SQL DML, Filtering & Patterns (WHERE, IN, BETWEEN, LIKE, ORDER BY)",
+            "Set 25: SQL Aggregates (COUNT, SUM, AVG, MAX, MIN), GROUP BY & HAVING vs WHERE",
+            "Set 26: SQL Multi-Table Joins (Cartesian Product, Equi-Join, Natural Join & Aliases)",
+            "Set 27: Python-MySQL Connectivity (mysql.connector, cursor, execute, fetch*, commit)",
+            "Set 28: CBSE Pre-Board Intensive Mix I (Python Runtime Traps, Files & Stack HOTS)",
+            "Set 29: CBSE Pre-Board Intensive Mix II (SQL Aggregates, Joins, MySQL & Networks)",
+            "Set 30: Grand Full-Syllabus CBSE Board Exam Assertion-Reason Mastery Sprint"
+          ],
+          "learningOutcomes": [
+            "Master CBSE Section A Q17/Q18 Assertion (A) & Reasoning (R) questions across 30 complete 20-question sets (600 unique questions)",
+            "Verify Assertion truth, Reason truth, and causal 'Because R' explanations independently to avoid choosing (A) instead of (B)",
+            "Strengthen edge-case mastery across Python mutability/LEGB, Text/Binary/CSV pointers, LIFO Stacks, Networking Case Studies, and SQL NULL/GROUP BY rules"
+          ],
+          "prerequisites": [
+            "007_003_cbse-class-12-cs-083-last-10-years-board-questions"
+          ],
+          "difficulty": "Hard",
+          "difficultyIndex": 19,
+          "summary": "30 comprehensive CBSE Class XII Computer Science (083) Board-level Assertion & Reason practice sets (20 unique Assertion-Reasoning MCQs per set = 600 questions) modeled after 2023–2026 CISCE/CBSE Section A exam standards with detailed explanations, hints, and printable A4 format.",
+          "miniProjects": [
+            "600-Question CBSE Class XII CS (083) Assertion & Reason Mastery Portfolio"
+          ],
+          "exercises": {
+            "mcq": 600,
+            "shortAnswer": 0,
+            "coding": 0,
+            "caseStudy": 0
+          },
+          "assessment": {
+            "type": "30 Timed Assertion & Reason Question Sets (20 × 1 Mark Each)",
+            "passScore": 85
+          },
+          "teachingFlow": [
+            "Sets 1-9: CBSE PYQ Mixes, Python Core, Data Structures, Functions, LEGB & Exception Handling",
+            "Sets 10-16: Text/Binary/CSV File Pointers & CRUD + LIFO Linear Stack Implementations",
+            "Sets 17-27: Computer Networks Case Rules + SQL Constraints, Aggregates, Joins & Python-MySQL",
+            "Sets 28-30: Full-Syllabus Pre-Board & Final CBSE Board Assertion-Reason Mastery Sprints"
+          ],
+          "previousModule": "007_003_cbse-class-12-cs-083-last-10-years-board-questions",
+          "nextModule": null,
+          "badge": "CBSE 083 Assertion-Reason Master Badge"
         }
       ]
     },
@@ -1427,7 +1507,7 @@
             "Sets 5-7: Text File Word Parsing, Output Tracing, Safe Binary Deletion & Multi-Table SQL",
             "Sets 8-10: Nested Stacks, Security Protocols, Transactions & Grand 2027 Prediction Simulation"
           ],
-          "previousModule": "007_003_cbse-class-12-cs-083-last-10-years-board-questions",
+          "previousModule": "007_004_cbse-class-12-cs-083-assertion-reason-sets",
           "nextModule": "008_002_cbse-class-12-cs-083-probable-question-sets",
           "badge": "CBSE 2027 Admin Assessment Vault"
         },
