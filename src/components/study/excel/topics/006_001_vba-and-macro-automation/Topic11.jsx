@@ -72,7 +72,7 @@ export default function Topic11() {
           </div>
 
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight bg-gradient-to-r from-sky-400 via-teal-300 to-indigo-300 bg-clip-text text-transparent leading-tight">
-            {"Basic error handling: `On Error Resume Next`, `On Error GoTo ErrorHandler`"}
+            {"Basic error handling: On Error Resume Next, On Error GoTo ErrorHandler"}
           </h1>
 
           <p className="text-slate-300 text-base sm:text-lg mt-4 leading-relaxed max-w-4xl">

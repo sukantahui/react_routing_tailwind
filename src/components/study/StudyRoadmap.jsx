@@ -47,6 +47,7 @@ import {
 import TeacherProfileCard, { defaultTeacher } from "./common/TeacherProfileCard";
 
 const TopicBengaliExplanationModal = lazy(() => import("../../common/TopicBengaliExplanationModal"));
+const ExcelTeachingWorkbench = lazy(() => import("./excel/ExcelTeachingWorkbench"));
 
 // Subtle, refined segment themes (calm & soothing)
 const SEGMENT_THEMES = [
@@ -122,6 +123,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
   const [activeTabModal, setActiveTabModal] = useState(null); // 'outcomes' | 'books' | 'prereq' | null
   const [expandedTopics, setExpandedTopics] = useState({});
   const [copiedSlug, setCopiedSlug] = useState(null);
+  const searchSectionRef = React.useRef(null);
   const [toastMessage, setToastMessage] = useState(null);
   const [lastVisited, setLastVisited] = useState(null);
   const [authVersion, setAuthVersion] = useState(0);
@@ -1175,9 +1177,27 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
         </section>
 
         {/* ========================================================== */}
+        {/* Excel Teacher & Student Live Data & Logic Workbench        */}
+        {/* ========================================================== */}
+        {(subjectKey === "excel" || roadmapData?.folder === "excel") && (
+          <Suspense fallback={null}>
+            <ExcelTeachingWorkbench
+              roadmapFolder={roadmapData?.folder || "excel"}
+              onApplySearch={(term) => {
+                setSearch(term);
+                expandAllSegments();
+                setTimeout(() => {
+                  searchSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 80);
+              }}
+            />
+          </Suspense>
+        )}
+
+        {/* ========================================================== */}
         {/* Filter, Search & View Controls */}
         {/* ========================================================== */}
-        <section className="mb-8 space-y-3.5">
+        <section ref={searchSectionRef} className="mb-8 space-y-3.5 scroll-mt-20">
           
           {/* Top Row: Search Input & View Mode Toggles */}
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">

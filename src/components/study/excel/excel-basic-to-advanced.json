@@ -42,6 +42,10 @@
     "id": "excel-master-pro",
     "title": "Mastering Microsoft Excel: From Basics to Ultra Expert",
     "code": "EXCEL-PRO-901",
+    "program": "Data Analytics & Financial Modeling",
+    "semester": "All-in-One Track",
+    "academicYear": "Excel 365 / 2026",
+    "credits": 4,
     "level": "Beginner to Ultra Expert",
     "category": "Data Analytics, Financial Modeling, Business Intelligence & Automation",
     "totalAllottedHours": 145,
@@ -707,7 +711,7 @@
           ],
           "learningOutcomes": [
             "Convert standard data ranges into dynamic Excel Tables (Ctrl+T) with auto-expanding ranges",
-            "Author formulas using clean structured references (`[@Salary] * [@[Tax Rate]]`)",
+            "Author formulas using clean structured references ([@Salary] * [@[Tax Rate]])",
             "Execute multi-level custom sorting, dynamic text/date filtering, and duplicate removal",
             "Apply essential and advanced Excel functions (SUBTOTAL...) to build automated workplace models."
           ],
@@ -839,7 +843,7 @@
           ],
           "commonMistakes": [
             "Confusing FIND (case-sensitive) with SEARCH (case-insensitive)",
-            "Using standard formatting on elapsed hours over 24 instead of `[h]:mm`"
+            "Using standard formatting on elapsed hours over 24 instead of [h]:mm"
           ],
           "references": [
             "Microsoft Excel Text and Date Functions Documentation",
@@ -875,20 +879,20 @@
             "error-type"
           ],
           "topics": [
-            "{\"Boolean fundamentals in Excel: TRUE, FALSE, comparison operators, and ISBLANK/ISNUMBER\"}",
-            "{\"Single condition evaluation with the IF function\"}",
-            "{\"Compound logical conditions with AND, OR, and NOT functions\"}",
-            "{\"Mastering Nested IF formulas and avoiding deeply nested formula pitfalls\"}",
-            "{\"Modern multi-condition evaluation with the IFS function\"}",
-            "{\"Value branching and condition mapping with the SWITCH function\"}",
-            "{\"Error interception and handling: IFERROR, IFNA, and ISERROR\"}",
+            "Boolean fundamentals in Excel: TRUE, FALSE, comparison operators, and ISBLANK/ISNUMBER",
+            "Single condition evaluation with the IF function",
+            "Compound logical conditions with AND, OR, and NOT functions",
+            "Mastering Nested IF formulas and avoiding deeply nested formula pitfalls",
+            "Modern multi-condition evaluation with the IFS function",
+            "Value branching and condition mapping with the SWITCH function",
+            "Error interception and handling: IFERROR, IFNA, and ISERROR",
             "Practical Laboratory Exercises: Conditional Logic with IF and Related Functions Master Class",
-            "{\"Dynamic threshold scoring and tier classification systems\"}",
-            "{\"Conditional formatting using custom logical formulas\"}",
-            "{\"Combining logical functions with SUM, AVERAGE, and LOOKUP functions\"}",
-            "{\"Real-world case study: Automated student grade generator with honors and pass/fail rules\"}",
-            "{\"Real-world case study: Progressive income tax bracket calculation using nested logic\"}",
-            "{\"Practice Lab: Multi-tier sales commission and bonus calculation matrix\"}"
+            "Dynamic threshold scoring and tier classification systems",
+            "Conditional formatting using custom logical formulas",
+            "Combining logical functions with SUM, AVERAGE, and LOOKUP functions",
+            "Real-world case study: Automated student grade generator with honors and pass/fail rules",
+            "Real-world case study: Progressive income tax bracket calculation using nested logic",
+            "Practice Lab: Multi-tier sales commission and bonus calculation matrix"
           ],
           "learningOutcomes": [
             "Construct robust branching logic using IF, AND, OR, NOT, IFS, and SWITCH functions",
@@ -1117,8 +1121,8 @@
             "Practice Session: Building a Multi-Criteria Dynamic Lookup Hub",
             "Test Your Skill: VLOOKUP, HLOOKUP, INDEX-MATCH & XLOOKUP",
             "Dynamic Range Construction with OFFSET & Coordinate Geometry",
-            "{\"Grid Coordinate & Dimension Functions: Generating dynamic numbering, matrix dimensions, and zebra-striping using ROW(), ROWS(), COLUMN(), and COLUMNS()\"}",
-            "{\"Practice Lab: Advanced Dynamic Range Modeling with OFFSET, INDEX, and Coordinate Formulas\"}",
+            "Grid Coordinate & Dimension Functions: Generating dynamic numbering, matrix dimensions, and zebra-striping using ROW(), ROWS(), COLUMN(), and COLUMNS()",
+            "Practice Lab: Advanced Dynamic Range Modeling with OFFSET, INDEX, and Coordinate Formulas",
             "Practical Laboratory Exercises: Lookup Functions: VLOOKUP, HLOOKUP, INDEX-MATCH and XLOOKUP Master Class"
           ],
           "learningOutcomes": [
@@ -1187,20 +1191,20 @@
             "data-summarization"
           ],
           "topics": [
-            "{\"Understanding Pivot Tables: Dimensions, Measures, and Tabular Summarization\"}",
-            "{\"Preparing source data for Pivot Tables: Flat tables vs Matrix layouts\"}",
-            "{\"Creating Pivot Tables: Fields list, Rows, Columns, Values, and Filters areas\"}",
-            "{\"Value field settings: Sum, Count, Average, Min, Max, and Distinct Count (Data Model)\"}",
-            "{\"Showing values as: % of Grand Total, % of Column/Row, Difference From, Running Total\"}",
-            "{\"Grouping data in Pivot Tables: Grouping dates (Years, Quarters, Months), Numbers, and Text\"}",
-            "{\"Calculated Fields and Calculated Items: Adding custom business logic\"}",
+            "Understanding Pivot Tables: Dimensions, Measures, and Tabular Summarization",
+            "Preparing source data for Pivot Tables: Flat tables vs Matrix layouts",
+            "Creating Pivot Tables: Fields list, Rows, Columns, Values, and Filters areas",
+            "Value field settings: Sum, Count, Average, Min, Max, and Distinct Count (Data Model)",
+            "Showing values as: % of Grand Total, % of Column/Row, Difference From, Running Total",
+            "Grouping data in Pivot Tables: Grouping dates (Years, Quarters, Months), Numbers, and Text",
+            "Calculated Fields and Calculated Items: Adding custom business logic",
             "Practical Laboratory Exercises: Introduction to Pivot Tables and Pivot Charts Master Class",
-            "{\"Interactive filtering with Slicers and multi-pivot slicer connections\"}",
-            "{\"Time-series filtering with Timelines\"}",
-            "{\"Designing Pivot Charts: Column, Bar, Line, and Combo pivot charts\"}",
-            "{\"Formatting and Layout options: Compact, Outline, Tabular forms, and blank rows\"}",
-            "{\"Refreshing data, updating data sources, and dynamic table references\"}",
-            "{\"Real-world project: Building a 12-month commercial sales performance pivot report\"}"
+            "Interactive filtering with Slicers and multi-pivot slicer connections",
+            "Time-series filtering with Timelines",
+            "Designing Pivot Charts: Column, Bar, Line, and Combo pivot charts",
+            "Formatting and Layout options: Compact, Outline, Tabular forms, and blank rows",
+            "Refreshing data, updating data sources, and dynamic table references",
+            "Real-world project: Building a 12-month commercial sales performance pivot report"
           ],
           "learningOutcomes": [
             "Transform large multi-thousand-row transaction logs into multidimensional summary reports in seconds",
@@ -1285,24 +1289,24 @@
             "days360"
           ],
           "topics": [
-            "{\"Time Value of Money (TVM) principles: Present Value, Future Value, and Interest Rates\"}",
-            "{\"Loan payment computation with PMT, PPMT (Principal), and IPMT (Interest)\"}",
-            "{\"Cumulative loan interest and principal: CUMIPMT and CUMPRINC\"}",
-            "{\"Designing a dynamic Loan Amortization Schedule with extra payment simulation\"}",
-            "{\"Investment appraisal: Net Present Value (NPV) and Present Value (PV)\"}",
-            "{\"Real-world irregular cash flow valuation with XNPV\"}",
-            "{\"Internal Rate of Return (IRR) vs Modified Internal Rate of Return (MIRR)\"}",
+            "Time Value of Money (TVM) principles: Present Value, Future Value, and Interest Rates",
+            "Loan payment computation with PMT, PPMT (Principal), and IPMT (Interest)",
+            "Cumulative loan interest and principal: CUMIPMT and CUMPRINC",
+            "Designing a dynamic Loan Amortization Schedule with extra payment simulation",
+            "Investment appraisal: Net Present Value (NPV) and Present Value (PV)",
+            "Real-world irregular cash flow valuation with XNPV",
+            "Internal Rate of Return (IRR) vs Modified Internal Rate of Return (MIRR)",
             "Practical Laboratory Exercises: Financial Functions in Excel (Basic to Professional) Master Class",
-            "{\"Nominal vs Effective interest rates: NOMINAL and EFFECTIVE functions\"}",
-            "{\"Bond valuation and yield calculation: YIELD, PRICE, DURATION, and MDURATION\"}",
-            "{\"Asset depreciation modeling: SLN (Straight-line), DB (Declining balance), DDB (Double-declining), and SYD\"}",
-            "{\"Building a multi-period Discounted Cash Flow (DCF) company valuation model\"}",
-            "{\"Working Capital and Free Cash Flow to Firm (FCFF) financial engineering\"}",
-            "{\"Sensitivity tables for WACC (Weighted Average Cost of Capital) and Terminal Value\"}",
-            "{\"Advanced financial modeling best practices: Color coding, dynamic inputs, and auditing\"}",
-            "{\"Real-world case study: Commercial real estate investment appraisal model\"}",
-            "{\"Practice: Corporate equipment lease vs purchase decision matrix\"}",
-            "{\"Assessment: Comprehensive Financial Valuation & Amortization Lab\"}",
+            "Nominal vs Effective interest rates: NOMINAL and EFFECTIVE functions",
+            "Bond valuation and yield calculation: YIELD, PRICE, DURATION, and MDURATION",
+            "Asset depreciation modeling: SLN (Straight-line), DB (Declining balance), DDB (Double-declining), and SYD",
+            "Building a multi-period Discounted Cash Flow (DCF) company valuation model",
+            "Working Capital and Free Cash Flow to Firm (FCFF) financial engineering",
+            "Sensitivity tables for WACC (Weighted Average Cost of Capital) and Terminal Value",
+            "Advanced financial modeling best practices: Color coding, dynamic inputs, and auditing",
+            "Real-world case study: Commercial real estate investment appraisal model",
+            "Practice: Corporate equipment lease vs purchase decision matrix",
+            "Assessment: Comprehensive Financial Valuation & Amortization Lab",
             "Variable Declining Balance Depreciation",
             "Integrated 3-Statement Financial Modeling Architecture"
           ],
@@ -1386,19 +1390,19 @@
             "dget"
           ],
           "topics": [
-            "{\"Data validation fundamentals: Whole numbers, Decimals, Dates, and Text Length\"}",
-            "{\"Creating dynamic drop-down lists from named ranges and tables\"}",
-            "{\"Dependent (Cascading) drop-down lists using INDIRECT and dynamic arrays\"}",
-            "{\"Custom data validation with advanced formulas (preventing duplicates, regex-like rules)\"}",
-            "{\"Input messages, error alerts (Stop, Warning, Information), and circle invalid data\"}",
-            "{\"Formula auditing tools: Trace Precedents, Trace Dependents, and Remove Arrows\"}",
-            "{\"Step-by-step formula evaluation using Evaluate Formula tool\"}",
-            "{\"Identifying and resolving circular references and calculation bottlenecks\"}",
-            "{\"Cell protection: Locking formulas, unlocking input cells, and worksheet passwords\"}",
-            "{\"Workbook-level protection: Structure protection, encryption, and read-only recommendation\"}",
-            "{\"Document Inspector: Removing hidden properties, personal information, and metadata\"}",
-            "{\"Real-world case study: Designing a tamper-proof corporate budget entry template\"}",
-            "{\"Practice Lab: Multi-department procurement request form with strict validation\"}",
+            "Data validation fundamentals: Whole numbers, Decimals, Dates, and Text Length",
+            "Creating dynamic drop-down lists from named ranges and tables",
+            "Dependent (Cascading) drop-down lists using INDIRECT and dynamic arrays",
+            "Custom data validation with advanced formulas (preventing duplicates, regex-like rules)",
+            "Input messages, error alerts (Stop, Warning, Information), and circle invalid data",
+            "Formula auditing tools: Trace Precedents, Trace Dependents, and Remove Arrows",
+            "Step-by-step formula evaluation using Evaluate Formula tool",
+            "Identifying and resolving circular references and calculation bottlenecks",
+            "Cell protection: Locking formulas, unlocking input cells, and worksheet passwords",
+            "Workbook-level protection: Structure protection, encryption, and read-only recommendation",
+            "Document Inspector: Removing hidden properties, personal information, and metadata",
+            "Real-world case study: Designing a tamper-proof corporate budget entry template",
+            "Practice Lab: Multi-department procurement request form with strict validation",
             "Practical Laboratory Exercises: Data Validation, Protection and Cleaning Techniques Master Class"
           ],
           "learningOutcomes": [
@@ -1550,21 +1554,21 @@
             "waterfall-chart"
           ],
           "topics": [
-            "{\"Anatomy of an Executive Dashboard: Grid system, visual hierarchy, and color palettes\"}",
-            "{\"Defining and calculating Key Performance Indicators (KPIs): Target vs Actual, YoY Growth, MoM Variance\"}",
-            "{\"Building KPI Summary Cards with dynamic change indicators (▲ / ▼) and conditional styling\"}",
-            "{\"Interactive form controls: Drop-downs, Checkboxes, Option buttons, and Spinners\"}",
-            "{\"Dynamic named ranges using OFFSET, INDEX, and dynamic arrays for automated chart updates\"}",
-            "{\"Advanced visualization types: Waterfall charts for variance and P&L walk-throughs\"}",
-            "{\"Treemap and Sunburst charts for hierarchical data breakdown\"}",
+            "Anatomy of an Executive Dashboard: Grid system, visual hierarchy, and color palettes",
+            "Defining and calculating Key Performance Indicators (KPIs): Target vs Actual, YoY Growth, MoM Variance",
+            "Building KPI Summary Cards with dynamic change indicators (▲ / ▼) and conditional styling",
+            "Interactive form controls: Drop-downs, Checkboxes, Option buttons, and Spinners",
+            "Dynamic named ranges using OFFSET, INDEX, and dynamic arrays for automated chart updates",
+            "Advanced visualization types: Waterfall charts for variance and P&L walk-throughs",
+            "Treemap and Sunburst charts for hierarchical data breakdown",
             "Practical Laboratory Exercises: Basic Dashboards and Reporting Master Class",
-            "{\"Bullet charts and Gauge charts for target vs achievement tracking\"}",
-            "{\"In-cell data visualization: Micro-charts with Sparklines (Line, Column, Win/Loss)\"}",
-            "{\"In-cell progress bars and heatmap matrices using advanced conditional formatting\"}",
-            "{\"Connecting multiple charts to synchronized slicer panels\"}",
-            "{\"Designing clean print/PDF report layouts for C-suite executive briefings\"}",
-            "{\"Real-world capstone: Building an Executive C-Suite Sales & Profitability Dashboard from scratch\"}",
-            "{\"Assessment: Interactive Operations & Supply Chain Executive KPI Portal\"}"
+            "Bullet charts and Gauge charts for target vs achievement tracking",
+            "In-cell data visualization: Micro-charts with Sparklines (Line, Column, Win/Loss)",
+            "In-cell progress bars and heatmap matrices using advanced conditional formatting",
+            "Connecting multiple charts to synchronized slicer panels",
+            "Designing clean print/PDF report layouts for C-suite executive briefings",
+            "Real-world capstone: Building an Executive C-Suite Sales & Profitability Dashboard from scratch",
+            "Assessment: Interactive Operations & Supply Chain Executive KPI Portal"
           ],
           "learningOutcomes": [
             "Architect C-suite level executive dashboards following modern UX/UI grid principles and visual hierarchy",
@@ -1660,7 +1664,7 @@
             "Dynamic Validation Lists Fed Directly by Spilled Array Ranges (A2# Syntax)",
             "Real-World Project: Building an Automated Live Search and Filter Table Without VBA",
             "Practice Lab: Multi-Criteria Customer Segmentation Engine with Dynamic Array Spilling",
-            "{\"Modern Dynamic Array Aggregations: Building formula-based Pivot Tables with GROUPBY, PIVOTBY, and PERCENTOF\"}",
+            "Modern Dynamic Array Aggregations: Building formula-based Pivot Tables with GROUPBY, PIVOTBY, and PERCENTOF",
             "Advanced #Spill Matrix Transformations: Combining LET(), UNIQUE(), FILTER(), and Dynamic Range Reshaping",
             "Modern Formula-Driven Pivot Reports with GROUPBY & PIVOTBY"
           ],
@@ -1698,15 +1702,15 @@
           ],
           "commonMistakes": [
             "Placing blocking data or formatting in the spill path causing #SPILL! errors",
-            "Using regular range references when referencing a spilled result instead of the `#` operator"
+            "Using regular range references when referencing a spilled result instead of the # operator"
           ],
           "references": [
             "Microsoft Support: Dynamic array formulas and spilled array behavior",
             "Microsoft Excel 365 Formulas and Functions - Chapter 4: Dynamic Arrays"
           ],
           "teachingTips": [
-            "Show how `=SORT(UNIQUE(FILTER(...)))` replaces hours of manual filtering and copy-pasting.",
-            "Demonstrate how Data Validation dropdowns can point directly to `=A2#` to auto-expand."
+            "Show how =SORT(UNIQUE(FILTER(...))) replaces hours of manual filtering and copy-pasting.",
+            "Demonstrate how Data Validation dropdowns can point directly to =A2# to auto-expand."
           ],
           "preReading": [
             "Basic Dashboards and Reporting module"
@@ -1793,8 +1797,8 @@
             "Excel 365 Formulas and Functions - Chapter 14"
           ],
           "teachingTips": [
-            "Demonstrate how `VSTACK(Table1, Table2, Table3)` eliminates complex manual copy-paste consolidation.",
-            "Showcase `TOCOL(Range, 1)` to automatically skip blank cells in matrix schedules."
+            "Demonstrate how VSTACK(Table1, Table2, Table3) eliminates complex manual copy-paste consolidation.",
+            "Showcase TOCOL(Range, 1) to automatically skip blank cells in matrix schedules."
           ],
           "preReading": [
             "Modern Lookup & Dynamic Array Functions module"
@@ -1824,7 +1828,7 @@
           ],
           "topics": [
             "Introduction to LAMBDA: Native Custom Functions Without VBA",
-            "LAMBDA Syntax & In-Cell Immediate Execution `(LAMBDA(...)(...))`",
+            "LAMBDA Syntax & In-Cell Immediate Execution (LAMBDA(...)(...))",
             "Registering & Naming LAMBDA Functions in Excel Name Manager",
             "Documenting LAMBDA Parameters & Syntax Hints for End-Users",
             "Handling Optional Parameters with ISOMITTED & Default Fallbacks",
@@ -1954,14 +1958,14 @@
           ],
           "commonMistakes": [
             "Writing overly greedy regex quantifiers that consume unintended trailing characters",
-            "Failing to escape special regex characters (e.g. `\\.` or `\\$`) when searching for literals"
+            "Failing to escape special regex characters (e.g. \\. or \\$) when searching for literals"
           ],
           "references": [
             "Microsoft Support: Regular Expression functions in Excel",
             "Mastering Regular Expressions by Jeffrey E.F. Friedl"
           ],
           "teachingTips": [
-            "Build regex patterns incrementally starting from character classes `[0-9]` to quantifiers `+` and anchors `^$`.",
+            "Build regex patterns incrementally starting from character classes [0-9] to quantifiers + and anchors ^$.",
             "Use REGEXTEST directly inside Conditional Formatting rules to highlight invalid entries in red live."
           ],
           "preReading": [
@@ -2093,7 +2097,7 @@
             "Functional Recursion & State Accumulation in Power Query M"
           ],
           "learningOutcomes": [
-            "Write and edit custom M language scripts directly in Advanced Editor using `let...in` syntax",
+            "Write and edit custom M language scripts directly in Advanced Editor using let...in syntax",
             "Develop parameter-driven reusable M custom functions for multi-source data extraction and web API ingestion",
             "Leverage Query Folding to delegate heavy transformations to backend database servers for lightning performance"
           ],
@@ -2125,7 +2129,7 @@
           ],
           "commonMistakes": [
             "Breaking Query Folding by injecting unsupported M steps early in the query pipeline",
-            "Case-sensitivity errors in M function names (e.g., typing `table.selectrows` instead of `Table.SelectRows`)"
+            "Case-sensitivity errors in M function names (e.g., typing table.selectrows instead of Table.SelectRows)"
           ],
           "references": [
             "Power Query M Reference Guide - Microsoft Learn",
@@ -2133,7 +2137,7 @@
           ],
           "teachingTips": [
             "Open the Advanced Editor on a simple query to show how every UI button click generates an immutable M step variable.",
-            "Demonstrate `Table.Buffer` to prevent repeated slow web API calls during multi-step transformations."
+            "Demonstrate Table.Buffer to prevent repeated slow web API calls during multi-step transformations."
           ],
           "preReading": [
             "Power Query – Import, Transform & Clean Data module"
@@ -2158,20 +2162,20 @@
             "measures"
           ],
           "topics": [
-            "{\"Introduction to Power Pivot and the xVelocity In-Memory Tabular Engine (VertiPaq)\"}",
-            "{\"Overcoming Excel's 1-million row limit: Handling millions of rows with high compression\"}",
-            "{\"Dimensional Modeling principles: Fact Tables vs Dimension Tables (Star Schema vs Snowflake Schema)\"}",
-            "{\"Creating and managing relationships: One-to-Many (1:*) and Cardinality\"}",
-            "{\"Cross-filter direction: Single vs Both directions and avoiding ambiguous relationship paths\"}",
-            "{\"Designing a dedicated Calendar / Date Dimension table (Standard and Fiscal calendars)\"}",
-            "{\"Calculated Columns vs Calculated Measures: Memory footprint vs CPU computation at query time\"}",
+            "Introduction to Power Pivot and the xVelocity In-Memory Tabular Engine (VertiPaq)",
+            "Overcoming Excel's 1-million row limit: Handling millions of rows with high compression",
+            "Dimensional Modeling principles: Fact Tables vs Dimension Tables (Star Schema vs Snowflake Schema)",
+            "Creating and managing relationships: One-to-Many (1:*) and Cardinality",
+            "Cross-filter direction: Single vs Both directions and avoiding ambiguous relationship paths",
+            "Designing a dedicated Calendar / Date Dimension table (Standard and Fiscal calendars)",
+            "Calculated Columns vs Calculated Measures: Memory footprint vs CPU computation at query time",
             "Practical Laboratory Exercises: Power Pivot & Data Modeling Master Class",
-            "{\"Formatting measures, organizing display folders, and hiding technical keys from end-users\"}",
-            "{\"Creating Hierarchies (Year > Quarter > Month > Day, Category > Subcategory > Product)\"}",
-            "{\"Defining Key Performance Indicators (KPIs) with status thresholds in Power Pivot\"}",
-            "{\"Connecting Excel Pivot Tables directly to the Power Pivot Data Model\"}",
-            "{\"Analyzing VertiPaq compression, memory usage, and relationship integrity\"}",
-            "{\"Real-world project: Designing an Enterprise Retail Data Model with multi-table relationships\"}"
+            "Formatting measures, organizing display folders, and hiding technical keys from end-users",
+            "Creating Hierarchies (Year > Quarter > Month > Day, Category > Subcategory > Product)",
+            "Defining Key Performance Indicators (KPIs) with status thresholds in Power Pivot",
+            "Connecting Excel Pivot Tables directly to the Power Pivot Data Model",
+            "Analyzing VertiPaq compression, memory usage, and relationship integrity",
+            "Real-world project: Designing an Enterprise Retail Data Model with multi-table relationships"
           ],
           "learningOutcomes": [
             "Analyze multi-million row datasets exceeding standard sheet limits using the in-memory VertiPaq engine",
@@ -2239,21 +2243,21 @@
             "datesytd"
           ],
           "topics": [
-            "{\"Introduction to DAX: Philosophy, Syntax, and Comparison with Excel formulas\"}",
-            "{\"Understanding Evaluation Contexts: Row Context vs Filter Context (The core of DAX)\"}",
-            "{\"Context Transition: Transforming Row Context into Filter Context with CALCULATE\"}",
-            "{\"The CALCULATE function: Modifying and overriding filter contexts dynamically\"}",
-            "{\"Modifying filters with ALL, ALLEXCEPT, ALLSELECTED, and REMOVEFILTERS\"}",
-            "{\"Iterator functions (X-functions): SUMX, AVERAGEX, MINX, MAXX, and COUNTX\"}",
-            "{\"Dynamic condition filtering with the FILTER function\"}",
+            "Introduction to DAX: Philosophy, Syntax, and Comparison with Excel formulas",
+            "Understanding Evaluation Contexts: Row Context vs Filter Context (The core of DAX)",
+            "Context Transition: Transforming Row Context into Filter Context with CALCULATE",
+            "The CALCULATE function: Modifying and overriding filter contexts dynamically",
+            "Modifying filters with ALL, ALLEXCEPT, ALLSELECTED, and REMOVEFILTERS",
+            "Iterator functions (X-functions): SUMX, AVERAGEX, MINX, MAXX, and COUNTX",
+            "Dynamic condition filtering with the FILTER function",
             "Practical Laboratory Exercises: DAX (Data Analysis Expressions) Mastery & Time Intelligence Master Class",
-            "{\"Time Intelligence setup: Requirements for standard date tables and continuous dates\"}",
-            "{\"Year-to-Date, Quarter-to-Date, Month-to-Date metrics: TOTALYTD, DATESYTD, TOTALQTD, TOTALMTD\"}",
-            "{\"Period-over-Period comparisons: SAMEPERIODLASTYEAR, DATEADD, and PARALLELPERIOD\"}",
-            "{\"Moving averages and rolling totals: DATESINPERIOD and DATESBETWEEN\"}",
-            "{\"Semi-additive measures: Opening and Closing balances for inventory and banking (CLOSINGBALANCEMONTH)\"}",
-            "{\"Advanced ranking and top-performer DAX: RANKX and TOPN\"}",
-            "{\"Real-world capstone: Building an Enterprise Financial & Sales Performance DAX Measure Suite\"}"
+            "Time Intelligence setup: Requirements for standard date tables and continuous dates",
+            "Year-to-Date, Quarter-to-Date, Month-to-Date metrics: TOTALYTD, DATESYTD, TOTALQTD, TOTALMTD",
+            "Period-over-Period comparisons: SAMEPERIODLASTYEAR, DATEADD, and PARALLELPERIOD",
+            "Moving averages and rolling totals: DATESINPERIOD and DATESBETWEEN",
+            "Semi-additive measures: Opening and Closing balances for inventory and banking (CLOSINGBALANCEMONTH)",
+            "Advanced ranking and top-performer DAX: RANKX and TOPN",
+            "Real-world capstone: Building an Enterprise Financial & Sales Performance DAX Measure Suite"
           ],
           "learningOutcomes": [
             "Master DAX evaluation contexts (Row Context, Filter Context) and execute Context Transitions using CALCULATE",
@@ -2330,25 +2334,25 @@
             "performance-optimization"
           ],
           "topics": [
-            "{\"Introduction to Visual Basic for Applications (VBA) and Excel Automation\"}",
-            "{\"Enabling the Developer Tab, Macro Security settings, and Trust Center configuration\"}",
-            "{\"Recording macros: Relative vs Absolute recording modes and examining generated code\"}",
-            "{\"Exploring the Visual Basic Editor (VBE): Code Window, Project Explorer, and Properties Window\"}",
-            "{\"VBA Language fundamentals: Variables, Data types, Option Explicit, and Scope (Dim, Public, Private)\"}",
-            "{\"The Excel Object Model hierarchy: Application > Workbooks > Worksheets > Range > Cells\"}",
-            "{\"Working with Ranges and Cells: Value, Text, Formula, Offset, CurrentRegion, and SpecialCells\"}",
+            "Introduction to Visual Basic for Applications (VBA) and Excel Automation",
+            "Enabling the Developer Tab, Macro Security settings, and Trust Center configuration",
+            "Recording macros: Relative vs Absolute recording modes and examining generated code",
+            "Exploring the Visual Basic Editor (VBE): Code Window, Project Explorer, and Properties Window",
+            "VBA Language fundamentals: Variables, Data types, Option Explicit, and Scope (Dim, Public, Private)",
+            "The Excel Object Model hierarchy: Application > Workbooks > Worksheets > Range > Cells",
+            "Working with Ranges and Cells: Value, Text, Formula, Offset, CurrentRegion, and SpecialCells",
             "Practical Laboratory Exercises: VBA & Macro Automation Master Class",
-            "{\"Looping constructs: For...Next, For Each...Next (Looping over sheets, cells, shapes), and Do While/Until\"}",
-            "{\"Writing Sub procedures and custom User-Defined Functions (UDFs) callable in worksheet cells\"}",
-            "{\"Speed optimization techniques: `Application.ScreenUpdating = False`, `Application.Calculation = xlCalculationManual`\"}",
-            "{\"Basic error handling: `On Error Resume Next`, `On Error GoTo ErrorHandler`\"}",
-            "{\"Working with MsgBox and InputBox for user interaction\"}",
-            "{\"Real-world project: Building an automated one-click workbook report generator and formatter\"}"
+            "Looping constructs: For...Next, For Each...Next (Looping over sheets, cells, shapes), and Do While/Until",
+            "Writing Sub procedures and custom User-Defined Functions (UDFs) callable in worksheet cells",
+            "Speed optimization techniques: Application.ScreenUpdating = False, Application.Calculation = xlCalculationManual",
+            "Basic error handling: On Error Resume Next, On Error GoTo ErrorHandler",
+            "Working with MsgBox and InputBox for user interaction",
+            "Real-world project: Building an automated one-click workbook report generator and formatter"
           ],
           "learningOutcomes": [
             "Navigate the Visual Basic Editor (VBE) and write structured, bug-free VBA macros using Option Explicit",
             "Manipulate the Excel Object Model (Application, Workbooks, Worksheets, Range, Cells) with loops and conditional logic",
-            "Accelerate macro execution speed up to 50x using `ScreenUpdating = False` and array memory manipulation"
+            "Accelerate macro execution speed up to 50x using ScreenUpdating = False and array memory manipulation"
           ],
           "prerequisites": [
             "excel-dax-mastery"
@@ -2377,16 +2381,16 @@
             "Writing modular, maintainable VBA code with proper exception handling"
           ],
           "commonMistakes": [
-            "Using `.Select` and `.Activate` excessively in recorded code which slows macro execution dramatically",
-            "Omitting `Option Explicit` leading to silent bugs from misspelled variable names"
+            "Using .Select and .Activate excessively in recorded code which slows macro execution dramatically",
+            "Omitting Option Explicit leading to silent bugs from misspelled variable names"
           ],
           "references": [
             "Excel VBA Programming For Dummies by Michael Alexander & John Walkenbach",
             "Microsoft Learn: Office VBA Reference - Excel"
           ],
           "teachingTips": [
-            "Teach students to delete `.Select` lines by directly chaining target ranges: `Range('A1').Value = 100` instead of `Range('A1').Select; Selection.Value = 100`.",
-            "Demonstrate how `Application.ScreenUpdating = False` prevents screen flickering and speeds up execution."
+            "Teach students to delete .Select lines by directly chaining target ranges: Range('A1').Value = 100 instead of Range('A1').Select; Selection.Value = 100.",
+            "Demonstrate how Application.ScreenUpdating = False prevents screen flickering and speeds up execution."
           ],
           "preReading": [
             "DAX Mastery & Time Intelligence module"
@@ -2411,24 +2415,24 @@
             "add-ins"
           ],
           "topics": [
-            "{\"Event-Driven Programming: Workbook events (`Workbook_Open`, `Workbook_BeforeSave`, `Workbook_BeforeClose`)\"}",
-            "{\"Worksheet events: `Worksheet_Change`, `Worksheet_SelectionChange`, `Worksheet_Calculate`\"}",
-            "{\"Designing professional GUI UserForms: TextBoxes, ComboBoxes, ListBoxes, CheckBoxes, and CommandButtons\"}",
-            "{\"UserForm validation, initialization events (`UserForm_Initialize`), and data write-back to worksheets\"}",
-            "{\"Multi-page and Tabbed UserForms for complex enterprise data entry\"}",
-            "{\"File System Automation using `Scripting.FileSystemObject` (FSO): Creating, moving, reading, and deleting files/folders\"}",
-            "{\"Batch processing all workbooks inside a directory automatically\"}",
+            "Event-Driven Programming: Workbook events (Workbook_Open, Workbook_BeforeSave, Workbook_BeforeClose)",
+            "Worksheet events: Worksheet_Change, Worksheet_SelectionChange, Worksheet_Calculate",
+            "Designing professional GUI UserForms: TextBoxes, ComboBoxes, ListBoxes, CheckBoxes, and CommandButtons",
+            "UserForm validation, initialization events (UserForm_Initialize), and data write-back to worksheets",
+            "Multi-page and Tabbed UserForms for complex enterprise data entry",
+            "File System Automation using Scripting.FileSystemObject (FSO): Creating, moving, reading, and deleting files/folders",
+            "Batch processing all workbooks inside a directory automatically",
             "Practical Laboratory Exercises: Advanced VBA: UserForms, Events & System Integration Master Class",
-            "{\"Automating PowerPoint from Excel VBA: Generating executive slide decks dynamically from Excel charts\"}",
-            "{\"Robust enterprise error handling, call stack tracing, and debug logging to text files\"}",
-            "{\"Windows API declarations in VBA (64-bit PtrSafe calls, sleep timers, file dialogs)\"}",
-            "{\"Protecting and locking VBA Project code with passwords and obfuscation principles\"}",
-            "{\"Creating and distributing custom Excel Add-ins (`.xlam`)\"}",
-            "{\"Real-world project: Developing a full-fledged Corporate Inventory Management & Billing System with UserForms\"}"
+            "Automating PowerPoint from Excel VBA: Generating executive slide decks dynamically from Excel charts",
+            "Robust enterprise error handling, call stack tracing, and debug logging to text files",
+            "Windows API declarations in VBA (64-bit PtrSafe calls, sleep timers, file dialogs)",
+            "Protecting and locking VBA Project code with passwords and obfuscation principles",
+            "Creating and distributing custom Excel Add-ins (.xlam)",
+            "Real-world project: Developing a full-fledged Corporate Inventory Management & Billing System with UserForms"
           ],
           "learningOutcomes": [
             "Design responsive Graphical User Interfaces (UserForms) with input validation for interactive business applications",
-            "Implement event-driven automation triggered by cell edits (`Worksheet_Change`) and workbook launches (`Workbook_Open`)",
+            "Implement event-driven automation triggered by cell edits (Worksheet_Change) and workbook launches (Workbook_Open)",
             "Automate external Microsoft Office applications (Outlook emails, PowerPoint slide generation) and Windows File Systems (FSO)"
           ],
           "prerequisites": [
@@ -2458,16 +2462,16 @@
             "Cross-application Office automation and enterprise add-in deployment"
           ],
           "commonMistakes": [
-            "Causing infinite recursion loops in `Worksheet_Change` events by forgetting `Application.EnableEvents = False`",
-            "Using 32-bit API declarations in modern 64-bit Excel without `PtrSafe` qualifiers"
+            "Causing infinite recursion loops in Worksheet_Change events by forgetting Application.EnableEvents = False",
+            "Using 32-bit API declarations in modern 64-bit Excel without PtrSafe qualifiers"
           ],
           "references": [
             "Professional Excel Development by Rob Bovey, Dennis Wallentin, Stephen Bullen, and John Green",
             "Microsoft Learn: VBA UserForms and Controls Guide"
           ],
           "teachingTips": [
-            "Always wrap event modification code in `Application.EnableEvents = False ... Application.EnableEvents = True` with an error handler fallback.",
-            "Demonstrate how to bundle custom macros into a `.xlam` add-in with a dedicated custom Ribbon button."
+            "Always wrap event modification code in Application.EnableEvents = False ... Application.EnableEvents = True with an error handler fallback.",
+            "Demonstrate how to bundle custom macros into a .xlam add-in with a dedicated custom Ribbon button."
           ],
           "preReading": [
             "VBA & Macro Automation module"
@@ -2492,24 +2496,24 @@
             "json-parsing"
           ],
           "topics": [
-            "{\"Introduction to ADO (ActiveX Data Objects) and connecting Excel to relational databases\"}",
-            "{\"Establishing connection strings for MySQL, PostgreSQL, SQL Server, and Microsoft Access\"}",
-            "{\"Executing SQL Queries (SELECT, INSERT, UPDATE, DELETE) directly from Excel VBA\"}",
-            "{\"Fetching SQL recordsets into Excel ranges with high-speed `Range.CopyFromRecordset`\"}",
-            "{\"Parameterized SQL queries in VBA to prevent SQL injection and handle dynamic user inputs\"}",
-            "{\"Querying closed Excel workbooks as relational database tables using SQL without opening them\"}",
-            "{\"Consuming external REST APIs and JSON endpoints using `MSXML2.ServerXMLHTTP` in VBA\"}",
+            "Introduction to ADO (ActiveX Data Objects) and connecting Excel to relational databases",
+            "Establishing connection strings for MySQL, PostgreSQL, SQL Server, and Microsoft Access",
+            "Executing SQL Queries (SELECT, INSERT, UPDATE, DELETE) directly from Excel VBA",
+            "Fetching SQL recordsets into Excel ranges with high-speed Range.CopyFromRecordset",
+            "Parameterized SQL queries in VBA to prevent SQL injection and handle dynamic user inputs",
+            "Querying closed Excel workbooks as relational database tables using SQL without opening them",
+            "Consuming external REST APIs and JSON endpoints using MSXML2.ServerXMLHTTP in VBA",
             "Practical Laboratory Exercises: External Data Automation: ADODB SQL Connections & Web APIs Master Class",
-            "{\"Automating multi-database ETL data extraction into Excel staging sheets\"}",
-            "{\"Managing database transactions in VBA (`BeginTrans`, `CommitTrans`, `RollbackTrans`)\"}",
-            "{\"Security best practices: Managing database credentials securely in VBA\"}",
-            "{\"Real-world project: Building an automated two-way synchronization tool between Excel and a MySQL Server\"}",
-            "{\"Real-world project: Automated daily exchange rate and stock price fetcher via web API\"}",
-            "{\"Assessment: Enterprise Database Automation & SQL Integration Lab\"}"
+            "Automating multi-database ETL data extraction into Excel staging sheets",
+            "Managing database transactions in VBA (BeginTrans, CommitTrans, RollbackTrans)",
+            "Security best practices: Managing database credentials securely in VBA",
+            "Real-world project: Building an automated two-way synchronization tool between Excel and a MySQL Server",
+            "Real-world project: Automated daily exchange rate and stock price fetcher via web API",
+            "Assessment: Enterprise Database Automation & SQL Integration Lab"
           ],
           "learningOutcomes": [
             "Connect Excel workbooks to external relational database servers (SQL Server, MySQL, PostgreSQL) via ADODB",
-            "Execute direct SQL queries (SELECT/INSERT/UPDATE) and stream millions of rows instantly via `CopyFromRecordset`",
+            "Execute direct SQL queries (SELECT/INSERT/UPDATE) and stream millions of rows instantly via CopyFromRecordset",
             "Consume external REST web APIs and parse JSON responses directly inside VBA procedures"
           ],
           "prerequisites": [
@@ -2539,7 +2543,7 @@
             "Automating end-to-end data pipelines between cloud/on-premise SQL servers and executive workbooks"
           ],
           "commonMistakes": [
-            "Looping through recordset rows one by one instead of using the instantaneous `Range.CopyFromRecordset` method",
+            "Looping through recordset rows one by one instead of using the instantaneous Range.CopyFromRecordset method",
             "Concatenating raw user inputs into SQL strings creating SQL injection vulnerabilities"
           ],
           "references": [
@@ -2547,8 +2551,8 @@
             "Connecting Excel to SQL Server and MySQL - Developer Documentation"
           ],
           "teachingTips": [
-            "Benchmark fetching 50,000 records: cell loop (60 seconds) vs `CopyFromRecordset` (0.2 seconds) to shock students with performance reality.",
-            "Demonstrate querying closed Excel files using `Microsoft.ACE.OLEDB.12.0`."
+            "Benchmark fetching 50,000 records: cell loop (60 seconds) vs CopyFromRecordset (0.2 seconds) to shock students with performance reality.",
+            "Demonstrate querying closed Excel files using Microsoft.ACE.OLEDB.12.0."
           ],
           "preReading": [
             "Advanced VBA: UserForms, Events & System Integration module"
@@ -2573,20 +2577,20 @@
             "teams"
           ],
           "topics": [
-            "{\"Introduction to Office Scripts: Modern cross-platform automation for Excel on the Web and Desktop\"}",
-            "{\"Comparing VBA vs Office Scripts: TypeScript/JavaScript vs Visual Basic, Cloud vs Desktop\"}",
-            "{\"The Office Scripts Code Editor and Action Recorder in Excel for Web\"}",
-            "{\"TypeScript fundamentals for Excel: Variables, Types, Arrays, Objects, and Async/Await\"}",
-            "{\"The Office Scripts Object Model: `ExcelScript.Workbook`, `Worksheet`, `Range`, `Table`\"}",
-            "{\"Reading, writing, and formatting ranges with Office Scripts\"}",
-            "{\"Creating, modifying, and auto-sorting Excel Tables and Pivot Tables via script\"}",
+            "Introduction to Office Scripts: Modern cross-platform automation for Excel on the Web and Desktop",
+            "Comparing VBA vs Office Scripts: TypeScript/JavaScript vs Visual Basic, Cloud vs Desktop",
+            "The Office Scripts Code Editor and Action Recorder in Excel for Web",
+            "TypeScript fundamentals for Excel: Variables, Types, Arrays, Objects, and Async/Await",
+            "The Office Scripts Object Model: ExcelScript.Workbook, Worksheet, Range, Table",
+            "Reading, writing, and formatting ranges with Office Scripts",
+            "Creating, modifying, and auto-sorting Excel Tables and Pivot Tables via script",
             "Practical Laboratory Exercises: Modern Office Scripts (TypeScript) & Power Automate Master Class",
-            "{\"Integrating Office Scripts with Microsoft Power Automate (Cloud Flows)\"}",
-            "{\"Triggering automated Excel workflows from Microsoft Forms, Emails, or scheduled cloud timers\"}",
-            "{\"Processing incoming CSV attachments from emails and writing records to Excel tables in SharePoint/OneDrive\"}",
-            "{\"Generating automated Teams/Slack notifications and PDF reports from Excel via Power Automate\"}",
-            "{\"Error handling, logging with `console.log()`, and script debugging best practices\"}",
-            "{\"Real-world project: Building an automated cloud expense approval and ledger posting pipeline\"}"
+            "Integrating Office Scripts with Microsoft Power Automate (Cloud Flows)",
+            "Triggering automated Excel workflows from Microsoft Forms, Emails, or scheduled cloud timers",
+            "Processing incoming CSV attachments from emails and writing records to Excel tables in SharePoint/OneDrive",
+            "Generating automated Teams/Slack notifications and PDF reports from Excel via Power Automate",
+            "Error handling, logging with console.log(), and script debugging best practices",
+            "Real-world project: Building an automated cloud expense approval and ledger posting pipeline"
           ],
           "learningOutcomes": [
             "Write cross-platform automation scripts in TypeScript using Microsoft Office Scripts for Excel Web and Desktop",
@@ -2663,23 +2667,23 @@
             "statsmodels"
           ],
           "topics": [
-            "{\"Introduction to Python in Excel: Running secure Python analytics natively in Microsoft Cloud containers\"}",
-            "{\"The `=PY()` formula: Syntax, cell referencing (`xl(\\\"A1:D100\\\", headers=True)`), and execution flow\"}",
-            "{\"Python Objects vs Excel Values: Viewing DataFrames and data structures in cells\"}",
-            "{\"Data wrangling with pandas in Excel: Filtering, grouping, merging, and reshaping DataFrames\"}",
-            "{\"Descriptive statistics and summary matrices with pandas (`describe()`, `corr()`, `value_counts()`)\"}",
-            "{\"Advanced data visualization in Excel cells with matplotlib and seaborn (Heatmaps, Pair plots, Violin plots)\"}",
-            "{\"Time-series analysis, rolling statistics, and trend decomposition with pandas\"}",
+            "Introduction to Python in Excel: Running secure Python analytics natively in Microsoft Cloud containers",
+            "The =PY() formula: Syntax, cell referencing (xl(\\\"A1:D100\\\", headers=True)), and execution flow",
+            "Python Objects vs Excel Values: Viewing DataFrames and data structures in cells",
+            "Data wrangling with pandas in Excel: Filtering, grouping, merging, and reshaping DataFrames",
+            "Descriptive statistics and summary matrices with pandas (describe(), corr(), value_counts())",
+            "Advanced data visualization in Excel cells with matplotlib and seaborn (Heatmaps, Pair plots, Violin plots)",
+            "Time-series analysis, rolling statistics, and trend decomposition with pandas",
             "Practical Laboratory Exercises: Python in Excel: Data Science & Machine Learning Master Class",
-            "{\"Linear and multiple regression modeling with statsmodels in Excel\"}",
-            "{\"Predictive modeling and machine learning with scikit-learn (Classification, Clustering, Decision Trees)\"}",
-            "{\"Handling missing data, imputation, and outlier detection with Python algorithms\"}",
-            "{\"Sharing Python-powered workbooks with non-technical team members seamlessly\"}",
-            "{\"Real-world project: Building an automated Customer Churn Prediction and Cohort Analysis model in Excel\"}",
-            "{\"Assessment: Advanced Python in Excel Data Science Lab\"}"
+            "Linear and multiple regression modeling with statsmodels in Excel",
+            "Predictive modeling and machine learning with scikit-learn (Classification, Clustering, Decision Trees)",
+            "Handling missing data, imputation, and outlier detection with Python algorithms",
+            "Sharing Python-powered workbooks with non-technical team members seamlessly",
+            "Real-world project: Building an automated Customer Churn Prediction and Cohort Analysis model in Excel",
+            "Assessment: Advanced Python in Excel Data Science Lab"
           ],
           "learningOutcomes": [
-            "Execute native Python code directly in Excel worksheets using the `=PY()` calculation formula",
+            "Execute native Python code directly in Excel worksheets using the =PY() calculation formula",
             "Wrangle, clean, and group complex tabular datasets using Python's pandas DataFrame library",
             "Build publication-quality statistical visualizations (seaborn heatmaps, pair plots) and machine learning models in Excel"
           ],
@@ -2711,14 +2715,14 @@
           ],
           "commonMistakes": [
             "Referencing external Python libraries that are not included in the standard Microsoft Cloud Anaconda container",
-            "Forgetting to specify `headers=True` when importing Excel tables into pandas via `xl()`"
+            "Forgetting to specify headers=True when importing Excel tables into pandas via xl()"
           ],
           "references": [
             "Python for Excel: A Modern Environment for Automation and Data Analysis by Felix Zumstein",
             "Microsoft Learn: Python in Excel Overview and Documentation"
           ],
           "teachingTips": [
-            "Demonstrate how `df.describe()` generates an instant 8-statistic summary of 50 columns in one cell.",
+            "Demonstrate how df.describe() generates an instant 8-statistic summary of 50 columns in one cell.",
             "Show how seaborn correlation heatmaps render as high-resolution native image objects in Excel cells."
           ],
           "preReading": [
@@ -2743,23 +2747,23 @@
             "automated-insights"
           ],
           "topics": [
-            "{\"Introduction to AI in Excel: Microsoft Copilot, GPT-4, and LLM-assisted spreadsheet productivity\"}",
-            "{\"Getting started with Microsoft Copilot in Excel: Requirements, Interface, and capabilities\"}",
-            "{\"Prompt Engineering for Spreadsheets: Crafting precise instructions for formula generation and data manipulation\"}",
-            "{\"Using Copilot to generate complex nested formulas, dynamic arrays, and regular expressions\"}",
-            "{\"Automated data analysis: Asking natural language questions to discover trends, outliers, and insights\"}",
-            "{\"Generating instant visualizations, pivot tables, and scenario summaries with AI prompts\"}",
-            "{\"AI-assisted data cleaning: Extracting entities, standardizing messy text, and pattern recognition\"}",
+            "Introduction to AI in Excel: Microsoft Copilot, GPT-4, and LLM-assisted spreadsheet productivity",
+            "Getting started with Microsoft Copilot in Excel: Requirements, Interface, and capabilities",
+            "Prompt Engineering for Spreadsheets: Crafting precise instructions for formula generation and data manipulation",
+            "Using Copilot to generate complex nested formulas, dynamic arrays, and regular expressions",
+            "Automated data analysis: Asking natural language questions to discover trends, outliers, and insights",
+            "Generating instant visualizations, pivot tables, and scenario summaries with AI prompts",
+            "AI-assisted data cleaning: Extracting entities, standardizing messy text, and pattern recognition",
             "Practical Laboratory Exercises: Using AI with Excel for Productivity Master Class",
-            "{\"Creating custom AI functions in Excel (`=ASK_AI()`, `=SUMMARIZE_TEXT()`, `=TRANSLATE()`)\"}",
-            "{\"Ethical AI usage, data privacy in enterprise spreadsheets, and verifying AI-generated calculations\"}",
-            "{\"Best practices for debugging and auditing AI-generated formulas and VBA code\"}",
-            "{\"Real-world project: Building an AI-powered customer feedback sentiment analysis and summarization dashboard\"}"
+            "Creating custom AI functions in Excel (=ASK_AI(), =SUMMARIZE_TEXT(), =TRANSLATE())",
+            "Ethical AI usage, data privacy in enterprise spreadsheets, and verifying AI-generated calculations",
+            "Best practices for debugging and auditing AI-generated formulas and VBA code",
+            "Real-world project: Building an AI-powered customer feedback sentiment analysis and summarization dashboard"
           ],
           "learningOutcomes": [
             "Harness Microsoft Copilot in Excel to generate formulas, pivot tables, and automated analytical summaries via natural language",
             "Master prompt engineering for data analysis to extract insights, detect anomalies, and format complex models",
-            "Integrate external AI APIs (OpenAI/Anthropic) to build custom AI-powered worksheet functions (`=ASK_AI()`)"
+            "Integrate external AI APIs (OpenAI/Anthropic) to build custom AI-powered worksheet functions (=ASK_AI())"
           ],
           "prerequisites": [
             "excel-python-analytics"
@@ -2828,11 +2832,11 @@
             "foundations-test"
           ],
           "topics": [
-            "{\"Core Interface & Workbook Navigation Speed Test\"}",
-            "{\"Tabular Data Entry & Professional Formatting Assignment\"}",
-            "{\"Basic Mathematical & Aggregation Formula Challenge\"}",
+            "Core Interface & Workbook Navigation Speed Test",
+            "Tabular Data Entry & Professional Formatting Assignment",
+            "Basic Mathematical & Aggregation Formula Challenge",
             "Practical Laboratory Exercises: Excel Beginner Skill Test Master Class",
-            "{\"Comprehensive Beginner MCQ & Practical Evaluation\"}"
+            "Comprehensive Beginner MCQ & Practical Evaluation"
           ],
           "learningOutcomes": [
             "Verify foundational proficiency in Excel interface navigation, data hygiene, and number formatting",
@@ -2893,11 +2897,11 @@
             "statistical-test"
           ],
           "topics": [
-            "{\"Structured Tables & Advanced Multi-column Filter Challenge\"}",
-            "{\"Text, Date & Complex Conditional Logic Test\"}",
-            "{\"Statistical Analysis & Multi-condition Summation Challenge\"}",
+            "Structured Tables & Advanced Multi-column Filter Challenge",
+            "Text, Date & Complex Conditional Logic Test",
+            "Statistical Analysis & Multi-condition Summation Challenge",
             "Practical Laboratory Exercises: Excel Intermediate Skill Test Master Class",
-            "{\"Pivot Table & Slicer Interactive Summary Assessment\"}"
+            "Pivot Table & Slicer Interactive Summary Assessment"
           ],
           "learningOutcomes": [
             "Demonstrate mastery of relational lookups (XLOOKUP, INDEX-MATCH) and conditional aggregations (SUMIFS/COUNTIFS)",
@@ -2958,12 +2962,12 @@
             "dax-test"
           ],
           "topics": [
-            "{\"Financial Amortization & Investment Valuation Lab (XNPV, XIRR)\"}",
-            "{\"Data Validation & Tamper-Proof Sheet Protection Test\"}",
-            "{\"What-If Sensitivity & Solver Optimization Challenge\"}",
-            "{\"Dynamic Array Spilling & Array Reshaping Test\"}",
+            "Financial Amortization & Investment Valuation Lab (XNPV, XIRR)",
+            "Data Validation & Tamper-Proof Sheet Protection Test",
+            "What-If Sensitivity & Solver Optimization Challenge",
+            "Dynamic Array Spilling & Array Reshaping Test",
             "Practical Laboratory Exercises: Excel Advanced & Financial Modeling Skill Test Master Class",
-            "{\"DAX Measure & Evaluation Context Exam\"}"
+            "DAX Measure & Evaluation Context Exam"
           ],
           "learningOutcomes": [
             "Build complete institutional-grade financial models with amortization, XNPV, XIRR, and sensitivity tables",
@@ -3025,11 +3029,11 @@
             "executive-dashboard"
           ],
           "topics": [
-            "{\"Capstone Architecture: Problem Statement, Data Pipeline & System Specification\"}",
-            "{\"Phase 1: Automated Multi-Source Ingestion & Power Query ETL Transformation Pipeline\"}",
-            "{\"Phase 2: Star Schema Data Modeling, Dimensional Relationships & Advanced DAX Analytics\"}",
+            "Capstone Architecture: Problem Statement, Data Pipeline & System Specification",
+            "Phase 1: Automated Multi-Source Ingestion & Power Query ETL Transformation Pipeline",
+            "Phase 2: Star Schema Data Modeling, Dimensional Relationships & Advanced DAX Analytics",
             "Practical Laboratory Exercises: Professional Capstone – Real Business Dashboard Master Class",
-            "{\"Phase 4: VBA / Office Script Automation for Scheduled Reporting, PDF Export & Email Dispatch\"}"
+            "Phase 4: VBA / Office Script Automation for Scheduled Reporting, PDF Export & Email Dispatch"
           ],
           "learningOutcomes": [
             "Architect and deliver an end-to-end industrial Enterprise Business Intelligence & Automation Suite from raw data to C-suite portal",
@@ -3234,7 +3238,7 @@
     },
     {
       "segmentId": "function-library",
-      "title": "Segment 9 - Excel Complete Function Library & Advanced Function Engineering (Ultra Expert)",
+      "title": "Segment 10 - Excel Complete Function Library & Advanced Function Engineering (Ultra Expert)",
       "level": "Ultra Expert",
       "summary": "Complete the Excel function ecosystem through systematic mastery of advanced mathematical, engineering, statistical, probability, text, date-time, financial, information, database, cube, web, and legacy functions, followed by function-selection architecture and comprehensive function engineering projects.",
       "modules": [

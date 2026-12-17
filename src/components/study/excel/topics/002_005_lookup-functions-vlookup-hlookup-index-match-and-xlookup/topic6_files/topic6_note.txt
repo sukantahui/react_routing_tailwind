@@ -1,10 +1,20 @@
 TOPIC 6: HLOOKUP FOR HORIZONTAL DATASETS AND ROW INDEX NAVIGATION
 Instructor: Sukanta Hui | Coder & AccoTax
 
-Key Takeaways:
-- In Microsoft Excel, HLOOKUP for Horizontal Datasets and Row Index Navigation provides industrial-grade relational data extraction capabilities across enterprise workbooks.
-- Understanding memory pointer traversal, binary search vs linear search, and dynamic array returns is vital for elite financial modeling.
-- Always design lookup tables with clean, normalized data types to eliminate #N/A type mismatch exceptions.
+Syntax:
+=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])
 
-Teacher Note:
-Master HLOOKUP for Horizontal Datasets and Row Index Navigation! Pay meticulous attention to coordinate anchoring with F4, verify key uniqueness, and leverage INDEX-MATCH or XLOOKUP for immune, boardroom-ready spreadsheet models!
+Key Rules & Takeaways:
+1. Scans HORIZONTALLY across Row 1 (the topmost row) of table_array from left to right.
+2. Moves VERTICALLY DOWNWARD inside that matched column to extract row_index_num (1 = header row).
+3. [range_lookup]:
+   - FALSE / 0 : Exact Match (safe on unsorted text/fiscal headers; supports * and ? wildcards).
+   - TRUE  / 1 : Approximate Match (default if omitted! Top row MUST be sorted ascending left-to-right).
+4. Common Errors:
+   - #N/A   : Key absent in Row 1, trailing spaces, or text-vs-number header mismatch.
+   - #REF!  : row_index_num exceeds total rows inside table_array.
+   - #VALUE!: row_index_num < 1 (or lookup string > 255 characters).
+5. Pro Architecture:
+   - Lock table_array with F4 ($A$3:$G$11).
+   - Combine row_index_num with MATCH() for row-insertion immunity!
+   - Wrap with IFERROR(..., "Not Found") or upgrade to =XLOOKUP(key, top_row, target_row) in Excel 365.

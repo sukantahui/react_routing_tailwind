@@ -293,8 +293,19 @@ export const excelFunctionsCatalog = [
   },
 
   // ------------------------------------------------------------------------
-  // 4. LOOKUP & REFERENCE (5 Functions)
+  // 4. LOOKUP & REFERENCE (6 Functions)
   // ------------------------------------------------------------------------
+  {
+    name: "HLOOKUP",
+    category: "Lookup & Reference",
+    priority: "Essential",
+    syntax: "=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])",
+    description: "Searches horizontally across the top row of a table array for lookup_value, and returns the value in the same column from row_index_num.",
+    example: "=HLOOKUP(\"FY 2024 (₹)\", $A$3:$G$11, 5, FALSE)",
+    result: "₹28,00,000",
+    useCase: "Horizontal financial timelines (FY 2021–2026), quarterly matrices, and horizontal discount/commission slab lookups.",
+    mappedModule: "002_005_lookup-functions-vlookup-hlookup-index-match-and-xlookup"
+  },
   {
     name: "XMATCH",
     category: "Lookup & Reference",
