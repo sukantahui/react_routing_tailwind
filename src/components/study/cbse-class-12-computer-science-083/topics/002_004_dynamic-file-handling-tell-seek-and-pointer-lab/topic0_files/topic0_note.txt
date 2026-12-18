@@ -1,0 +1,18 @@
+CBSE CLASS XII CS (083) - TOPIC 0 REVISION NOTE
+====================================================
+TOPIC: Dynamic File Handling & File Pointer Basics
+
+1. What is a File Pointer?
+   Think of an invisible bookmark inside an open file. It tells Python:
+   "From which byte should I read or write NEXT?"
+
+2. Sequential vs Dynamic (Random) Access:
+   - Sequential: Reading from byte 0 to end in order.
+   - Dynamic: Jumping directly to any byte using seek() and checking location via tell().
+
+3. Easy Golden Example:
+   f = open("notes.txt", "r")  # Contains "HELLO PYTHON"
+   f.tell()    -> returns 0
+   f.read(5)   -> returns "HELLO" (pointer moves to 5)
+   f.tell()    -> returns 5
+   f.seek(0)   -> moves pointer back to 0!

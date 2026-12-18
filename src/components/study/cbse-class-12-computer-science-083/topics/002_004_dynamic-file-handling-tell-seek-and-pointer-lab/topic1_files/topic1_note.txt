@@ -1,0 +1,17 @@
+CBSE CLASS XII CS (083) - TOPIC 1 REVISION NOTE
+====================================================
+TOPIC: f.tell() — Inspecting Current Cursor Byte Offset
+
+- Syntax: pos = f.tell()   (Takes NO arguments)
+- Returns: An integer representing bytes from the beginning of the file.
+
+Easy Uses of tell():
+1. Check File Size Fast:
+   f.seek(0, 2)
+   size = f.tell()
+2. Bookmark Before Reading (Line / Record Indexing):
+   pos = f.tell()
+   line = f.readline()
+3. Append Mode Check:
+   f = open("data.txt", "a")
+   print(f.tell())   # Already equals current file size at EOF!

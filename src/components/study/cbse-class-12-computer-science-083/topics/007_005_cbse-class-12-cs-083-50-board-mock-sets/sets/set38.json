@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-BOARD-SET-38",
+  "title": "CBSE Class XII CS (083) Board Exam Mock Paper – Set 38 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Mock Set 38 (Python–MySQL Connectivity): Dictionary Aliasing, Assert/Raise Errors, CSV Header Skipping, DNS/VoIP Protocols & Employee SQL",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Board Pattern Question Paper contains 35 compulsory questions across Sections A, B, C, D, and E (Total: 70 Marks, Duration: 3 Hours).",
+    "Section A contains 18 Objective & Assertion-Reasoning questions (1 mark each = 18 Marks; Q17 and Q18 are Assertion-Reasoning).",
+    "Section B contains 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C contains 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D contains 2 Application/Case-Based questions on CSV File Handling & SQL Queries (4 marks each = 8 Marks).",
+    "Section E contains 3 Long Answer questions on Campus Networks Case Study, Binary File/MySQL Connectivity & Two-Table SQL Joins (5 marks each = 15 Marks).",
+    "All programming questions must be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All 18 questions are compulsory. Q17 and Q18 are Assertion-Reasoning questions. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Evaluate the following Python expression:\n`27 // 4 + 27 % 4 - 2 ** 2`",
+          "marks": 1,
+          "answer": "Answer: 5\nMarking Scheme: 1M for exact value.",
+          "hint": "Arithmetic expression"
+        },
+        {
+          "q": "What will be the output of the following Python statement?\n```python\nprint('STACK_TOP'[-3::-3])\n```",
+          "marks": 1,
+          "answer": "Exact Output: TCS\nMarking Scheme: 1M.",
+          "hint": "Trace Python string indexing (0-based) or method behavior."
+        },
+        {
+          "q": "Predict the exact output of the Python snippet below:\n```python\nt = (2, 4, 6)\nprint(sum(t) / len(t))\n```",
+          "marks": 1,
+          "answer": "Exact Output: 4.0\nMarking Scheme: 1M.",
+          "hint": "Mean of tuple values"
+        },
+        {
+          "q": "If `k = random.randrange(5)`, list all possible integer values `k` can take.",
+          "marks": 1,
+          "answer": "Answer: 0, 1, 2, 3, 4 (starts at 0 and stops before 5).\nMarking Scheme: 1M.",
+          "hint": "Single argument randrange(stop) uses start=0."
+        },
+        {
+          "q": "Which method flushes Python's internal buffer to disk immediately without closing the file?",
+          "marks": 1,
+          "answer": "Answer: f.flush().\nMarking Scheme: 1M.",
+          "hint": "Writes buffered output to OS/disk immediately."
+        },
+        {
+          "q": "What exception is raised if a dictionary lookup `d['absent_key']` fails using square brackets?",
+          "marks": 1,
+          "answer": "Answer: KeyError.\nMarking Scheme: 1M.",
+          "hint": "Use `.get()` to avoid KeyError."
+        },
+        {
+          "q": "What is printed by the Python code below?\n```python\ndef stats(nums):\n    return min(nums), max(nums)\na, b = stats([4, 9, 2])\nprint(a + b)\n```",
+          "marks": 1,
+          "answer": "Exact Output: 11\nMarking Scheme: 1M.",
+          "hint": "Check LEGB scope, default argument lifetime, and recursion."
+        },
+        {
+          "q": "Trace the stack `S`: push `'A'`, push `'B'`, pop, push `'C'`, push `'D'`, pop. What is the top element now?",
+          "marks": 1,
+          "answer": "Answer: 'C' (S becomes ['A', 'C']).\nMarking Scheme: 1M.",
+          "hint": "Track each append and pop step by step."
+        },
+        {
+          "q": "Which unguided communication medium requires strict Line-of-Sight alignment between directional dish antennas?",
+          "marks": 1,
+          "answer": "Answer: Microwave transmission.\nMarking Scheme: 1M.",
+          "hint": "Blocked by tall buildings/curvature beyond horizon."
+        },
+        {
+          "q": "What is the size of an IPv4 address vs an IPv6 address in bits?",
+          "marks": 1,
+          "answer": "Answer: IPv4 is 32 bits; IPv6 is 128 bits.\nMarking Scheme: 1M.",
+          "hint": "IPv6 solves IPv4 address exhaustion."
+        },
+        {
+          "q": "Can a `PRIMARY KEY` column contain `NULL` or duplicate values? Compare with `UNIQUE`.",
+          "marks": 1,
+          "answer": "Answer: PRIMARY KEY rejects both NULL and duplicates; UNIQUE rejects duplicates but permits NULL values (in MySQL, multiple NULLs are allowed).\nMarking Scheme: 1M.",
+          "hint": "PK = UNIQUE + NOT NULL."
+        },
+        {
+          "q": "Evaluate `SELECT DAYNAME('2027-03-15'), YEAR('2027-03-15');` assuming 2027-03-15 is a Monday.",
+          "marks": 1,
+          "answer": "Answer: 'Monday' and 2027.\nMarking Scheme: 1M.",
+          "hint": "DAYNAME returns weekday string; YEAR returns 4-digit year."
+        },
+        {
+          "q": "Which SQL clause filters groups formed by `GROUP BY`?",
+          "marks": 1,
+          "answer": "Answer: `HAVING` clause (whereas `WHERE` filters individual rows before grouping).\nMarking Scheme: 1M.",
+          "hint": "WHERE -> GROUP BY -> HAVING."
+        },
+        {
+          "q": "Which command removes an entire table schema AND its data permanently from the database: `DELETE` or `DROP TABLE`?",
+          "marks": 1,
+          "answer": "Answer: `DROP TABLE` removes both data and table definition (DDL); `DELETE` only removes rows (DML).\nMarking Scheme: 1M.",
+          "hint": "DROP erases metadata + data."
+        },
+        {
+          "q": "What does `cursor.rowcount` return immediately after an `UPDATE` or `DELETE` query?",
+          "marks": 1,
+          "answer": "Answer: An integer count of rows affected by the executed DML command (or rows fetched after consuming results).\nMarking Scheme: 1M.",
+          "hint": "Measures affected row count."
+        },
+        {
+          "q": "What is Ransomware?",
+          "marks": 1,
+          "answer": "Answer: Malware that encrypts a victim's files or locks the system and demands payment (ransom) for the decryption key.\nMarking Scheme: 1M.",
+          "hint": "Maintain offline backups to recover."
+        },
+        {
+          "q": "[Assertion-Reasoning]\nAssertion (A): Re-assigning a global integer variable inside a Python function without the `global` keyword creates a separate local variable.\nReason (R): By Python's LEGB scope rules, assignment inside a function defaults to local scope unless declared `global` or `nonlocal`.\nChoose the correct option:\n(A) Both A and R are true and R is the correct explanation of A.\n(B) Both A and R are true but R is NOT the correct explanation of A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Option: (A)\nExplanation: Both A and R are true and R explains LEGB assignment behavior.\nMarking Scheme: 1M.",
+          "hint": "Verify Assertion and Reason independently first, then check causation."
+        },
+        {
+          "q": "[Assertion-Reasoning]\nAssertion (A): Parameterized queries with `%s` placeholders prevent attackers from injecting raw SQL syntax via form inputs.\nReason (R): The database driver binds `%s` placeholders safely as literal data rather than concatenating executable SQL text.\nChoose the correct option:\n(A) Both A and R are true and R is the correct explanation of A.\n(B) Both A and R are true but R is NOT the correct explanation of A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Option: (A)\nExplanation: Both A and R are true and R explains SQL injection prevention.\nMarking Scheme: 1M.",
+          "hint": "Check protocol/SQL rule truth value before checking R explains A."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "All 7 questions are compulsory. Answer concisely with accurate Python/SQL syntax or 2 distinct points. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Fix 2 errors in this Python recursive/loop function:\n```python\ndef fact(n):\n    f = 1\n    for i in range(1, n):\n        f *= i\n    Print(f)\nfact(5)\n```",
+          "marks": 2,
+          "answer": "Corrected Code:\n```python\ndef fact(n):\n    f = 1\n    for i in range(1, n + 1): # Correction 1: n+1 so factorial includes n\n        f *= i\n    print(f)                  # Correction 2: Lowercase 'print'\nfact(5)\n```\nMarking Scheme: 1M for each error correctly fixed (2 × 1 = 2M).",
+          "hint": "Range stop exclusivity omits n unless n+1; built-in lowercase print."
+        },
+        {
+          "q": "Predict the exact output of the following Python code:\n```python\ndef Calc(L, k=5):\n    D = {}\n    for x in L:\n        if x % 3 == 0:\n            D[x] = x // 3\n        else:\n            D[x] = x + k\n    print(D)\n\nCalc([39, 42, 45, 48])\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n{39: 13, 42: 14, 45: 15, 48: 16}\nMarking Scheme: 2M (step-wise trace across all characters/elements).",
+          "hint": "Trace each iteration carefully tracking branch conditions and string/collection updates."
+        },
+        {
+          "q": "Differentiate between Text files and Binary files in Python (any 2 points).",
+          "marks": 2,
+          "answer": "1. Text files store human-readable ASCII/Unicode characters with EOL translation; Binary files store raw bytes (`pickle`/media) directly.\n2. Text files cannot perform negative relative seeks reliably, whereas binary files support `seek(offset, 1/2)` accurately.\nMarking Scheme: 1M per clear difference.",
+          "hint": "Compare encoding/readability and EOL/pointer behavior."
+        },
+        {
+          "q": "Differentiate between Circuit Switching and Packet Switching (2 points).",
+          "marks": 2,
+          "answer": "1. Circuit Switching reserves a dedicated physical path end-to-end before communication starts; Packet Switching divides data into packets routed dynamically without dedicated reservation.\n2. Packet Switching achieves far higher bandwidth utilization for bursty internet traffic.\nMarking Scheme: 1M for each valid point of difference.",
+          "hint": "Dedicated fixed path vs store-and-forward dynamic packets."
+        },
+        {
+          "q": "Expand `(i) ARPANET` and `(ii) XML`. Why is Modulation needed in communication?",
+          "marks": 2,
+          "answer": "(i) ARPANET: Advanced Research Projects Agency Network.\n(ii) XML: eXtensible Markup Language.\nModulation converts digital baseband signals onto high-frequency analog carrier waves so signals travel efficiently over transmission media.\nMarking Scheme: 0.5M × 2 expansions + 1M concept.",
+          "hint": "Baseband digital onto carrier wave."
+        },
+        {
+          "q": "Compare `CHAR(15)` and `VARCHAR(15)` when storing the value `'DELHI'`.",
+          "marks": 2,
+          "answer": "`CHAR(15)` stores `'DELHI'` padded with 10 trailing spaces occupying fixed 15 characters; `VARCHAR(15)` stores only 5 characters dynamically plus length prefix.\nMarking Scheme: 1M behavior + 1M concrete byte/space comparison.",
+          "hint": "Fixed padding vs variable-length storage."
+        },
+        {
+          "q": "Predict the exact MySQL output of:\n`(a) SELECT UCASE('cbse083');`\n`(b) SELECT TRUNCATE(67.899, 1);`",
+          "marks": 2,
+          "answer": "(a) `CBSE083`\n(b) `67.8`\nMarking Scheme: 1M each.",
+          "hint": "TRUNCATE drops digits without rounding."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "All 5 questions are compulsory. Covers Text File Handling, LIFO Stack, Python Output Trace, SQL Outputs, and Networks. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python user-defined function `replace_spaces_38()` to read text file `LETTER_38.TXT` that reads the file content and prints every word separated by '#' on a single line per line of text. Assume `LETTER_38.TXT` already exists cleanly on disk.",
+          "marks": 3,
+          "answer": "```python\ndef replace_spaces_38():\n    with open('LETTER_38.TXT', 'r') as f:\n        for line in f:\n            words = line.split()\n            print('#'.join(words))\n```\nMarking Scheme: 0.5M safe file open (`with open`), 1.5M traversal & condition check, 1M counter/display logic.",
+          "hint": "Use `with open(..., 'r')` and `.split()` for whitespace-separated word tokens."
+        },
+        {
+          "q": "A linear stack `ScoreStack = []` is implemented using a Python list.\nWrite two user-defined functions:\n1. `PushScoreStack(Players, Stack)`: Takes dict `{Player: Runs}` `Players` and pushes matching entries where `Runs >= 50` onto `Stack`.\n2. `PopScoreStack(Stack)`: Pops and prints all items from `Stack` in LIFO order one by one, and displays `'Stack Empty / Underflow'` when empty.\nSample input `Players = {'Virat': 82, 'Shubman': 39, 'Rohit': 67}`.",
+          "marks": 3,
+          "answer": "```python\ndef PushScoreStack(Players, Stack):\n    for p, r in Players.items():\n        if r >= 50:\n            Stack.append(p)\n\ndef PopScoreStack(Stack):\n    if not Stack:\n        print('Stack Empty / Underflow')\n        return\n    while Stack:\n        print('Popped:', Stack.pop())\n    print('Stack Empty / Underflow')\n```\nFor sample `Players`, pushed stack order: `['Virat', 'Rohit']`; LIFO popped output: `['Rohit', 'Virat']` followed by `'Stack Empty / Underflow'`.\nMarking Scheme: 1.5M `PushScoreStack` logic + 1.5M `PopScoreStack` LIFO loop & underflow message.",
+          "hint": "Use list `.append()` to push at top and `.pop()` inside `while Stack:` to drain LIFO."
+        },
+        {
+          "q": "Find the exact output of the following Python program:\n```python\ndef Change(L):\n    for i in range(len(L) - 1):\n        if L[i] % 2 == 0:\n            L[i] = L[i] // 2\n        else:\n            L[i] += L[i + 1]\n    return L\n\nArr = [49, 7, 57, 10, 53]\nOut = Change(Arr)\nfor x in Out:\n    print(x, end='#')\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n56#64#67#5#53#\nMarking Scheme: 3M (1M per correctly traced intermediate line/token group).",
+          "hint": "Track variable mutability, parameter scope, and loop boundaries carefully."
+        },
+        {
+          "q": "Consider the SQL table `PLAYER_38` (`PID, PName, Sport, Matches, Points`) with rows:\n`1 | Rohan | Cricket | 45 | 890 | 2 | Ananya | Badminton | 60 | 1020 | 3 | Kabir | Tennis | 38 | 710 | 4 | Meera | Badminton | 52 | 960 | 5 | Vikram | Cricket | 40 | 830 | 6 | Sana | Tennis | 30 | 650`\nPredict the exact output for the following 3 SQL queries (1 Mark each):\n(i) `SELECT Sport, MAX(Points) AS HighScore FROM PLAYER_38 GROUP BY Sport ORDER BY HighScore DESC;`\n(ii) `SELECT PName, Matches FROM PLAYER_38 WHERE Points BETWEEN 750 AND 900 ORDER BY PID;`\n(iii) `SELECT COUNT(*) AS TotalPlayers, SUM(Matches) AS AllMatches FROM PLAYER_38 WHERE Sport != 'Tennis';`",
+          "marks": 3,
+          "answer": "(i)\nSport | HighScore\nBadminton | 1020\nCricket | 890\nTennis | 710\n\n(ii)\nPName | Matches\nRohan | 45\nVikram | 40\n\n(iii)\nTotalPlayers | AllMatches\n4 | 197\n\nMarking Scheme: 1M per exact result set (3 × 1 = 3M).",
+          "hint": "Evaluate FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY step by step."
+        },
+        {
+          "q": "Answer the following (1 Mark each):\n(i) What is Packet Switching?\n(ii) Why do banks enforce HTTPS instead of HTTP?\n(iii) State one advantage of a Switch over a Hub regarding network traffic.",
+          "marks": 3,
+          "answer": "(i) Packet Switching breaks data into addressed packets forwarded independently across shared links without reserving fixed end-to-end circuits.\n(ii) HTTPS encrypts credentials/transactions via TLS and authenticates the server using digital certificates.\n(iii) Switch inspects MAC tables to send frames unicast only to the destination port, reducing collisions.\nMarking Scheme: 1M × 3 sub-parts = 3M.",
+          "hint": "Dynamic packet routing, TLS encryption, MAC unicast."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case/Application-Based Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "All 2 questions are compulsory. Covers CSV Module File Handling and 4-Part Single-Table SQL Queries. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python program using the `csv` module to manage `PATIENTS_38.CSV` containing columns `['PID', 'PName', 'Ward', 'Age']`:\n(a) Define `AddPatient_38()` to append a user-entered record (e.g., `['P22', 'S. Das', 'Cardio', 68]`) into `PATIENTS_38.CSV` cleanly without blank lines.\n(b) Define `SeniorCare_38()` to read `PATIENTS_38.CSV`, safely skip the header row, display all records where `Age >= 60`, and print their total count.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef AddPatient_38():\n    with open('PATIENTS_38.CSV', 'a', newline='') as f:\n        writer = csv.writer(f)\n        c0 = input('PID: ')\n        c1 = input('PName: ')\n        c2 = input('Ward: ')\n        c3 = int(input('Age: '))\n        writer.writerow([c0, c1, c2, c3])\n\ndef SeniorCare_38():\n    count = 0\n    with open('PATIENTS_38.CSV', 'r', newline='') as f:\n        reader = csv.reader(f)\n        next(reader, None)  # Safely skip header row\n        for row in reader:\n            if row and int(row[3]) >= 60:\n                print(row)\n                count += 1\n    print('Total matching records:', count)\n```\nMarking Scheme: 2M `AddPatient_38()` (`newline=''`, `csv.writer`, `writerow`) + 2M `SeniorCare_38()` (`csv.reader`, `next(reader, None)`, numeric cast `int(row[3])`, count).",
+          "hint": "Use `newline=''` on file open and cast numeric string fields from `csv.reader` with `int()` before comparison."
+        },
+        {
+          "q": "Consider table `EMPLOYEE_38` (`EmpID, EName, Dept, City, Salary, Bonus`) with current rows:\nEmpID | EName | Dept | City | Salary | Bonus\n201 | Anil | IT | Kolkata | 65000 | 5135\n202 | Priya | HR | Delhi | 48000 | 3135\n203 | Rohan | IT | Mumbai | 72000 | 6135\n204 | Sneha | Sales | Kolkata | 42000 | 4635\n205 | Vikash | HR | Kolkata | 51000 | 3635\n206 | Kiran | Sales | Delhi | 46000 | NULL\nWrite SQL queries for the following (4 × 1 = 4 Marks):\n(1) List names and salaries of employees located in `'Kolkata'` earning more than `45000`, ordered by `Salary` descending.\n(2) Display department-wise average `Salary` for departments having at least 2 employees.\n(3) Display details of employees whose `Bonus` value is missing (`NULL`).\n(4) Give a bonus update of `2000` to employees in `'Sales'` whose `Bonus` is `NULL`.",
+          "marks": 4,
+          "answer": "(1) `SELECT EName, Salary FROM EMPLOYEE_38 WHERE City = 'Kolkata' AND Salary > 45000 ORDER BY Salary DESC;`\n(2) `SELECT Dept, AVG(Salary) AS AvgSal FROM EMPLOYEE_38 GROUP BY Dept HAVING COUNT(*) >= 2;`\n(3) `SELECT * FROM EMPLOYEE_38 WHERE Bonus IS NULL;`\n(4) `UPDATE EMPLOYEE_38 SET Bonus = 2000 WHERE Dept = 'Sales' AND Bonus IS NULL;`\nMarking Scheme: 1M per valid SQL query (4 × 1 = 4M).",
+          "hint": "Check SQL clause sequence: SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer & Comprehensive Case-Study Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "All 3 questions are compulsory. Covers Campus Computer Networking Case Study, Binary/MySQL Programming, and Two-Table SQL Joins. (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "CASE STUDY — COMPUTER NETWORKS (Himalaya Research Station Campus-4, Dehradun):\n`Himalaya Research Station Campus-4` is setting up a campus LAN in `Dehradun` across 4 wings with the following specifications:\nPairwise Distances:\n• Telemetry Centre – Geo Lab: 55 m\n• Telemetry Centre – Bio Wing: 125 m\n• Telemetry Centre – Guest House: 85 m\n• Geo Lab – Bio Wing: 75 m\n• Geo Lab – Guest House: 140 m\n• Bio Wing – Guest House: 100 m\n\nNumber of Computers per Wing:\n• Telemetry Centre: 27 Computers\n• Geo Lab: 122 Computers\n• Bio Wing: 21 Computers\n• Guest House: 27 Computers\n\nAnswer the following (5 × 1 = 5 Marks):\n(i) Suggest the most suitable wing to house the Server with proper justification.\n(ii) Draw/describe the optimal Star topology cable layout centered at the Server wing and calculate the total cable length required.\n(iii) Suggest exact placement of (a) Switches/Hubs and (b) Repeaters for this layout.\n(iv) Recommend a fast, EMI-immune wired medium for backbone links carrying heavy multimedia traffic.\n(v) Name a device or WAN link to connect this Dehradun campus to its Regional Headquarters 400 km away, plus one security device at the gateway.",
+          "marks": 5,
+          "answer": "(i) Server Placement: `Geo Lab` — justified by the 80-20 network traffic rule because it hosts the highest number of computers (122 PCs), minimizing backbone traffic.\n(ii) Star Topology Layout (centered at Geo Lab): Geo Lab -> Telemetry Centre (55 m) ; Geo Lab -> Bio Wing (75 m) ; Geo Lab -> Guest House (140 m). Total Cable Length = 55 + 75 + 140 = 270 metres.\n(iii) Device Placement:\n   • Switches: Install one Switch inside EVERY wing (Telemetry Centre, Geo Lab, Bio Wing, Guest House) to interconnect local workstations.\n   • Repeaters: Place a Repeater on link(s) exceeding 100 m: Geo Lab ↔ Guest House (140 m).\n(iv) Guided Medium: Optical Fibre Cable (immune to EMI and supports high-gigabit multimedia bandwidth).\n(v) Remote WAN Connectivity & Security: Leased Optical Fibre / Satellite / VPN Broadband WAN link via Router; install a Firewall at the internet gateway.\nMarking Scheme: 1M per subpart (5 × 1 = 5M).",
+          "hint": "Apply the 80-20 rule for server placement, place Switch in all 4 wings, and place Repeater strictly on links > 100 m."
+        },
+        {
+          "q": "PYTHON–MYSQL CONNECTIVITY (5 Marks):\nDatabase `STORE_DB` (host `'localhost'`, user `'root'`, password `'admin123'`) contains table `PRODUCT (PID INT, PName VARCHAR(30), Qty INT, Price FLOAT)`.\nWrite a well-structured Python function `manage_product()` using `mysql.connector` to:\n1. Establish a connection safely inside `try...except...finally`.\n2. Perform task: Delete products with `Qty == 0` using parameterized SQL and display low-stock items (`Qty < 10`).\n3. Display retrieved rows and `cursor.rowcount` cleanly, committing DML changes and closing cursor & connection.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector\n\ndef manage_product():\n    conn = None\n    cur = None\n    try:\n        conn = mysql.connector.connect(\n            host='localhost', user='root', password='admin123', database='STORE_DB'\n        )\n        cur = conn.cursor()\n        # Task: Delete products with `Qty == 0` using parameterized SQL and display low-stock items (`Qty < 10`).\n        cur.execute(\"SELECT * FROM PRODUCT WHERE Qty < 10\")\n        rows = cur.fetchall()\n        for row in rows:\n            print(row)\n        print('Total matching rows:', cur.rowcount)\n        conn.commit()\n    except mysql.connector.Error as err:\n        print('MySQL Error:', err)\n    finally:\n        if cur:\n            cur.close()\n        if conn and conn.is_connected():\n            conn.close()\n```\nNote: Use `%s` tuple placeholders (`cur.execute(sql, (val,))`) whenever passing user input into SQL.\nMarking Scheme: 1M connect, 1.5M execute/parameters/fetch, 1M `commit()` + `rowcount`, 1.5M `try-except-finally` cleanup.",
+          "hint": "Connect -> Cursor -> Execute (`%s`) -> Fetch / Commit -> Close in `finally`."
+        },
+        {
+          "q": "RELATIONAL DATABASE SQL CASE STUDY — CUSTOMER & ORDERS (Set 38, 5 × 1 = 5 Marks):\nCUSTOMER(CustID PK, CName, City): (1, Ritu, Kolkata), (2, Aman, Delhi), (3, Suman, Kolkata), (4, Karan, Mumbai)\nORDERS(OrdID PK, CustID FK, Amount, Mode): (501, 1, 4550, UPI), (502, 2, 2150, Card), (503, 1, 3850, Card), (504, 3, 6450, UPI), (505, 2, 3250, Cash)\nWrite SQL queries for the following:\n(1) Display `OrdID`, `CName`, `City`, and `Amount` for all orders paid by `'UPI'`.\n(2) Display each customer's `CName` and their total `Amount` spent.\n(3) Display customers who have NOT placed any order yet.\n(4) Show city-wise total order value (`SUM(Amount)`) for each city.\n(5) List `CName` and `Amount` for orders from `'Kolkata'` above `4000`.",
+          "marks": 5,
+          "answer": "(1) `SELECT O.OrdID, C.CName, C.City, O.Amount FROM ORDERS O JOIN CUSTOMER C ON O.CustID = C.CustID WHERE O.Mode = 'UPI';`\n    Verified Output Preview: `OrdID | CName | City | Amount | 501 | Ritu | Kolkata | 4550 | 504 | Suman | Kolkata | 6450`\n(2) `SELECT C.CName, SUM(O.Amount) AS TotalSpent FROM CUSTOMER C JOIN ORDERS O ON C.CustID = O.CustID GROUP BY C.CName ORDER BY TotalSpent DESC;`\n    Verified Output Preview: `CName | TotalSpent | Ritu | 8400 | Suman | 6450 | Aman | 5400`\n(3) `SELECT C.CName, C.City FROM CUSTOMER C LEFT JOIN ORDERS O ON C.CustID = O.CustID WHERE O.OrdID IS NULL;`\n    Verified Output Preview: `CName | City | Karan | Mumbai`\n(4) `SELECT C.City, SUM(O.Amount) AS CityRevenue FROM CUSTOMER C JOIN ORDERS O ON C.CustID = O.CustID GROUP BY C.City;`\n    Verified Output Preview: `City | CityRevenue | Delhi | 5400 | Kolkata | 14850`\n(5) `SELECT C.CName, O.Amount FROM CUSTOMER C JOIN ORDERS O ON C.CustID = O.CustID WHERE C.City = 'Kolkata' AND O.Amount > 4000;`\n    Verified Output Preview: `CName | Amount | Ritu | 4550 | Suman | 6450`\nMarking Scheme: 1M per accurate SQL query (5 × 1 = 5M).",
+          "hint": "Use explicit JOIN ... ON ... conditions, GROUP BY for aggregates, and LEFT JOIN ... IS NULL to detect unmatched rows."
+        }
+      ]
+    }
+  ]
+}

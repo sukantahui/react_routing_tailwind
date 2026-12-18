@@ -136,7 +136,10 @@ export default function StudyTopicView({
 function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topicModules, topicBasePath }) {
   const index = Number.parseInt(topicIndex, 10) || 0;
   const activeTopicRef = useRef(null);
-  const isBengaliEnabled = !(roadmapData?.disableBengali || (roadmapData?.folder || subjectKey || "").toLowerCase() === "icse-java-x");
+  const isBengaliEnabled = !(
+    roadmapData?.disableBengali ||
+    ["icse-java-x", "cbse-class-12-computer-science-083"].includes((roadmapData?.folder || subjectKey || "").toLowerCase())
+  );
 
   if (!roadmapData) {
     return (

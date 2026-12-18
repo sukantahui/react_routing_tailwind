@@ -1,0 +1,15 @@
+CBSE CLASS XII CS (083) - TOPIC 2 REVISION NOTE
+====================================================
+TOPIC: f.seek(offset, whence) — Modes 0, 1, 2
+
+Syntax: f.seek(offset, whence=0)
+
+Three Reference Points (whence):
+- whence = 0 (os.SEEK_SET): From Beginning (Byte 0). Works in Text & Binary modes.
+- whence = 1 (os.SEEK_CUR): From Current Pointer (+ forward, - backward). BINARY mode only for nonzero offsets!
+- whence = 2 (os.SEEK_END): From End of File (usually negative offset like -5). In text mode only f.seek(0, 2) works!
+
+CBSE Trap Alert:
+If you write f.seek(-5, 2) in text mode ('r'), Python 3 raises:
+io.UnsupportedOperation: can't do nonzero end-relative seeks
+Always open in binary ('rb' / 'rb+') for relative/backward seeks!

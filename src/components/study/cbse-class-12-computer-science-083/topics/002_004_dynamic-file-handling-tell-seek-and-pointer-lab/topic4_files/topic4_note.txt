@@ -1,0 +1,17 @@
+CBSE CLASS XII CS (083) - TOPIC 4 REVISION NOTE
+====================================================
+TOPIC: Dynamic Binary File Updates with pickle (rb+ Mode)
+
+Why save pos = f.tell() BEFORE pickle.load(f)?
+- After pickle.load(f) finishes reading Record #2, the cursor now points to Record #3!
+- To overwrite Record #2 instead of corrupting Record #3, you MUST save its starting byte address BEFORE loading it!
+
+4 Golden Steps for CBSE 5-Mark Binary Update:
+1. Open file in "rb+" mode.
+2. Inside while True + try/except EOFError:
+      pos = f.tell()
+      rec = pickle.load(f)
+3. If record matches search key, modify value (keep length identical).
+4. Call f.seek(pos) and pickle.dump(rec, f)!
+
+Warning: If the new string/record is LONGER than the old one, overwriting in-place spills into the next record — use a temporary file in that case!

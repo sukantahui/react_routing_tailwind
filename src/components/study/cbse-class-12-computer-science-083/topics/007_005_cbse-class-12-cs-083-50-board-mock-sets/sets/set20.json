@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-BOARD-SET-20",
+  "title": "CBSE Class XII CS (083) Board Exam Mock Paper – Set 20 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Mock Set 20 (Binary Pickle CRUD): Assertion-Reason Deep Dive, MySQL Functions, Star Cable Calculation, Binary EOF Loops & Student SQL",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Board Pattern Question Paper contains 35 compulsory questions across Sections A, B, C, D, and E (Total: 70 Marks, Duration: 3 Hours).",
+    "Section A contains 18 Objective & Assertion-Reasoning questions (1 mark each = 18 Marks; Q17 and Q18 are Assertion-Reasoning).",
+    "Section B contains 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C contains 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D contains 2 Application/Case-Based questions on CSV File Handling & SQL Queries (4 marks each = 8 Marks).",
+    "Section E contains 3 Long Answer questions on Campus Networks Case Study, Binary File/MySQL Connectivity & Two-Table SQL Joins (5 marks each = 15 Marks).",
+    "All programming questions must be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All 18 questions are compulsory. Q17 and Q18 are Assertion-Reasoning questions. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Evaluate the following Python expression:\n`bool('False') and not bool(0)`",
+          "marks": 1,
+          "answer": "Answer: True\nMarking Scheme: 1M for exact value.",
+          "hint": "Non-empty string 'False' is True"
+        },
+        {
+          "q": "What will be the output of the following Python statement?\n```python\nprint('CBSE083'[1:-1:2])\n```",
+          "marks": 1,
+          "answer": "Exact Output: BE8\nMarking Scheme: 1M.",
+          "hint": "Trace Python string indexing (0-based) or method behavior."
+        },
+        {
+          "q": "Predict the exact output of the Python snippet below:\n```python\nL = ['A', 'B', 'C', 'D']\ndel L[1:3]\nprint(L)\n```",
+          "marks": 1,
+          "answer": "Exact Output: ['A', 'D']\nMarking Scheme: 1M.",
+          "hint": "Slice deletion with del"
+        },
+        {
+          "q": "Evaluate `statistics.mean([10, 20, 30, 40])`.",
+          "marks": 1,
+          "answer": "Answer: Output: 25.\nMarking Scheme: 1M.",
+          "hint": "Arithmetic mean = sum / count."
+        },
+        {
+          "q": "Which argument of `csv.reader(f, delimiter='|')` allows parsing pipe-separated files instead of commas?",
+          "marks": 1,
+          "answer": "Answer: delimiter='|'.\nMarking Scheme: 1M.",
+          "hint": "Default delimiter is ','."
+        },
+        {
+          "q": "Which exception is raised by division `25 / (5 - 5)`?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Denominator evaluates to zero."
+        },
+        {
+          "q": "What is printed by the Python code below?\n```python\ndef f(a, b):\n    return a % b, a // b\nprint(f(19, 5))\n```",
+          "marks": 1,
+          "answer": "Exact Output: (4, 3)\nMarking Scheme: 1M.",
+          "hint": "Check LEGB scope, default argument lifetime, and recursion."
+        },
+        {
+          "q": "Given `Books = []`, after `Books.append('B1'); Books.append('B2'); Books.pop(); Books.append('B3')`, what is printed by `print(Books)`?",
+          "marks": 1,
+          "answer": "Answer: ['B1', 'B3'].\nMarking Scheme: 1M.",
+          "hint": "B2 was removed before B3 was pushed."
+        },
+        {
+          "q": "Which network category interconnects devices within ~10 metres around an individual (e.g., Bluetooth earbuds to phone)?",
+          "marks": 1,
+          "answer": "Answer: PAN (Personal Area Network).\nMarking Scheme: 1M.",
+          "hint": "Smallest geographic scope: PAN < LAN < MAN < WAN."
+        },
+        {
+          "q": "What are HTTP Cookies?",
+          "marks": 1,
+          "answer": "Answer: Small text files stored on a user's browser by websites to remember login sessions, cart items, or preferences.\nMarking Scheme: 1M.",
+          "hint": "Client-side session state tokens."
+        },
+        {
+          "q": "What is Referential Integrity and which constraint enforces it?",
+          "marks": 1,
+          "answer": "Answer: Referential Integrity ensures every non-null Foreign Key value matches an existing Primary/Candidate Key in the parent table; enforced by FOREIGN KEY.\nMarking Scheme: 1M.",
+          "hint": "Prevents orphan child records."
+        },
+        {
+          "q": "What is returned by `SELECT INSTR('INFORMATION', 'OR');` in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 4 (first occurrence starts at 1-based position 4).\nMarking Scheme: 1M.",
+          "hint": "I(1) N(2) F(3) O(4) R(5)."
+        },
+        {
+          "q": "Write an SQL query clause to display distinct department names sorted alphabetically in reverse order.",
+          "marks": 1,
+          "answer": "Answer: `SELECT DISTINCT Dept FROM EMPLOYEE ORDER BY Dept DESC;`\nMarking Scheme: 1M.",
+          "hint": "DISTINCT removes duplicates; ORDER BY DESC sorts Z-to-A."
+        },
+        {
+          "q": "Which command removes an entire table schema AND its data permanently from the database: `DELETE` or `DROP TABLE`?",
+          "marks": 1,
+          "answer": "Answer: `DROP TABLE` removes both data and table definition (DDL); `DELETE` only removes rows (DML).\nMarking Scheme: 1M.",
+          "hint": "DROP erases metadata + data."
+        },
+        {
+          "q": "Which exception module/attribute in `mysql.connector` handles database connection errors safely, and which method closes the connection cleanly?",
+          "marks": 1,
+          "answer": "Answer: `mysql.connector.Error` (caught in `except`) and `conn.close()` inside `finally`.\nMarking Scheme: 1M.",
+          "hint": "Always close cursor and connection in `finally`."
+        },
+        {
+          "q": "What is Ransomware?",
+          "marks": 1,
+          "answer": "Answer: Malware that encrypts a victim's files or locks the system and demands payment (ransom) for the decryption key.\nMarking Scheme: 1M.",
+          "hint": "Maintain offline backups to recover."
+        },
+        {
+          "q": "[Assertion-Reasoning]\nAssertion (A): Calling `random.randint(1, 10)` can return `10`, whereas `random.randrange(1, 10)` cannot return `10`.\nReason (R): `randint(a, b)` is closed `[a, b]`, while `randrange(a, b)` is half-open `[a, b)`.\nChoose the correct option:\n(A) Both A and R are true and R is the correct explanation of A.\n(B) Both A and R are true but R is NOT the correct explanation of A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Option: (A)\nExplanation: Both A and R are true and R explains endpoint inclusivity.\nMarking Scheme: 1M.",
+          "hint": "Verify Assertion and Reason independently first, then check causation."
+        },
+        {
+          "q": "[Assertion-Reasoning]\nAssertion (A): `ORDER BY Marks DESC, Name ASC` sorts alphabetically by `Name` first and then by `Marks`.\nReason (R): Multi-column `ORDER BY` sorts by the leftmost column (`Marks DESC`) first and uses subsequent columns (`Name ASC`) only as tie-breakers.\nChoose the correct option:\n(A) Both A and R are true and R is the correct explanation of A.\n(B) Both A and R are true but R is NOT the correct explanation of A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Option: (D)\nExplanation: A is false (leftmost column takes precedence); R is true.\nMarking Scheme: 1M.",
+          "hint": "Check protocol/SQL rule truth value before checking R explains A."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "All 7 questions are compulsory. Answer concisely with accurate Python/SQL syntax or 2 distinct points. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Fix 2 errors in the snippet below:\n```python\nnums = [12, 5, 19, 8]\ns = nums.sort()\nfor k in range(len(nums)):\n    if nums[k] > 10\n        print(nums[k])\n```",
+          "marks": 2,
+          "answer": "Corrected Code:\n```python\nnums = [12, 5, 19, 8]\nnums.sort()                   # Correction 1: list.sort() returns None, modifies in-place (or sorted(nums))\nfor k in range(len(nums)):\n    if nums[k] > 10:          # Correction 2: Added missing ':' after if\n        print(nums[k])\n```\nMarking Scheme: 1M for each error correctly fixed (2 × 1 = 2M).",
+          "hint": "sort() returns None in Python; if statement requires colon."
+        },
+        {
+          "q": "Predict the exact output of the following Python code:\n```python\ndef Series(a, b=9):\n    L = []\n    for i in range(1, 5):\n        if (a + i) % 2 == 0:\n            L.append(a + i * b)\n        else:\n            L.append(a - i)\n    print(L)\n\nSeries(29)\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[38, 27, 56, 25]\nMarking Scheme: 2M (step-wise trace across all characters/elements).",
+          "hint": "Trace each iteration carefully tracking branch conditions and string/collection updates."
+        },
+        {
+          "q": "Differentiate between `writerow()` and `writerows()` in Python's `csv` module.",
+          "marks": 2,
+          "answer": "1. `writerow(row_list)` writes a single 1D sequence as one row in the CSV file.\n2. `writerows(list_of_rows)` writes multiple 2D sequences (many rows) in one call.\nMarking Scheme: 1M each with clear signature distinction.",
+          "hint": "Single row (1D) vs batch of rows (2D)."
+        },
+        {
+          "q": "Differentiate between IPv4 and IPv6 addresses (2 points).",
+          "marks": 2,
+          "answer": "1. IPv4 is 32-bit written in dotted-decimal notation (4 octets, ~4.3 billion addresses); IPv6 is 128-bit written in hexadecimal blocks separated by colons.\n2. IPv6 provides virtually inexhaustible address space and improved built-in IPsec support.\nMarking Scheme: 1M for each valid point of difference.",
+          "hint": "Bit length (32 vs 128) and notation format."
+        },
+        {
+          "q": "Expand `(i) URL` and `(ii) SSH`. Differentiate briefly between a Web Browser and a Web Server.",
+          "marks": 2,
+          "answer": "(i) URL: Uniform Resource Locator.\n(ii) SSH: Secure Shell.\nA Web Browser is client software that requests and renders web pages; a Web Server is host software/hardware that stores and responds to HTTP/HTTPS requests.\nMarking Scheme: 0.5M × 2 expansions + 1M concept.",
+          "hint": "Client requester vs server responder."
+        },
+        {
+          "q": "Explain `PRIMARY KEY` vs `UNIQUE` constraints in MySQL (2 clear differences).",
+          "marks": 2,
+          "answer": "1. A table allows at most one PRIMARY KEY, whereas multiple UNIQUE constraints can exist.\n2. PRIMARY KEY implicitly forbids NULL values (`NOT NULL`), while UNIQUE columns allow NULL values.\nMarking Scheme: 1M per point.",
+          "hint": "Count limit and NULL allowance."
+        },
+        {
+          "q": "Predict the exact MySQL output of:\n`(a) SELECT LEFT('COMPUTER', 4);`\n`(b) SELECT ROUND(19.456, 2);`",
+          "marks": 2,
+          "answer": "(a) `COMP`\n(b) `19.46`\nMarking Scheme: 1M each.",
+          "hint": "2 decimal places rounds .456 to .46."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "All 5 questions are compulsory. Covers Text File Handling, LIFO Stack, Python Output Trace, SQL Outputs, and Networks. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python user-defined function `count_digits_word_20()` to read text file `LOGFILE_20.TXT` that displays all tokens/words containing at least one digit and prints their count. Assume `LOGFILE_20.TXT` already exists cleanly on disk.",
+          "marks": 3,
+          "answer": "```python\ndef count_digits_word_20():\n    count = 0\n    with open('LOGFILE_20.TXT', 'r') as f:\n        for word in f.read().split():\n            if any(ch.isdigit() for ch in word):\n                print(word)\n                count += 1\n    print('Alphanumeric/digit tokens:', count)\n```\nMarking Scheme: 0.5M safe file open (`with open`), 1.5M traversal & condition check, 1M counter/display logic.",
+          "hint": "Use `with open(..., 'r')` and `.split()` for whitespace-separated word tokens."
+        },
+        {
+          "q": "A linear stack `CourseStack = []` is implemented using a Python list.\nWrite two user-defined functions:\n1. `PushCourseStack(Courses, Stack)`: Takes dict `{Course: Fee}` `Courses` and pushes matching entries where `Fee < 5000` onto `Stack`.\n2. `PopCourseStack(Stack)`: Pops and prints all items from `Stack` in LIFO order one by one, and displays `'Stack Empty / Underflow'` when empty.\nSample input `Courses = {'C-Basics': 3500, 'Java-Pro': 6000, 'SQL-Boot': 4200}`.",
+          "marks": 3,
+          "answer": "```python\ndef PushCourseStack(Courses, Stack):\n    for c, fee in Courses.items():\n        if fee < 5000:\n            Stack.append(c)\n\ndef PopCourseStack(Stack):\n    if not Stack:\n        print('Stack Empty / Underflow')\n        return\n    while Stack:\n        print('Popped:', Stack.pop())\n    print('Stack Empty / Underflow')\n```\nFor sample `Courses`, pushed stack order: `['C-Basics', 'SQL-Boot']`; LIFO popped output: `['SQL-Boot', 'C-Basics']` followed by `'Stack Empty / Underflow'`.\nMarking Scheme: 1.5M `PushCourseStack` logic + 1.5M `PopCourseStack` LIFO loop & underflow message.",
+          "hint": "Use list `.append()` to push at top and `.pop()` inside `while Stack:` to drain LIFO."
+        },
+        {
+          "q": "Find the exact output of the following Python program:\n```python\ndef Alter(P, Q=5):\n    P = P + Q\n    Q = P - Q\n    print(P, Q, sep='@', end='\\n')\n    return P * 2\n\nX = 13\nY = Alter(X)\nprint(X, Y, sep='&')\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n18@13\n13&36\nMarking Scheme: 3M (1M per correctly traced intermediate line/token group).",
+          "hint": "Track variable mutability, parameter scope, and loop boundaries carefully."
+        },
+        {
+          "q": "Consider the SQL table `GADGET_20` (`GId, Model, Brand, Stock, Price`) with rows:\n`201 | Tab S9 | Samsung | 12 | 48030 | 202 | iPad Air | Apple | 8 | 59030 | 203 | Watch 6 | Samsung | 20 | 24030 | 204 | Buds Pro | Sony | 15 | 16030 | 205 | AirPods | Apple | 18 | 19030 | 206 | WH-1000 | Sony | 10 | 28030`\nPredict the exact output for the following 3 SQL queries (1 Mark each):\n(i) `SELECT Brand, SUM(Stock) AS TotalStock FROM GADGET_20 GROUP BY Brand HAVING SUM(Stock) >= 25 ORDER BY Brand;`\n(ii) `SELECT Model, Price FROM GADGET_20 WHERE Model LIKE '%Air%' OR Brand = 'Sony' ORDER BY GId;`\n(iii) `SELECT COUNT(*) AS CountItems, SUM(Stock * Price) AS ValueAll FROM GADGET_20 WHERE Price < 25000;`",
+          "marks": 3,
+          "answer": "(i)\nBrand | TotalStock\nApple | 26\nSamsung | 32\nSony | 25\n\n(ii)\nModel | Price\niPad Air | 59030\nBuds Pro | 16030\nAirPods | 19030\nWH-1000 | 28030\n\n(iii)\nCountItems | ValueAll\n3 | 1063590\n\nMarking Scheme: 1M per exact result set (3 × 1 = 3M).",
+          "hint": "Evaluate FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY step by step."
+        },
+        {
+          "q": "Answer the following (1 Mark each):\n(i) Which device connects dissimilar protocol networks?\n(ii) Why is Optical Fibre immune to electrical noise from high-voltage power lines?\n(iii) Expand VoIP.",
+          "marks": 3,
+          "answer": "(i) Gateway.\n(ii) It uses modulated light pulses through glass/silica core instead of electrical current through copper.\n(iii) Voice over Internet Protocol.\nMarking Scheme: 1M × 3 sub-parts = 3M.",
+          "hint": "Protocol translator, light vs electricity, internet voice."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case/Application-Based Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "All 2 questions are compulsory. Covers CSV Module File Handling and 4-Part Single-Table SQL Queries. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python program using the `csv` module to manage `SPORTS_20.CSV` containing columns `['EventID', 'EventName', 'Coach', 'Participants']`:\n(a) Define `LogEvent_20()` to append a user-entered record (e.g., `['SP1', 'Athletics', 'Mr. Sen', 42]`) into `SPORTS_20.CSV` cleanly without blank lines.\n(b) Define `BigEvents_20()` to read `SPORTS_20.CSV`, safely skip the header row, display all records where `Participants >= 25`, and print their total count.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef LogEvent_20():\n    with open('SPORTS_20.CSV', 'a', newline='') as f:\n        writer = csv.writer(f)\n        c0 = input('EventID: ')\n        c1 = input('EventName: ')\n        c2 = input('Coach: ')\n        c3 = int(input('Participants: '))\n        writer.writerow([c0, c1, c2, c3])\n\ndef BigEvents_20():\n    count = 0\n    with open('SPORTS_20.CSV', 'r', newline='') as f:\n        reader = csv.reader(f)\n        next(reader, None)  # Safely skip header row\n        for row in reader:\n            if row and int(row[3]) >= 25:\n                print(row)\n                count += 1\n    print('Total matching records:', count)\n```\nMarking Scheme: 2M `LogEvent_20()` (`newline=''`, `csv.writer`, `writerow`) + 2M `BigEvents_20()` (`csv.reader`, `next(reader, None)`, numeric cast `int(row[3])`, count).",
+          "hint": "Use `newline=''` on file open and cast numeric string fields from `csv.reader` with `int()` before comparison."
+        },
+        {
+          "q": "Consider table `STUDENT_20` (`AdmNo, SName, Section, Stream, Marks, Fee`) with current rows:\nAdmNo | SName | Section | Stream | Marks | Fee\n10 | Aarav | A | Science | 91 | 4560\n11 | Diya | B | Commerce | 86 | 3860\n12 | Kabir | A | Science | 78 | 4560\n13 | Meera | A | Humanities | 94 | 3260\n14 | Rishi | B | Commerce | 72 | 3860\n15 | Tara | A | Science | 88 | 4560\nWrite SQL queries for the following (4 × 1 = 4 Marks):\n(1) Show `AdmNo`, `SName`, and `Marks` of `'Science'` students scoring at least `85` sorted by `Marks` descending.\n(2) Count the number of students in each `Stream`.\n(3) Display distinct `Section` values available in the table.\n(4) Reduce `Fee` by `500` for `'Science'` students scoring above `90`.",
+          "marks": 4,
+          "answer": "(1) `SELECT AdmNo, SName, Marks FROM STUDENT_20 WHERE Stream = 'Science' AND Marks >= 85 ORDER BY Marks DESC;`\n(2) `SELECT Stream, COUNT(*) AS StudentCount FROM STUDENT_20 GROUP BY Stream;`\n(3) `SELECT DISTINCT Section FROM STUDENT_20;`\n(4) `UPDATE STUDENT_20 SET Fee = Fee - 500 WHERE Stream = 'Science' AND Marks > 90;`\nMarking Scheme: 1M per valid SQL query (4 × 1 = 4M).",
+          "hint": "Check SQL clause sequence: SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer & Comprehensive Case-Study Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "All 3 questions are compulsory. Covers Campus Computer Networking Case Study, Binary/MySQL Programming, and Two-Table SQL Joins. (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "CASE STUDY — COMPUTER NETWORKS (Sardar Metro Rail Depot Campus-2, Ahmedabad):\n`Sardar Metro Rail Depot Campus-2` is setting up a campus LAN in `Ahmedabad` across 4 wings with the following specifications:\nPairwise Distances:\n• OCC Building – Maintenance Shed: 65 m\n• OCC Building – Training Sim: 135 m\n• OCC Building – Signalling Wing: 95 m\n• Maintenance Shed – Training Sim: 85 m\n• Maintenance Shed – Signalling Wing: 150 m\n• Training Sim – Signalling Wing: 110 m\n\nNumber of Computers per Wing:\n• OCC Building: 26 Computers\n• Maintenance Shed: 33 Computers\n• Training Sim: 23 Computers\n• Signalling Wing: 104 Computers\n\nAnswer the following (5 × 1 = 5 Marks):\n(i) Suggest the most suitable wing to house the Server with proper justification.\n(ii) Draw/describe the optimal Star topology cable layout centered at the Server wing and calculate the total cable length required.\n(iii) Suggest exact placement of (a) Switches/Hubs and (b) Repeaters for this layout.\n(iv) Recommend a fast, EMI-immune wired medium for backbone links carrying heavy multimedia traffic.\n(v) Name a device or WAN link to connect this Ahmedabad campus to its Regional Headquarters 400 km away, plus one security device at the gateway.",
+          "marks": 5,
+          "answer": "(i) Server Placement: `Signalling Wing` — justified by the 80-20 network traffic rule because it hosts the highest number of computers (104 PCs), minimizing backbone traffic.\n(ii) Star Topology Layout (centered at Signalling Wing): Signalling Wing -> OCC Building (95 m) ; Signalling Wing -> Maintenance Shed (150 m) ; Signalling Wing -> Training Sim (110 m). Total Cable Length = 95 + 150 + 110 = 355 metres.\n(iii) Device Placement:\n   • Switches: Install one Switch inside EVERY wing (OCC Building, Maintenance Shed, Training Sim, Signalling Wing) to interconnect local workstations.\n   • Repeaters: Place a Repeater on link(s) exceeding 100 m: Signalling Wing ↔ Maintenance Shed (150 m), Signalling Wing ↔ Training Sim (110 m).\n(iv) Guided Medium: Optical Fibre Cable (immune to EMI and supports high-gigabit multimedia bandwidth).\n(v) Remote WAN Connectivity & Security: Leased Optical Fibre / Satellite / VPN Broadband WAN link via Router; install a Firewall at the internet gateway.\nMarking Scheme: 1M per subpart (5 × 1 = 5M).",
+          "hint": "Apply the 80-20 rule for server placement, place Switch in all 4 wings, and place Repeater strictly on links > 100 m."
+        },
+        {
+          "q": "A binary file `FLIGHTS_20.DAT` stores records serialized using `pickle` in format `[FNo, Origin, Dest, Fare]` (e.g., `['6E-12', 'CCU', 'BLR', 5200]`).\nWrite a complete Python program with two functions (5 Marks):\n(i) `InsertFlight()` (2M): Appends one new record to `FLIGHTS_20.DAT` using `'ab'` mode.\n(ii) `DisplayBelowFare(max_f)` (3M): Reads all records from `FLIGHTS_20.DAT` in a `try...except EOFError` loop and displays matching entries (`rec[3] <= target`), reporting how many matched.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef InsertFlight():\n    rec = eval(input('Enter record [FNo, Origin, Dest, Fare]: '))\n    with open('FLIGHTS_20.DAT', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef DisplayBelowFare(target):\n    found = 0\n    try:\n        with open('FLIGHTS_20.DAT', 'rb') as f:\n            while True:\n                rec = pickle.load(f)\n                if rec[3] <= target:\n                    print(rec)\n                    found += 1\n    except EOFError:\n        print('Total matching records:', found)\n```\nMarking Scheme: 2M append/dump + 3M EOF-safe loop, `tell()`/`seek()` or filter logic & file closure.",
+          "hint": "Capture `pos = f.tell()` BEFORE `pickle.load(f)` so `f.seek(pos)` rewinds exactly to that record's start."
+        },
+        {
+          "q": "RELATIONAL DATABASE SQL CASE STUDY — MEMBER & BOOK_ISSUE (Set 20, 5 × 1 = 5 Marks):\nMEMBER(MID PK, MName, Type): (1, Pooja, Student), (2, Dr. Roy, Faculty), (3, Tarun, Student), (4, Nisha, Faculty)\nBOOK_ISSUE(IssueID PK, MID FK, Title, Fine): (901, 1, Python Notes, 15), (902, 2, OS Internals, 55), (903, 1, SQL Handbook, 35), (904, 3, Networks Lab, 75)\nWrite SQL queries for the following:\n(1) Display `IssueID`, `MName`, `Title`, and `Fine` for all `'Student'` members.\n(2) Display each member's `MName` and total `Fine` paid, sorted highest first.\n(3) Display members who have NOT issued any book.\n(4) Show total fines collected grouped by membership `Type`.\n(5) Display `Title` and `MName` where `Fine > 25`.",
+          "marks": 5,
+          "answer": "(1) `SELECT B.IssueID, M.MName, B.Title, B.Fine FROM BOOK_ISSUE B JOIN MEMBER M ON B.MID = M.MID WHERE M.Type = 'Student';`\n    Verified Output Preview: `IssueID | MName | Title | Fine | 901 | Pooja | Python Notes | 15 | 903 | Pooja | SQL Handbook | 35 | 904 | Tarun | Networks Lab | 75`\n(2) `SELECT M.MName, SUM(B.Fine) AS TotalFine FROM MEMBER M JOIN BOOK_ISSUE B ON M.MID = B.MID GROUP BY M.MName ORDER BY TotalFine DESC;`\n    Verified Output Preview: `MName | TotalFine | Tarun | 75 | Dr. Roy | 55 | Pooja | 50`\n(3) `SELECT M.MName, M.Type FROM MEMBER M LEFT JOIN BOOK_ISSUE B ON M.MID = B.MID WHERE B.IssueID IS NULL;`\n    Verified Output Preview: `MName | Type | Nisha | Faculty`\n(4) `SELECT M.Type, SUM(B.Fine) AS TypeFine FROM MEMBER M JOIN BOOK_ISSUE B ON M.MID = B.MID GROUP BY M.Type;`\n    Verified Output Preview: `Type | TypeFine | Faculty | 55 | Student | 125`\n(5) `SELECT B.Title, M.MName FROM BOOK_ISSUE B JOIN MEMBER M ON B.MID = M.MID WHERE B.Fine > 25;`\n    Verified Output Preview: `Title | MName | OS Internals | Dr. Roy | SQL Handbook | Pooja | Networks Lab | Tarun`\nMarking Scheme: 1M per accurate SQL query (5 × 1 = 5M).",
+          "hint": "Use explicit JOIN ... ON ... conditions, GROUP BY for aggregates, and LEFT JOIN ... IS NULL to detect unmatched rows."
+        }
+      ]
+    }
+  ]
+}

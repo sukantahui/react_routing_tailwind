@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-BOARD-SET-15",
+  "title": "CBSE Class XII CS (083) Board Exam Mock Paper – Set 15 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Mock Set 15 (Binary Pickle CRUD): Python CSV Filtering, Syntax Debugging, Hub vs Switch, Two-Table Supplier-Item SQL Joins & CASE Logic",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Board Pattern Question Paper contains 35 compulsory questions across Sections A, B, C, D, and E (Total: 70 Marks, Duration: 3 Hours).",
+    "Section A contains 18 Objective & Assertion-Reasoning questions (1 mark each = 18 Marks; Q17 and Q18 are Assertion-Reasoning).",
+    "Section B contains 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C contains 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D contains 2 Application/Case-Based questions on CSV File Handling & SQL Queries (4 marks each = 8 Marks).",
+    "Section E contains 3 Long Answer questions on Campus Networks Case Study, Binary File/MySQL Connectivity & Two-Table SQL Joins (5 marks each = 15 Marks).",
+    "All programming questions must be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All 18 questions are compulsory. Q17 and Q18 are Assertion-Reasoning questions. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Evaluate the following Python expression:\n`round(3.65, 1) == 3.6 or 2 ** 4 == 16`",
+          "marks": 1,
+          "answer": "Answer: True\nMarking Scheme: 1M for exact value.",
+          "hint": "Float literal & power"
+        },
+        {
+          "q": "What will be the output of the following Python statement?\n```python\nprint('STACK_LIFO'.endswith(('FIFO', 'LIFO')))\n```",
+          "marks": 1,
+          "answer": "Exact Output: True\nMarking Scheme: 1M.",
+          "hint": "Trace Python string indexing (0-based) or method behavior."
+        },
+        {
+          "q": "Predict the exact output of the Python snippet below:\n```python\na, *b, c = (10, 20, 30, 40, 50)\nprint(b, c)\n```",
+          "marks": 1,
+          "answer": "Exact Output: [20, 30, 40] 50\nMarking Scheme: 1M.",
+          "hint": "Extended tuple unpacking"
+        },
+        {
+          "q": "What does `math.fabs(-9) + math.sqrt(16)` evaluate to?",
+          "marks": 1,
+          "answer": "Answer: Output: 13.0 (both math.fabs and math.sqrt return float).\nMarking Scheme: 1M.",
+          "hint": "math module functions return float."
+        },
+        {
+          "q": "What is the difference between `f.readline()` and `f.readlines()`?",
+          "marks": 1,
+          "answer": "Answer: readline() reads a single line (as str), whereas readlines() reads all remaining lines and returns a list of strings.\nMarking Scheme: 1M.",
+          "hint": "Compare singular string vs plural list return type."
+        },
+        {
+          "q": "Which exception occurs when executing `open('missing.txt', 'r')` on a non-existent file?",
+          "marks": 1,
+          "answer": "Answer: FileNotFoundError.\nMarking Scheme: 1M.",
+          "hint": "Subclasses OSError."
+        },
+        {
+          "q": "What is printed by the Python code below?\n```python\ndef add(x, lst=[]):\n    lst.append(x)\n    return lst\nprint(add(1), add(2))\n```",
+          "marks": 1,
+          "answer": "Exact Output: [1, 2] [1, 2]\nMarking Scheme: 1M.",
+          "hint": "Check LEGB scope, default argument lifetime, and recursion."
+        },
+        {
+          "q": "Name two real-world computer science applications of the Stack data structure.",
+          "marks": 1,
+          "answer": "Answer: Function call management (Call Stack) and Undo/Redo operations (also Backtracking / Expression evaluation).\nMarking Scheme: 1M.",
+          "hint": "Any two valid LIFO system uses fetch 1M."
+        },
+        {
+          "q": "At roughly what maximum Ethernet segment length (Cat5e/Cat6) is a Repeater recommended to regenerate weak signals?",
+          "marks": 1,
+          "answer": "Answer: Beyond 100 metres (100 m).\nMarking Scheme: 1M.",
+          "hint": "Signal attenuation degrades UTP frames past 100m."
+        },
+        {
+          "q": "Which switching technique establishes a dedicated physical end-to-end path before data transfer begins?",
+          "marks": 1,
+          "answer": "Answer: Circuit Switching.\nMarking Scheme: 1M.",
+          "hint": "Used in traditional PSTN telephone networks."
+        },
+        {
+          "q": "Define a Domain in relational database terminology.",
+          "marks": 1,
+          "answer": "Answer: A Domain is the pool/set of permissible atomic values from which a specific column draws its data (e.g., Marks in 0..100).\nMarking Scheme: 1M.",
+          "hint": "Defines valid data type and value range for an attribute."
+        },
+        {
+          "q": "What is output by `SELECT MID('INFORMATICS', 3, 4);`?",
+          "marks": 1,
+          "answer": "Answer: 'FORM' (starts at position 3, takes 4 characters).\nMarking Scheme: 1M.",
+          "hint": "MID(str, pos, len) is a synonym for SUBSTR() in MySQL."
+        },
+        {
+          "q": "State True or False: Aggregate functions like `MAX()` can be written inside a `WHERE` clause.",
+          "marks": 1,
+          "answer": "Answer: False. Aggregate functions operate on grouped rows and belong in SELECT, HAVING, or subqueries, not directly in WHERE.\nMarking Scheme: 1M.",
+          "hint": "Use HAVING for aggregate conditions."
+        },
+        {
+          "q": "Write an SQL statement to add column `Mobile CHAR(10)` to existing table `MEMBER`.",
+          "marks": 1,
+          "answer": "Answer: `ALTER TABLE MEMBER ADD Mobile CHAR(10);`\nMarking Scheme: 1M.",
+          "hint": "Schema change requires ALTER TABLE ... ADD."
+        },
+        {
+          "q": "Which exception module/attribute in `mysql.connector` handles database connection errors safely, and which method closes the connection cleanly?",
+          "marks": 1,
+          "answer": "Answer: `mysql.connector.Error` (caught in `except`) and `conn.close()` inside `finally`.\nMarking Scheme: 1M.",
+          "hint": "Always close cursor and connection in `finally`."
+        },
+        {
+          "q": "Differentiate between a Virus and a Worm.",
+          "marks": 1,
+          "answer": "Answer: A Virus attaches to a host executable/file and requires human execution to spread; a Worm self-replicates autonomously across network vulnerabilities.\nMarking Scheme: 1M.",
+          "hint": "Host-dependent vs autonomous self-propagating."
+        },
+        {
+          "q": "[Assertion-Reasoning]\nAssertion (A): `pickle.load()` raises `EOFError` when it reaches the end of a binary file.\nReason (R): Unlike text `read()`, `pickle.load()` expects a serialized object and signals end-of-stream with `EOFError` rather than returning an empty string.\nChoose the correct option:\n(A) Both A and R are true and R is the correct explanation of A.\n(B) Both A and R are true but R is NOT the correct explanation of A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Option: (A)\nExplanation: Both A and R are true, and R is the exact explanation of A.\nMarking Scheme: 1M.",
+          "hint": "Verify Assertion and Reason independently first, then check causation."
+        },
+        {
+          "q": "[Assertion-Reasoning]\nAssertion (A): Using `DISTINCT` before two columns (`SELECT DISTINCT Dept, City`) eliminates rows only when BOTH `Dept` and `City` match.\nReason (R): `DISTINCT` applies across the entire projected tuple of selected columns.\nChoose the correct option:\n(A) Both A and R are true and R is the correct explanation of A.\n(B) Both A and R are true but R is NOT the correct explanation of A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Option: (A)\nExplanation: Both A and R are true and R explains multi-column DISTINCT.\nMarking Scheme: 1M.",
+          "hint": "Check protocol/SQL rule truth value before checking R explains A."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "All 7 questions are compulsory. Answer concisely with accurate Python/SQL syntax or 2 distinct points. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Correct the 2 errors in this binary pickle loader:\n```python\nimport pickle\nf = open('emp.dat', 'rb')\ntry:\n    while true:\n        rec = pickle.loads(f)\n        print(rec)\nexcept EOFError:\n    f.close()\n```",
+          "marks": 2,
+          "answer": "Corrected Code:\n```python\nimport pickle\nf = open('emp.dat', 'rb')\ntry:\n    while True:               # Correction 1: Capitalized boolean 'True'\n        rec = pickle.load(f)  # Correction 2: 'pickle.load(f)' reads from file (loads takes bytes)\n        print(rec)\nexcept EOFError:\n    f.close()\n```\nMarking Scheme: 1M for each error correctly fixed (2 × 1 = 2M).",
+          "hint": "Boolean capitalization and pickle.load(file) vs loads(bytes)."
+        },
+        {
+          "q": "Predict the exact output of the following Python code:\n```python\ndef Series(a, b=4):\n    L = []\n    for i in range(1, 5):\n        if (a + i) % 2 == 0:\n            L.append(a + i * b)\n        else:\n            L.append(a - i)\n    print(L)\n\nSeries(24)\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[23, 32, 21, 40]\nMarking Scheme: 2M (step-wise trace across all characters/elements).",
+          "hint": "Trace each iteration carefully tracking branch conditions and string/collection updates."
+        },
+        {
+          "q": "Explain the purpose of `else` and `finally` blocks in Python exception handling (`try...except...else...finally`).",
+          "marks": 2,
+          "answer": "1. `else`: Executes ONLY if the `try` block completes with zero exceptions.\n2. `finally`: Always executes regardless of whether an exception occurred, was caught, or returned — ideal for cleanup (`f.close()`).\nMarking Scheme: 1M each.",
+          "hint": "Conditional normal path vs unconditional cleanup."
+        },
+        {
+          "q": "Give two differences between Twisted Pair cable and Optical Fibre cable.",
+          "marks": 2,
+          "answer": "1. Twisted Pair carries electrical signals over copper wires (max ~100 m per segment, prone to EMI); Optical Fibre carries light pulses through glass/plastic core (multi-km reach, immune to EMI).\n2. Optical Fibre offers significantly higher bandwidth and lower signal attenuation.\nMarking Scheme: 1M for each valid point of difference.",
+          "hint": "Electrical vs optical signals; distance, bandwidth, EMI."
+        },
+        {
+          "q": "Expand `(i) PAN` and `(ii) HTTP`. State one advantage of Wi-Fi over wired Ethernet.",
+          "marks": 2,
+          "answer": "(i) PAN: Personal Area Network.\n(ii) HTTP: HyperText Transfer Protocol.\nAdvantage: Device mobility without physical cable clutter across rooms.\nMarking Scheme: 0.5M × 2 expansions + 1M concept.",
+          "hint": "Wireless convenience & mobility."
+        },
+        {
+          "q": "State two differences between `WHERE` and `HAVING` clauses in SQL.",
+          "marks": 2,
+          "answer": "1. `WHERE` filters individual rows BEFORE `GROUP BY`; `HAVING` filters grouped summaries AFTER `GROUP BY`.\n2. `WHERE` cannot directly contain aggregate functions (`SUM`, `COUNT`), whereas `HAVING` evaluates aggregate conditions.\nMarking Scheme: 1M per point.",
+          "hint": "Row filtering vs group filtering."
+        },
+        {
+          "q": "Predict the exact MySQL output of:\n`(a) SELECT MID('DATABASE', 5, 4);`\n`(b) SELECT DAY('2027-08-15');`",
+          "marks": 2,
+          "answer": "(a) `BASE`\n(b) `15`\nMarking Scheme: 1M each.",
+          "hint": "1-based position 5 is 'B'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "All 5 questions are compulsory. Covers Text File Handling, LIFO Stack, Python Output Trace, SQL Outputs, and Networks. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python user-defined function `copy_hash_lines_15()` to read text file `ARTICLE_15.TXT` that displays all lines NOT starting with '#' and prints total valid non-comment lines. Assume `ARTICLE_15.TXT` already exists cleanly on disk.",
+          "marks": 3,
+          "answer": "```python\ndef copy_hash_lines_15():\n    count = 0\n    with open('ARTICLE_15.TXT', 'r') as f:\n        for line in f:\n            if not line.lstrip().startswith('#'):\n                print(line.rstrip())\n                count += 1\n    print('Valid non-comment lines:', count)\n```\nMarking Scheme: 0.5M safe file open (`with open`), 1.5M traversal & condition check, 1M counter/display logic.",
+          "hint": "Use `with open(..., 'r')` and `.split()` for whitespace-separated word tokens."
+        },
+        {
+          "q": "A linear stack `ItemStack = []` is implemented using a Python list.\nWrite two user-defined functions:\n1. `PushItemStack(Items, Stack)`: Takes nested list `[Code, ItemName, Qty]` `Items` and pushes matching entries where `Qty < 15` onto `Stack`.\n2. `PopItemStack(Stack)`: Pops and prints all items from `Stack` in LIFO order one by one, and displays `'Stack Empty / Underflow'` when empty.\nSample input `Items = [['I1', 'Mouse', 10], ['I2', 'Monitor', 25], ['I3', 'Cable', 8]]`.",
+          "marks": 3,
+          "answer": "```python\ndef PushItemStack(Items, Stack):\n    for item in Items:\n        if item[2] < 15:\n            Stack.append(item[1])\n\ndef PopItemStack(Stack):\n    if not Stack:\n        print('Stack Empty / Underflow')\n        return\n    while Stack:\n        print('Popped:', Stack.pop())\n    print('Stack Empty / Underflow')\n```\nFor sample `Items`, pushed stack order: `['Mouse', 'Cable']`; LIFO popped output: `['Cable', 'Mouse']` followed by `'Stack Empty / Underflow'`.\nMarking Scheme: 1.5M `PushItemStack` logic + 1.5M `PopItemStack` LIFO loop & underflow message.",
+          "hint": "Use list `.append()` to push at top and `.pop()` inside `while Stack:` to drain LIFO."
+        },
+        {
+          "q": "Find the exact output of the following Python program:\n```python\ndef Tally(S, step=2):\n    D = {}\n    for idx in range(0, len(S), 2):\n        ch = S[idx]\n        D[ch] = D.get(ch, 0) + step\n    for k in sorted(D):\n        print(k, D[k], sep='->', end=' | ')\n\nTally('INFORMATICS')\n```",
+          "marks": 3,
+          "answer": "Exact Output:\nA->2 | F->2 | I->4 | R->2 | S->2 | \nMarking Scheme: 3M (1M per correctly traced intermediate line/token group).",
+          "hint": "Track variable mutability, parameter scope, and loop boundaries carefully."
+        },
+        {
+          "q": "Consider the SQL table `GADGET_15` (`GId, Model, Brand, Stock, Price`) with rows:\n`201 | Tab S9 | Samsung | 12 | 48020 | 202 | iPad Air | Apple | 8 | 59020 | 203 | Watch 6 | Samsung | 20 | 24020 | 204 | Buds Pro | Sony | 15 | 16020 | 205 | AirPods | Apple | 18 | 19020 | 206 | WH-1000 | Sony | 10 | 28020`\nPredict the exact output for the following 3 SQL queries (1 Mark each):\n(i) `SELECT Brand, SUM(Stock) AS TotalStock FROM GADGET_15 GROUP BY Brand HAVING SUM(Stock) >= 25 ORDER BY Brand;`\n(ii) `SELECT Model, Price FROM GADGET_15 WHERE Model LIKE '%Air%' OR Brand = 'Sony' ORDER BY GId;`\n(iii) `SELECT COUNT(*) AS CountItems, SUM(Stock * Price) AS ValueAll FROM GADGET_15 WHERE Price < 25000;`",
+          "marks": 3,
+          "answer": "(i)\nBrand | TotalStock\nApple | 26\nSamsung | 32\nSony | 25\n\n(ii)\nModel | Price\niPad Air | 59020\nBuds Pro | 16020\nAirPods | 19020\nWH-1000 | 28020\n\n(iii)\nCountItems | ValueAll\n3 | 1063060\n\nMarking Scheme: 1M per exact result set (3 × 1 = 3M).",
+          "hint": "Evaluate FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY step by step."
+        },
+        {
+          "q": "Answer the following (1 Mark each):\n(i) Which device connects dissimilar protocol networks?\n(ii) Why is Optical Fibre immune to electrical noise from high-voltage power lines?\n(iii) Expand VoIP.",
+          "marks": 3,
+          "answer": "(i) Gateway.\n(ii) It uses modulated light pulses through glass/silica core instead of electrical current through copper.\n(iii) Voice over Internet Protocol.\nMarking Scheme: 1M × 3 sub-parts = 3M.",
+          "hint": "Protocol translator, light vs electricity, internet voice."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case/Application-Based Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "All 2 questions are compulsory. Covers CSV Module File Handling and 4-Part Single-Table SQL Queries. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python program using the `csv` module to manage `FLIGHTS_15.CSV` containing columns `['FNo', 'Source', 'Dest', 'Fare']`:\n(a) Define `AddFlight_15()` to append a user-entered record (e.g., `['6E-404', 'CCU', 'DEL', 4200]`) into `FLIGHTS_15.CSV` cleanly without blank lines.\n(b) Define `CheapFlights_15()` to read `FLIGHTS_15.CSV`, safely skip the header row, display all records where `Fare <= 4500`, and print their total count.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef AddFlight_15():\n    with open('FLIGHTS_15.CSV', 'a', newline='') as f:\n        writer = csv.writer(f)\n        c0 = input('FNo: ')\n        c1 = input('Source: ')\n        c2 = input('Dest: ')\n        c3 = int(input('Fare: '))\n        writer.writerow([c0, c1, c2, c3])\n\ndef CheapFlights_15():\n    count = 0\n    with open('FLIGHTS_15.CSV', 'r', newline='') as f:\n        reader = csv.reader(f)\n        next(reader, None)  # Safely skip header row\n        for row in reader:\n            if row and int(row[3]) <= 4500:\n                print(row)\n                count += 1\n    print('Total matching records:', count)\n```\nMarking Scheme: 2M `AddFlight_15()` (`newline=''`, `csv.writer`, `writerow`) + 2M `CheapFlights_15()` (`csv.reader`, `next(reader, None)`, numeric cast `int(row[3])`, count).",
+          "hint": "Use `newline=''` on file open and cast numeric string fields from `csv.reader` with `int()` before comparison."
+        },
+        {
+          "q": "Consider table `PRODUCT_15` (`ProdID, PName, Company, Qty, Rate, Rating`) with current rows:\nProdID | PName | Company | Qty | Rate | Rating\n1 | Keyboard | Logitech | 40 | 995 | 4.5\n2 | Webcam | Logitech | 15 | 2845 | 4.2\n3 | Router | Cisco | 12 | 4245 | 4.7\n4 | Pendrive | SanDisk | 60 | 595 | 4.4\n5 | SSD 1TB | SanDisk | 18 | 5645 | 4.8\n6 | Switch | Cisco | 8 | 3545 | 4.1\nWrite SQL queries for the following (4 × 1 = 4 Marks):\n(1) Display `PName`, `Rate`, and total inventory value (`Qty * Rate`) for all products of `'Logitech'`.\n(2) Display each `Company` and maximum `Rate` of its products.\n(3) Display products whose `Rating` lies between `4.4` and `4.8` sorted alphabetically by `PName`.\n(4) Delete records of products where `Qty` is below `10`.",
+          "marks": 4,
+          "answer": "(1) `SELECT PName, Rate, Qty * Rate AS Value FROM PRODUCT_15 WHERE Company = 'Logitech';`\n(2) `SELECT Company, MAX(Rate) AS MaxRate FROM PRODUCT_15 GROUP BY Company;`\n(3) `SELECT * FROM PRODUCT_15 WHERE Rating BETWEEN 4.4 AND 4.8 ORDER BY PName ASC;`\n(4) `DELETE FROM PRODUCT_15 WHERE Qty < 10;`\nMarking Scheme: 1M per valid SQL query (4 × 1 = 4M).",
+          "hint": "Check SQL clause sequence: SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer & Comprehensive Case-Study Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "All 3 questions are compulsory. Covers Campus Computer Networking Case Study, Binary/MySQL Programming, and Two-Table SQL Joins. (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "CASE STUDY — COMPUTER NETWORKS (Horizon Aerospace Corp Campus-2, Hyderabad):\n`Horizon Aerospace Corp Campus-2` is setting up a campus LAN in `Hyderabad` across 4 wings with the following specifications:\nPairwise Distances:\n• Command Centre – Avionics Wing: 65 m\n• Command Centre – R&D Hangar: 135 m\n• Command Centre – Staff Quarters: 95 m\n• Avionics Wing – R&D Hangar: 85 m\n• Avionics Wing – Staff Quarters: 150 m\n• R&D Hangar – Staff Quarters: 110 m\n\nNumber of Computers per Wing:\n• Command Centre: 41 Computers\n• Avionics Wing: 36 Computers\n• R&D Hangar: 99 Computers\n• Staff Quarters: 46 Computers\n\nAnswer the following (5 × 1 = 5 Marks):\n(i) Suggest the most suitable wing to house the Server with proper justification.\n(ii) Draw/describe the optimal Star topology cable layout centered at the Server wing and calculate the total cable length required.\n(iii) Suggest exact placement of (a) Switches/Hubs and (b) Repeaters for this layout.\n(iv) Recommend a fast, EMI-immune wired medium for backbone links carrying heavy multimedia traffic.\n(v) Name a device or WAN link to connect this Hyderabad campus to its Regional Headquarters 400 km away, plus one security device at the gateway.",
+          "marks": 5,
+          "answer": "(i) Server Placement: `R&D Hangar` — justified by the 80-20 network traffic rule because it hosts the highest number of computers (99 PCs), minimizing backbone traffic.\n(ii) Star Topology Layout (centered at R&D Hangar): R&D Hangar -> Command Centre (135 m) ; R&D Hangar -> Avionics Wing (85 m) ; R&D Hangar -> Staff Quarters (110 m). Total Cable Length = 135 + 85 + 110 = 330 metres.\n(iii) Device Placement:\n   • Switches: Install one Switch inside EVERY wing (Command Centre, Avionics Wing, R&D Hangar, Staff Quarters) to interconnect local workstations.\n   • Repeaters: Place a Repeater on link(s) exceeding 100 m: R&D Hangar ↔ Command Centre (135 m), R&D Hangar ↔ Staff Quarters (110 m).\n(iv) Guided Medium: Optical Fibre Cable (immune to EMI and supports high-gigabit multimedia bandwidth).\n(v) Remote WAN Connectivity & Security: Leased Optical Fibre / Satellite / VPN Broadband WAN link via Router; install a Firewall at the internet gateway.\nMarking Scheme: 1M per subpart (5 × 1 = 5M).",
+          "hint": "Apply the 80-20 rule for server placement, place Switch in all 4 wings, and place Repeater strictly on links > 100 m."
+        },
+        {
+          "q": "A binary file `BOOKS_15.DAT` stores pickled records in format `[BookNo, Title, Author, Price]` (sample: `[101, 'Python 083', 'R. Verma', 550]`).\nWrite two Python functions using `pickle` and random-access pointers `tell()` / `seek()` (5 Marks):\n(i) `AddBook()` (2M): Appends a new record to `BOOKS_15.DAT` safely.\n(ii) `UpdateBookPrice(bno, new_price)` (3M): Opens `BOOKS_15.DAT` in `'rb+'` mode, remembers each record's start offset via `f.tell()`, locates the matching key, updates `Price` in place via `f.seek(pos)`, and re-dumps cleanly.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef AddBook():\n    rec = eval(input('Enter record [BookNo, Title, Author, Price]: '))\n    with open('BOOKS_15.DAT', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef UpdateBookPrice(target_id, new_val):\n    updated = False\n    f = open('BOOKS_15.DAT', 'rb+')\n    try:\n        while True:\n            pos = f.tell()\n            rec = pickle.load(f)\n            if rec[0] == target_id:\n                rec[3] = new_val\n                f.seek(pos)\n                pickle.dump(rec, f)\n                updated = True\n                break\n    except EOFError:\n        pass\n    finally:\n        f.close()\n    print('Updated' if updated else 'Record not found')\n```\nMarking Scheme: 2M append/dump + 3M EOF-safe loop, `tell()`/`seek()` or filter logic & file closure.",
+          "hint": "Capture `pos = f.tell()` BEFORE `pickle.load(f)` so `f.seek(pos)` rewinds exactly to that record's start."
+        },
+        {
+          "q": "RELATIONAL DATABASE SQL CASE STUDY — MEMBER & BOOK_ISSUE (Set 15, 5 × 1 = 5 Marks):\nMEMBER(MID PK, MName, Type): (1, Pooja, Student), (2, Dr. Roy, Faculty), (3, Tarun, Student), (4, Nisha, Faculty)\nBOOK_ISSUE(IssueID PK, MID FK, Title, Fine): (901, 1, Python Notes, 10), (902, 2, OS Internals, 50), (903, 1, SQL Handbook, 30), (904, 3, Networks Lab, 70)\nWrite SQL queries for the following:\n(1) Display `IssueID`, `MName`, `Title`, and `Fine` for all `'Student'` members.\n(2) Display each member's `MName` and total `Fine` paid, sorted highest first.\n(3) Display members who have NOT issued any book.\n(4) Show total fines collected grouped by membership `Type`.\n(5) Display `Title` and `MName` where `Fine > 25`.",
+          "marks": 5,
+          "answer": "(1) `SELECT B.IssueID, M.MName, B.Title, B.Fine FROM BOOK_ISSUE B JOIN MEMBER M ON B.MID = M.MID WHERE M.Type = 'Student';`\n    Verified Output Preview: `IssueID | MName | Title | Fine | 901 | Pooja | Python Notes | 10 | 903 | Pooja | SQL Handbook | 30 | 904 | Tarun | Networks Lab | 70`\n(2) `SELECT M.MName, SUM(B.Fine) AS TotalFine FROM MEMBER M JOIN BOOK_ISSUE B ON M.MID = B.MID GROUP BY M.MName ORDER BY TotalFine DESC;`\n    Verified Output Preview: `MName | TotalFine | Tarun | 70 | Dr. Roy | 50 | Pooja | 40`\n(3) `SELECT M.MName, M.Type FROM MEMBER M LEFT JOIN BOOK_ISSUE B ON M.MID = B.MID WHERE B.IssueID IS NULL;`\n    Verified Output Preview: `MName | Type | Nisha | Faculty`\n(4) `SELECT M.Type, SUM(B.Fine) AS TypeFine FROM MEMBER M JOIN BOOK_ISSUE B ON M.MID = B.MID GROUP BY M.Type;`\n    Verified Output Preview: `Type | TypeFine | Faculty | 50 | Student | 110`\n(5) `SELECT B.Title, M.MName FROM BOOK_ISSUE B JOIN MEMBER M ON B.MID = M.MID WHERE B.Fine > 25;`\n    Verified Output Preview: `Title | MName | OS Internals | Dr. Roy | SQL Handbook | Pooja | Networks Lab | Tarun`\nMarking Scheme: 1M per accurate SQL query (5 × 1 = 5M).",
+          "hint": "Use explicit JOIN ... ON ... conditions, GROUP BY for aggregates, and LEFT JOIN ... IS NULL to detect unmatched rows."
+        }
+      ]
+    }
+  ]
+}

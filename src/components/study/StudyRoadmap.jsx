@@ -129,7 +129,10 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
   const [lastVisited, setLastVisited] = useState(null);
   const [authVersion, setAuthVersion] = useState(0);
   const [bengaliModalData, setBengaliModalData] = useState(null); // { topicIndex, topicTitle, moduleTitle, moduleSlug, subjectKey }
-  const isBengaliEnabled = !(roadmapData?.disableBengali || (roadmapData?.folder || subjectKey || "").toLowerCase() === "icse-java-x");
+  const isBengaliEnabled = !(
+    roadmapData?.disableBengali ||
+    ["icse-java-x", "cbse-class-12-computer-science-083"].includes((roadmapData?.folder || subjectKey || "").toLowerCase())
+  );
 
   // Authentication & Role Check Helpers
   const isLoggedIn = useCallback(() => {
@@ -1809,7 +1812,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                                     onCopyLink={() => copyDirectLink(module.slug, module.title)}
                                     onRecordVisit={() => recordVisit(module, segment.segmentId, segment.title)}
                                     roadmapFolder={roadmapData.folder}
-                                    onOpenBengaliModal={(modalData) => setBengaliModalData(modalData)}
+                                    onOpenBengaliModal={isBengaliEnabled ? (modalData) => setBengaliModalData(modalData) : null}
                                   />
                                 </div>
                               ))}

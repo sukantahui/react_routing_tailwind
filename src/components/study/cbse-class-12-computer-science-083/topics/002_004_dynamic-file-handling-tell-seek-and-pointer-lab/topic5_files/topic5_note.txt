@@ -1,0 +1,13 @@
+CBSE CLASS XII CS (083) - TOPIC 5 MASTER CHEAT SHEET
+=========================================================
+Quick Dry-Run Rules for Board Exams:
+
+1. Remember 0-based byte indexing: spaces " " and "\n" count as bytes!
+2. On Windows, "\n" in text mode translates to "\r\n" on disk; in binary mode ('rb'), each char in b"..." = 1 byte.
+3. Dry-Run Checklist:
+   [Step 1] Start cursor at 0 (unless 'a'/'a+' -> EOF).
+   [Step 2] Every f.read(n) advances cursor by +n.
+   [Step 3] f.seek(k, 0) sets cursor = k.
+   [Step 4] f.seek(k, 1) sets cursor = cursor + k (binary mode).
+   [Step 5] f.seek(-k, 2) sets cursor = total_bytes - k (binary mode).
+   [Step 6] f.tell() prints cursor WITHOUT moving it!

@@ -1,0 +1,12 @@
+CBSE CLASS XII CS (083) - TOPIC 3 REVISION NOTE
+====================================================
+TOPIC: Dynamic Modes ('r+', 'w+', 'a+') & In-Place Editing
+
+Mode Comparison:
+- 'r+' : Read & Write. Preserves existing data! Pointer starts at 0. Error if file missing.
+- 'w+' : Write & Read. ERASES existing data first! Pointer starts at 0. Creates file if missing.
+- 'a+' : Append & Read. Preserves data! Writes ALWAYS go to EOF even if you seek(0)!
+
+Using flush():
+- Normally Python buffers writes in RAM until file closes.
+- Calling f.flush() forces buffered data straight to disk immediately!

@@ -12,6 +12,7 @@
     "lastUpdated": "2026-12-16"
   },
   "folder": "cbse-class-12-computer-science-083",
+  "disableBengali": true,
   "subject": "Computer Science (083)",
   "subjectCode": "CBSE Code 083",
   "course": {
@@ -404,8 +405,70 @@
             "Board Exam CSV Programming Patterns"
           ],
           "previousModule": "002_002_binary-file-handling-pickle-module-and-record-crud",
-          "nextModule": "003_001_linear-data-structures-and-stack-lifo-operations",
+          "nextModule": "002_004_dynamic-file-handling-tell-seek-and-pointer-lab",
           "badge": "CSV Data Engineer Badge"
+        },
+        {
+          "moduleId": "cs-083-dynamic-file-pointer-lab",
+          "slug": "002_004_dynamic-file-handling-tell-seek-and-pointer-lab",
+          "title": "Dynamic File Handling: Interactive tell(), seek() & Live Pointer Lab (Easy Examples)",
+          "level": "Beginner to Intermediate",
+          "estimatedHours": 5,
+          "tags": [
+            "dynamic-file-handling",
+            "tell",
+            "seek",
+            "whence",
+            "file-pointer",
+            "r-plus-mode",
+            "binary-update",
+            "flush"
+          ],
+          "topics": [
+            "What is Dynamic File Handling? (Bookmark Analogy + Live Byte-Tape Simulator)",
+            "Understanding f.tell() — Always Know Your Cursor Byte Position (4 Easy Examples)",
+            "f.seek(offset, whence) Made Easy — Modes 0 (Start), 1 (Current) & 2 (End)",
+            "Dynamic Read & Write Modes ('r+', 'w+', 'a+') & flush() In-Place Text Editing",
+            "Dynamic Binary File Updates: pickle + tell() + seek() in 'rb+' Mode",
+            "CBSE Board Exam Practice: tell()/seek() Output Tracing & Master Cheat Sheet"
+          ],
+          "learningOutcomes": [
+            "Visualize byte-level cursor movement using an interactive Byte-Tape Simulator",
+            "Predict exact outputs of tell() and seek(offset, whence) in both text and binary modes",
+            "Modify text records dynamically with 'r+' and binary pickled records in place with 'rb+'",
+            "Avoid Python 3 text-mode relative seek UnsupportedOperation errors"
+          ],
+          "prerequisites": [
+            "002_001_text-file-handling-modes-reading-writing-and-pointer-methods",
+            "002_002_binary-file-handling-pickle-module-and-record-crud"
+          ],
+          "difficulty": "Easy to Medium",
+          "difficultyIndex": 5,
+          "summary": "Student-friendly, example-driven guide and live interactive Byte-Tape Simulator mastering dynamic Python file handling with tell(), seek(offset, whence), r+/w+/a+, flush(), and in-place binary updates.",
+          "miniProjects": [
+            "Live Score Line Editor: Rewrite specific lines in a text file using r+, tell(), and seek()",
+            "In-Place Student Binary Updater: Modify student marks in students.dat via rb+ without temporary files"
+          ],
+          "exercises": {
+            "mcq": 18,
+            "shortAnswer": 12,
+            "coding": 6,
+            "caseStudy": 2
+          },
+          "assessment": {
+            "type": "Interactive File Pointer Lab & Output Tracing Quiz",
+            "passScore": 80
+          },
+          "teachingFlow": [
+            "Everyday Bookmark Analogy & Live Simulator",
+            "Measuring Position with f.tell()",
+            "Jumping with f.seek(offset, whence)",
+            "In-Place Text & Binary Updates",
+            "Board Exam Dry-Run Drills"
+          ],
+          "previousModule": "002_003_csv-file-handling-reader-writer-and-tabular-data",
+          "nextModule": "003_001_linear-data-structures-and-stack-lifo-operations",
+          "badge": "Dynamic File Pointer Pro"
         }
       ]
     },
@@ -1425,8 +1488,109 @@
             "Sets 28-30: Full-Syllabus Pre-Board & Final CBSE Board Assertion-Reason Mastery Sprints"
           ],
           "previousModule": "007_003_cbse-class-12-cs-083-last-10-years-board-questions",
-          "nextModule": null,
+          "nextModule": "007_005_cbse-class-12-cs-083-50-board-mock-sets",
           "badge": "CBSE 083 Assertion-Reason Master Badge"
+        },
+        {
+          "moduleId": "cs-083-50-board-mock-sets",
+          "slug": "007_005_cbse-class-12-cs-083-50-board-mock-sets",
+          "title": "CBSE Class XII Board Standard Mock Question Bank (50 Full 70-Mark Sets)",
+          "level": "Board Exam Mastery (70M Standard)",
+          "estimatedHours": 75,
+          "tags": [
+            "50-sets",
+            "full-mock-papers",
+            "70-marks",
+            "cbse-board-pattern",
+            "section-a-to-e",
+            "marking-scheme",
+            "sql-joins",
+            "campus-networks"
+          ],
+          "topics": [
+            "Board Exam Mock Set 1 (70 Marks): Binary Pickle CRUD & Python Functions",
+            "Board Exam Mock Set 2 (70 Marks): Binary Pickle CRUD & String Step-Slicing",
+            "Board Exam Mock Set 3 (70 Marks): Binary Pickle CRUD & Dict Setdefault/Pop",
+            "Board Exam Mock Set 4 (70 Marks): Binary Pickle CRUD & LEGB Scope",
+            "Board Exam Mock Set 5 (70 Marks): Binary Pickle CRUD & Python CSV Filtering",
+            "Board Exam Mock Set 6 (70 Marks): Binary Pickle CRUD & Precedence & Math/Statistics",
+            "Board Exam Mock Set 7 (70 Marks): Binary Pickle CRUD & Mutable Default Trap",
+            "Board Exam Mock Set 8 (70 Marks): Binary Pickle CRUD & Dictionary Aliasing",
+            "Board Exam Mock Set 9 (70 Marks): Binary Pickle CRUD & Extended Unpacking",
+            "Board Exam Mock Set 10 (70 Marks): Binary Pickle CRUD & Assertion-Reason Deep Dive",
+            "Board Exam Mock Set 11 (70 Marks): Binary Pickle CRUD & Python Functions",
+            "Board Exam Mock Set 12 (70 Marks): Binary Pickle CRUD & String Step-Slicing",
+            "Board Exam Mock Set 13 (70 Marks): Binary Pickle CRUD & Dict Setdefault/Pop",
+            "Board Exam Mock Set 14 (70 Marks): Binary Pickle CRUD & LEGB Scope",
+            "Board Exam Mock Set 15 (70 Marks): Binary Pickle CRUD & Python CSV Filtering",
+            "Board Exam Mock Set 16 (70 Marks): Binary Pickle CRUD & Precedence & Math/Statistics",
+            "Board Exam Mock Set 17 (70 Marks): Binary Pickle CRUD & Mutable Default Trap",
+            "Board Exam Mock Set 18 (70 Marks): Binary Pickle CRUD & Dictionary Aliasing",
+            "Board Exam Mock Set 19 (70 Marks): Binary Pickle CRUD & Extended Unpacking",
+            "Board Exam Mock Set 20 (70 Marks): Binary Pickle CRUD & Assertion-Reason Deep Dive",
+            "Board Exam Mock Set 21 (70 Marks): Binary Pickle CRUD & Python Functions",
+            "Board Exam Mock Set 22 (70 Marks): Binary Pickle CRUD & String Step-Slicing",
+            "Board Exam Mock Set 23 (70 Marks): Binary Pickle CRUD & Dict Setdefault/Pop",
+            "Board Exam Mock Set 24 (70 Marks): Binary Pickle CRUD & LEGB Scope",
+            "Board Exam Mock Set 25 (70 Marks): Binary Pickle CRUD & Python CSV Filtering",
+            "Board Exam Mock Set 26 (70 Marks): Binary Pickle CRUD & Precedence & Math/Statistics",
+            "Board Exam Mock Set 27 (70 Marks): Binary Pickle CRUD & Mutable Default Trap",
+            "Board Exam Mock Set 28 (70 Marks): Binary Pickle CRUD & Dictionary Aliasing",
+            "Board Exam Mock Set 29 (70 Marks): Binary Pickle CRUD & Extended Unpacking",
+            "Board Exam Mock Set 30 (70 Marks): Binary Pickle CRUD & Assertion-Reason Deep Dive",
+            "Board Exam Mock Set 31 (70 Marks): Binary Pickle CRUD & Python Functions",
+            "Board Exam Mock Set 32 (70 Marks): Binary Pickle CRUD & String Step-Slicing",
+            "Board Exam Mock Set 33 (70 Marks): Binary Pickle CRUD & Dict Setdefault/Pop",
+            "Board Exam Mock Set 34 (70 Marks): Binary Pickle CRUD & LEGB Scope",
+            "Board Exam Mock Set 35 (70 Marks): Binary Pickle CRUD & Python CSV Filtering",
+            "Board Exam Mock Set 36 (70 Marks): Python–MySQL Connectivity & Precedence & Math/Statistics",
+            "Board Exam Mock Set 37 (70 Marks): Python–MySQL Connectivity & Mutable Default Trap",
+            "Board Exam Mock Set 38 (70 Marks): Python–MySQL Connectivity & Dictionary Aliasing",
+            "Board Exam Mock Set 39 (70 Marks): Python–MySQL Connectivity & Extended Unpacking",
+            "Board Exam Mock Set 40 (70 Marks): Python–MySQL Connectivity & Assertion-Reason Deep Dive",
+            "Board Exam Mock Set 41 (70 Marks): Python–MySQL Connectivity & Python Functions",
+            "Board Exam Mock Set 42 (70 Marks): Python–MySQL Connectivity & String Step-Slicing",
+            "Board Exam Mock Set 43 (70 Marks): Python–MySQL Connectivity & Dict Setdefault/Pop",
+            "Board Exam Mock Set 44 (70 Marks): Python–MySQL Connectivity & LEGB Scope",
+            "Board Exam Mock Set 45 (70 Marks): Python–MySQL Connectivity & Python CSV Filtering",
+            "Board Exam Mock Set 46 (70 Marks): Python–MySQL Connectivity & Precedence & Math/Statistics",
+            "Board Exam Mock Set 47 (70 Marks): Python–MySQL Connectivity & Mutable Default Trap",
+            "Board Exam Mock Set 48 (70 Marks): Python–MySQL Connectivity & Dictionary Aliasing",
+            "Board Exam Mock Set 49 (70 Marks): Python–MySQL Connectivity & Extended Unpacking",
+            "Board Exam Mock Set 50 (70 Marks): Python–MySQL Connectivity & Assertion-Reason Deep Dive"
+          ],
+          "learningOutcomes": [
+            "Solve 50 complete 70-mark CBSE Class XII Computer Science (083) board-standard question papers structured identically across Sections A–E (35 compulsory questions)",
+            "Master objective MCQs, Q17–Q18 Assertion-Reasoning, syntax debugging, verified Python output tracing, Text/CSV/Binary File Handling, LIFO Stacks, and Python–MySQL connectivity",
+            "Develop 100% accuracy on Campus Computer Networking case studies (server wing rule, Star layout cable sum, Switch/Repeater placement) and Single/Two-Table Relational SQL joins"
+          ],
+          "prerequisites": [
+            "007_003_cbse-class-12-cs-083-last-10-years-board-questions"
+          ],
+          "difficulty": "Hard",
+          "difficultyIndex": 18,
+          "summary": "50 full-length 70-mark (3-Hour, 35 compulsory questions) CBSE Class XII CS (083) Board Exam Standard Question Papers matching official last-year CBSE blueprints (Unit I Python 40M, Unit II Networks 10M, Unit III DBMS/SQL 20M) with step-wise marking schemes and show/hide answers.",
+          "miniProjects": [
+            "50-Day Board Sprint Simulation: Attempt one timed 70-mark paper daily and benchmark section-wise scores against the official marking scheme"
+          ],
+          "exercises": {
+            "mcq": 900,
+            "shortAnswer": 350,
+            "coding": 350,
+            "caseStudy": 150
+          },
+          "assessment": {
+            "type": "50 Full-Length Timed CBSE Class XII Board Exam Standard Mock Papers (70 Marks Each)",
+            "passScore": 80
+          },
+          "teachingFlow": [
+            "Sets 1–18: Core CBSE Blueprint Sprint — Binary Random-Access Files, LIFO Stacks, Text Parsing & Single/Two-Table SQL Joins",
+            "Sets 19–35: High-Yield Error Debugging, CSV Module Reports, Assertion-Reason Mastery & Campus Networking Topologies",
+            "Sets 36–50: Parameterized Python–MySQL Connectivity, Multi-Table Relational Analytics & Grand Full-Syllabus Simulations"
+          ],
+          "previousModule": "007_004_cbse-class-12-cs-083-assertion-reason-sets",
+          "nextModule": null,
+          "badge": "CBSE 083 50-Paper Grandmaster Badge"
         }
       ]
     },
