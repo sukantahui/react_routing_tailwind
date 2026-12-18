@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes-master-roadmap";
 import NavBar from "./routes/NavBar";
 import AuthNavBar from "./routes/AuthNavBar";
+import RouteSeo from "./seo/RouteSeo";
 import { BookA } from "lucide-react";
 import { isTutorialRoute } from "./utils/routeUtils";
 
@@ -62,6 +63,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#030712] text-slate-100 selection:bg-sky-500/30 selection:text-sky-300 overflow-x-clip print:bg-white print:text-black print:min-h-0 print:p-0 print:m-0">
+      <RouteSeo />
       {/* Navbar */}
       <div className="fixed top-0 left-0 w-full z-50 print:hidden no-print">
         {isLoggedIn ? (

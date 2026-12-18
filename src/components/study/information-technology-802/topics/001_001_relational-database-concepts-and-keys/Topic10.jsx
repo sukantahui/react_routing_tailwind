@@ -199,7 +199,7 @@ export default function Topic10() {
                   <p className="text-slate-300">{currentQ.explanation}</p>
                   {currentQ.explanationBn && (
                     <p className="text-emerald-300 pt-1 border-t border-slate-800/80">
-                      🇧🇩 বাংলা: {currentQ.explanationBn}
+                      বাংলা: {currentQ.explanationBn}
                     </p>
                   )}
                 </div>

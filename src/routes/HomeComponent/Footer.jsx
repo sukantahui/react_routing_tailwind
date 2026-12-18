@@ -133,8 +133,28 @@ const Footer = () => {
                 </NavLink>
               </li>
               <li>
+                <NavLink to="/courses/c-java-programming" className="hover:text-purple-300 transition-colors">
+                  C &amp; Java Programming + DSA
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/courses/btech-coding" className="hover:text-purple-300 transition-colors">
+                  B.Tech (CSE / IT) Coding &amp; Projects
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/courses/mysql-database" className="hover:text-purple-300 transition-colors">
+                  MySQL &amp; Relational Databases
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/courses/data-analysis-excel" className="hover:text-purple-300 transition-colors">
+                  Data Analysis &amp; Advanced Excel
+                </NavLink>
+              </li>
+              <li>
                 <NavLink to="/courses/python-programming" className="hover:text-purple-300 transition-colors">
-                  Python &amp; Data Analytics
+                  Python Programming
                 </NavLink>
               </li>
               <li>
@@ -153,9 +173,9 @@ const Footer = () => {
                 </NavLink>
               </li>
               <li>
-                <HashLink smooth to="/#courses" className="hover:text-purple-300 transition-colors">
+                <NavLink to="/courses" className="hover:text-purple-300 transition-colors">
                   All Courses &amp; Programs →
-                </HashLink>
+                </NavLink>
               </li>
             </ul>
           </div>

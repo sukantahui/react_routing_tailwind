@@ -39,6 +39,10 @@ const TDSIncomeTaxPage = lazy(() => import('./CoursePages/TDSIncomeTaxPage'));
 const TallyAccountingPage = lazy(() => import('./CoursePages/TallyAccountingPage'));
 const PythonProgrammingPage = lazy(() => import('./CoursePages/PythonProgrammingPage'));
 const WebDevelopmentPage = lazy(() => import('./CoursePages/WebDevelopmentPage'));
+const CJavaProgrammingPage = lazy(() => import('./CoursePages/CJavaProgrammingPage'));
+const MySQLDatabasePage = lazy(() => import('./CoursePages/MySQLDatabasePage'));
+const DataAnalysisExcelPage = lazy(() => import('./CoursePages/DataAnalysisExcelPage'));
+const BTechCodingPage = lazy(() => import('./CoursePages/BTechCodingPage'));
 
 // Data structure visualizers
 const LinkedListVisualizer = lazy(() => import('../common/LinkedListVisualizer'));
@@ -186,6 +190,10 @@ const ROUTES = {
   COURSE_TALLY: '/courses/tally-accounting',
   COURSE_PYTHON: '/courses/python-programming',
   COURSE_WEBDEV: '/courses/web-development',
+  COURSE_C_JAVA: '/courses/c-java-programming',
+  COURSE_MYSQL: '/courses/mysql-database',
+  COURSE_DATA_EXCEL: '/courses/data-analysis-excel',
+  COURSE_BTECH: '/courses/btech-coding',
 
   // Technology routes – pattern: /{tech}/roadmap, /{tech}/module/:slug, /{tech}/topic/:moduleSlug/:topicIndex
   JAVASCRIPT_ROADMAP: '/javascript/roadmap',
@@ -742,6 +750,10 @@ export default function AppRoutes() {
         <Route path={ROUTES.COURSE_TALLY} element={<TallyAccountingPage />} />
         <Route path={ROUTES.COURSE_PYTHON} element={<PythonProgrammingPage />} />
         <Route path={ROUTES.COURSE_WEBDEV} element={<WebDevelopmentPage />} />
+        <Route path={ROUTES.COURSE_C_JAVA} element={<CJavaProgrammingPage />} />
+        <Route path={ROUTES.COURSE_MYSQL} element={<MySQLDatabasePage />} />
+        <Route path={ROUTES.COURSE_DATA_EXCEL} element={<DataAnalysisExcelPage />} />
+        <Route path={ROUTES.COURSE_BTECH} element={<BTechCodingPage />} />
 
         {/* Data structure visualizers */}
         <Route path={ROUTES.LINKED_LIST} element={<LinkedListVisualizer />} />

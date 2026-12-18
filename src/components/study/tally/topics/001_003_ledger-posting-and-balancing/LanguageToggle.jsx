@@ -89,7 +89,7 @@ export default function LanguageToggle({ language, onLanguageChange }) {
                 : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60"
             }`}
           >
-            <span>🇧🇩</span>
+            <span>🇮🇳</span>
             <span>বাংলা (Bengali)</span>
           </button>
         </div>

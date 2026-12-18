@@ -279,7 +279,7 @@ export default function Topic0() {
               </p>
               {showBengali && (
                 <p className="text-amber-300/90 text-xs sm:text-sm pt-1 border-t border-slate-800">
-                  🇧🇩 {aspectData[activeAspect].exampleBn}
+                  {aspectData[activeAspect].exampleBn}
                 </p>
               )}
             </div>
@@ -364,7 +364,7 @@ export default function Topic0() {
               </p>
               {showBengali && (
                 <p className="text-sm text-amber-300/90 mt-2">
-                  🇧🇩 {seqScenarios[seqFormula].bn}
+                  {seqScenarios[seqFormula].bn}
                 </p>
               )}
             </div>

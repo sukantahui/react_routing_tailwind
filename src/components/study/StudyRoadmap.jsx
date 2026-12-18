@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback, Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
+import StudyTrackSeo from "../../seo/StudyTrackSeo";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Layers,
@@ -792,6 +793,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-slate-800 selection:text-slate-200">
+      <StudyTrackSeo type="roadmap" roadmapData={roadmapData} />
       
       {/* ========================================================== */}
       {/* Toast Notification */}

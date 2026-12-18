@@ -322,7 +322,7 @@ export default function Topic0() {
               </p>
               {showBengali && (
                 <p className="text-amber-300/90 text-xs sm:text-sm pt-1 border-t border-slate-800">
-                  🇧🇩 {tenseMatrix[selectedTense].explanationBn}
+                  {tenseMatrix[selectedTense].explanationBn}
                 </p>
               )}
             </div>
@@ -406,7 +406,7 @@ export default function Topic0() {
               </p>
               {showBengali && (
                 <p className="text-xs sm:text-sm text-amber-300/90 mt-2">
-                  🇧🇩 {seqRules[selectedSeqRule].bn}
+                  {seqRules[selectedSeqRule].bn}
                 </p>
               )}
             </div>

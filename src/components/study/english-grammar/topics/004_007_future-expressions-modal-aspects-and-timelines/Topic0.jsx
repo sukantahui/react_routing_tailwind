@@ -223,7 +223,7 @@ export default function Topic0() {
               </p>
               {showBengali && (
                 <p className="text-amber-300/90 text-xs sm:text-sm pt-1 border-t border-slate-800">
-                  🇧🇩 {futureWays[selectedWay].bn}
+                  {futureWays[selectedWay].bn}
                 </p>
               )}
             </div>
@@ -272,7 +272,7 @@ export default function Topic0() {
 
             {showBengali && (
               <p className="text-xs sm:text-sm text-amber-300/90 p-3 rounded-xl bg-amber-950/20 border border-amber-900/40">
-                🇧🇩 {deadlineScenarios[deadlineTarget].bn}
+                {deadlineScenarios[deadlineTarget].bn}
               </p>
             )}
           </div>

@@ -78,7 +78,7 @@ const Topic7 = () => {
               onClick={() => setShowBengali(!showBengali)}
               className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-medium transition-all shadow-md"
             >
-              {showBengali ? '🇧🇩 Hide Bengali' : '🇧🇩 Show Bengali'}
+              {showBengali ? 'Hide Bengali' : 'Show Bengali'}
             </button>
           </div>
         </div>
@@ -116,7 +116,7 @@ const Topic7 = () => {
               </p>
               {showBengali && (
                 <div className="mt-3 p-3 rounded-xl bg-amber-950/30 border border-amber-500/20 text-xs text-amber-200">
-                  🇧🇩 <strong>সহজ কথায়:</strong> Adverbial হলো ইচ্ছাধীন অলঙ্কার (মুছে ফেলা যায়)। Complement হলো বাধ্যতামূলক পরিপূরক (মুছে ফেললে বাক্য অর্থহীন হয়ে যায়)।
+                  <strong>সহজ কথায়:</strong> Adverbial হলো ইচ্ছাধীন অলঙ্কার (মুছে ফেলা যায়)। Complement হলো বাধ্যতামূলক পরিপূরক (মুছে ফেললে বাক্য অর্থহীন হয়ে যায়)।
                 </div>
               )}
             </div>
@@ -161,7 +161,7 @@ const Topic7 = () => {
 
                   {showBengali && (
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                      🇧🇩 {item.bnNote}
+                      {item.bnNote}
                     </div>
                   )}
                 </div>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState, useCallback, Suspense, lazy } from "react";
 import { useParams, Link } from "react-router-dom";
+import StudyTrackSeo from "../../seo/StudyTrackSeo";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
@@ -436,6 +437,12 @@ export default function StudyModuleView({
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-slate-800 selection:text-slate-200">
+      <StudyTrackSeo
+        type="module"
+        roadmapData={roadmapData}
+        segmentData={segmentData}
+        moduleData={moduleData}
+      />
       
       {/* ========================================================== */}
       {/* Toast Notification */}

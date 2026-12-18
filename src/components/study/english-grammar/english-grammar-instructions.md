@@ -204,7 +204,7 @@ export default function Topic0() {
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 border bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 hover:scale-105 shadow-lg shadow-emerald-950/40 cursor-pointer"
             >
               <Languages className="w-4 h-4 text-emerald-400" />
-              <span>{showBengali ? "🇬🇧 English Only" : "🇧🇩 বাংলা ব্যাখ্যা দেখুন"}</span>
+              <span>{showBengali ? "🇬🇧 English Only" : "বাংলা ব্যাখ্যা দেখুন"}</span>
               <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">
                 {showBengali ? "বাংলা চালু" : "বাংলা অফ"}
               </span>
@@ -221,7 +221,7 @@ export default function Topic0() {
           {/* BENGALI OVERVIEW CARD */}
           {showBengali && (
             <div className="mt-4 p-4 rounded-xl bg-emerald-950/50 border border-emerald-500/30 text-emerald-200 text-sm leading-relaxed animate-fade-in">
-              <span className="font-bold text-emerald-300">🇧🇩 পাঠ পরিচিতি (Bengali Summary): </span>
+              <span className="font-bold text-emerald-300">পাঠ পরিচিতি (Bengali Summary): </span>
               ক্রিয়া (Verb) হলো যেকোনো ইংরেজি বাক্যের হৃৎপিণ্ড। এই পাঠে আমরা সমাপিকা ক্রিয়া, সাহায্যকারী ক্রিয়া (Be, Do, Have), সকর্মক ও অকর্মক ক্রিয়া এবং স্থির ক্রিয়া (Stative Verb)-এর সঠিক নিয়ম শিখব যা বাংলা মাধ্যম শিক্ষার্থীদের ইংরেজি লেখার ভয় দূর করবে।
             </div>
           )}
@@ -240,7 +240,7 @@ export default function Topic0() {
           {showBengali && (
             <div className="p-5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 space-y-2 animate-fade-in">
               <h3 className="font-bold text-emerald-300 flex items-center gap-2 text-base">
-                <span>🇧🇩 বাংলা সহজ ব্যাখ্যা ও ধারণা (Bengali Concept Breakdown):</span>
+                <span>বাংলা সহজ ব্যাখ্যা ও ধারণা (Bengali Concept Breakdown):</span>
               </h3>
               <p className="text-sm leading-relaxed text-emerald-100/90">
                 বাংলায় অনেক সময় ক্রিয়া উহ্য থাকে (যেমন: "সে অসুস্থ", "আমার কলম আছে")। কিন্তু ইংরেজিতে Verb ছাড়া কোনো পূর্ণাঙ্গ বাক্য তৈরি হতে পারে না ("He is sick", "I have a pen")। তাই Verb-এর সঠিক রূপ নির্বাচন ইংরেজি শেখার সবচেয়ে গুরুত্বপূর্ণ ধাপ।
@@ -301,7 +301,7 @@ export default function Topic0() {
           {showBengali && (
             <div className="p-5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 space-y-3 animate-fade-in">
               <h3 className="font-bold text-emerald-300 text-base">
-                🇧🇩 বাংলা মাধ্যমের জন্য তুলনামূলক নিয়ম (Comparative Grammatical Rules):
+                বাংলা মাধ্যমের জন্য তুলনামূলক নিয়ম (Comparative Grammatical Rules):
               </h3>
               <ul className="list-disc list-inside space-y-1 text-sm text-emerald-100">
                 <li><strong>V3-এর ব্যবহার:</strong> Have/Has/Had-এর পরে এবং সমস্ত Passive Voice-এ সর্বদা V3 ব্যবহৃত হয়।</li>

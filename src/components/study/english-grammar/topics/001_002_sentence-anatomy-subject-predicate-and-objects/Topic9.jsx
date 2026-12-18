@@ -74,7 +74,7 @@ const Topic9 = () => {
               onClick={() => setShowBengali(!showBengali)}
               className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-teal-500/30 text-xs font-medium transition-all shadow-md"
             >
-              {showBengali ? '🇧🇩 Hide Bengali' : '🇧🇩 Show Bengali'}
+              {showBengali ? 'Hide Bengali' : 'Show Bengali'}
             </button>
           </div>
         </div>
@@ -111,7 +111,7 @@ const Topic9 = () => {
               </p>
               {showBengali && (
                 <div className="mt-3 p-3 rounded-xl bg-teal-950/30 border border-teal-500/20 text-xs text-teal-200">
-                  🇧🇩 <strong>সহজ কথায়:</strong> বাক্যের প্রতিটি শব্দগুচ্ছের নিজস্ব স্থান ও ভূমিকা থাকে। বড় বাক্যকে পার্ট-বাই-পার্ট খণ্ড করে দেখলে ব্যাকরণ অত্যন্ত স্বচ্ছ হয়ে ওঠে।
+                  <strong>সহজ কথায়:</strong> বাক্যের প্রতিটি শব্দগুচ্ছের নিজস্ব স্থান ও ভূমিকা থাকে। বড় বাক্যকে পার্ট-বাই-পার্ট খণ্ড করে দেখলে ব্যাকরণ অত্যন্ত স্বচ্ছ হয়ে ওঠে।
                 </div>
               )}
             </div>
@@ -156,7 +156,7 @@ const Topic9 = () => {
 
                   {showBengali && (
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                      🇧🇩 {item.bnNote}
+                      {item.bnNote}
                     </div>
                   )}
                 </div>

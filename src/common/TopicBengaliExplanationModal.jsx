@@ -188,7 +188,7 @@ ${data.commonMistakes ? `\n৭. সাধারণ ভুল: ${data.commonMista
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 font-sans">
-                <span>🇧🇩</span>
+                <span className="font-bold">অ</span>
                 <span>Bilingual Study Guide • সহজ বাংলা পাঠ</span>
               </span>
               <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-sans">

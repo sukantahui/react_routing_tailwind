@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import StudyTrackSeo from "../../seo/StudyTrackSeo";
 import {
   CheckCircle2,
   Circle,
@@ -660,6 +661,14 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
 
   return (
     <div className="dark min-h-screen bg-slate-950 text-slate-100 flex flex-col select-text selection:bg-slate-800 selection:text-slate-200">
+      <StudyTrackSeo
+        type="topic"
+        roadmapData={roadmapData}
+        segmentData={segmentData}
+        moduleData={moduleData}
+        topicTitle={topicTitle}
+        topicIndex={index}
+      />
 
       {/* ========================================================== */}
       {/* Toast Notification */}
@@ -782,7 +791,7 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
                   className="px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-emerald-950/40 border-emerald-800/80 text-emerald-300 hover:bg-emerald-900/60 hover:text-white hover:border-emerald-600 shadow-sm cursor-pointer"
                   title="সহজ বাংলায় এই টপিকের পুঙ্খানুপুঙ্খ ব্যাখ্যা শুনুন ও পড়ুন (Explain in Bengali)"
                 >
-                  <span className="text-xs">🇧🇩</span>
+                  <span className="text-xs font-bold font-sans">অ</span>
                   <span className="hidden xl:inline font-sans">বাংলায় বুঝুন</span>
                 </button>
               )}
@@ -1095,8 +1104,8 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
               {isBengaliEnabled && (
                 <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900/90 rounded-2xl border border-emerald-500/30 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl shadow-inner shrink-0">
-                      🇧🇩
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl font-bold font-sans text-emerald-300 shadow-inner shrink-0">
+                      অ
                     </div>
                     <div>
                       <div className="flex items-center gap-2">

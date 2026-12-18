@@ -96,7 +96,7 @@ export default function FAQTemplate({ title = "Frequently Asked Questions & Asse
 
                   {q.explanationBn && (
                     <div className="p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 text-xs leading-relaxed space-y-1">
-                      <div className="font-bold text-emerald-400 text-[11px] uppercase tracking-wider">🇧🇩 বাংলা ব্যাখ্যা (Bengali Explanation):</div>
+                      <div className="font-bold text-emerald-400 text-[11px] uppercase tracking-wider">বাংলা ব্যাখ্যা (Bengali Explanation):</div>
                       <p>{renderFormattedText(q.explanationBn)}</p>
                     </div>
                   )}

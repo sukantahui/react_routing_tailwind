@@ -119,7 +119,7 @@ const Topic8 = () => {
               onClick={() => setShowBengali(!showBengali)}
               className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30 text-xs font-medium transition-all shadow-md"
             >
-              {showBengali ? '🇧🇩 Hide Bengali' : '🇧🇩 Show Bengali'}
+              {showBengali ? 'Hide Bengali' : 'Show Bengali'}
             </button>
           </div>
         </div>
@@ -156,7 +156,7 @@ const Topic8 = () => {
               </p>
               {showBengali && (
                 <div className="mt-3 p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/20 text-xs text-indigo-200">
-                  🇧🇩 ইংরেজি ভাষার প্রতিটি সাধারণ বাক্য এই ৭টি মৌলিক কাঠামোর (7 Patterns) যেকোনো একটির ওপর দাঁড়িয়ে থাকে।
+                  ইংরেজি ভাষার প্রতিটি সাধারণ বাক্য এই ৭টি মৌলিক কাঠামোর (7 Patterns) যেকোনো একটির ওপর দাঁড়িয়ে থাকে।
                 </div>
               )}
             </div>
@@ -198,7 +198,7 @@ const Topic8 = () => {
 
                   {showBengali && (
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                      🇧🇩 {pat.bn}
+                      {pat.bn}
                     </div>
                   )}
                 </div>

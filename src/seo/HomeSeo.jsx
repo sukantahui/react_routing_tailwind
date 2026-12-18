@@ -17,13 +17,18 @@ export default function HomeSEO() {
       alternateName: [
         "CNAT",
         "Coder and AccoTax",
+        "Best Computer Institute in Barrackpore",
         "Best Coding Institute in Barrackpore",
         "Programming Classes Barrackpore",
+        "B.Tech Coding & CSE Tuition Kolkata",
+        "C Programming & Java Training Institute",
+        "MySQL Database & SQL Training",
+        "Data Analysis & Advanced Excel Institute",
         "Python Training Institute Sodepore",
         "Java and DSA Classes Barasat",
         "Full Stack Web Development Kolkata",
-        "ICSE ISC Computer Science Tuition",
-        "Tally Prime & GST Training",
+        "ICSE ISC CBSE Computer Science Tuition",
+        "TallyPrime GST & Income Tax Training",
       ],
       url: "https://codernaccotax.co.in/",
       logo: "https://codernaccotax.co.in/cnat.ico",
@@ -33,7 +38,7 @@ export default function HomeSEO() {
       telephone: ["+91-9432456083", "+91-7003756860"],
       email: "sukantahui@codernaccotax.co.in",
       description:
-        "Coder & AccoTax is an ISO 9001:2015 certified premier coding and IT training institute in Barrackpore (Pin 700122 & 700121) with 28+ years of legacy. We specialize in Python, Java, C/C++, Data Structures & Algorithms (DSA), React, Full Stack Web Development, and ICSE/ISC/B.Tech computer science, alongside practical corporate accounting in TallyPrime, GST, and TDS.",
+        "Coder & AccoTax is an ISO 9001:2015 certified computer education, coding & corporate accounting institute in Barrackpore (Pin 700122 & 700121) with 28+ years of legacy. We teach C, Core & Advanced Java, Python, MySQL, Data Structures & Algorithms (DSA), Data Analysis, Advanced Excel, Full Stack Web Development, B.Tech (CSE/IT), ICSE/ISC/CBSE Computer Science, and practical TallyPrime, GST, TDS & Income Tax.",
       sameAs: [
         "https://www.facebook.com/profile.php?id=61561702110617",
         "https://www.instagram.com/codernaccotax/",
@@ -169,7 +174,7 @@ export default function HomeSEO() {
       ],
     },
 
-    // 4. WebSite Schema (with SearchAction)
+    // 4. WebSite Schema (with live Courses SearchAction)
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -177,7 +182,7 @@ export default function HomeSEO() {
       url: "https://codernaccotax.co.in/",
       potentialAction: {
         "@type": "SearchAction",
-        target: "https://codernaccotax.co.in/search?q={search_term_string}",
+        target: "https://codernaccotax.co.in/courses?q={search_term_string}",
         "query-input": "required name=search_term_string",
       },
     },
@@ -196,26 +201,14 @@ export default function HomeSEO() {
         {
           "@type": "ListItem",
           position: 2,
-          name: "About Us",
-          item: "https://codernaccotax.co.in/#about",
+          name: "All Courses",
+          item: "https://codernaccotax.co.in/courses",
         },
         {
           "@type": "ListItem",
           position: 3,
-          name: "Courses — Tally & GST, TDS, Coding",
-          item: "https://codernaccotax.co.in/#courses",
-        },
-        {
-          "@type": "ListItem",
-          position: 4,
-          name: "Google Reviews",
-          item: "https://codernaccotax.co.in/#why-choose-us",
-        },
-        {
-          "@type": "ListItem",
-          position: 5,
-          name: "Contact & Campus",
-          item: "https://codernaccotax.co.in/#contact",
+          name: "Study & Coding Roadmaps",
+          item: "https://codernaccotax.co.in/study",
         },
       ],
     },
@@ -280,22 +273,52 @@ export default function HomeSEO() {
           name: "Data Structures & Algorithms (DSA)",
           description:
             "Comprehensive problem solving in C/C++/Java covering linked lists, trees, graphs, dynamic programming, and interview prep.",
+          url: "https://codernaccotax.co.in/dsa/roadmap",
           provider: { "@type": "EducationalOrganization", name: "Coder & AccoTax" },
         },
         {
           "@type": "Course",
           position: 8,
-          name: "Data Analytics with Excel & Power BI",
+          name: "Data Analysis & Advanced Excel with Power Query & BI",
           description:
-            "Master Advanced Excel formulas, Power Query ETL, DAX measures, and interactive executive dashboards.",
+            "Master Advanced Excel (XLOOKUP, Pivot Tables, MIS), Power Query ETL, SQL queries, Python Pandas data analysis, and executive dashboards.",
+          url: "https://codernaccotax.co.in/courses/data-analysis-excel",
           provider: { "@type": "EducationalOrganization", name: "Coder & AccoTax" },
         },
         {
           "@type": "Course",
           position: 9,
-          name: "ICSE & ISC Computer Science (Class IX–XII)",
+          name: "C & Core Java Programming (OOP & Logic)",
           description:
-            "Board syllabus guidance, OOP Java concepts, trace tables, SQL queries, and practical project files with 95%+ success rate.",
+            "Learn C pointers, memory management, Core & Advanced Java OOP, Collections, File Handling, and coding fundamentals for school, college & jobs.",
+          url: "https://codernaccotax.co.in/courses/c-java-programming",
+          provider: { "@type": "EducationalOrganization", name: "Coder & AccoTax" },
+        },
+        {
+          "@type": "Course",
+          position: 10,
+          name: "MySQL Database & Relational Query Mastery",
+          description:
+            "Practical SQL DDL, DML, Normalization, Primary/Foreign Keys, GROUP BY, Multi-Table Joins, and application database design.",
+          url: "https://codernaccotax.co.in/courses/mysql-database",
+          provider: { "@type": "EducationalOrganization", name: "Coder & AccoTax" },
+        },
+        {
+          "@type": "Course",
+          position: 11,
+          name: "B.Tech (CSE / IT) Coding, DSA, DBMS & Project Mentoring",
+          description:
+            "Targeted MAKAUT and university B.Tech computer engineering coaching covering C, Java, Python, DSA, DBMS/MySQL, COA, OS & final year projects.",
+          url: "https://codernaccotax.co.in/courses/btech-coding",
+          provider: { "@type": "EducationalOrganization", name: "Coder & AccoTax" },
+        },
+        {
+          "@type": "Course",
+          position: 12,
+          name: "ICSE, ISC & CBSE Class IX–XII Computer Science & IT (802)",
+          description:
+            "Board syllabus guidance in BlueJ Java, Python CS (083), MySQL IT (802), trace tables, and solved mock question banks.",
+          url: "https://codernaccotax.co.in/information-technology-802/roadmap",
           provider: { "@type": "EducationalOrganization", name: "Coder & AccoTax" },
         },
       ],
@@ -378,6 +401,22 @@ export default function HomeSEO() {
             text: "Yes, our Accounts & Taxation track covers practical accounting on TallyPrime, live GSTR-1 and GSTR-3B return filing simulation, Input Tax Credit (ITC) reconciliation, TDS entries in Tally, Income Tax basics, and corporate payroll.",
           },
         },
+        {
+          "@type": "Question",
+          name: "Does Coder & AccoTax provide B.Tech, C, Java, and MySQL programming coaching?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. We provide specialized coaching for B.Tech (CSE/IT), BCA, and MCA students in C Programming, Core & Advanced Java, MySQL RDBMS queries & joins, Data Structures & Algorithms (DSA), and full-stack capstone projects.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Is Advanced Excel and Data Analysis training available at your computer institute?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Our Data Analysis & Advanced Excel program covers XLOOKUP, SUMIFS, Pivot Tables, Power Query ETL, MIS Reporting Dashboards, MySQL analytics, and Python Pandas for corporate careers.",
+          },
+        },
       ],
     },
   ];
@@ -385,14 +424,14 @@ export default function HomeSEO() {
   return (
     <Helmet>
       {/* Primary Titles & Description */}
-      <title>Best Coding & Programming Institute in Barrackpore | Python, Java, DSA, Web Dev & Tally GST | Coder & AccoTax</title>
+      <title>Best Computer Institute & Coding Training in Barrackpore | C, Java, Python, MySQL, Data Analysis, Excel, Tally GST & B.Tech | Coder & AccoTax</title>
       <meta
         name="description"
-        content="Looking for the best coding institute near me? Coder & AccoTax (28+ years legacy, ISO 9001:2015) offers expert Python, Java, DSA, React, Full Stack Web Development, and ICSE/ISC computer training in Barrackpore (700122/700121) with 1-on-1 mentorship, plus professional TallyPrime & GST accounting. Call +91-9432456083."
+        content="Looking for the best coding & computer education institute? Coder & AccoTax (28+ years legacy, ISO 9001:2015) offers C, Java, Python, MySQL, DSA, Data Analysis, Advanced Excel, B.Tech CSE/IT, ICSE/ISC/CBSE IT, plus TallyPrime, GST & Income Tax training in Barrackpore (700122/700121). Call +91-9432456083."
       />
       <meta
         name="keywords"
-        content="best coding institute near me, best programming institute Barrackpore, coding classes near me, python course Barrackpore, java training Sodepore, DSA course Kolkata, full stack web development classes Barasat, coding institute 700122, ICSE computer science tuition, react js training, tally and gst course near me, tally prime classes Barrackpore, coder accotax"
+        content="best computer institute near me, best coding institute, coding education Barrackpore, btech coding classes, C programming course, Java training Sodepore, MySQL database course, data analysis course Kolkata, advanced excel training Barasat, GST and Tally course near me, income tax training, python dsa full stack, coder accotax"
       />
       <meta name="author" content="Coder & AccoTax" />
       <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />

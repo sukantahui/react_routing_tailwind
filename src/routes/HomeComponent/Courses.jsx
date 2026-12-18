@@ -782,7 +782,14 @@ const Courses = () => {
   const [expandedGroups, setExpandedGroups] = useState({});
   const [selectedCourseModal, setSelectedCourseModal] = useState(null);
   const [qrModalCourse, setQrModalCourse] = useState(null);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("q") || "";
+    } catch {
+      return "";
+    }
+  });
   const [selectedFilter, setSelectedFilter] = useState("All");
   const courseRefs = useRef({});
 

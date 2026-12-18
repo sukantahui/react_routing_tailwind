@@ -892,7 +892,7 @@ export default function SortingVisualizer() {
               className="px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-slate-100 transition"
               title="Switch Voice Language (বাংলা / English)"
             >
-              {teacherLanguage === "bn" ? "🇧🇩 বাংলা" : "🇬🇧 English"}
+              {teacherLanguage === "bn" ? "🇮🇳 বাংলা" : "🇬🇧 English"}
             </button>
           </div>
         </div>

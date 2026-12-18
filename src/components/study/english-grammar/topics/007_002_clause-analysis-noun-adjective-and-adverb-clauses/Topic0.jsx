@@ -791,7 +791,7 @@ export default function Topic0() {
               </p>
               {showBengali && (
                 <p className="text-xs text-amber-300 border-t border-slate-800 pt-2">
-                  🇧🇩 <strong>অনুবাদ:</strong> {sampleDissections[selectedSentenceIndex].bn}
+                  <strong>অনুবাদ:</strong> {sampleDissections[selectedSentenceIndex].bn}
                 </p>
               )}
 
@@ -843,7 +843,7 @@ export default function Topic0() {
                   <strong className="text-sky-300">V5 Definition:</strong> The <strong>Third-Person Singular Simple Present</strong> form of a verb formed by adding <em>-s / -es / -ies</em> to the base verb (e.g. <em>know → knows</em>, <em>bring → brings</em>, <em>go → goes</em>) when used with singular subjects (<em>He, She, It, Swadeep</em>).
                   {showBengali && (
                     <span className="block text-amber-300/90 pt-1 border-t border-slate-800/80 mt-1">
-                      🇧🇩 <strong>বাংলায় V5:</strong> Present Indefinite Tense-এ Subject যখন 3rd Person Singular Number (যেমন Swadeep, He, She, It) হয়, তখন মূল Verb (V1)-এর সাথে <strong>-s / -es / -ies</strong> যুক্ত হয়ে যে রূপ গঠন করে তাকে <strong>V5</strong> বলা হয়।
+                      <strong>বাংলায় V5:</strong> Present Indefinite Tense-এ Subject যখন 3rd Person Singular Number (যেমন Swadeep, He, She, It) হয়, তখন মূল Verb (V1)-এর সাথে <strong>-s / -es / -ies</strong> যুক্ত হয়ে যে রূপ গঠন করে তাকে <strong>V5</strong> বলা হয়।
                     </span>
                   )}
                 </p>
@@ -967,7 +967,7 @@ export default function Topic0() {
                 </div>
                 {showBengali && (
                   <p className="text-amber-200/90 pt-1 border-t border-slate-800">
-                    🇧🇩 <strong>বাংলায় সংজ্ঞা:</strong> যে Subordinate Clause বাক্যে কোনো Noun-এর মতো কাজ করে (অর্থাৎ ক্রিয়ার Subject, Transitive Verb-এর Object, Preposition-এর Object, Linking Verb-এর Complement বা কোনো Noun-এর Apposition হিসেবে বসে) তাকে Noun Clause বলা হয়।
+                    <strong>বাংলায় সংজ্ঞা:</strong> যে Subordinate Clause বাক্যে কোনো Noun-এর মতো কাজ করে (অর্থাৎ ক্রিয়ার Subject, Transitive Verb-এর Object, Preposition-এর Object, Linking Verb-এর Complement বা কোনো Noun-এর Apposition হিসেবে বসে) তাকে Noun Clause বলা হয়।
                   </p>
                 )}
               </div>
@@ -1051,7 +1051,7 @@ export default function Topic0() {
                         </p>
                         {showBengali && (
                           <p className="text-amber-300/90 font-sans">
-                            🇧🇩 <strong>বাংলা বিশ্লেষণ:</strong> {item.bn}
+                            <strong>বাংলা বিশ্লেষণ:</strong> {item.bn}
                           </p>
                         )}
                       </div>
@@ -1106,7 +1106,7 @@ export default function Topic0() {
                 </div>
                 {showBengali && (
                   <p className="text-amber-200/90 pt-1 border-t border-slate-800">
-                    🇧🇩 <strong>বাংলায় সংজ্ঞা:</strong> যে Subordinate Clause বাক্যের কোনো Noun বা Pronoun (যাকে Antecedent বলে)-এর পাশে বসে Adjective-এর মতো তার দোষ, গুণ বা পরিচয় প্রকাশ করে তাকে Adjective বা Relative Clause বলা হয়।
+                    <strong>বাংলায় সংজ্ঞা:</strong> যে Subordinate Clause বাক্যের কোনো Noun বা Pronoun (যাকে Antecedent বলে)-এর পাশে বসে Adjective-এর মতো তার দোষ, গুণ বা পরিচয় প্রকাশ করে তাকে Adjective বা Relative Clause বলা হয়।
                   </p>
                 )}
               </div>
@@ -1206,7 +1206,7 @@ export default function Topic0() {
                         </p>
                         {showBengali && (
                           <p className="text-amber-300/90 font-sans">
-                            🇧🇩 <strong>বাংলা বিশ্লেষণ:</strong> {item.bn}
+                            <strong>বাংলা বিশ্লেষণ:</strong> {item.bn}
                           </p>
                         )}
                       </div>
@@ -1254,7 +1254,7 @@ export default function Topic0() {
                 </p>
                 {showBengali && (
                   <p className="text-amber-200/90 pt-1 border-t border-slate-800">
-                    🇧🇩 <strong>বাংলায় সংজ্ঞা:</strong> যে Subordinate Clause বাক্যের মূল Verb, Adjective বা অন্য কোনো Adverb-কে বিশেষিত করে (সময়, স্থান, কারণ, উদ্দেশ্য, ফলাফল, শর্ত, বৈসাদৃশ্য, তুলনা বা রীতি নির্দেশ করে) তাকে Adverbial Clause বলা হয়।
+                    <strong>বাংলায় সংজ্ঞা:</strong> যে Subordinate Clause বাক্যের মূল Verb, Adjective বা অন্য কোনো Adverb-কে বিশেষিত করে (সময়, স্থান, কারণ, উদ্দেশ্য, ফলাফল, শর্ত, বৈসাদৃশ্য, তুলনা বা রীতি নির্দেশ করে) তাকে Adverbial Clause বলা হয়।
                   </p>
                 )}
               </div>
@@ -1341,7 +1341,7 @@ export default function Topic0() {
                         </p>
                         {showBengali && (
                           <p className="text-amber-300/90 font-sans">
-                            🇧🇩 <strong>বাংলা বিশ্লেষণ:</strong> {item.bn}
+                            <strong>বাংলা বিশ্লেষণ:</strong> {item.bn}
                           </p>
                         )}
                       </div>
