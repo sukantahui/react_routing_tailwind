@@ -42,7 +42,7 @@ export default function JavaCodeBlockNoColor({
         </pre>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .code-block-container code,
         .code-block-container pre {
           color: #f8fafc !important;

@@ -127,7 +127,7 @@ const TOPIC_DATA = {
       "relevance": "Subtle mathematical distinction tested in interviews."
     }
   ],
-  "studioMode": "worked",
+  "studioMode": "likelihood",
   "formulas": [
     {
       "name": "Gaussian Likelihood Density",

@@ -1,0 +1,260 @@
+{
+  "paperId": "ST-CLARET-PREBOARD-1-2026-27",
+  "schoolName": "St Claret School (Debpukur, Sewli Telinipara)",
+  "examSession": "Pre-Board I · Session 2026-27",
+  "title": "St Claret School — Class X Computer Applications Pre-Board I (2026-27)",
+  "duration": "2 Hours",
+  "totalMarks": 100,
+  "prerequisites": "ICSE Class X Computer Applications 2027 Syllabus (Java with BlueJ)",
+  "instructions": [
+    "Reading time: 15 Minutes | Time Allowed: Two hours | F.M. 100.",
+    "Attempt all the questions from SECTION A and any 4 questions from SECTION B.",
+    "Section A Part 1 (Question 1): Choose the correct answers from the given options. (Do not copy the question, write the correct answer only.)",
+    "Section B carries 60 Marks (Answer any 4 questions × 15 Marks each). Write clean BlueJ Java code along with Variable Description Tables (VDT)."
+  ],
+  "sections": [
+    {
+      "section": "A (Part 1 — Question 1)",
+      "type": "Compulsory Multiple Choice Questions",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Choose the correct answers from the given options. (Do not copy the question, write the correct answer only.) [20 Marks]",
+      "questions": [
+        {
+          "q": "i. Identify the correct array declaration statement.\n(a) int a[10] = int;\n(b) int a[] = new int[10];\n(c) int arr[i] = 10;\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `int a[] = new int[10];`**\n\n**Explanation:** Java declares and allocates a 1D integer array using `type var[] = new type[size];`.",
+          "hint": "Array size is specified on the `new` allocation side, not inside `a[10]`."
+        },
+        {
+          "q": "ii. The output of `\"Assemble\".substring(5)` is:\n(a) mble\n(b) ble\n(c) semble\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) ble**\n\n**Explanation:** Indexing `\"Assemble\"` from 0: `A(0) s(1) s(2) e(3) m(4) b(5) l(6) e(7)`. `substring(5)` returns from index 5 to the end → `\"ble\"`.",
+          "hint": "Count 0-based indices carefully starting at `A = 0`."
+        },
+        {
+          "q": "iii. Default constructor requires how many parameters?\n(a) 3\n(b) 2\n(c) 0\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) 0**\n\n**Explanation:** A default constructor is a non-parameterized constructor taking 0 arguments.",
+          "hint": "Default constructor = zero-argument constructor."
+        },
+        {
+          "q": "iv. What is the return type of the method `compareTo()`?\n(a) 0\n(b) false\n(c) true\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) None**\n\n**Explanation:** The question asks for the **return type** of `compareTo()`, which is **`int`** in Java (`0` is only a sample return value when strings are equal, not a data type). Since `int` is not listed among (a), (b), or (c), the correct option is **(d) None**.",
+          "hint": "Check whether the question asks for a sample value or a Java data type."
+        },
+        {
+          "q": "v. A Java constructor is like a method without:\n(a) Statement\n(b) Return type\n(c) Argument list\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Return type**\n\n**Explanation:** A constructor shares the class name and has no return type (not even `void`).",
+          "hint": "Adding a return type turns it into an ordinary method."
+        },
+        {
+          "q": "vi. The output of:\n`Math.abs(-18) + Math.floor(6.7)` is:\n(a) -24.7\n(b) 24\n(c) -24\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 24** *(exact Java `double` result: `24.0`)*\n\n**Explanation:** `Math.abs(-18)` = `18` (`int`) and `Math.floor(6.7)` = `6.0` (`double`). Adding them produces `24.0` (listed as `24` in option b).",
+          "hint": "`Math.abs(-18)` becomes positive `18`, and `Math.floor(6.7)` rounds down to `6.0`."
+        },
+        {
+          "q": "vii. What will be the output for:\n`System.out.print(Character.toLowerCase('1'));`\n(a) 0\n(b) true\n(c) 1\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) 1**\n\n**Explanation:** Since `'1'` is a digit (not an uppercase alphabet), `Character.toLowerCase('1')` returns `'1'` unchanged, printing `1`.",
+          "hint": "`toLowerCase()` leaves non-letter characters unchanged."
+        },
+        {
+          "q": "viii. Which of the following returns a String?\n(a) length()\n(b) replace(char, char)\n(c) charAt(int)\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) replace(char, char)**\n\n**Explanation:** `length()` returns `int`, `charAt(int)` returns `char`, and `replace(char, char)` returns a new `String`.",
+          "hint": "Compare return types of String methods."
+        },
+        {
+          "q": "ix. Which of the following is an empty loop?\n(a) for (i = 0; i < 5; i++);\n(b) while (i < 5) i++;\n(c) do { i++; } while (i < 5);\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `for (i = 0; i < 5; i++);`**\n\n**Explanation:** The trailing semicolon `;` immediately after the `for(...)` header terminates the loop with an empty (null) body.",
+          "hint": "Look for a semicolon right after the loop header."
+        },
+        {
+          "q": "x. A method can return:\n(a) Any number of values\n(b) 2 values\n(c) Only 1 value\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Only 1 value**\n\n**Explanation:** A Java method's `return` statement passes back at most 1 value (or 0 values if declared `void`).",
+          "hint": "In Java, `return x, y;` is invalid syntax."
+        },
+        {
+          "q": "xi. State the output when the following program segment will be executed.\n```java\nString a = \"smartphone\", b = \"Graphics Art\";\nString h = a.substring(2, 5);\nString k = b.substring(8).toUpperCase();\nSystem.out.println(h);\nSystem.out.println(k.equalsIgnoreCase(h));\n```\n(a) sm Gr\n(b) 1\n(c) art\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) None**\n\n**Step-by-Step Trace:**\n- `h = \"smartphone\".substring(2, 5)` → indices 2, 3, 4 = `\"art\"`.\n- In `\"Graphics Art\"`, `G(0) r(1) a(2) p(3) h(4) i(5) c(6) s(7) ' '(8) A(9) r(10) t(11)` → index `8` is a **space `' '`**!\n- So `k = b.substring(8).toUpperCase()` = `\" ART\"` (with leading space).\n- Output line 1: `art`\n- Output line 2: `\" ART\".equalsIgnoreCase(\"art\")` → `false`.\n\nSince neither `(a)`, `(b)`, nor `(c)` shows the actual two-line output (`art` and `false`), **(d) None** is correct.",
+          "hint": "Count every character including the space between `Graphics` and `Art` (`s` is index 7, space is index 8)!"
+        },
+        {
+          "q": "xii. Which of the following functions finds the size of an array?\n`char m[] = {'R', 'A', 'J', 'E', 'N', 'D', 'R', 'A'};`\n(a) m.sizeOf(a)\n(b) m.length\n(c) m.elements of(m)\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `m.length`**\n\n**Explanation:** In Java, the number of elements in an array `m` is given by its built-in `.length` property (note: without parentheses).",
+          "hint": "Strings use `.length()`, while arrays use `.length`."
+        },
+        {
+          "q": "xiii. Binary search works efficiently on:\n(a) Unsorted arrays\n(b) Sorted arrays\n(c) Empty arrays only\n(d) String only",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Sorted arrays**\n\n**Explanation:** Binary search halves the array by comparing with the middle element, which requires elements to be arranged in ascending or descending order.",
+          "hint": "Only sorted data allows discarding half the search interval safely."
+        },
+        {
+          "q": "xiv. `Math.random()` returns a `double` value `r` such that:\n(a) 0.0 <= r <= 1.0\n(b) 0.0 < r <= 1.0\n(c) 0.0 <= r < 1.0\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0.0 <= r < 1.0`**\n\n**Explanation:** `Math.random()` returns a pseudo-random `double` greater than or equal to `0.0` and strictly less than `1.0`.",
+          "hint": "`0.0` is inclusive; `1.0` is exclusive."
+        },
+        {
+          "q": "xv. Assertion (A): In Java, no two identifiers can use the same name.\nReason (R): Identifiers are case-sensitive.\n(a) Both (A) and (R) are true and (R) is the correct explanation of (A).\n(b) Both (A) and (R) are true and (R) is not the correct explanation of (A).\n(c) (A) is false and (R) is true.\n(d) (A) is true and (R) is false.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) (A) is false and (R) is true.**\n\n**Explanation:** Assertion (A) is false because identifiers in different scopes/methods (or differing in letter case such as `marks` and `Marks`) can exist without conflict. Reason (R) is true because Java identifiers are case-sensitive.",
+          "hint": "Test whether variables in separate methods or differing in case can share letters."
+        },
+        {
+          "q": "xvi. `Math.abs(Math.max(-8, -11));` What answer will it return?\n(a) 7\n(b) 9\n(c) 8\n(d) 10",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) 8**\n\n**Explanation:** Between `-8` and `-11`, the greater number is `Math.max(-8, -11) = -8`. Then `Math.abs(-8) = 8`.",
+          "hint": "Remember `-8 > -11` on the negative number line."
+        },
+        {
+          "q": "xvii. Give the output of the following:\n```java\nint a, b = 10;\na = 15 / 3 * b;\nSystem.out.println(\"a = \" + a);\n```\n(a) 50\n(b) 49\n(c) 53\n(d) 52",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) 50** *(printed output: `a = 50`)*\n\n**Explanation:** Division `/` and multiplication `*` have equal precedence and associate left-to-right: `(15 / 3) * 10 = 5 * 10 = 50`.",
+          "hint": "Evaluate `/` and `*` strictly from left to right."
+        },
+        {
+          "q": "xviii. Assertion (A): In Java, statements written in lowercase or uppercase letters are treated as the same.\nReason (R): Java is a case-sensitive language.\n(a) Both (A) and (R) are true and (R) is the correct explanation of (A).\n(b) Both (A) and (R) are true and (R) is not the correct explanation of (A).\n(c) (A) is false and (R) is true.\n(d) (A) is true and (R) is false.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) (A) is false and (R) is true.**\n\n**Explanation:** Because Java is case-sensitive `(R is true)`, `System` and `system` or `int` and `INT` are NOT treated as the same `(A is false)`.",
+          "hint": "Case-sensitivity means uppercase and lowercase are treated differently."
+        },
+        {
+          "q": "xix. Which of the following is not a valid identifier?\n(a) _Room\n(b) $Payamount\n(c) 10th class\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `10th class`**\n\n**Explanation:** Identifiers cannot begin with a digit (`1`) and cannot contain embedded spaces (` `). Both `_Room` and `$Payamount` are valid.",
+          "hint": "Check identifier rules: first character cannot be a digit and spaces are disallowed."
+        },
+        {
+          "q": "xx. Assertion (A): `Integer` class can be used in the program without calling a package.\nReason (R): It belongs to the default package `\"java.lang\"`.\n(a) (A) is true and (R) is false.\n(b) (A) is false and (R) is true.\n(c) Both (A) and (R) are true and (R) is the correct explanation of (A).\n(d) Both (A) and (R) are true and (R) is not the correct explanation of (A).",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Both (A) and (R) are true and (R) is the correct explanation of (A).**\n\n**Explanation:** Note the shuffled option order in this question (`c` corresponds to both true & R explains A). All Wrapper classes (`Integer`, `Character`, `Double`, etc.) belong to `java.lang`, which is imported automatically in every Java program.",
+          "hint": "Read option letters (a)-(d) carefully — they are ordered differently in Question xx!"
+        }
+      ]
+    },
+    {
+      "section": "A (Part 2 — Question 2)",
+      "type": "Compulsory Short, Output & Conversion Questions",
+      "totalQuestions": 10,
+      "marksPerQuestion": 2,
+      "description": "Attempt all 10 short questions (i through x). Each question carries 2 marks [20 Marks].",
+      "questions": [
+        {
+          "q": "i. What is the final value stored in `x`?\n```java\ndouble x = Math.ceil(Math.abs(-7.3));\n```",
+          "marks": 2,
+          "answer": "**Final Value:** `x = 8.0` (type `double`)\n\n**Step-by-Step:**\n1. `Math.abs(-7.3)` evaluates to `7.3`.\n2. `Math.ceil(7.3)` returns the smallest `double` integer greater than or equal to `7.3`, which is **`8.0`**.",
+          "hint": "Evaluate inner `Math.abs` first, then `Math.ceil` returning a `double`."
+        },
+        {
+          "q": "ii. Convert the following `if-else` to `switch case`.\n```java\nif (var == 1)\n    System.out.println(\"good\");\nelse if (var == 2)\n    System.out.println(\"better\");\nelse if (var == 3)\n    System.out.println(\"best\");\nelse\n    System.out.println(\"Invalid\");\n```",
+          "marks": 2,
+          "answer": "**Converted `switch-case` Code:**\n```java\nswitch (var) {\n    case 1:\n        System.out.println(\"good\");\n        break;\n    case 2:\n        System.out.println(\"better\");\n        break;\n    case 3:\n        System.out.println(\"best\");\n        break;\n    default:\n        System.out.println(\"Invalid\");\n}\n```",
+          "hint": "Include `break;` after each case and map `else` to `default:`."
+        },
+        {
+          "q": "iii. Convert the given loop into an exit-control loop.\n```java\nint a, b;\nfor (a = 10, b = 1; a >= 1; a -= 2)\n{\n    b += a;\n    b++;\n}\nSystem.out.print(b);\n```",
+          "marks": 2,
+          "answer": "**Converted Exit-Control (`do-while`) Loop:**\n```java\nint a = 10, b = 1;\ndo {\n    b += a;\n    b++;\n    a -= 2;\n} while (a >= 1);\nSystem.out.print(b);\n```\n\n*(Note: This prints `36`, identical to the original `for` loop.)*",
+          "hint": "An exit-control loop in Java is `do { ... } while (condition);`."
+        },
+        {
+          "q": "iv. Give the output of the following string functions.\n1. `\"MISSISSIPPI\".indexOf('S') + \"MISSISSIPPI\".lastIndexOf('I');`\n2. `\"CABLE\".compareTo(\"CADET\");`",
+          "marks": 2,
+          "answer": "**Outputs:**\n1. **`12`**\n   - Indices of `\"MISSISSIPPI\"`: `M(0) I(1) S(2) S(3) I(4) S(5) S(6) I(7) P(8) P(9) I(10)`\n   - `indexOf('S')` = `2`\n   - `lastIndexOf('I')` = `10`\n   - `2 + 10 = 12`\n2. **`-2`**\n   - Comparing `\"CABLE\"` vs `\"CADET\"`: indices `0` (`'C'`) and `1` (`'A'`) match; first mismatch at index `2` (`'B'` vs `'D'`).\n   - ASCII(`'B'`) − ASCII(`'D'`) = `66 - 68 = -2`.",
+          "hint": "Check 0-based index carefully; `'I'` at the end of `MISSISSIPPI` is at index 10."
+        },
+        {
+          "q": "v. Consider the following array and answer the questions given below.\n`int a[] = {12, 10, 8, 4, 6, 2, 3, 5, 7};`\n1. What is the output of: `System.out.println(a[0] + a[5]);`\n2. What is the index of the largest element of array `a[]`?",
+          "marks": 2,
+          "answer": "**Answers:**\n1. Output: **`14`** (`a[0] = 12`, `a[5] = 2`, so `12 + 2 = 14`).\n2. Index of largest element: **`0`** (the largest value is `12`, stored at index `0`).",
+          "hint": "Remember arrays start at index `0`."
+        },
+        {
+          "q": "vi. Write the output of the following string methods.\n```java\nString x = \"talent\";\nString y = \"matrix\";\nSystem.out.print(x.substring(3).concat(y.substring(3)));\n```",
+          "marks": 2,
+          "answer": "**Output:** `entrix`\n\n**Trace:**\n- `\"talent\".substring(3)` → `\"ent\"`\n- `\"matrix\".substring(3)` → `\"rix\"`\n- `\"ent\".concat(\"rix\")` → **`entrix`**",
+          "hint": "Indices start at 0: index 3 of `talent` is `'e'`, index 3 of `matrix` is `'r'`."
+        },
+        {
+          "q": "vii. Consider the array:\n`int a[] = {12, 35, 40, 22, 56, 9, 70};`\n1. For the above given array, using linear search, how many iterations are required to check for the existence of the value `56`?\n2. If the array is arranged in descending order, how many iterations are required to check for the existence of `56` using linear search?",
+          "marks": 2,
+          "answer": "**Answers:**\n1. **`5` iterations** (checking indices `0→12`, `1→35`, `2→40`, `3→22`, `4→56` finds `56` on the 5th check).\n2. **`2` iterations** (in descending order `{70, 56, 40, 35, 22, 12, 9}`, checking index `0→70` then index `1→56` finds `56` on the 2nd check).",
+          "hint": "Iterations = 1-based position in linear scan (`index + 1`)."
+        },
+        {
+          "q": "viii. Explain the `'this'` keyword with an example.",
+          "marks": 2,
+          "answer": "**Definition:** The `this` keyword in Java is a reference variable inside an instance method or constructor that refers to the **current calling object**.\n\nIt is commonly used to distinguish instance variables from local parameters having the same name (variable shadowing).\n\n```java\nclass Student {\n    int age;\n    Student(int age) {\n        this.age = age; // 'this.age' is instance variable; 'age' is parameter\n    }\n}\n```",
+          "hint": "Highlight resolving naming conflict between instance variables and parameters."
+        },
+        {
+          "q": "ix. Write using Java expression:\n`x = sqrt(|a| + |b|) / c^2`  (i.e. square root of `(|a| + |b|)` divided by `c²`)",
+          "marks": 2,
+          "answer": "**Java Expression:**\n```java\ndouble x = Math.sqrt(Math.abs(a) + Math.abs(b)) / Math.pow(c, 2);\n```\n*(or `Math.sqrt(Math.abs(a) + Math.abs(b)) / (c * c);`)*",
+          "hint": "Use `Math.abs()` for modulus `|a|`, `Math.sqrt()` for square root, and `Math.pow(c, 2)` or `(c * c)` for `c²`."
+        },
+        {
+          "q": "x. When `x = 7`, find the value of `z`.\n```java\nz = x + ++x + --x + x-- + x;\nSystem.out.println(z);\nSystem.out.println(x);\n```",
+          "marks": 2,
+          "answer": "**Output:**\n`35`\n`6`\n\n**Left-to-Right Trace (`x = 7` initially):**\n- `x` → uses `7` (`x = 7`)\n- `++x` → increments to `8`, uses `8`\n- `--x` → decrements to `7`, uses `7`\n- `x--` → uses `7`, then decrements to `6`\n- `x` → uses `6` (`x = 6`)\n- Sum: `z = 7 + 8 + 7 + 7 + 6 = 35`, final `x = 6`.",
+          "hint": "Trace every operand left-to-right carefully updating `x` after each operator."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Programming Questions (Answer any 4 questions)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 15,
+      "description": "Answer any 4 questions from Section B [60 Marks]. Write full BlueJ Java programs with clear comments and Variable Description Tables (VDT).",
+      "questions": [
+        {
+          "q": "Question 3 [Class Design — BookFair]\n\nDefine a class called **`BookFair`** with the following descriptions:\n\n**Instance variables / data members:**\n1. `String Bname`: stores the name of the book.\n2. `double Price`: stores the price of the book.\n\n**Member methods:**\n1. `BookFair()`: Constructor to initialize the data members.\n2. `void input()`: To input and store the name and price of the book.\n3. `void calculate()`: To calculate the price after discount. Discount is calculated based on the following criteria:\n\n| Price | Discount |\n| :--- | :--- |\n| Less than or equal to ₹1,000 | 2% of Price |\n| More than ₹1,000 and less than or equal to ₹3,000 | 10% of Price |\n| More than ₹3,000 | 15% of Price |\n\n4. `void display()`: To display the name and price of the book after discount.\n\nWrite the `main()` method to create an object of the class and call the methods.",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class BookFair {\n    private String Bname;\n    private double Price;\n\n    // Constructor to initialize data members\n    public BookFair() {\n        Bname = \"\";\n        Price = 0.0;\n    }\n\n    // Input book name and original price\n    public void input() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter Book Name: \");\n        Bname = sc.nextLine();\n        System.out.print(\"Enter Book Price (Rs.): \");\n        Price = sc.nextDouble();\n    }\n\n    // Calculate price after applying slab discount\n    public void calculate() {\n        double discount;\n        if (Price <= 1000) {\n            discount = Price * 0.02;\n        } else if (Price <= 3000) {\n            discount = Price * 0.10;\n        } else {\n            discount = Price * 0.15;\n        }\n        Price = Price - discount;\n    }\n\n    // Display book name and final discounted price\n    public void display() {\n        System.out.println(\"Book Name            : \" + Bname);\n        System.out.println(\"Price After Discount : Rs. \" + Price);\n    }\n\n    public static void main(String[] args) {\n        BookFair ob = new BookFair();\n        ob.input();\n        ob.calculate();\n        ob.display();\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `Bname` | `String` | Stores the name of the book |\n| `Price` | `double` | Stores original price and updates to discounted price |\n| `discount` | `double` | Stores calculated discount amount in `calculate()` |\n| `ob` | `BookFair` | Object instance created in `main()` |",
+          "hint": "Initialize `Bname` and `Price` in `BookFair()`, compute slab percentage discount, and subtract it from `Price`."
+        },
+        {
+          "q": "Question 4 [1D Array & Menu-Driven — Perfect & Buzz Numbers]\n\nWrite a program to accept a set of 20 integers in a single-dimensional array. Using menu-driven approach, display the following on user's choice:\n1. All the **'Perfect numbers'** stored in the array. *(A number whose sum of factors including 1 and excluding the number itself is the same as the number is said to be a perfect number.)*\n2. All the **'Buzz numbers'** stored in the array. *(A number that is divisible by 7 or has the last digit as 7 is said to be a buzz number.)*",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class ArrayPerfectBuzz {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] arr = new int[20];\n\n        System.out.println(\"Enter 20 integers:\");\n        for (int i = 0; i < 20; i++) {\n            arr[i] = sc.nextInt();\n        }\n\n        System.out.println(\"--- MENU ---\");\n        System.out.println(\"1. Display Perfect Numbers\");\n        System.out.println(\"2. Display Buzz Numbers\");\n        System.out.print(\"Enter your choice (1 or 2): \");\n        int choice = sc.nextInt();\n\n        switch (choice) {\n            case 1:\n                System.out.println(\"Perfect Numbers in the array:\");\n                for (int i = 0; i < 20; i++) {\n                    int num = arr[i];\n                    if (num > 1) {\n                        int sum = 0;\n                        for (int f = 1; f <= num / 2; f++) {\n                            if (num % f == 0) {\n                                sum += f;\n                            }\n                        }\n                        if (sum == num) {\n                            System.out.println(num);\n                        }\n                    }\n                }\n                break;\n\n            case 2:\n                System.out.println(\"Buzz Numbers in the array:\");\n                for (int i = 0; i < 20; i++) {\n                    int num = arr[i];\n                    if (num % 7 == 0 || Math.abs(num) % 10 == 7) {\n                        System.out.println(num);\n                    }\n                }\n                break;\n\n            default:\n                System.out.println(\"Invalid Choice! Please enter 1 or 2.\");\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `arr` | `int[]` | Single-dimensional array storing 20 integers |\n| `i` | `int` | Array index loop counter |\n| `choice` | `int` | Stores user menu option (`1` or `2`) |\n| `num` | `int` | Current array element under inspection |\n| `f, sum` | `int` | Divisor loop variable and proper factor sum |",
+          "hint": "Examples: `6` and `28` are Perfect numbers (`1+2+3=6`); `14` and `27` are Buzz numbers (`% 7 == 0` or `% 10 == 7`)."
+        },
+        {
+          "q": "Question 5 [Functions — Armstrong & Neon Number Check]\n\nWrite a program in Java to check whether a number is an **Armstrong number** or **Neon number**, using functions, and call them from the `main()` method.\n\n*(A number is said to be an Armstrong number if the sum of the cubes of its digits is equal to the original number. A number is said to be Neon if the sum of the digits of the square of the number is equal to the number itself.)*",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class NumberCheckFunctions {\n    // Function to check Armstrong Number (e.g., 153 = 1^3 + 5^3 + 3^3)\n    public boolean isArmstrong(int n) {\n        int temp = n, sum = 0;\n        while (temp > 0) {\n            int d = temp % 10;\n            sum += d * d * d;\n            temp /= 10;\n        }\n        return sum == n;\n    }\n\n    // Function to check Neon Number (e.g., 9 -> 9^2 = 81 -> 8 + 1 = 9)\n    public boolean isNeon(int n) {\n        int sq = n * n, sum = 0;\n        while (sq > 0) {\n            sum += sq % 10;\n            sq /= 10;\n        }\n        return sum == n;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        NumberCheckFunctions obj = new NumberCheckFunctions();\n\n        System.out.print(\"Enter a positive integer: \");\n        int num = sc.nextInt();\n\n        if (obj.isArmstrong(num)) {\n            System.out.println(num + \" is an Armstrong Number.\");\n        } else {\n            System.out.println(num + \" is NOT an Armstrong Number.\");\n        }\n\n        if (obj.isNeon(num)) {\n            System.out.println(num + \" is a Neon Number.\");\n        } else {\n            System.out.println(num + \" is NOT a Neon Number.\");\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `num` | `int` | Input integer accepted in `main()` |\n| `n, temp` | `int` | Parameter and working copy during digit extraction |\n| `d, sq` | `int` | Extracted digit and square of `n` |\n| `sum` | `int` | Accumulates cube sum / square-digit sum |\n| `obj` | `NumberCheckFunctions` | Object used to invoke member methods |",
+          "hint": "Keep separate methods `isArmstrong(int n)` and `isNeon(int n)` and invoke both from `main()`."
+        },
+        {
+          "q": "Question 6 [String Handling — Anagram Checker]\n\nWrite a program in Java to accept two words and check whether they are **Anagram** or not.\n*(Anagram is a word that is made with the combination of letters present in the original word.)*\n\n**Example:**\nThe first word: `FLOW`\nAnagram of it: `WOLF`",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class AnagramChecker {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter first word: \");\n        String w1 = sc.next().trim().toUpperCase();\n        System.out.print(\"Enter second word: \");\n        String w2 = sc.next().trim().toUpperCase();\n\n        if (w1.length() != w2.length()) {\n            System.out.println(\"Not Anagram words.\");\n            return;\n        }\n\n        int[] freq = new int[26];\n        boolean valid = true;\n        for (int i = 0; i < w1.length(); i++) {\n            char c1 = w1.charAt(i);\n            char c2 = w2.charAt(i);\n            if (!Character.isLetter(c1) || !Character.isLetter(c2)) {\n                valid = false;\n                break;\n            }\n            freq[c1 - 'A']++;\n            freq[c2 - 'A']--;\n        }\n\n        if (valid) {\n            for (int i = 0; i < 26; i++) {\n                if (freq[i] != 0) {\n                    valid = false;\n                    break;\n                }\n            }\n        }\n\n        if (valid) {\n            System.out.println(w1 + \" and \" + w2 + \" are Anagrams.\");\n        } else {\n            System.out.println(w1 + \" and \" + w2 + \" are NOT Anagrams.\");\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `w1, w2` | `String` | Stores the two input words in uppercase |\n| `freq` | `int[]` | 26-slot letter frequency balance array (`A`–`Z`) |\n| `c1, c2` | `char` | Characters compared at index `i` |\n| `i` | `int` | Loop index counter |\n| `valid` | `boolean` | Flag tracking whether frequencies match identically |",
+          "hint": "Check equal length first, convert both words to uppercase, and verify every letter occurs the exact same number of times."
+        },
+        {
+          "q": "Question 7 [String Manipulation — Initials with Surname]\n\nWrite a program to accept a name and display the initials along with the surname.\n\n**Sample Input:** `Sankar Lal Banerjee`\n**Sample Output:** `S.L Banerjee`",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class NameInitials {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter full name: \");\n        String name = sc.nextLine().trim();\n\n        int lastSpace = name.lastIndexOf(' ');\n        if (lastSpace == -1) {\n            System.out.println(name);\n            return;\n        }\n\n        String initials = \"\";\n        // Process all parts before the surname\n        String firstParts = name.substring(0, lastSpace);\n        for (int i = 0; i < firstParts.length(); i++) {\n            if (i == 0 || (firstParts.charAt(i - 1) == ' ' && firstParts.charAt(i) != ' ')) {\n                if (initials.length() > 0) {\n                    initials += \".\";\n                }\n                initials += Character.toUpperCase(firstParts.charAt(i));\n            }\n        }\n\n        String surname = name.substring(lastSpace + 1);\n        System.out.println(initials + \" \" + surname);\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `name` | `String` | Stores trimmed full name entered by user |\n| `lastSpace` | `int` | Index of space separating initials and surname |\n| `firstParts` | `String` | Substring containing first and middle names |\n| `initials` | `String` | Accumulates formatted initials like `S.L` |\n| `surname` | `String` | Last word extracted after `lastSpace` |",
+          "hint": "Find `lastIndexOf(' ')` to separate the surname from earlier name tokens, joining initials with `.` before adding space + surname."
+        },
+        {
+          "q": "Question 8 [Menu-Driven — Series Sum & Decreasing Odd-Length Pattern]\n\nWrite a menu-driven program for:\n1. `S = a/2 + a/5 + a/8 + a/11 + ... + a/20`\n2. Pattern:\n```\n1 2 3 4 5 6 7\n1 2 3 4 5\n1 2 3\n1\n```",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class MenuSeriesAndPattern {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"--- MENU ---\");\n        System.out.println(\"1. Sum of Series S = a/2 + a/5 + a/8 + ... + a/20\");\n        System.out.println(\"2. Number Pattern (7 down to 1)\");\n        System.out.print(\"Enter your choice (1 or 2): \");\n        int choice = sc.nextInt();\n\n        switch (choice) {\n            case 1:\n                System.out.print(\"Enter value of a: \");\n                double a = sc.nextDouble();\n                double sum = 0.0;\n                for (int d = 2; d <= 20; d += 3) {\n                    sum += a / d;\n                }\n                System.out.println(\"Sum of Series S = \" + sum);\n                break;\n\n            case 2:\n                for (int i = 7; i >= 1; i -= 2) {\n                    for (int j = 1; j <= i; j++) {\n                        System.out.print(j + \" \");\n                    }\n                    System.out.println();\n                }\n                break;\n\n            default:\n                System.out.println(\"Invalid Choice! Enter 1 or 2.\");\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `choice` | `int` | Stores menu selection (`1` or `2`) |\n| `a` | `double` | Numerator value input for series `S` |\n| `sum` | `double` | Accumulates series sum |\n| `d` | `int` | Denominator advancing by `+3` (`2, 5, ..., 20`) |\n| `i, j` | `int` | Outer row limit (`7, 5, 3, 1`) and inner column printer |",
+          "hint": "Denominator steps by `+3` from `2` to `20`; pattern row limit decreases by `2` from `7` down to `1`."
+        }
+      ]
+    }
+  ]
+}

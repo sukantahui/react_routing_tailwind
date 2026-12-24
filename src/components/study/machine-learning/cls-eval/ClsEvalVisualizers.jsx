@@ -132,8 +132,8 @@ function ConfusionMatrixStudio() {
               className="w-full accent-cyan-400"
             />
             <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-300 space-y-1">
-              <div>• Raising τ makes alerts stricter -> Precision rises, Recall drops.</div>
-              <div>• Lowering τ catches more positives -> Recall rises, False Positives climb!</div>
+              <div>• Raising τ makes alerts stricter → Precision rises, Recall drops.</div>
+              <div>• Lowering τ catches more positives → Recall rises, False Positives climb!</div>
             </div>
           </div>
         ) : (

@@ -138,7 +138,7 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
   const activeTopicRef = useRef(null);
   const isBengaliEnabled = !(
     roadmapData?.disableBengali ||
-    ["icse-java-x", "cbse-class-12-computer-science-083"].includes((roadmapData?.folder || subjectKey || "").toLowerCase())
+    ["icse-java-x", "isc-12", "cbse-class-12-computer-science-083"].includes((roadmapData?.folder || subjectKey || "").toLowerCase())
   );
 
   if (!roadmapData) {

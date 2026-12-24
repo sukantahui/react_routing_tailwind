@@ -44,8 +44,24 @@ import {
   Square
 } from "lucide-react";
 
-// Generate realistic 64-bit aligned memory addresses (16-byte jumps)
-const generateAddress = (index) => `0x${(0x1000 + index * 0x10).toString(16)}`;
+// Realistic non-contiguous 64-bit-style 16-byte aligned Heap Address Allocator
+const HEAP_INITIAL_ADDRESSES = ["0x7a4120", "0x7a4890", "0x7a43d0", "0x7a4c60"];
+
+const createScatteredHeapAddress = (usedAddresses = new Set()) => {
+  for (let attempt = 0; attempt < 64; attempt++) {
+    // Scatter across 0x7a4000..0x7a6ff0 aligned cleanly to 16-byte (0x10) boundaries
+    const pageOffset = Math.floor(Math.random() * 0x300) * 0x10;
+    const candidate = `0x${(0x7a4000 + pageOffset).toString(16)}`;
+    if (!usedAddresses.has(candidate)) {
+      return candidate;
+    }
+  }
+  let fallback = 0x7a7000;
+  while (usedAddresses.has(`0x${fallback.toString(16)}`)) {
+    fallback += 0x20;
+  }
+  return `0x${fallback.toString(16)}`;
+};
 
 // ============================================================================
 // EXPERT ALGORITHM REPOSITORY
@@ -371,6 +387,8 @@ const VisualNode = memo(
     nodeAddress,
     nextAddress,
     onDelete,
+    onSelect,
+    isSelected,
     isHighlighted,
     activePointers, // Array of strings e.g. ["HEAD", "curr", "slow"]
     isTarget,
@@ -387,7 +405,9 @@ const VisualNode = memo(
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.5, opacity: 0, y: 25 }}
         transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        className="relative group flex-shrink-0 flex flex-col items-center select-none"
+        onClick={onSelect}
+        title="Click to inspect this node in C struct inspector"
+        className="relative group flex-shrink-0 flex flex-col items-center select-none cursor-pointer"
         style={{ width: "135px" }}
       >
         {/* Floating Active Pointer Badges (HEAD, TAIL, curr, prev, next, slow, fast) */}
@@ -435,10 +455,12 @@ const VisualNode = memo(
           }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           className={`w-full bg-gradient-to-br from-slate-900 via-slate-850 to-slate-950 border-2 rounded-xl shadow-xl overflow-hidden transition-colors duration-300 ${
-            isTarget
+              isTarget
               ? "border-emerald-400 shadow-emerald-400/50 ring-4 ring-emerald-400/30"
               : isScanning
               ? "border-amber-400 shadow-amber-400/50 ring-2 ring-amber-400/30"
+              : isSelected
+              ? "border-cyan-400 shadow-cyan-400/40 ring-2 ring-cyan-400/60"
               : isHighlighted
               ? "border-amber-400 shadow-amber-400/50 ring-2 ring-amber-400"
               : isHead
@@ -481,7 +503,10 @@ const VisualNode = memo(
 
         {/* Delete Quick Button on Hover */}
         <button
-          onClick={() => onDelete(index)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete(index);
+          }}
           title={`Delete node at index ${index}`}
           className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-rose-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center text-xs font-bold shadow-md hover:bg-rose-600 cursor-pointer"
         >
@@ -546,13 +571,34 @@ AnimatedArrow.displayName = "AnimatedArrow";
 // MAIN VISUALIZER COMPONENT
 // ============================================================================
 export default function LinkedListVisualizer() {
-  // State: Initial list
+  // State: Initial list with persistent non-contiguous heap memory addresses
   const [nodes, setNodes] = useState([
-    { id: "n0", value: 10 },
-    { id: "n1", value: 20 },
-    { id: "n2", value: 30 },
-    { id: "n3", value: 40 }
+    { id: "n0", value: 10, address: HEAP_INITIAL_ADDRESSES[0] },
+    { id: "n1", value: 20, address: HEAP_INITIAL_ADDRESSES[1] },
+    { id: "n2", value: 30, address: HEAP_INITIAL_ADDRESSES[2] },
+    { id: "n3", value: 40, address: HEAP_INITIAL_ADDRESSES[3] }
   ]);
+  const [freedAddresses, setFreedAddresses] = useState([]);
+  const [reuseFreeBlocks, setReuseFreeBlocks] = useState(true);
+  const [selectedNodeId, setSelectedNodeId] = useState("n0");
+  const [showNodeStructPanel, setShowNodeStructPanel] = useState(true);
+  const [structCopied, setStructCopied] = useState(false);
+
+  const allocateNodeAddress = useCallback(
+    (currentNodes) => {
+      const used = new Set(currentNodes.map((n) => n.address));
+      if (reuseFreeBlocks && freedAddresses.length > 0) {
+        // LIFO tcache reuse like modern glibc malloc()
+        const reused = freedAddresses[freedAddresses.length - 1];
+        setFreedAddresses((prev) => prev.slice(0, -1));
+        if (!used.has(reused)) {
+          return { address: reused, reused: true };
+        }
+      }
+      return { address: createScatteredHeapAddress(used), reused: false };
+    },
+    [reuseFreeBlocks, freedAddresses]
+  );
 
   // Form Inputs
   const [inputValue, setInputValue] = useState("");
@@ -588,8 +634,8 @@ export default function LinkedListVisualizer() {
 
   // Execution Trace Terminal logs
   const [executionLogs, setExecutionLogs] = useState([
-    { time: "00:00", text: "Linked List Visualizer initialized with 4 nodes." },
-    { time: "00:00", text: "Head points to 0x1000 | Tail points to NULL." }
+    { time: "00:00", text: "Linked List Visualizer initialized with 4 non-contiguous Heap blocks." },
+    { time: "00:00", text: `Head = ${HEAP_INITIAL_ADDRESSES[0]} | Tail = ${HEAP_INITIAL_ADDRESSES[3]} (next -> NULL).` }
   ]);
   const logEndRef = useRef(null);
 
@@ -652,24 +698,27 @@ export default function LinkedListVisualizer() {
 
     const val = inputValue.trim();
     const newId = `node_${Date.now()}`;
-    const newAddr = generateAddress(0);
+    const { address: newAddr, reused } = allocateNodeAddress(nodes);
+    const oldHeadAddr = nodes[0]?.address ?? "NULL";
 
-    setStepCommentary(`[Insert at Head] Step 1: Allocating new node on Heap with data = ${val}...`);
-    addLog(`[insertAtHead] malloc(sizeof(Node)) -> New node allocated with data=${val}.`);
+    setStepCommentary(`[Insert at Head] Step 1: Allocating new node on Heap with data = ${val} at ${newAddr}...`);
+    addLog(
+      `[insertAtHead] malloc(sizeof(Node)) -> ${newAddr}${reused ? " (reused freed block!)" : " (non-contiguous heap block)"} data=${val}.`
+    );
     await sleep(animationSpeed);
     if (isCancelledRef.current) return;
 
-    setStepCommentary(`[Insert at Head] Step 2: Pointing newNode->next to current Head [${nodes[0]?.value ?? "NULL"}]...`);
-    addLog(`[insertAtHead] newNode->next = head (0x1000).`);
+    setStepCommentary(`[Insert at Head] Step 2: Pointing newNode->next to current Head (${oldHeadAddr})...`);
+    addLog(`[insertAtHead] newNode->next = head (${oldHeadAddr}).`);
     await sleep(animationSpeed);
     if (isCancelledRef.current) return;
 
-    // Prepend node smoothly
-    setNodes((prev) => [{ id: newId, value: val }, ...prev]);
+    // Prepend node smoothly preserving every existing node's real heap address
+    setNodes((prev) => [{ id: newId, value: val, address: newAddr }, ...prev]);
     setInputValue("");
     setTargetIndex(0);
 
-    setStepCommentary(`[Insert at Head] Step 3: Head updated to new node at ${newAddr}! Total nodes: ${nodes.length + 1}.`);
+    setStepCommentary(`[Insert at Head] Step 3: Head updated to ${newAddr}! All existing node addresses remain unchanged.`);
     addLog(`[insertAtHead] head = newNode (New Head at ${newAddr}).`);
     await sleep(animationSpeed);
 
@@ -693,10 +742,12 @@ export default function LinkedListVisualizer() {
 
     const val = inputValue.trim();
     const newId = `node_${Date.now()}`;
+    const { address: newAddr, reused } = allocateNodeAddress(nodes);
 
     if (nodes.length === 0) {
-      setStepCommentary("[Insert at Tail] List is empty; inserting as Head...");
-      setNodes([{ id: newId, value: val }]);
+      setStepCommentary(`[Insert at Tail] List empty; allocating Head at ${newAddr}...`);
+      addLog(`[insertAtTail] malloc -> ${newAddr}. Head = ${newAddr}.`);
+      setNodes([{ id: newId, value: val, address: newAddr }]);
       setInputValue("");
       setIsProcessing(false);
       return;
@@ -708,18 +759,18 @@ export default function LinkedListVisualizer() {
       setPointerMap({ [i]: ["curr 📍"] });
       setScanningIndex(i);
       setActiveArrowIndex(i);
-      setStepCommentary(`[Insert at Tail] Traversing: curr is at Node [${i}] (value: ${nodes[i].value})...`);
-      addLog(`[insertAtTail] curr = curr->next (now at [${i}] addr=${generateAddress(i)}).`);
+      setStepCommentary(`[Insert at Tail] Traversing: curr is at Node [${i}] (${nodes[i].address}, val=${nodes[i].value})...`);
+      addLog(`[insertAtTail] curr = curr->next (now at [${i}] addr=${nodes[i].address}).`);
       await sleep(animationSpeed);
     }
 
     if (isCancelledRef.current) return;
 
-    setStepCommentary(`[Insert at Tail] Reached tail! Linking curr->next = newNode(${val})...`);
-    addLog(`[insertAtTail] Reached last node. Linking next pointer to new node.`);
+    setStepCommentary(`[Insert at Tail] Linking ${nodes[nodes.length - 1].address}->next = ${newAddr}${reused ? " (reused free block)" : ""}...`);
+    addLog(`[insertAtTail] malloc -> ${newAddr}. Reached tail (${nodes[nodes.length - 1].address}); linking next = ${newAddr}.`);
     await sleep(animationSpeed);
 
-    setNodes((prev) => [...prev, { id: newId, value: val }]);
+    setNodes((prev) => [...prev, { id: newId, value: val, address: newAddr }]);
     setInputValue("");
     setTargetIndex(nodes.length);
     setPointerMap({ [nodes.length]: ["NEW TAIL"] });
@@ -757,29 +808,31 @@ export default function LinkedListVisualizer() {
 
     const val = inputValue.trim();
     const newId = `node_${Date.now()}`;
+    const { address: newAddr, reused } = allocateNodeAddress(nodes);
+    const nextNodeAddr = idx < nodes.length ? nodes[idx].address : "NULL";
 
     // Step-by-step traversal to index - 1
     for (let i = 0; i < idx; i++) {
       if (isCancelledRef.current) return;
       setPointerMap({ [i]: ["prev 📍"] });
       setScanningIndex(i);
-      setStepCommentary(`[Insert at Index ${idx}] Walking prev: currently at Node [${i}]...`);
-      addLog(`[insertAtIndex] prev = prev->next (traversing towards index ${idx - 1}).`);
+      setStepCommentary(`[Insert at Index ${idx}] Walking prev: currently at ${nodes[i].address} (Node [${i}])...`);
+      addLog(`[insertAtIndex] prev = prev->next (at ${nodes[i].address}).`);
       await sleep(animationSpeed);
     }
 
     if (isCancelledRef.current) return;
 
-    setStepCommentary(`[Insert at Index ${idx}] CRITICAL: Setting newNode->next = prev->next FIRST to preserve chain!`);
-    addLog(`[insertAtIndex] newNode->next = prev->next (${generateAddress(idx)}).`);
+    setStepCommentary(`[Insert at Index ${idx}] CRITICAL: Allocated ${newAddr}${reused ? " (reused)" : ""}; setting newNode->next = ${nextNodeAddr} FIRST!`);
+    addLog(`[insertAtIndex] malloc -> ${newAddr}. Setting newNode->next = prev->next (${nextNodeAddr}).`);
     await sleep(animationSpeed);
 
-    setStepCommentary(`[Insert at Index ${idx}] Setting prev->next = newNode. Node smoothly inserted!`);
-    addLog(`[insertAtIndex] prev->next = newNode. Relinking complete.`);
+    setStepCommentary(`[Insert at Index ${idx}] Setting ${nodes[idx - 1].address}->next = ${newAddr}. Relinking complete!`);
+    addLog(`[insertAtIndex] prev->next = ${newAddr}. Existing addresses unchanged.`);
 
     setNodes((prev) => {
       const nextList = [...prev];
-      nextList.splice(idx, 0, { id: newId, value: val });
+      nextList.splice(idx, 0, { id: newId, value: val, address: newAddr });
       return nextList;
     });
 
@@ -832,15 +885,17 @@ export default function LinkedListVisualizer() {
       return;
     }
 
+    const targetAddr = nodes[foundIdx].address;
     // Found node: highlight for removal
     setTargetIndex(foundIdx);
     setPointerMap({ [foundIdx]: ["TARGET TO FREE"] });
-    setStepCommentary(`[Delete by Value] Target match found at index [${foundIdx}]! Bypassing link and calling free()...`);
-    addLog(`[deleteByValue] Target found at index [${foundIdx}]. Relinking pointer and calling free().`);
+    setStepCommentary(`[Delete by Value] Found at ${targetAddr} (index [${foundIdx}])! Relinking & calling free(${targetAddr})...`);
+    addLog(`[deleteByValue] Target found at ${targetAddr}. Bypassing link and calling free(${targetAddr}).`);
     await sleep(animationSpeed * 1.2);
 
     if (isCancelledRef.current) return;
 
+    setFreedAddresses((prev) => [...prev.slice(-7), targetAddr]);
     setNodes((prev) => {
       const nextList = [...prev];
       nextList.splice(foundIdx, 1);
@@ -851,7 +906,7 @@ export default function LinkedListVisualizer() {
     await sleep(300);
     clearPointers();
     setIsProcessing(false);
-    setStepCommentary(`Node with value "${targetVal}" removed and freed cleanly.`);
+    setStepCommentary(`Freed heap block ${targetAddr} (value "${targetVal}"). Neighbor addresses preserved!`);
   };
 
   // Quick Delete at index
@@ -859,7 +914,10 @@ export default function LinkedListVisualizer() {
     setNodes((prev) => {
       const nextList = [...prev];
       const removed = nextList.splice(index, 1);
-      addLog(`[deleteAtIndex] Removed node [${index}] (data=${removed[0]?.value}).`);
+      if (removed[0]?.address) {
+        setFreedAddresses((f) => [...f.slice(-7), removed[0].address]);
+        addLog(`[deleteAtIndex] free(${removed[0].address}) -> removed [${index}] (data=${removed[0]?.value}).`);
+      }
       return nextList;
     });
   }, []);
@@ -867,21 +925,28 @@ export default function LinkedListVisualizer() {
   // Clear All
   const handleClearList = useCallback(() => {
     setNodes([]);
+    setFreedAddresses([]);
     clearPointers();
     setError("");
     setStepCommentary("List cleared. All heap memory freed.");
     addLog("[clearList] All nodes freed from memory. Head is now NULL.");
   }, []);
 
-  // Generate 5 Random Nodes
+  // Generate 5 Random Nodes with realistic non-contiguous heap addresses
   const handleGenerateRandom = useCallback(() => {
+    const used = new Set();
     const randomVals = Array.from({ length: 5 }, () => Math.floor(Math.random() * 90) + 10);
-    const newNodes = randomVals.map((v, i) => ({ id: `rand_${Date.now()}_${i}`, value: v }));
+    const newNodes = randomVals.map((v, i) => {
+      const address = createScatteredHeapAddress(used);
+      used.add(address);
+      return { id: `rand_${Date.now()}_${i}`, value: v, address };
+    });
     setNodes(newNodes);
+    setFreedAddresses([]);
     clearPointers();
     setError("");
-    setStepCommentary("Generated 5 fresh random nodes.");
-    addLog(`[generateRandom] Created 5 random nodes: [${randomVals.join(" -> ")} -> NULL].`);
+    setStepCommentary("Allocated 5 non-contiguous random heap nodes.");
+    addLog(`[generateRandom] Allocated 5 scattered blocks: ${newNodes.map(n => `${n.value}@${n.address}`).join(" -> ")} -> NULL.`);
   }, []);
 
   // ==========================================================================
@@ -917,7 +982,7 @@ export default function LinkedListVisualizer() {
       setStepCommentary(
         `[Reverse Step ${i + 1}/${nodes.length}] 1. next = curr->next | 2. Inverting curr->next to point back to prev!`
       );
-      addLog(`[reverseList] Node [${i}]: curr->next = prev (${i > 0 ? generateAddress(i - 1) : "NULL"}).`);
+      addLog(`[reverseList] Node ${nodes[i].address}: curr->next = prev (${i > 0 ? nodes[i - 1].address : "NULL"}).`);
 
       reversedIndices.push(i);
       setReversedNodeIndices([...reversedIndices]);
@@ -1052,6 +1117,31 @@ export default function LinkedListVisualizer() {
 
   const currentAlgo = ALGORITHMS[selectedAlgoKey] || ALGORITHMS.insert_head;
 
+  const inspectedIdx = nodes.length > 0 ? Math.max(0, nodes.findIndex((n) => n.id === selectedNodeId)) : -1;
+  const inspectedNode = inspectedIdx >= 0 ? nodes[inspectedIdx] : null;
+  const inspectedNextAddr =
+    inspectedIdx >= 0 && inspectedIdx < nodes.length - 1 ? nodes[inspectedIdx + 1].address : "NULL";
+
+  const cNodeStructCode = [
+    "typedef struct Node {",
+    "    int data;           // +0x00 (4 bytes)",
+    "    // 4-byte padding   // +0x04 (alignment)",
+    "    struct Node *next;  // +0x08 (8 bytes, 64-bit ptr)",
+    "} Node;                 // sizeof(Node) == 16 bytes",
+    "",
+    "// Heap allocation (non-contiguous):",
+    "Node *ptr = (Node *)malloc(sizeof(Node));",
+    inspectedNode
+      ? `// Inspecting [${inspectedIdx}] @ ${inspectedNode.address}:`
+      : "// List is empty (head == NULL)",
+    inspectedNode
+      ? `ptr->data = ${inspectedNode.value};`
+      : "Node *head = NULL;",
+    inspectedNode
+      ? `ptr->next = ${inspectedNextAddr === "NULL" ? "NULL" : `(Node *)${inspectedNextAddr}`};`
+      : "// Click 'Random 5' or insert a node"
+  ].join("\n");
+
   return (
     <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center p-3 sm:p-6 md:p-8 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
       <div className="w-full max-w-7xl flex-1 flex flex-col space-y-6">
@@ -1074,8 +1164,19 @@ export default function LinkedListVisualizer() {
             </p>
           </div>
 
-          {/* Toggle Expert Algorithm & Explanation Panel Button */}
-          <div className="flex items-center gap-2">
+          {/* Toggle Node Struct & Expert Algorithm Studio Buttons */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setShowNodeStructPanel((prev) => !prev)}
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-lg flex items-center gap-2 cursor-pointer border ${
+                showNodeStructPanel
+                  ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/60"
+                  : "bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/40"
+              }`}
+            >
+              <Code2 className="w-4 h-4 text-emerald-400" />
+              <span>{showNodeStructPanel ? "Hide C Node Struct" : "View C Node Struct"}</span>
+            </button>
             <button
               onClick={() => setShowAlgorithmStudio(!showAlgorithmStudio)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-lg flex items-center gap-2 cursor-pointer border ${
@@ -1524,8 +1625,8 @@ export default function LinkedListVisualizer() {
               <span>🔗</span> Memory Chain (Non-Contiguous Heap Blocks)
             </span>
             <div className="flex items-center gap-3">
-              <span>Head: <strong className="text-emerald-400">{nodes.length > 0 ? generateAddress(0) : "NULL"}</strong></span>
-              <span>Tail: <strong className="text-purple-400">{nodes.length > 0 ? generateAddress(nodes.length - 1) : "NULL"}</strong></span>
+              <span>Head: <strong className="text-emerald-400">{nodes.length > 0 ? nodes[0].address : "NULL"}</strong></span>
+              <span>Tail: <strong className="text-purple-400">{nodes.length > 0 ? nodes[nodes.length - 1].address : "NULL"}</strong></span>
               <span>Size: <strong className="text-cyan-300">{nodes.length}</strong></span>
             </div>
           </div>
@@ -1541,9 +1642,9 @@ export default function LinkedListVisualizer() {
               <motion.div layout className="flex flex-wrap items-center gap-y-8 py-4">
                 <AnimatePresence mode="popLayout">
                   {nodes.map((node, index) => {
-                    const nodeAddress = generateAddress(index);
+                    const nodeAddress = node.address;
                     const nextAddress =
-                      index < nodes.length - 1 ? generateAddress(index + 1) : "NULL";
+                      index < nodes.length - 1 ? nodes[index + 1].address : "NULL";
 
                     // Gather pointers for this node
                     const activePtrs = [];
@@ -1574,6 +1675,8 @@ export default function LinkedListVisualizer() {
                           nodeAddress={nodeAddress}
                           nextAddress={nextAddress}
                           onDelete={handleDeleteAtIndex}
+                          onSelect={() => setSelectedNodeId(node.id)}
+                          isSelected={inspectedNode?.id === node.id}
                           isHighlighted={false}
                           activePointers={activePtrs}
                           isTarget={isTarget}
@@ -1605,6 +1708,89 @@ export default function LinkedListVisualizer() {
             )}
           </div>
         </section>
+
+        {/* ================================================================== */}
+        {/* C LANGUAGE NODE STRUCTURE VIEWER (struct Node) */}
+        {/* ================================================================== */}
+        <AnimatePresence>
+          {showNodeStructPanel && (
+            <motion.section
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="bg-slate-900/95 border border-emerald-500/30 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+                    <Code2 className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <div>
+                    <h2 className="text-base sm:text-lg font-bold text-white">
+                      C Language Node Structure (<code className="text-emerald-300 font-mono">struct Node</code>)
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Click any node in the visualizer above to inspect its live <code className="text-cyan-300">data</code> and <code className="text-cyan-300">next</code> pointer values in C.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => {
+                    navigator.clipboard.writeText(cNodeStructCode);
+                    setStructCopied(true);
+                    setTimeout(() => setStructCopied(false), 1800);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 flex items-center gap-1.5 cursor-pointer"
+                >
+                  {structCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-cyan-400" />}
+                  <span>{structCopied ? "Copied struct!" : "Copy C Struct"}</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <div className="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-2xl p-4 font-mono text-xs overflow-x-auto">
+                  <pre className="text-emerald-200 leading-relaxed whitespace-pre">{cNodeStructCode}</pre>
+                </div>
+
+                <div className="lg:col-span-5 bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span className="font-bold text-cyan-300 uppercase tracking-wider text-[11px]">
+                      Live Selected Heap Node
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-cyan-950 border border-cyan-700/60 font-mono text-cyan-300 text-[11px]">
+                      {inspectedNode ? `[${inspectedIdx}] @ ${inspectedNode.address}` : "NULL"}
+                    </span>
+                  </div>
+
+                  {inspectedNode ? (
+                    <div className="space-y-2 font-mono text-[11px]">
+                      <div className="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
+                        <span className="text-slate-400">&amp;node (Heap Addr)</span>
+                        <span className="text-cyan-300 font-bold">{inspectedNode.address}</span>
+                      </div>
+                      <div className="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
+                        <span className="text-slate-400">node-&gt;data (4B int)</span>
+                        <span className="text-white font-bold">{inspectedNode.value}</span>
+                      </div>
+                      <div className="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
+                        <span className="text-slate-400">node-&gt;next (8B ptr)</span>
+                        <span className={inspectedNextAddr === "NULL" ? "text-rose-400 font-bold" : "text-purple-300 font-bold"}>
+                          {inspectedNextAddr}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-slate-500 font-mono text-xs py-6 text-center">
+                      No active node in memory (head == NULL).
+                    </p>
+                  )}
+                </div>
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
 
         {/* ================================================================== */}
         {/* LOWER SPLIT: EXECUTION TRACE TERMINAL & MEMORY ARCHITECTURE */}
@@ -1663,8 +1849,42 @@ export default function LinkedListVisualizer() {
                 </div>
               </div>
 
+              <div className="p-2.5 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-300">
+                    Heap Allocator Mode: <strong className="text-cyan-300">{reuseFreeBlocks ? "Recycle free() Pool (tcache)" : "Fresh Scattered Blocks"}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setReuseFreeBlocks((prev) => !prev)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-mono border transition cursor-pointer ${
+                      reuseFreeBlocks
+                        ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-300"
+                        : "bg-slate-900 border-slate-700 text-slate-400"
+                    }`}
+                  >
+                    {reuseFreeBlocks ? "Free-List ON" : "Free-List OFF"}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                  <span className="text-slate-500">Freed Slots:</span>
+                  {freedAddresses.length === 0 ? (
+                    <span className="text-slate-600 italic">None (delete a node to free a block)</span>
+                  ) : (
+                    freedAddresses.map((addr, idx) => (
+                      <span
+                        key={`${addr}_${idx}`}
+                        className="px-1.5 py-0.5 rounded bg-amber-950/60 border border-amber-600/50 text-amber-300"
+                      >
+                        {addr}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
+
               <div className="p-2.5 bg-slate-950/60 rounded-lg border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-                💡 <strong className="text-slate-200">Non-Contiguous RAM:</strong> Unlike arrays where elements are stored in adjacent memory slots, linked list nodes can reside anywhere on the Heap. The <code className="text-cyan-300 font-mono">next</code> pointer holds the 64-bit jump address.
+                💡 <strong className="text-slate-200">Non-Contiguous RAM:</strong> Unlike arrays, <code className="text-cyan-300 font-mono">malloc()</code> grabs scattered heap addresses that persist across insertions, deletions, and reversals—the <code className="text-cyan-300 font-mono">next</code> pointer stores the true jump target.
               </div>
             </div>
           </div>

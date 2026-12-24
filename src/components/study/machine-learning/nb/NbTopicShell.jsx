@@ -5,6 +5,7 @@ import FAQTemplate from "../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../common/PlainTextPrint";
 import Teacher from "../../../../common/TeacherSukantaHui";
 import NbInteractiveStudio from "./NbVisualizers";
+import NbConceptDiagram from "./NbConceptDiagrams";
 
 export default function NbTopicShell({
   topicIndex,
@@ -60,6 +61,7 @@ export default function NbTopicShell({
         {[
           { id: "overview", label: "Overview" },
           { id: "foundations", label: "Foundations" },
+          { id: "visuals", label: "Diagrams" },
           { id: "studio", label: "Interactive Lab" },
           { id: "math", label: "Formulas" },
           { id: "cases", label: "Cases" },
@@ -168,6 +170,16 @@ export default function NbTopicShell({
             ))}
           </div>
         </div>
+      </section>
+
+      <section id="visuals" className="space-y-4 bg-slate-900/60 p-6 sm:p-8 rounded-3xl border border-slate-800">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-white">Graphical Representation &amp; Architecture Map</h2>
+          <span className="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 text-xs font-mono">
+            Visual Concept Diagram
+          </span>
+        </div>
+        <NbConceptDiagram topicIndex={topicIndex} />
       </section>
 
       <section id="studio" className="space-y-4 bg-slate-900/60 p-6 sm:p-8 rounded-3xl border border-slate-800">

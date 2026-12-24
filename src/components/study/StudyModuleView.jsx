@@ -57,7 +57,7 @@ export default function StudyModuleView({
     );
   }
 
-  const isBengaliEnabled = !(roadmapData?.disableBengali || (roadmapData?.folder || subjectKey || "").toLowerCase() === "icse-java-x");
+  const isBengaliEnabled = !(roadmapData?.disableBengali || ["icse-java-x", "isc-12", "cbse-class-12-computer-science-083"].includes((roadmapData?.folder || subjectKey || "").toLowerCase()));
 
   // -------------------------------------------
   // FIND MODULE + SEGMENT + LINEAR INDEX

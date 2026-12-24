@@ -215,7 +215,7 @@ function DiagramPriorBalance() {
         <rect x="24" y="172" width="18" height="22" rx="4" fill="#f59e0b" />
         <rect x="44" y="172" width="662" height="22" rx="4" fill="#334155" />
         <text x="375" y="187" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontFamily="monospace">
-          P(Neg) = 0.98 dwarfs P(Pos) = 0.02 -> strong evidence needed to flip posterior!
+          P(Neg) = 0.98 dwarfs P(Pos) = 0.02 → strong evidence needed to flip posterior!
         </text>
       </svg>
     </DiagramFrame>

@@ -107,6 +107,12 @@ export default function TimeComplexityCalculator() {
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link
+                to="/tools/time-complexity-visualizer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-extrabold text-slate-950 transition"
+              >
+                <Sparkles className="w-3.5 h-3.5" /> Time Complexity Visualiser
+              </Link>
+              <Link
                 to="/dsa/topic/000_000_how-to-calculate-time-complexity-easy-guide/0"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-cyan-400/50 text-xs font-bold text-slate-200 transition"
               >

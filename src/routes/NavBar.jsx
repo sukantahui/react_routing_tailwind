@@ -166,6 +166,13 @@ const NavBar = () => {
           tag: "Algorithms",
         },
         {
+          to: "/tools/time-complexity-visualizer",
+          label: "Time Complexity Visualiser",
+          desc: "Animate loop grids, recursion trees, Big-O curves & speed races",
+          icon: "bi-activity",
+          tag: "Visualiser",
+        },
+        {
           to: "/tools/time-complexity-calculator",
           label: "Time Complexity Calculator",
           desc: "Paste any C/Java/JS/Python code or recurrence to calculate Big-O step-by-step",

@@ -20,124 +20,124 @@
       "description": "Attempt all 20 objective questions from this section. Each question carries 1 mark (20 Marks).",
       "questions": [
         {
-          "q": "1. Wrapping up of data members and member methods into a single unit is known as:\n(a) Abstraction\n(b) Encapsulation\n(c) Inheritance\n(d) Polymorphism",
+          "q": "1. Binding data members and member methods into a single unit (class) is called:\n(a) Abstraction\n(b) Encapsulation\n(c) Polymorphism\n(d) Inheritance",
           "marks": 1,
-          "answer": "**Correct Answer: (b) Encapsulation**\n\n**Explanation:** Encapsulation binds data and behaviour inside a class.",
-          "hint": "Recall the 4 pillars of OOP in Java."
+          "answer": "**Correct Answer: (b) Encapsulation**\n\n**Explanation:** Encapsulation wraps data and methods together in one class unit.",
+          "hint": "Think of a protective capsule around data and code."
         },
         {
-          "q": "2. How many bytes are occupied by the primitive data type `char` in Java?\n(a) 1 byte\n(b) 2 bytes\n(c) 16 bytes\n(d) Compiler dependent",
+          "q": "2. Assertion (A): The `main()` method in Java is declared `static` so the JVM can invoke it without creating an object.\nReason (R): Static methods belong to the class and can execute without an object instance.\n(a) Both (A) and (R) are true and (R) is the correct explanation of (A)\n(b) Both (A) and (R) are true but (R) is NOT the correct explanation of (A)\n(c) (A) is true and (R) is false\n(d) (A) is false and (R) is true",
           "marks": 1,
-          "answer": "**Correct Answer: (b) 2 bytes**\n\n**Explanation:** Java guarantees fixed platform-independent sizes: `char` always occupies 16 bits (2 bytes).",
-          "hint": "16 bits = 2 bytes."
+          "answer": "**Correct Answer: (a) Both (A) and (R) are true and (R) is the correct explanation of (A)**\n\n**Explanation:** Both A and R are true, and R correctly explains why `static` is required on `main()`.",
+          "hint": "Evaluate truth of (A) alone, truth of (R) alone, and then check causal link."
         },
         {
-          "q": "3. What is returned by `\"COMPUTER\".indexOf('M')`?\n(a) 1\n(b) 2\n(c) 3\n(d) -1",
+          "q": "3. Which primitive data type is INVALID as a selector inside `switch(selector)` in Java?\n(a) byte\n(b) char\n(c) double\n(d) String",
           "marks": 1,
-          "answer": "**Correct Answer: (b) 2**\n\n**Explanation:** Using 0-based indexing on `\"COMPUTER\"`, `indexOf('M')` evaluates to `2`.",
-          "hint": "Strings always start at index 0."
+          "answer": "**Correct Answer: (c) double**\n\n**Explanation:** Floating-point types (`float`, `double`) and `boolean` cannot be used in `switch`.",
+          "hint": "Floating-point inaccuracy prevents `switch` equality matching."
         },
         {
-          "q": "4. What is the return value of `Math.ceil(-7.3)`?\n(a) -8.0\n(b) -7.0\n(c) -6.0\n(d) -7",
+          "q": "4. What is returned by `\"CYBERNETICS\".substring(1, 4)`?\n(a) \"YBER\"\n(b) \"YBE\"\n(c) \"CYBE\"\n(d) \"BER\"",
           "marks": 1,
-          "answer": "**Correct Answer: (b) -7.0**\n\n**Explanation:** `Math.ceil()` always returns a `double` value (-7.0).",
-          "hint": "Check direction on the number line carefully!"
+          "answer": "**Correct Answer: (b) \"YBE\"**\n\n**Explanation:** `substring(1, 4)` extracts characters from index `1` (inclusive) to `3` (exclusive of `4`) → `\"YBE\"`.",
+          "hint": "Start index is inclusive; end index is exclusive (`end - start` characters)."
         },
         {
-          "q": "5. Evaluate the result of `Character.isDigit('7')`:\n(a) true\n(b) false\n(c) 7\n(d) 55",
+          "q": "5. Evaluate the output of `\"APPLE\".compareTo(\"APRICOT\")`:\n(a) -2\n(b) 2\n(c) 0\n(d) 0",
           "marks": 1,
-          "answer": "**Correct Answer: true**\n\n**Explanation:** '7' is a numeric digit.",
-          "hint": "Check Character class method return type and rules."
+          "answer": "**Correct Answer: (a) -2**\n\n**Explanation:** Comparing `\"APPLE\"` and `\"APRICOT\"` character-by-character returns the ASCII difference at the first mismatch index = `-2`.",
+          "hint": "Subtract ASCII code of second character from first at first mismatch position."
         },
         {
-          "q": "6. If `int x = 4;`, what is the value of `int y = ++x + x++;`?\n(a) 9\n(b) 10\n(c) 11\n(d) 8",
+          "q": "6. What is returned by `\"BANANA\".indexOf('A')`?\n(a) 2\n(b) 1\n(c) 5\n(d) -1",
           "marks": 1,
-          "answer": "**Correct Answer: (b) 10**\n\n**Explanation:** `++x` makes x = 5 (uses 5); `x++` uses 5 then increments x to 6. Total = 5 + 5 = 10.",
-          "hint": "Evaluate left-to-right carefully!"
+          "answer": "**Correct Answer: (b) 1**\n\n**Explanation:** Using 0-based indexing on `\"BANANA\"`, `indexOf('A')` locates index `1`.",
+          "hint": "Index 0 is the first character on the left."
         },
         {
-          "q": "7. How many times does the loop `for (int i = 2; i <= 10; i += 2)` execute?\n(a) 4 times\n(b) 5 times\n(c) 6 times\n(d) 7 times",
+          "q": "7. What is the exact return value of `Math.ceil(-2.1)`?\n(a) -3.0\n(b) -2\n(c) -2.0\n(d) -3.0",
           "marks": 1,
-          "answer": "**Correct Answer: (b) 5 times**\n\n**Explanation:** Step values go from 2 to 10 in increments of 2, executing 5 iterations.",
-          "hint": "List each value of i before stopping condition fails."
+          "answer": "**Correct Answer: (c) -2.0**\n\n**Explanation:** `Math.ceil()` returns a `double` rounded toward positive infinity (+∞), yielding `-2.0`.",
+          "hint": "`Math.ceil`/`Math.floor` always return a `double` (`.0`). Check direction carefully for negative numbers!"
         },
         {
-          "q": "8. Which statement about Java Constructors is strictly TRUE?\n(a) Always returns `void`\n(b) Shares the exact class name and has no return type\n(c) Must be declared `static`\n(d) Cannot be overloaded",
+          "q": "8. What is the return value and type of `Math.round(2.5)`?\n(a) 3.0 (double)\n(b) 3 (long)\n(c) 4 (int)\n(d) 2 (long)",
           "marks": 1,
-          "answer": "**Correct Answer: (b) Shares the exact class name and has no return type**\n\n**Explanation:** Constructors initialize objects, have the class identifier, and omit even `void`.",
-          "hint": "Adding `void` turns a constructor into a normal method."
+          "answer": "**Correct Answer: (b) 3 (long)**\n\n**Explanation:** `Math.round(double)` returns `Math.floor(x + 0.5)` as a `long` integer = `3`.",
+          "hint": "Rounding a `double` literal returns `long`, not `double`."
         },
         {
-          "q": "9. For `int a[] = new int[8];`, what are the first and last valid indices?\n(a) 1 and 8\n(b) 0 and 7\n(c) 0 and 8\n(d) 1 and 7",
+          "q": "9. Evaluate the return value of `Character.isDigit('8')`:\n(a) true\n(b) false\n(c) 8\n(d) 56",
           "marks": 1,
-          "answer": "**Correct Answer: (b) 0 and 7**\n\n**Explanation:** Array indices always span `0` to `length - 1` (`0` to `7`).",
-          "hint": "0-based indexing ends at length - 1."
+          "answer": "**Correct Answer: (a) true**\n\n**Explanation:** Follows standard `java.lang.Character` method specification.",
+          "hint": "Check both the boolean/char condition and exact return type of `Character` helpers."
         },
         {
-          "q": "10. Predict the output: `System.out.print((char)('B' + 2));`\n(a) B2\n(b) D\n(c) 68\n(d) Compile error",
+          "q": "10. What is the value stored in `y` after `int x = 2; int y = ++x + x++;`?\n(a) 5\n(b) 6\n(c) 7\n(d) 8",
           "marks": 1,
-          "answer": "**Correct Answer: (b) D**\n\n**Explanation:** ASCII('B') = 66. Adding 2 gives 68, whose `(char)` cast is `'D'`.",
-          "hint": "Convert char to ASCII integer, add, then cast back."
+          "answer": "**Correct Answer: (b) 6**\n\n**Explanation:** `++x` turns `x` to 3 (uses 3); `x++` uses 3 then makes `x`=4. So `y = 3 + 3 = 6`.",
+          "hint": "Evaluate strictly left to right updating `x` after each pre/post operator."
         },
         {
-          "q": "11. Automatic conversion of a primitive type into its `java.lang` Wrapper object is called:\n(a) Unboxing\n(b) Autoboxing\n(c) Narrowing cast\n(d) Encapsulation",
+          "q": "11. Predict the output: `System.out.print((char)('A' + 1));`\n(a) A1\n(b) B\n(c) 66\n(d) Compile error",
           "marks": 1,
-          "answer": "**Correct Answer: (b) Autoboxing**\n\n**Explanation:** Assigning `int` to `Integer` wraps the primitive automatically (Autoboxing).",
-          "hint": "Primitive -> Wrapper Object."
+          "answer": "**Correct Answer: (b) B**\n\n**Explanation:** ASCII(`'A'`) = `65`. Adding `1` gives `66`, and casting `(char)` produces `'B'`.",
+          "hint": "Add integer offset to ASCII code, then cast back to `(char)`."
         },
         {
-          "q": "12. Which of the following types is INVALID inside a Java `switch(expr)` selector?\n(a) byte\n(b) char\n(c) double\n(d) int",
+          "q": "12. How many bytes are allocated for `int m[][] = new int[2][3];`?\n(a) 6 bytes\n(b) 24 bytes\n(c) 12 bytes\n(d) 28 bytes",
           "marks": 1,
-          "answer": "**Correct Answer: (c) double**\n\n**Explanation:** Floating-point (`float`, `double`) and `boolean` selectors are disallowed in `switch`.",
-          "hint": "Switch works on discrete integral/char/String types."
+          "answer": "**Correct Answer: (b) 24 bytes**\n\n**Explanation:** Total cells = `2 × 3 = 6`. Since each `int` uses `4` bytes, total = `6 × 4 = 24` bytes.",
+          "hint": "Multiply rows × columns × size of data type."
         },
         {
-          "q": "13. What is returned by `\"KNOWLEDGE\".substring(1, 4)`?\n(a) \"NO\"\n(b) \"NOW\"\n(c) \"NOWL\"\n(d) Error",
+          "q": "13. How many times does the loop `for (int i = 1; i <= 7; i += 2)` execute its body?\n(a) 3 times\n(b) 4 times\n(c) 5 times\n(d) Infinite",
           "marks": 1,
-          "answer": "**Correct Answer: (b) \"NOW\"**\n\n**Explanation:** `substring(1, 4)` extracts characters from index `1` up to `3` (length = 3).",
-          "hint": "End index is excluded."
+          "answer": "**Correct Answer: (b) 4 times**\n\n**Explanation:** Loop variable `i` starts at `1` and advances by `+2` while `<= 7`, executing `4` iterations.",
+          "hint": "List all values of `i` before the condition `i <= 7` fails."
         },
         {
-          "q": "14. Evaluate `\"CAT\".compareTo(\"CAR\")`:\n(a) 1\n(b) 2\n(c) -2\n(d) 0",
+          "q": "14. Given `int a[] = {2, 4, 6, 8, 10, 12};`, what is `a[1] + a[4]`?\n(a) 12\n(b) 14\n(c) 16\n(d) ArrayIndexOutOfBoundsException",
           "marks": 1,
-          "answer": "**Correct Answer: (b) 2**\n\n**Explanation:** First mismatch returns ASCII difference between differing characters = `2`.",
-          "hint": "Subtract second ASCII code from first at mismatch index."
+          "answer": "**Correct Answer: (b) 14**\n\n**Explanation:** `a[1] = 4` and `a[4] = 10`, so `4 + 10 = 14`.",
+          "hint": "Use 0-based indexing from left."
         },
         {
-          "q": "15. How are composite objects and arrays effectively passed to methods in Java?\n(a) Call by Value only without aliasing\n(b) Call by Reference behaviour (reference copy points to same Heap object)\n(c) Bitwise copy\n(d) Preprocessor macro",
+          "q": "15. What is printed by: `for (int i = 1; i <= 6; i++) { if (i == 2) break; System.out.print(i + \" \"); }`\n(a) 1 2 3 4 5 6\n(b) 1\n(c) 0\n(d) Error",
           "marks": 1,
-          "answer": "**Correct Answer: (b) Call by Reference behaviour (reference copy points to same Heap object)**\n\n**Explanation:** Modifications to array elements or object fields inside the method persist in the caller.",
-          "hint": "Objects/Arrays share the same Heap memory address."
+          "answer": "**Correct Answer: (b) `1`**\n\n**Explanation:** When `i == 2`, `break terminates the loop immediately`.",
+          "hint": "`break` exits the loop permanently."
         },
         {
-          "q": "16. A method that updates the instance data members of its object is classified as:\n(a) Pure method\n(b) Impure (Mutator) method\n(c) Constructor\n(d) Abstract",
+          "q": "16. Evaluate the Java integer expression: `24 / 2 / 2 + 10 % 3 * 2`\n(a) 8\n(b) 10\n(c) 5\n(d) 13",
           "marks": 1,
-          "answer": "**Correct Answer: (b) Impure (Mutator) method**\n\n**Explanation:** Impure methods alter the state of the invoking object.",
-          "hint": "Pure = read-only; Impure = alters state."
+          "answer": "**Correct Answer: (a) 8**\n\n**Step-by-Step:** `24/2 = 12`, then `/2 = 6`; `10%3 = 1`, then `*2 = 2`; finally `6 + 2 = 8`.",
+          "hint": "`/`, `%`, `*` share highest multiplicative precedence and associate left-to-right."
         },
         {
-          "q": "17. Which algorithm REQUIRES an array to be pre-sorted before searching?\n(a) Linear Search\n(b) Binary Search\n(c) Sequential Search\n(d) Bubble Sort",
+          "q": "17. What is printed by `System.out.println(String.valueOf(15) + 5);`?\n(a) 20\n(b) 155\n(c) 515\n(d) Error",
           "marks": 1,
-          "answer": "**Correct Answer: (b) Binary Search**\n\n**Explanation:** Binary Search halves the search range based on mid comparison, requiring sorted data.",
-          "hint": "Compares middle element to discard left or right half."
+          "answer": "**Correct Answer: (b) 155**\n\n**Explanation:** `String.valueOf(15)` yields `\"15\"`, so `+` concatenates instead of adding.",
+          "hint": "Adding a number to a `String` joins text."
         },
         {
-          "q": "18. Which access specifier allows members to be accessed ONLY inside the declaring class?\n(a) public\n(b) protected\n(c) private\n(d) default",
+          "q": "18. Predict the boolean output of `\"LOGARITHMIC\".startsWith(\"log\")`:\n(a) true\n(b) false\n(c) 0\n(d) Compile error",
           "marks": 1,
-          "answer": "**Correct Answer: (c) private**\n\n**Explanation:** `private` provides maximum data hiding within the same class.",
-          "hint": "Lowest/strictest visibility."
+          "answer": "**Correct Answer: (b) false**\n\n**Explanation:** `startsWith()` is case-sensitive!",
+          "hint": "Remember which String methods are case-sensitive vs case-insensitive."
         },
         {
-          "q": "19. Which Java package is automatically imported into every program and contains `String`, `Math`, and `Character`?\n(a) java.util\n(b) java.lang\n(c) java.io\n(d) java.awt",
+          "q": "19. What does `Math.sqrt(Math.pow(-3, 2) + Math.pow(4, 2))` return?\n(a) 5\n(b) 5.0\n(c) 6.0\n(d) 4.0",
           "marks": 1,
-          "answer": "**Correct Answer: (b) java.lang**\n\n**Explanation:** `java.lang` is implicitly imported by default in Java.",
-          "hint": "Standard core language package."
+          "answer": "**Correct Answer: (b) 5.0**\n\n**Explanation:** `(-3)² + 4² = 25`. `Math.sqrt()` returns a `double` → `5.0`.",
+          "hint": "`Math.sqrt()` always returns type `double`."
         },
         {
-          "q": "20. In an array of integers `int m[][] = new int[3][4];`, how many total bytes are reserved?\n(a) 12\n(b) 48 bytes\n(c) 24 bytes\n(d) 16 bytes",
+          "q": "20. Find final `x`: `int x = 10; switch (1) { case 1: x += 5; case 2: x += 10; default: x += 2; }`\n(a) 15\n(b) 27\n(c) 32\n(d) Error",
           "marks": 1,
-          "answer": "**Correct Answer: (b) 48 bytes**\n\n**Explanation:** Total cells = 3 × 4 = 12. Multiply by 4 bytes per `int` = 48 bytes.",
-          "hint": "Total Elements × sizeof(int) (4 bytes)."
+          "answer": "**Correct Answer: (b) 27**\n\n**Explanation:** Missing `break;` triggers fall-through starting at `case 1`: case 1 (+5 → 15) → case 2 (+10 → 25) → default (+2 → 27).",
+          "hint": "No `break;` statements exist, so every statement from matching `case` downward runs!"
         }
       ]
     },
@@ -149,64 +149,64 @@
       "description": "Attempt all 10 short questions (expression evaluation, output tracing, differences & rewrites). Each question carries 2 marks (20 Marks).",
       "questions": [
         {
-          "q": "1. Evaluate `res` after executing:\n```java\nint a = 5, b = 3;\nint res = ++a * --b + a++ % b;\n```",
+          "q": "1. Evaluate `res`, `a`, and `b` after executing:\n```java\nint a = 4, b = 2;\nint res = ++a * --b + a++ % b;\n```",
           "marks": 2,
-          "answer": "**Step-by-step Evaluation:**\n- `++a` turns `a` into `6`.\n- `--b` turns `b` into `2`.\n- `6 * 2 = 12`.\n- `a++` uses `6` then increments `a` to `7`. Modulo `6 % 2 = 0`.\n- `res = 12 + 0 = 12`.\n\n**Final Result:** `res = 12`, `a = 7`, `b = 2`.",
-          "hint": "Trace pre/post increment carefully left to right."
+          "answer": "**Final Result:** `res = 5`, `a = 6`, `b = 1`.",
+          "hint": "Trace pre/post changes left-to-right carefully."
         },
         {
           "q": "2. State the output of:\n```java\nString s = \"BARRACKPORE\";\nSystem.out.println(s.indexOf('A') + \" \" + s.lastIndexOf('A'));\n```",
           "marks": 2,
-          "answer": "**Output:** `1 4`\n\n**Explanation:** First occurrence of `'A'` is at index `1` and last occurrence is at `4`.",
-          "hint": "Count 0-based index from start and end."
+          "answer": "**Output:** `1 4`\n\n**Explanation:** First `'A'` is at index `1` and last `'A'` is at index `4`.",
+          "hint": "Indices always start at 0."
         },
         {
-          "q": "3. Write the Java expression equivalent to:\n`Z = sqrt(a^2 + b^2) / (2ab)`",
+          "q": "3. Write the Java expression equivalent to:\n`Z = √(a² + b²) / (2ab)`",
           "marks": 2,
           "answer": "**Java Expression:**\n```java\ndouble Z = Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2)) / (2.0 * a * b);\n```",
-          "hint": "Enclose denominator (2 * a * b) in parentheses."
+          "hint": "Use `Math.` methods and group compound denominators in parentheses."
         },
         {
-          "q": "4. State two key differences between `equals()` vs `==` for Strings.",
+          "q": "4. State two clear differences between `equals()` and `==` operator on Strings in Java.",
           "marks": 2,
-          "answer": "**Board Answer:** `==` checks reference memory addresses; `equals()` checks actual character contents.",
-          "hint": "State precise memory/syntax behaviour."
+          "answer": "**Board Answer:** `==` checks heap object references (addresses), whereas `equals()` compares character contents.",
+          "hint": "Highlight syntax, behaviour, and return type/scope differences clearly."
         },
         {
-          "q": "5. Rewrite using the ternary operator (`? :`):\n```java\nString tag;\nif (marks >= 60)\n    tag = \"Distinction\";\nelse\n    tag = \"Pass\";\n```",
+          "q": "5. Rewrite the following using the ternary operator (`? :`):\n```java\nString tag;\nif (marks >= 60)\n    tag = \"Distinction\";\nelse\n    tag = \"Pass\";\n```",
           "marks": 2,
           "answer": "**Ternary Equivalent:**\n```java\nString tag = (marks >= 60) ? \"Distinction\" : \"Pass\";\n```",
-          "hint": "var = (cond) ? val1 : val2;"
+          "hint": "Format: `type var = (condition) ? trueValue : falseValue;`"
         },
         {
-          "q": "6. Predict output:\n```java\nfor (int i = 1; i <= 6; i++) {\n    if (i == 3) continue;\n    System.out.print(i + \" \");\n}\n```",
+          "q": "6. Rewrite the following `for` loop as an exit-controlled `do-while` loop:\n```java\nint sum = 0;\nfor (int i = 2; i <= 8; i += 2) {\n    sum += i;\n}\nSystem.out.println(sum);\n```",
           "marks": 2,
-          "answer": "**Output:** `1 2 4 5 6 `\n\n`continue` skips printing `3`.",
-          "hint": "Value 3 is skipped."
+          "answer": "**Converted `do-while` Loop:**\n```java\nint sum = 0, i = 2;\ndo {\n    sum += i;\n    i += 2;\n} while (i <= 8);\nSystem.out.println(sum);\n```",
+          "hint": "Initialize `i` before `do`, update `i` inside the loop body, and put condition in `while (...);`."
         },
         {
-          "q": "7. Give exact outputs:\n```java\nSystem.out.println(Math.round(4.5));\nSystem.out.println(Math.round(4.4));\n```",
+          "q": "7. Convert the following `if-else-if` ladder into `switch-case` (for `ch = 1`):\n```java\nint ch = 1;\nif (ch == 1) System.out.println(\"Alpha\");\nelse if (ch == 2) System.out.println(\"Beta\");\nelse if (ch == 3) System.out.println(\"Gamma\");\nelse System.out.println(\"Other\");\n```",
           "marks": 2,
-          "answer": "**Output:**\n`5`\n`4`",
-          "hint": "Math.round(double) returns long integer."
+          "answer": "**Equivalent `switch-case`:**\n```java\nint ch = 1;\nswitch (ch) {\n    case 1: System.out.println(\"Alpha\"); break;\n    case 2: System.out.println(\"Beta\"); break;\n    case 3: System.out.println(\"Gamma\"); break;\n    default: System.out.println(\"Other\");\n}\n```",
+          "hint": "Remember `break;` after each branch and `default:` for `else`."
         },
         {
-          "q": "8. State output:\n```java\nchar ch = 'C';\nSystem.out.println((char)(ch + 2));\nSystem.out.println(Character.isUpperCase(ch));\n```",
+          "q": "8. Write the output of the following String code:\n```java\nString x = \"talent\", y = \"matrix\";\nSystem.out.println(x.substring(2).concat(y.substring(3)));\n```",
           "marks": 2,
-          "answer": "**Output:**\n`E`\n`true`",
-          "hint": "ASCII promotion + boolean uppercase check."
+          "answer": "**Output:** `lentrix`\n\n**Trace:** `x.substring(2)` = `\"lent\"`, `y.substring(3)` = `\"rix\"`.",
+          "hint": "`substring(k)` slices from index `k` to the end of the string."
         },
         {
-          "q": "9. Convert `Integer.parseInt(\"120\") + 30` vs `\"120\" + 30` and predict outputs.",
+          "q": "9. How many times does the loop execute and what is the final value of `p`?\n```java\nint p = 1;\nfor (int i = 1; i <= 5; i += 2)\n    p *= 2;\n```",
           "marks": 2,
-          "answer": "**Output:**\n- Numeric sum: `150`\n- String concatenation: `\"12030\"`",
-          "hint": "parseInt adds numerically; String + concatenates text."
+          "answer": "**Iterations:** `3` times | **Final `p`:** `8`",
+          "hint": "Doubles `p` once per loop iteration."
         },
         {
-          "q": "10. How many times does the loop execute and what is `p`?\n```java\nint p = 1;\nfor (int i = 1; i <= 7; i += 3) p *= 2;\n```",
+          "q": "10. Consider `int arr[] = {11, 20, 35, 47, 59, 71};`. How many linear search iterations are needed to find `20`, and at which index is it located?",
           "marks": 2,
-          "answer": "**Iterations:** 3 times | **Final `p`:** `8`",
-          "hint": "Count i steps 1, 4, ... up to 7."
+          "answer": "**Iterations Required:** `2` | **0-Based Index:** `1`",
+          "hint": "Count elements checked from index `0` up to the match."
         }
       ]
     },
@@ -218,40 +218,40 @@
       "description": "Attempt any four questions out of six. Write complete BlueJ Java programs with Variable Description Tables (VDT). (4 × 15 = 60 Marks).",
       "questions": [
         {
-          "q": "Question 3 [Class Design — ShowRoom]\n\nDefine a class named `ShowRoom` with the following specifications:\n- **Data Members:** `String name`, `int qty`, `double amount`\n- **Methods:**\n  - `void accept()`: input customer name and quantity using `Scanner`.\n  - `void calculate()`: charge Rs. 2.00 for first 100 units, Rs. 3.50 for next 200 units (101–300), and Rs. 5.00 above 300 units, plus a fixed fee of Rs. 100.0.\n  - `void display()`: print all details.\n- Write `main()` to create an object and invoke all methods.",
+          "q": "Question 3 [Class Design — ShowRoom]\n\nDefine a class `ShowRoom`:\n- **Data Members:** `String name`, `long mobno`, `double cost`, `double dis`, `double amount`\n- **Methods:** `ShowRoom()` (initialize defaults), `void input()`, `void calculate()` (Cost `<=10000` → 5%; `10001..20000` → 10%; `20001..35000` → 15%; `>35000` → 20%), `void display()` and `main()`.",
           "marks": 15,
-          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class ShowRoom {\n    private String name;\n    private int qty;\n    private double amount;\n\n    public void accept() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter Customer Name: \");\n        name = sc.nextLine();\n        System.out.print(\"Enter Units / Quantity: \");\n        qty = sc.nextInt();\n    }\n\n    public void calculate() {\n        if (qty <= 100) {\n            amount = qty * 2.00;\n        } else if (qty <= 300) {\n            amount = (100 * 2.00) + ((qty - 100) * 3.50);\n        } else {\n            amount = (100 * 2.00) + (200 * 3.50) + ((qty - 300) * 5.00);\n        }\n        amount += 100.0; // Fixed service fee\n    }\n\n    public void display() {\n        System.out.println(\"Customer : \" + name);\n        System.out.println(\"Quantity : \" + qty);\n        System.out.println(\"Payable  : Rs. \" + amount);\n    }\n\n    public static void main(String[] args) {\n        ShowRoom obj = new ShowRoom();\n        obj.accept();\n        obj.calculate();\n        obj.display();\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `name` | `String` | Stores customer name |\n| `qty` | `int` | Stores units/quantity |\n| `amount` | `double` | Stores total computed amount |\n| `obj` | `ShowRoom` | Class instance in main() |",
-          "hint": "Compute incremental slabs inside if-else-if before adding fixed Rs. 100.0."
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class ShowRoom {\n    private String name;\n    private long mobno;\n    private double cost, dis, amount;\n    public ShowRoom() { name = \"\"; mobno = 0L; cost = 0; dis = 0; amount = 0; }\n    public void input() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Customer Name: \"); name = sc.nextLine();\n        System.out.print(\"Mobile No: \"); mobno = sc.nextLong();\n        System.out.print(\"Cost: \"); cost = sc.nextDouble();\n    }\n    public void calculate() {\n        if (cost <= 10000) dis = cost * 0.05;\n        else if (cost <= 20000) dis = cost * 0.10;\n        else if (cost <= 35000) dis = cost * 0.15;\n        else dis = cost * 0.20;\n        amount = cost - dis;\n    }\n    public void display() {\n        System.out.println(\"Name: \" + name + \"\\nMobile: \" + mobno + \"\\nAmount Paid: Rs.\" + amount);\n    }\n    public static void main(String[] args) {\n        ShowRoom s = new ShowRoom(); s.input(); s.calculate(); s.display();\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `name` | `String` | Stores customer name |\n| `mobno` | `long` | Stores 10-digit mobile number |\n| `cost, dis, amount` | `double` | Cost, discount & final payable |",
+          "hint": "Implement class `ShowRoom` strictly following specified data members, slab rules, and method names."
         },
         {
-          "q": "Question 4 [1D Array — Numeric Binary Search]\n\nAccept 15 sorted integers into `arr[]` and search a target key using **Binary Search**. Print the output cleanly using manual `for` loops (do NOT use `java.util.Arrays`).",
+          "q": "Question 4 [1D Array — Binary Search on Sorted Pincodes]\n\nAccept `15` sorted PIN codes in `pin[]` and perform **Binary Search** for a target PIN using manual loops (do not use `java.util.Arrays`).",
           "marks": 15,
-          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class BinarySearchSet1 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] arr = new int[15];\n        System.out.println(\"Enter 15 integers in ascending order:\");\n        for (int i = 0; i < 15; i++) arr[i] = sc.nextInt();\n        System.out.print(\"Enter target key: \");\n        int key = sc.nextInt();\n        int low = 0, high = 14, pos = -1;\n        while (low <= high) {\n            int mid = (low + high) / 2;\n            if (arr[mid] == key) { pos = mid + 1; break; }\n            else if (arr[mid] < key) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(pos != -1 ? \"Found at position: \" + pos : \"Search Unsuccessful\");\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `arr / names` | `int[] / String[]` | Stores input elements |\n| `i, j` | `int` | Outer and inner loop counters |\n| `t` | `int / String` | Temporary swap variable |",
-          "hint": "Use pure nested loops and manual comparisons (avoid Arrays.sort)."
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class BinaryPinSearch {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] pin = new int[15];\n        for (int i = 0; i < 15; i++) pin[i] = sc.nextInt();\n        int key = sc.nextInt(), low = 0, high = 14, pos = -1;\n        while (low <= high) {\n            int mid = (low + high) / 2;\n            if (pin[mid] == key) { pos = mid; break; }\n            else if (pin[mid] < key) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(pos != -1 ? \"Found at index: \" + pos : \"PIN not listed\");\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `pin` | `int[]` | 15 sorted PIN codes |\n| `low, mid, high, key, pos` | `int` | Binary search bounds & result |",
+          "hint": "Traverse elements carefully using manual 0-based loops without external sort/search library shortcuts."
         },
         {
-          "q": "Question 5 [String & Character Handling — Vowel Frequency & Consonant Count]\n\nAccept a sentence, convert to uppercase, and display counts of A, E, I, O, U plus total consonants.",
+          "q": "Question 5 [String & Character Handling — Vowel Frequencies & Consonants]\n\nAccept a sentence, convert to uppercase, and display counts of `A, E, I, O, U` separately along with total consonants.",
           "marks": 15,
-          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class VowelFreqSet1 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().toUpperCase();\n        int a=0,e=0,iCount=0,o=0,u=0,cons=0;\n        for (int i = 0; i < s.length(); i++) {\n            char ch = s.charAt(i);\n            if (Character.isLetter(ch)) {\n                if (ch=='A') a++; else if (ch=='E') e++; else if (ch=='I') iCount++;\n                else if (ch=='O') o++; else if (ch=='U') u++; else cons++;\n            }\n        }\n        System.out.println(\"A=\"+a+\" E=\"+e+\" I=\"+iCount+\" O=\"+o+\" U=\"+u+\" Consonants=\"+cons);\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s / w` | `String` | Input text/word |\n| `ch` | `char` | Character extracted via charAt(i) |\n| `i` | `int` | Loop index |",
-          "hint": "Use `charAt()`, `length()`, `substring()`, and `Character` class helpers."
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class VowelFreq {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().toUpperCase();\n        int a=0,e=0,iC=0,o=0,u=0,cons=0;\n        for (int i = 0; i < s.length(); i++) {\n            char ch = s.charAt(i);\n            if (Character.isLetter(ch)) {\n                if (ch=='A') a++; else if (ch=='E') e++; else if (ch=='I') iC++;\n                else if (ch=='O') o++; else if (ch=='U') u++; else cons++;\n            }\n        }\n        System.out.println(\"A=\"+a+\" E=\"+e+\" I=\"+iC+\" O=\"+o+\" U=\"+u+\" Cons=\"+cons);\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Uppercase input sentence |\n| `a,e,iC,o,u,cons` | `int` | Vowel & consonant counters |",
+          "hint": "Use standard `java.lang.String` and `java.lang.Character` methods carefully observing case rules."
         },
         {
-          "q": "Question 6 [Menu-Driven Number Logic — Armstrong / Neon]\n\nWrite a menu-driven Java program using `switch-case` / `if-else` to test:\n1. **Armstrong**: sum of cubes of digits equals the number (153)\n2. **Neon**: sum of digits of square equals the number (9)\nDisplay an error message for invalid choices.",
+          "q": "Question 6 [Menu-Driven: Armstrong & Neon Number]\n\nWrite a menu-driven program using `switch-case` to check:\n1. **Armstrong**: sum of cubes of digits equals `n` (`153`)\n2. **Neon**: sum of digits of `n²` equals `n` (`9`).",
           "marks": 15,
-          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class ArmstrongNeonSet1 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"1. Armstrong  2. Neon\\nChoice: \");\n        int ch = sc.nextInt(), n = sc.nextInt();\n        if (ch == 1) {\n            int t = n, sum = 0;\n            while (t > 0) { int d = t % 10; sum += d * d * d; t /= 10; }\n            System.out.println(sum == n ? \"Armstrong Number\" : \"Not Armstrong\");\n        } else if (ch == 2) {\n            int sq = n * n, sum = 0;\n            while (sq > 0) { sum += sq % 10; sq /= 10; }\n            System.out.println(sum == n ? \"Neon Number\" : \"Not Neon\");\n        } else System.out.println(\"Invalid Choice\");\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `ch` | `int` | Menu selection (1 or 2) |\n| `n` | `int` | Input number tested |\n| `t / d` | `int` | Copy & extracted digit via % 10 |",
-          "hint": "Preserve `n` inside a temp variable before `% 10` / `/ 10` digit extraction."
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class ArmstrongNeon {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int ch = sc.nextInt(), n = sc.nextInt();\n        switch (ch) {\n            case 1: int t=n, s=0; while(t>0){int d=t%10; s+=d*d*d; t/=10;} System.out.println(s==n?\"Armstrong\":\"Not Armstrong\"); break;\n            case 2: int sq=n*n, s2=0; while(sq>0){s2+=sq%10; sq/=10;} System.out.println(s2==n?\"Neon\":\"Not Neon\"); break;\n            default: System.out.println(\"Invalid Choice\");\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `ch, n` | `int` | Choice & tested number |\n| `t, sq, s, s2` | `int` | Temp working totals |",
+          "hint": "Use `switch-case` / menu validation cleanly and avoid destructive edits to the original input before checking."
         },
         {
-          "q": "Question 7 [2D Matrix (3×3) — Left & Right Diagonal Sum]\n\nAccept integers into a `3 × 3` 2D array `m[][]`, display it in matrix grid format, and calculate sum of Left Diagonal (i == j) and Right Diagonal (i + j == n - 1).",
+          "q": "Question 7 [2D Array — 3×3 Matrix — Left & Right Diagonal Sums]\n\nAccept a `3 × 3` matrix `m[][]`, display it in tabular form, and compute sums of Left Diagonal (`i == j`) and Right Diagonal (`i + j == 2`).",
           "marks": 15,
-          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class MatrixDiagSet1 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = 3, left = 0, right = 0;\n        int[][] m = new int[n][n];\n        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) m[i][j] = sc.nextInt();\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                System.out.print(m[i][j] + \"\\t\");\n                if (i == j) left += m[i][j];\n                if (i + j == n - 1) right += m[i][j];\n            }\n            System.out.println();\n        }\n        System.out.println(\"Left Diag=\" + left + \", Right Diag=\" + right);\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `m` | `int[][]` | 3x3 integer matrix |\n| `i, j` | `int` | Row and column loop indices |",
-          "hint": "Outer loop walks rows `i`, inner loop walks columns `j`."
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\npublic class MatrixDiagonals {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in); int[][] m = new int[3][3]; int l = 0, r = 0;\n        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) m[i][j] = sc.nextInt();\n        for (int i = 0; i < 3; i++) {\n            for (int j = 0; j < 3; j++) { System.out.print(m[i][j] + \"\\t\"); if(i==j)l+=m[i][j]; if(i+j==2)r+=m[i][j]; }\n            System.out.println();\n        }\n        System.out.println(\"Left=\" + l + \" Right=\" + r);\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `m` | `int[][]` | `3 × 3` matrix |\n| `l, r` | `int` | Left & right diagonal sums |",
+          "hint": "Outer loop walks row index `i`; inner loop walks column index `j`."
         },
         {
-          "q": "Question 8 [Method Overloading — `polygon()`]\n\nDesign a class to overload a method `polygon()` with three distinct signatures:\n`void polygon(int n, char ch)` square, `void polygon(int x, int y)` rectangle of `@`, `void polygon()` triangle of 4 rows.\nWrite `main()` to call all three methods.",
+          "q": "Question 8 [Method Overloading — polygon() Shapes]\n\nOverload `polygon`: `polygon(int n, char ch)` filled square, `polygon(int x, int y)` rectangle of `@`, `polygon()` triangle of 4 rows.",
           "marks": 15,
-          "answer": "**Complete BlueJ Java Solution:**\n\n```java\npublic class OverloadPolygonSet1 {\n    public void polygon(int n, char ch) {\n        for (int i = 1; i <= n; i++) { for (int j = 1; j <= n; j++) System.out.print(ch); System.out.println(); }\n    }\n    public void polygon(int x, int y) {\n        for (int i = 1; i <= x; i++) { for (int j = 1; j <= y; j++) System.out.print('@'); System.out.println(); }\n    }\n    public void polygon() {\n        for (int i = 1; i <= 4; i++) { for (int j = 1; j <= i; j++) System.out.print('*'); System.out.println(); }\n    }\n    public static void main(String[] args) {\n        OverloadPolygonSet1 o = new OverloadPolygonSet1();\n        o.polygon(3, '#'); o.polygon(2, 5); o.polygon();\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `o` | `Overload...` | Class object created inside main() |\n| `i, j` | `int` | Loop variables |\n| `n / s / a / b` | `int / double / String` | Overloaded parameters |",
-          "hint": "Ensure all 3 overloaded forms differ in parameter count or types."
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\npublic class OverloadPolygon {\n    public void polygon(int n, char ch){for(int i=0;i<n;i++){for(int j=0;j<n;j++)System.out.print(ch);System.out.println();}}\n    public void polygon(int x, int y){for(int i=0;i<x;i++){for(int j=0;j<y;j++)System.out.print('@');System.out.println();}}\n    public void polygon(){for(int i=1;i<=4;i++){for(int j=1;j<=i;j++)System.out.print('*');System.out.println();}}\n    public static void main(String[] args){ OverloadPolygon o=new OverloadPolygon(); o.polygon(3,'#'); o.polygon(2,4); o.polygon(); }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `n, x, y, i, j` | `int` | Dimensions & loops |\n| `ch` | `char` | Fill character |",
+          "hint": "Each overloaded method version must differ uniquely in parameter count or parameter types."
         }
       ]
     }

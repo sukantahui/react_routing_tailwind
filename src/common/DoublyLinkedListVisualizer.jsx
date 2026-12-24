@@ -49,8 +49,23 @@ import {
   Square
 } from "lucide-react";
 
-// Generate realistic 64-bit aligned memory addresses (32-byte jumps for 24-byte nodes)
-const generateAddress = (index) => `0x${(0x2000 + index * 0x20).toString(16)}`;
+// Realistic non-contiguous 64-bit aligned Heap Address Allocator (32-byte stride for 24-byte DLL nodes)
+const DLL_HEAP_INITIAL_ADDRESSES = ["0x7b2040", "0x7b29a0", "0x7b2360", "0x7b2dc0"];
+
+const createScatteredDllHeapAddress = (usedAddresses = new Set()) => {
+  for (let attempt = 0; attempt < 64; attempt++) {
+    const slotOffset = Math.floor(Math.random() * 0x200) * 0x20;
+    const candidate = `0x${(0x7b2000 + slotOffset).toString(16)}`;
+    if (!usedAddresses.has(candidate)) {
+      return candidate;
+    }
+  }
+  let fallback = 0x7b7000;
+  while (usedAddresses.has(`0x${fallback.toString(16)}`)) {
+    fallback += 0x20;
+  }
+  return `0x${fallback.toString(16)}`;
+};
 
 // ============================================================================
 // EXPERT ALGORITHM REPOSITORY FOR DOUBLY LINKED LIST
@@ -344,6 +359,8 @@ const VisualDLLNode = memo(
     prevAddress,
     nextAddress,
     onDelete,
+    onSelect,
+    isSelected,
     isHighlighted,
     activePointers, // Array of strings e.g. ["HEAD", "curr", "left ➡️"]
     isTarget,
@@ -360,7 +377,9 @@ const VisualDLLNode = memo(
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.5, opacity: 0, y: 25 }}
         transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        className="relative group flex-shrink-0 flex flex-col items-center select-none"
+        onClick={onSelect}
+        title="Click to inspect this node in C struct inspector"
+        className="relative group flex-shrink-0 flex flex-col items-center select-none cursor-pointer"
         style={{ width: "155px" }}
       >
         {/* Floating Active Pointer Badges (HEAD, TAIL, curr, prev, next, left, right) */}
@@ -412,6 +431,8 @@ const VisualDLLNode = memo(
               ? "border-emerald-400 shadow-emerald-400/50 ring-4 ring-emerald-400/30"
               : isScanning
               ? "border-amber-400 shadow-amber-400/50 ring-2 ring-amber-400/30"
+              : isSelected
+              ? "border-cyan-400 shadow-cyan-400/40 ring-2 ring-cyan-400/60"
               : isHighlighted
               ? "border-amber-400 shadow-amber-400/50 ring-2 ring-amber-400"
               : isHead
@@ -466,7 +487,10 @@ const VisualDLLNode = memo(
 
         {/* Delete Quick Button on Hover */}
         <button
-          onClick={() => onDelete(index)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete(index);
+          }}
           title={`Delete node at index ${index}`}
           className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-rose-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center text-xs font-bold shadow-md hover:bg-rose-600 cursor-pointer"
         >
@@ -536,13 +560,33 @@ DualAnimatedArrow.displayName = "DualAnimatedArrow";
 // MAIN VISUALIZER COMPONENT
 // ============================================================================
 export default function DoublyLinkedListVisualizer() {
-  // Initial DLL Nodes
+  // Initial DLL Nodes with persistent non-contiguous heap addresses
   const [nodes, setNodes] = useState([
-    { id: "dll_0", value: 10 },
-    { id: "dll_1", value: 20 },
-    { id: "dll_2", value: 30 },
-    { id: "dll_3", value: 40 }
+    { id: "dll_0", value: 10, address: DLL_HEAP_INITIAL_ADDRESSES[0] },
+    { id: "dll_1", value: 20, address: DLL_HEAP_INITIAL_ADDRESSES[1] },
+    { id: "dll_2", value: 30, address: DLL_HEAP_INITIAL_ADDRESSES[2] },
+    { id: "dll_3", value: 40, address: DLL_HEAP_INITIAL_ADDRESSES[3] }
   ]);
+  const [freedAddresses, setFreedAddresses] = useState([]);
+  const [reuseFreeBlocks, setReuseFreeBlocks] = useState(true);
+  const [selectedNodeId, setSelectedNodeId] = useState("dll_0");
+  const [showNodeStructPanel, setShowNodeStructPanel] = useState(true);
+  const [structCopied, setStructCopied] = useState(false);
+
+  const allocateNodeAddress = useCallback(
+    (currentNodes) => {
+      const used = new Set(currentNodes.map((n) => n.address));
+      if (reuseFreeBlocks && freedAddresses.length > 0) {
+        const reused = freedAddresses[freedAddresses.length - 1];
+        setFreedAddresses((prev) => prev.slice(0, -1));
+        if (!used.has(reused)) {
+          return { address: reused, reused: true };
+        }
+      }
+      return { address: createScatteredDllHeapAddress(used), reused: false };
+    },
+    [reuseFreeBlocks, freedAddresses]
+  );
 
   // Form Inputs
   const [inputValue, setInputValue] = useState("");
@@ -578,8 +622,8 @@ export default function DoublyLinkedListVisualizer() {
 
   // Execution Trace Logs
   const [executionLogs, setExecutionLogs] = useState([
-    { time: "00:00", text: "Doubly Linked List Visualizer initialized with 4 nodes." },
-    { time: "00:00", text: "Head (0x2000)->prev = NULL | Tail (0x2060)->next = NULL." }
+    { time: "00:00", text: "Doubly Linked List initialized with 4 non-contiguous Heap blocks." },
+    { time: "00:00", text: `Head (${DLL_HEAP_INITIAL_ADDRESSES[0]})->prev = NULL | Tail (${DLL_HEAP_INITIAL_ADDRESSES[3]})->next = NULL.` }
   ]);
   const logEndRef = useRef(null);
 
@@ -625,11 +669,11 @@ export default function DoublyLinkedListVisualizer() {
     addLog("[Execution] Animation cancelled by user.");
   };
 
-  // Helper to compute node addresses
+  // Helper to read persistent node addresses from actual heap allocation
   const getNodeAddresses = (index) => {
-    const nodeAddress = generateAddress(index);
-    const prevAddress = index > 0 ? generateAddress(index - 1) : "NULL";
-    const nextAddress = index < nodes.length - 1 ? generateAddress(index + 1) : "NULL";
+    const nodeAddress = nodes[index]?.address ?? "NULL";
+    const prevAddress = index > 0 ? nodes[index - 1].address : "NULL";
+    const nextAddress = index < nodes.length - 1 ? nodes[index + 1].address : "NULL";
     return { nodeAddress, prevAddress, nextAddress };
   };
 
@@ -649,30 +693,31 @@ export default function DoublyLinkedListVisualizer() {
 
     const val = inputValue.trim();
     const newId = `dll_${Date.now()}`;
-    const newAddr = generateAddress(0);
+    const { address: newAddr, reused } = allocateNodeAddress(nodes);
+    const oldHeadAddr = nodes[0]?.address ?? "NULL";
 
-    setStepCommentary(`[Insert at Head] Step 1: Allocating new DLL node (24 bytes) with data = ${val}...`);
-    addLog(`[insertAtHead] malloc(sizeof(Node)) -> Allocated 24-byte node with data=${val}.`);
+    setStepCommentary(`[Insert at Head] Step 1: Allocating 24-byte DLL node at ${newAddr} (data = ${val})...`);
+    addLog(`[insertAtHead] malloc(sizeof(Node)) -> ${newAddr}${reused ? " (reused freed block!)" : " (non-contiguous heap block)"} data=${val}.`);
     await sleep(animationSpeed);
     if (isCancelledRef.current) return;
 
-    setStepCommentary(`[Insert at Head] Step 2: newNode->prev = NULL; newNode->next = head (${nodes[0] ? generateAddress(0) : "NULL"});`);
-    addLog(`[insertAtHead] newNode->prev = NULL; newNode->next = head;`);
+    setStepCommentary(`[Insert at Head] Step 2: newNode->prev = NULL; newNode->next = head (${oldHeadAddr});`);
+    addLog(`[insertAtHead] newNode->prev = NULL; newNode->next = ${oldHeadAddr};`);
     await sleep(animationSpeed);
     if (isCancelledRef.current) return;
 
     if (nodes.length > 0) {
-      setStepCommentary(`[Insert at Head] Step 3: Back-linking old head: head->prev = newNode (${newAddr});`);
-      addLog(`[insertAtHead] head->prev = newNode (${newAddr}). Bidirectional link established.`);
+      setStepCommentary(`[Insert at Head] Step 3: Back-linking old head (${oldHeadAddr})->prev = ${newAddr};`);
+      addLog(`[insertAtHead] (${oldHeadAddr})->prev = ${newAddr}. Bidirectional link established.`);
       await sleep(animationSpeed);
     }
 
-    setNodes((prev) => [{ id: newId, value: val }, ...prev]);
+    setNodes((prev) => [{ id: newId, value: val, address: newAddr }, ...prev]);
     setInputValue("");
     setTargetIndex(0);
 
-    setStepCommentary(`[Insert at Head] Step 4: head updated to new node at ${newAddr}! Total: ${nodes.length + 1} nodes.`);
-    addLog(`[insertAtHead] head = newNode. Insertion complete in O(1) time.`);
+    setStepCommentary(`[Insert at Head] Step 4: head updated to ${newAddr}! Existing node addresses preserved.`);
+    addLog(`[insertAtHead] head = ${newAddr}. Insertion complete in O(1) time.`);
     await sleep(animationSpeed);
 
     clearPointers();
@@ -701,21 +746,24 @@ export default function DoublyLinkedListVisualizer() {
       return;
     }
 
-    setStepCommentary(`[Insert at Tail] Step 1: Allocating newNode (${val}). tail points to [${nodes.length - 1}].`);
-    addLog(`[insertAtTail] Allocating node. tail = ${generateAddress(nodes.length - 1)}.`);
+    const { address: newAddr, reused } = allocateNodeAddress(nodes);
+    const oldTailAddr = nodes[nodes.length - 1].address;
+
+    setStepCommentary(`[Insert at Tail] Step 1: Allocating newNode (${val}) at ${newAddr}. Tail is ${oldTailAddr}.`);
+    addLog(`[insertAtTail] malloc -> ${newAddr}${reused ? " (reused free block)" : ""}. tail = ${oldTailAddr}.`);
     await sleep(animationSpeed);
     if (isCancelledRef.current) return;
 
-    setStepCommentary(`[Insert at Tail] Step 2: newNode->prev = tail; newNode->next = NULL;`);
-    addLog(`[insertAtTail] newNode->prev = tail; newNode->next = NULL;`);
+    setStepCommentary(`[Insert at Tail] Step 2: newNode->prev = ${oldTailAddr}; newNode->next = NULL;`);
+    addLog(`[insertAtTail] newNode->prev = ${oldTailAddr}; newNode->next = NULL;`);
     await sleep(animationSpeed);
     if (isCancelledRef.current) return;
 
-    setStepCommentary(`[Insert at Tail] Step 3: Linking old tail forward: tail->next = newNode; tail = newNode;`);
-    addLog(`[insertAtTail] tail->next = newNode; tail = newNode. Complete in O(1) time!`);
+    setStepCommentary(`[Insert at Tail] Step 3: (${oldTailAddr})->next = ${newAddr}; tail = ${newAddr};`);
+    addLog(`[insertAtTail] tail->next = ${newAddr}; tail = ${newAddr}. Complete in O(1) time!`);
     await sleep(animationSpeed);
 
-    setNodes((prev) => [...prev, { id: newId, value: val }]);
+    setNodes((prev) => [...prev, { id: newId, value: val, address: newAddr }]);
     setInputValue("");
     setTargetIndex(nodes.length);
     setPointerMap({ [nodes.length]: ["NEW TAIL"] });
@@ -723,7 +771,7 @@ export default function DoublyLinkedListVisualizer() {
     await sleep(animationSpeed);
     clearPointers();
     setIsProcessing(false);
-    setStepCommentary(`Node [${val}] successfully appended to tail in O(1) time!`);
+    setStepCommentary(`Node [${val}] allocated at ${newAddr} and linked to tail in O(1) time!`);
   };
 
   // ==========================================================================
@@ -758,6 +806,7 @@ export default function DoublyLinkedListVisualizer() {
 
     const val = inputValue.trim();
     const newId = `dll_${Date.now()}`;
+    const { address: newAddr, reused } = allocateNodeAddress(nodes);
 
     // Step-by-step traversal to target position
     for (let i = 0; i < idx; i++) {
@@ -765,28 +814,30 @@ export default function DoublyLinkedListVisualizer() {
       setPointerMap({ [i]: ["curr 📍"] });
       setScanningIndex(i);
       setActiveForwardArrow(i);
-      setStepCommentary(`[Insert at Index ${idx}] Traversal: curr at Node [${i}] (${nodes[i].value})...`);
-      addLog(`[insertAtIndex] curr = curr->next (now at [${i}] addr=${generateAddress(i)}).`);
+      setStepCommentary(`[Insert at Index ${idx}] Traversal: curr at ${nodes[i].address} (val=${nodes[i].value})...`);
+      addLog(`[insertAtIndex] curr = curr->next (now at [${i}] addr=${nodes[i].address}).`);
       await sleep(animationSpeed);
     }
 
     if (isCancelledRef.current) return;
 
-    setStepCommentary(`[Insert at Index ${idx}] Found target spot! Executing 4 pointer assignments:`);
-    addLog(`[insertAtIndex] Position reached. Beginning 4 pointer rewires...`);
+    const currAddr = nodes[idx].address;
+    const prevAddr = nodes[idx - 1].address;
+    setStepCommentary(`[Insert at Index ${idx}] Allocated ${newAddr}${reused ? " (reused)" : ""}. Executing 4 pointer assignments:`);
+    addLog(`[insertAtIndex] malloc -> ${newAddr}. Rewiring between ${prevAddr} and ${currAddr}...`);
     await sleep(animationSpeed);
 
-    setStepCommentary(`[Insert at Index ${idx}] 1. newNode->next = curr; 2. newNode->prev = curr->prev;`);
-    addLog(`[insertAtIndex] 1. newNode->next = curr; 2. newNode->prev = curr->prev;`);
+    setStepCommentary(`[Insert at Index ${idx}] 1. newNode->next = ${currAddr}; 2. newNode->prev = ${prevAddr};`);
+    addLog(`[insertAtIndex] 1. newNode->next = ${currAddr}; 2. newNode->prev = ${prevAddr};`);
     await sleep(animationSpeed);
 
-    setStepCommentary(`[Insert at Index ${idx}] 3. curr->prev->next = newNode; 4. curr->prev = newNode;`);
-    addLog(`[insertAtIndex] 3. curr->prev->next = newNode; 4. curr->prev = newNode;`);
+    setStepCommentary(`[Insert at Index ${idx}] 3. (${prevAddr})->next = ${newAddr}; 4. (${currAddr})->prev = ${newAddr};`);
+    addLog(`[insertAtIndex] 3. prev->next = ${newAddr}; 4. curr->prev = ${newAddr};`);
     await sleep(animationSpeed);
 
     setNodes((prev) => {
       const nextList = [...prev];
-      nextList.splice(idx, 0, { id: newId, value: val });
+      nextList.splice(idx, 0, { id: newId, value: val, address: newAddr });
       return nextList;
     });
 
@@ -839,15 +890,17 @@ export default function DoublyLinkedListVisualizer() {
       return;
     }
 
+    const targetAddr = nodes[foundIdx].address;
     // Found node: highlight for removal
     setTargetIndex(foundIdx);
     setPointerMap({ [foundIdx]: ["TARGET TO FREE"] });
-    setStepCommentary(`[Delete by Value] Target found at index [${foundIdx}]! Bypassing in both directions...`);
-    addLog(`[deleteByValue] del->prev->next = del->next; del->next->prev = del->prev; free(del);`);
+    setStepCommentary(`[Delete by Value] Target found at ${targetAddr} (index [${foundIdx}])! Bypassing links & calling free(${targetAddr})...`);
+    addLog(`[deleteByValue] del=${targetAddr}: del->prev->next = del->next; del->next->prev = del->prev; free(${targetAddr});`);
     await sleep(animationSpeed * 1.3);
 
     if (isCancelledRef.current) return;
 
+    setFreedAddresses((prev) => [...prev.slice(-7), targetAddr]);
     setNodes((prev) => {
       const nextList = [...prev];
       nextList.splice(foundIdx, 1);
@@ -858,7 +911,7 @@ export default function DoublyLinkedListVisualizer() {
     await sleep(300);
     clearPointers();
     setIsProcessing(false);
-    setStepCommentary(`Node with value "${targetVal}" deleted and freed in O(1) unlinking!`);
+    setStepCommentary(`Freed heap block ${targetAddr} (value "${targetVal}"). Neighbor addresses preserved!`);
   };
 
   // Quick delete
@@ -866,7 +919,10 @@ export default function DoublyLinkedListVisualizer() {
     setNodes((prev) => {
       const nextList = [...prev];
       const removed = nextList.splice(index, 1);
-      addLog(`[deleteAtIndex] Removed node [${index}] (data=${removed[0]?.value}).`);
+      if (removed[0]?.address) {
+        setFreedAddresses((f) => [...f.slice(-7), removed[0].address]);
+        addLog(`[deleteAtIndex] free(${removed[0].address}) -> removed [${index}] (data=${removed[0]?.value}).`);
+      }
       return nextList;
     });
   }, []);
@@ -874,21 +930,28 @@ export default function DoublyLinkedListVisualizer() {
   // Clear All
   const handleClearList = useCallback(() => {
     setNodes([]);
+    setFreedAddresses([]);
     clearPointers();
     setError("");
     setStepCommentary("Doubly linked list cleared. Head and Tail are NULL.");
     addLog("[clearList] All nodes freed. Head and Tail set to NULL.");
   }, []);
 
-  // Generate 5 Random Nodes
+  // Generate 5 Random Nodes with realistic non-contiguous heap addresses
   const handleGenerateRandom = useCallback(() => {
+    const used = new Set();
     const randomVals = Array.from({ length: 5 }, () => Math.floor(Math.random() * 90) + 10);
-    const newNodes = randomVals.map((v, i) => ({ id: `dll_rand_${Date.now()}_${i}`, value: v }));
+    const newNodes = randomVals.map((v, i) => {
+      const address = createScatteredDllHeapAddress(used);
+      used.add(address);
+      return { id: `dll_rand_${Date.now()}_${i}`, value: v, address };
+    });
     setNodes(newNodes);
+    setFreedAddresses([]);
     clearPointers();
     setError("");
-    setStepCommentary("Generated 5 fresh random DLL nodes.");
-    addLog(`[generateRandom] Created 5 random nodes: [${randomVals.join(" ⇄ ")}].`);
+    setStepCommentary("Allocated 5 non-contiguous random DLL heap blocks.");
+    addLog(`[generateRandom] Allocated 5 scattered blocks: ${newNodes.map(n => `${n.value}@${n.address}`).join(" ⇄ ")}.`);
   }, []);
 
   // ==========================================================================
@@ -1055,6 +1118,36 @@ export default function DoublyLinkedListVisualizer() {
 
   const currentAlgo = DLL_ALGORITHMS[selectedAlgoKey] || DLL_ALGORITHMS.insert_head;
 
+  const inspectedIdx = nodes.length > 0 ? Math.max(0, nodes.findIndex((n) => n.id === selectedNodeId)) : -1;
+  const inspectedNode = inspectedIdx >= 0 ? nodes[inspectedIdx] : null;
+  const inspectedPrevAddr = inspectedIdx > 0 ? nodes[inspectedIdx - 1].address : "NULL";
+  const inspectedNextAddr =
+    inspectedIdx >= 0 && inspectedIdx < nodes.length - 1 ? nodes[inspectedIdx + 1].address : "NULL";
+
+  const cDllStructCode = [
+    "typedef struct Node {",
+    "    struct Node *prev;  // +0x00 (8 bytes, 64-bit ptr)",
+    "    int data;           // +0x08 (4 bytes payload)",
+    "    // 4-byte padding   // +0x0C (alignment)",
+    "    struct Node *next;  // +0x10 (8 bytes, 64-bit ptr)",
+    "} Node;                 // sizeof(Node) == 24 bytes",
+    "",
+    "// Heap allocation (non-contiguous):",
+    "Node *ptr = (Node *)malloc(sizeof(Node));",
+    inspectedNode
+      ? `// Inspecting [${inspectedIdx}] @ ${inspectedNode.address}:`
+      : "// List is empty (head == tail == NULL)",
+    inspectedNode
+      ? `ptr->prev = ${inspectedPrevAddr === "NULL" ? "NULL" : `(Node *)${inspectedPrevAddr}`};`
+      : "Node *head = NULL, *tail = NULL;",
+    inspectedNode
+      ? `ptr->data = ${inspectedNode.value};`
+      : "// Click 'Random 5' or insert a node",
+    inspectedNode
+      ? `ptr->next = ${inspectedNextAddr === "NULL" ? "NULL" : `(Node *)${inspectedNextAddr}`};`
+      : ""
+  ].filter(Boolean).join("\n");
+
   return (
     <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center p-3 sm:p-6 md:p-8 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
       <div className="w-full max-w-7xl flex-1 flex flex-col space-y-6">
@@ -1077,8 +1170,19 @@ export default function DoublyLinkedListVisualizer() {
             </p>
           </div>
 
-          {/* Toggle Expert Algorithm Panel Button */}
-          <div className="flex items-center gap-2">
+          {/* Toggle Node Struct & Expert Algorithm Panel Buttons */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setShowNodeStructPanel((prev) => !prev)}
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-lg flex items-center gap-2 cursor-pointer border ${
+                showNodeStructPanel
+                  ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/60"
+                  : "bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/40"
+              }`}
+            >
+              <Code2 className="w-4 h-4 text-emerald-400" />
+              <span>{showNodeStructPanel ? "Hide C Node Struct" : "View C Node Struct"}</span>
+            </button>
             <button
               onClick={() => setShowAlgorithmStudio(!showAlgorithmStudio)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-lg flex items-center gap-2 cursor-pointer border ${
@@ -1531,8 +1635,8 @@ export default function DoublyLinkedListVisualizer() {
               <span>⇄</span> Bi-Directional Memory Chain (Non-Contiguous Heap Blocks)
             </span>
             <div className="flex items-center gap-3">
-              <span>Head: <strong className="text-emerald-400">{nodes.length > 0 ? generateAddress(0) : "NULL"}</strong></span>
-              <span>Tail: <strong className="text-purple-400">{nodes.length > 0 ? generateAddress(nodes.length - 1) : "NULL"}</strong></span>
+              <span>Head: <strong className="text-emerald-400">{nodes.length > 0 ? nodes[0].address : "NULL"}</strong></span>
+              <span>Tail: <strong className="text-purple-400">{nodes.length > 0 ? nodes[nodes.length - 1].address : "NULL"}</strong></span>
               <span>Nodes: <strong className="text-cyan-300">{nodes.length}</strong></span>
             </div>
           </div>
@@ -1591,6 +1695,8 @@ export default function DoublyLinkedListVisualizer() {
                           prevAddress={prevAddress}
                           nextAddress={nextAddress}
                           onDelete={handleDeleteAtIndex}
+                          onSelect={() => setSelectedNodeId(node.id)}
+                          isSelected={inspectedNode?.id === node.id}
                           isHighlighted={false}
                           activePointers={activePtrs}
                           isTarget={isTarget}
@@ -1623,6 +1729,95 @@ export default function DoublyLinkedListVisualizer() {
             )}
           </div>
         </section>
+
+        {/* ================================================================== */}
+        {/* C LANGUAGE DOUBLY NODE STRUCTURE VIEWER (struct Node) */}
+        {/* ================================================================== */}
+        <AnimatePresence>
+          {showNodeStructPanel && (
+            <motion.section
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="bg-slate-900/95 border border-emerald-500/30 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+                    <Code2 className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <div>
+                    <h2 className="text-base sm:text-lg font-bold text-white">
+                      C Language DLL Node Structure (<code className="text-emerald-300 font-mono">struct Node</code>)
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Click any node above to inspect its live <code className="text-rose-300">prev</code>, <code className="text-white">data</code>, and <code className="text-cyan-300">next</code> values in C.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => {
+                    navigator.clipboard.writeText(cDllStructCode);
+                    setStructCopied(true);
+                    setTimeout(() => setStructCopied(false), 1800);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 flex items-center gap-1.5 cursor-pointer"
+                >
+                  {structCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-cyan-400" />}
+                  <span>{structCopied ? "Copied struct!" : "Copy C Struct"}</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <div className="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-2xl p-4 font-mono text-xs overflow-x-auto">
+                  <pre className="text-emerald-200 leading-relaxed whitespace-pre">{cDllStructCode}</pre>
+                </div>
+
+                <div className="lg:col-span-5 bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span className="font-bold text-cyan-300 uppercase tracking-wider text-[11px]">
+                      Live Selected Heap Node
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-cyan-950 border border-cyan-700/60 font-mono text-cyan-300 text-[11px]">
+                      {inspectedNode ? `[${inspectedIdx}] @ ${inspectedNode.address}` : "NULL"}
+                    </span>
+                  </div>
+
+                  {inspectedNode ? (
+                    <div className="space-y-1.5 font-mono text-[11px]">
+                      <div className="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
+                        <span className="text-slate-400">&amp;node (Heap Addr)</span>
+                        <span className="text-cyan-300 font-bold">{inspectedNode.address}</span>
+                      </div>
+                      <div className="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
+                        <span className="text-slate-400">node-&gt;prev (8B ptr)</span>
+                        <span className={inspectedPrevAddr === "NULL" ? "text-rose-400 font-bold" : "text-rose-300 font-bold"}>
+                          {inspectedPrevAddr}
+                        </span>
+                      </div>
+                      <div className="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
+                        <span className="text-slate-400">node-&gt;data (4B int)</span>
+                        <span className="text-white font-bold">{inspectedNode.value}</span>
+                      </div>
+                      <div className="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
+                        <span className="text-slate-400">node-&gt;next (8B ptr)</span>
+                        <span className={inspectedNextAddr === "NULL" ? "text-rose-400 font-bold" : "text-purple-300 font-bold"}>
+                          {inspectedNextAddr}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-slate-500 font-mono text-xs py-6 text-center">
+                      No active node in memory (head == tail == NULL).
+                    </p>
+                  )}
+                </div>
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
 
         {/* ================================================================== */}
         {/* LOWER SPLIT: EXECUTION TRACE TERMINAL & MEMORY ARCHITECTURE */}
@@ -1685,8 +1880,42 @@ export default function DoublyLinkedListVisualizer() {
                 </div>
               </div>
 
+              <div className="p-2.5 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-300">
+                    Heap Allocator Mode: <strong className="text-cyan-300">{reuseFreeBlocks ? "Recycle free() Pool (tcache)" : "Fresh Scattered Blocks"}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setReuseFreeBlocks((prev) => !prev)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-mono border transition cursor-pointer ${
+                      reuseFreeBlocks
+                        ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-300"
+                        : "bg-slate-900 border-slate-700 text-slate-400"
+                    }`}
+                  >
+                    {reuseFreeBlocks ? "Free-List ON" : "Free-List OFF"}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                  <span className="text-slate-500">Freed Slots:</span>
+                  {freedAddresses.length === 0 ? (
+                    <span className="text-slate-600 italic">None (delete a node to free a block)</span>
+                  ) : (
+                    freedAddresses.map((addr, idx) => (
+                      <span
+                        key={`${addr}_${idx}`}
+                        className="px-1.5 py-0.5 rounded bg-amber-950/60 border border-amber-600/50 text-amber-300"
+                      >
+                        {addr}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
+
               <div className="p-2.5 bg-slate-950/60 rounded-lg border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-                💡 <strong className="text-slate-200">The 24-Byte Tradeoff:</strong> A Doubly Linked List consumes 50% more memory per node than a Singly Linked List (24 bytes vs 16 bytes), but empowers <strong className="text-emerald-300">O(1) node deletion</strong> and <strong className="text-cyan-300">bi-directional traversal</strong>!
+                💡 <strong className="text-slate-200">Non-Contiguous 24-Byte Blocks:</strong> Each <code className="text-cyan-300 font-mono">malloc()</code> allocates scattered 24-byte heap blocks whose addresses persist across insertions, deletions, and pointer reversals.
               </div>
             </div>
           </div>

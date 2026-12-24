@@ -93,6 +93,12 @@ const ROUTE_META = {
       "Calculate and understand algorithm Big-O asymptotic time and space complexities interactively.",
     appType: "EducationalApplication",
   },
+  "/tools/time-complexity-visualizer": {
+    title: "Time Complexity Visualiser (Loops, Curves, Recursion Tree & Race) | Coder & AccoTax",
+    description:
+      "Visualise Big-O growth curves, step-by-step loop execution matrices, binary search halving, Fibonacci recursion trees, and live algorithm races.",
+    appType: "EducationalApplication",
+  },
   "/tools/type-test": {
     title: "Online Typing Speed Test (WPM & Accuracy) | Coder & AccoTax",
     description:

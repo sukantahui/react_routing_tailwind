@@ -127,7 +127,7 @@ const TOPIC_DATA = {
       "relevance": "Easy human auditing of why an email or lead was flagged."
     }
   ],
-  "studioMode": "worked",
+  "studioMode": "workflow",
   "formulas": [
     {
       "name": "Training Count Accumulation",

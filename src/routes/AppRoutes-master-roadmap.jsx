@@ -25,6 +25,7 @@ const TowerOfHanoiVisualizer = lazy(() => import('../components/TowerOfHanoiVisu
 const GraphAlgorithmVisualizer = lazy(() => import('../components/GraphAlgorithmVisualizer'));
 const BigOCalculator = lazy(() => import('../components/BigOCalculator'));
 const TimeComplexityCalculator = lazy(() => import('../components/TimeComplexityCalculator'));
+const TimeComplexityVisualizer = lazy(() => import('../components/TimeComplexityVisualizer'));
 const JsonFormatter = lazy(() => import('../components/JsonFormatter'));
 const ImageCompressor = lazy(() => import('../components/ImageCompressor'));
 const ScreenRecorder = lazy(() => import('../components/ScreenRecorder'));
@@ -164,6 +165,7 @@ const ROUTES = {
   GRAPH_ALGORITHM_VISUALIZER: '/tools/graph-algorithm-visualizer',
   BIG_O_CALCULATOR: '/tools/big-o-calculator',
   TIME_COMPLEXITY_CALCULATOR: '/tools/time-complexity-calculator',
+  TIME_COMPLEXITY_VISUALIZER: '/tools/time-complexity-visualizer',
   JSON_FORMATTER: '/tools/json-formatter',
   IMAGE_COMPRESSOR: '/tools/image-compressor',
   SCREEN_RECORDER: '/tools/screen-recorder',
@@ -727,6 +729,8 @@ export default function AppRoutes() {
         <Route path={ROUTES.BIG_O_CALCULATOR} element={<BigOCalculator />} />
         <Route path={ROUTES.TIME_COMPLEXITY_CALCULATOR} element={<TimeComplexityCalculator />} />
         <Route path="/tools/complexity-calculator" element={<TimeComplexityCalculator />} />
+        <Route path={ROUTES.TIME_COMPLEXITY_VISUALIZER} element={<TimeComplexityVisualizer />} />
+        <Route path="/tools/time-complexity-visualiser" element={<TimeComplexityVisualizer />} />
         <Route path={ROUTES.JSON_FORMATTER} element={<JsonFormatter />} />
         <Route path={ROUTES.IMAGE_COMPRESSOR} element={<ImageCompressor />} />
         <Route path="/tools/image-compress" element={<ImageCompressor />} />

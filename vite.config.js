@@ -19,23 +19,32 @@ export default defineConfig({
     chunkSizeWarningLimit: 2500,
     reportCompressedSize: false,
     rollupOptions: {
-      maxParallelFileOps: 20,
+      maxParallelFileOps: 4,
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('@excalidraw')) return 'vendor-excalidraw';
-            if (id.includes('mermaid')) return 'vendor-mermaid';
-            if (id.includes('cytoscape') || id.includes('dagre') || id.includes('d3')) return 'vendor-diagrams';
-            if (id.includes('monaco-editor') || id.includes('@monaco-editor')) return 'vendor-monaco';
-            if (id.includes('prismjs')) return 'vendor-prism';
-            if (id.includes('katex') || id.includes('react-katex')) return 'vendor-katex';
-            if (id.includes('xlsx') || id.includes('jspdf') || id.includes('jszip') || id.includes('file-saver')) return 'vendor-docs';
-            if (id.includes('fabric') || id.includes('dom-to-image') || id.includes('html-to-image')) return 'vendor-canvas';
-            if (id.includes('framer-motion')) return 'vendor-motion';
-            if (id.includes('lucide-react') || id.includes('@heroicons')) return 'vendor-icons';
-            if (id.includes('react-router') || id.includes('react-router-dom') || id.includes('react-router-hash-link')) return 'vendor-router';
-            if (id.includes('react') || id.includes('react-dom') || id.includes('scheduler') || id.includes('react-helmet')) return 'vendor-react-core';
+          const normalized = id.replace(/\\/g, '/');
+          if (normalized.includes('/node_modules/')) {
+            if (normalized.includes('@excalidraw')) return 'vendor-excalidraw';
+            if (normalized.includes('mermaid')) return 'vendor-mermaid';
+            if (normalized.includes('cytoscape') || normalized.includes('dagre') || normalized.includes('d3')) return 'vendor-diagrams';
+            if (normalized.includes('monaco-editor') || normalized.includes('@monaco-editor')) return 'vendor-monaco';
+            if (normalized.includes('prismjs')) return 'vendor-prism';
+            if (normalized.includes('katex') || normalized.includes('react-katex')) return 'vendor-katex';
+            if (normalized.includes('xlsx') || normalized.includes('jspdf') || normalized.includes('jszip') || normalized.includes('file-saver')) return 'vendor-docs';
+            if (normalized.includes('fabric') || normalized.includes('dom-to-image') || normalized.includes('html-to-image')) return 'vendor-canvas';
+            if (normalized.includes('framer-motion')) return 'vendor-motion';
+            if (normalized.includes('lucide-react') || normalized.includes('@heroicons')) return 'vendor-icons';
+            if (normalized.includes('react-router') || normalized.includes('react-router-dom') || normalized.includes('react-router-hash-link')) return 'vendor-router';
+            if (normalized.includes('react') || normalized.includes('react-dom') || normalized.includes('scheduler') || normalized.includes('react-helmet')) return 'vendor-react-core';
             return 'vendor-misc';
+          }
+          // Group study module files per module (in batches of 5 topics) to avoid 15,000+ micro-chunks and Rollup heap OOM
+          const studyMatch = normalized.match(/\/src\/components\/study\/([^/]+)\/topics\/([^/]+)\/(.*)/);
+          if (studyMatch) {
+            const [, subject, modSlug, rest] = studyMatch;
+            const numMatch = rest.match(/(?:Topic|topic)(\d+)/);
+            const batch = numMatch ? `g${Math.floor(Number(numMatch[1]) / 5)}` : 'shared';
+            return `study-${subject}-${modSlug}-${batch}`;
           }
         },
       },

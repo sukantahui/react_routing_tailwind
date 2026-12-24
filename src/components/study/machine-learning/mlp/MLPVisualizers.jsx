@@ -114,7 +114,7 @@ function PolytopeSvg({ polyKey }) {
           <line x1="65" y1="115" x2="215" y2="20" stroke="#22d3ee" strokeWidth="2.5" />
           <line x1="165" y1="175" x2="315" y2="80" stroke="#a855f7" strokeWidth="2.5" />
           <text x={W / 2} y="182" textAnchor="middle" fill="#34d399" fontSize="9.5" fontFamily="monospace">
-            2 Hidden ReLUs Carve Twin Parallel Hyperplanes -> 100% XOR!
+            2 Hidden ReLUs Carve Twin Parallel Hyperplanes → 100% XOR!
           </text>
         </>
       )}
@@ -161,7 +161,7 @@ function LossSvg({ lossKey }) {
           <path d="M 62 32 C 95 95, 165 135, 325 152" fill="none" stroke="#a855f7" strokeWidth="3" />
           <circle cx="290" cy="148" r="5" fill="#34d399" />
           <text x={W / 2} y="22" textAnchor="middle" fill="#d8b4fe" fontSize="9.5" fontFamily="monospace">
-            Binary Cross-Entropy (y=1): Blows Up -> +Inf as p -> 0!
+            Binary Cross-Entropy (y=1): Blows Up → +Inf as p → 0!
           </text>
           <text x={W / 2} y="178" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="monospace">
             dL/dz = (p_hat - y) Cancels Sigmoid Flat Tails Cleanly!
@@ -174,7 +174,7 @@ function LossSvg({ lossKey }) {
           <rect x="167" y="48" width="46" height="107" rx="4" fill="#22d3ee" />
           <rect x="252" y="116" width="46" height="39" rx="4" fill="#334155" />
           <text x="190" y="42" textAnchor="middle" fill="#67e8f9" fontSize="9" fontFamily="monospace">
-            True Class p=0.69 -> CE=0.37
+            True Class p=0.69 → CE=0.37
           </text>
           <text x={W / 2} y="22" textAnchor="middle" fill="#67e8f9" fontSize="9.5" fontFamily="monospace">
             Multi-Class Softmax Cross-Entropy: -ln(p_true)

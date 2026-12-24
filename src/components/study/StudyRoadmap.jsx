@@ -131,7 +131,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
   const [bengaliModalData, setBengaliModalData] = useState(null); // { topicIndex, topicTitle, moduleTitle, moduleSlug, subjectKey }
   const isBengaliEnabled = !(
     roadmapData?.disableBengali ||
-    ["icse-java-x", "cbse-class-12-computer-science-083"].includes((roadmapData?.folder || subjectKey || "").toLowerCase())
+    ["icse-java-x", "isc-12", "cbse-class-12-computer-science-083"].includes((roadmapData?.folder || subjectKey || "").toLowerCase())
   );
 
   // Authentication & Role Check Helpers

@@ -200,7 +200,7 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i].trim();
-        if (line.startsWith('|') && line.endsWith('|')) {
+        if (!tableDone && line.startsWith('|') && line.endsWith('|')) {
           inTable = true;
           tableLines.push(line);
         } else if (inTable && !tableDone) {
@@ -247,7 +247,7 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
                 </tbody>
               </table>
             </div>
-            {afterLines.length > 0 && renderParagraphs(afterLines.join('\n'), isAnswer, marks)}
+            {afterLines.length > 0 && renderTextBlock(afterLines.join('\n'), isAnswer, marks)}
           </div>
         );
       }
@@ -339,7 +339,7 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
 
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i].trim();
-          if (line.startsWith('|') && line.endsWith('|')) {
+          if (!tableDone && line.startsWith('|') && line.endsWith('|')) {
             inTable = true;
             tableLines.push(line);
           } else if (inTable && !tableDone) {
@@ -591,9 +591,13 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
                       <div class="question">
                         ${hasEmbeddedHeader ? `
                           <div>${formatPrintableHtml(q.q, q.marks)}</div>
+                          ${q.svgDiagram ? `<div style="margin: 8px 0 6px; text-align: center;">${q.svgPrintDiagram || q.svgDiagram}</div>` : ''}
                         ` : `
                           <div class="qtext-wrapper">
-                            <div class="qcontent-body">${formatPrintableHtml(q.q)}</div>
+                            <div class="qcontent-body">
+                              ${formatPrintableHtml(q.q)}
+                              ${q.svgDiagram ? `<div style="margin: 8px 0 6px; text-align: center;">${q.svgPrintDiagram || q.svgDiagram}</div>` : ''}
+                            </div>
                             <span class="marks-badge">[${q.marks} mark${q.marks > 1 ? 's' : ''}]</span>
                           </div>
                         `}
@@ -757,6 +761,12 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
                     <div className="flex justify-between items-start gap-4 print:flex-nowrap print:items-baseline print:gap-2">
                       <div className="text-gray-200 print:text-black flex-1 font-medium print:text-sm print:break-words">
                         {formatQuestion(q.q, q.marks)}
+                        {q.svgDiagram && (
+                          <div
+                            className="my-4 p-3 rounded-xl bg-slate-950/90 border border-slate-800 print:bg-white print:border-gray-300 overflow-x-auto"
+                            dangerouslySetInnerHTML={{ __html: q.svgDiagram }}
+                          />
+                        )}
                       </div>
                       <div className="flex items-center gap-3 print:flex-shrink-0 print:ml-2 print:whitespace-nowrap">
                         {!hasEmbeddedHeader && (
@@ -803,7 +813,7 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @media print {
           @page {
             size: A4;

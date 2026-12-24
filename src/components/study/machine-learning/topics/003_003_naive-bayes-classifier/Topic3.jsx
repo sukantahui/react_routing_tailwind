@@ -127,7 +127,7 @@ const TOPIC_DATA = {
       "relevance": "Important when missing rare fraud/disease costs far more than false alerts."
     }
   ],
-  "studioMode": "bayes",
+  "studioMode": "prior",
   "formulas": [
     {
       "name": "Empirical Maximum Likelihood Prior",

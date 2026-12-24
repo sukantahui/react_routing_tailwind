@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-12-SEL-SET-9",
+  "title": "Assembly of God Selection Mock Set 9 — Class XII Computer Science Paper 1 (Theory)",
+  "duration": "3 Hours (+ 15 Minutes Reading Time)",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "Candidates are allowed an additional 15 minutes for only reading the question paper.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II: two from Section A, two from Section B, and two from Section C.",
+    "All working and rough work must appear clearly next to answers. Include Variable Description Tables (VDT) for Java programs in Sections B and C."
+  ],
+  "source": "Assembly of God Selection Mock Set 9 — 2026–2027 ISC Selection Examination Practice",
+  "sourceUrl": "https://www.codernaccotax.co.in/isc-12/roadmap",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Compulsory Objective & Assertion-Reason Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Answer all parts (i) to (x). Show brief reasoning wherever required. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Apply the principle of duality to `X' · Y + Z · 1`:\n(a) `(X' + Y) · (Z + 0)`\n(b) `(X' · Y) · (Z + 0)`\n(c) `(X + Y') · (Z + 0)`\n(d) `(X' + Y) + (Z · 0)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)**\n\nKeep operator precedence: `(X'·Y) + (Z·1)` dualizes to `(X'+Y) · (Z+0)`."
+        },
+        {
+          "q": "(ii) Which combinational circuit selects ONE of `2^n` data inputs onto a single output line?\n(a) Decoder\n(b) Encoder\n(c) Multiplexer\n(d) Comparator",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Multiplexer**"
+        },
+        {
+          "q": "(iii) Which keyword prevents a Java class from being inherited by any subclass?\n(a) `static`\n(b) `abstract`\n(c) `final`\n(d) `protected`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `final`** — A `final` class cannot be extended."
+        },
+        {
+          "q": "(iv) According to the Absorption Law of Boolean Algebra, `A + A · B` simplifies to:\n(a) `B`\n(b) `A`\n(c) `A · B`\n(d) `1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `A`** (`A(1 + B) = A · 1 = A`)."
+        },
+        {
+          "q": "(v) Which statement about Java `abstract` classes is FALSE?\n(a) An abstract class can contain both abstract and concrete methods.\n(b) An abstract class can have constructors.\n(c) An object of an abstract class can be instantiated directly using `new`.\n(d) A subclass must override all inherited abstract methods or be declared abstract.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c)** — Abstract classes cannot be instantiated directly with `new`."
+        },
+        {
+          "q": "(vi) **Assertion (A):** In Java, `super()` must appear as the first statement in a subclass constructor if called explicitly.\n**Reason (R):** Superclass state must be initialized before subclass-specific initialization executes.\n(a) Both A and R are true, and R is the correct explanation of A.\n(b) Both A and R are true, but R is not the correct explanation of A.\n(c) A is true, R is false.\n(d) A is false, R is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** Both Assertion and Reason are true, and R correctly explains A."
+        },
+        {
+          "q": "(vii) Write the contrapositive of the proposition `P ⇒ ~Q`.",
+          "marks": 1,
+          "answer": "**Contrapositive:** **`Q ⇒ ~P`** (negate and swap: `~(~Q) ⇒ ~P`, which simplifies by Involution to `Q ⇒ ~P`)."
+        },
+        {
+          "q": "(viii) **Assertion (A):** Queue overflow in an array-based Linear Queue can occur even when empty slots exist at the front.\n**Reason (R):** `rear == size - 1` triggers overflow unless a Circular Queue wraps indices modulo `size`.\n(a) Both A and R are true, and R is the correct explanation of A.\n(b) Both A and R are true, but R is not the correct explanation of A.\n(c) A is true, R is false.\n(d) A is false, R is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** Both A and R are true, and R is the correct explanation of A."
+        },
+        {
+          "q": "(ix) Which single logic gate corresponds to `(A + B) · (A' + B')`?",
+          "marks": 1,
+          "answer": "**XOR Gate (`A ⊕ B`)** because expanding gives `AA' + AB' + A'B + BB' = A'B + AB'`."
+        },
+        {
+          "q": "(x) State the worst-case Big-O time complexity of inserting `1` node at the front of a singly linked list of `n` nodes.",
+          "marks": 1,
+          "answer": "**`O(1)`** (Constant time — only head pointer updates)."
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Address Calculation, Expression Conversion & Dry Run (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all parts briefly showing complete intermediate steps. (Total = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) A matrix `P[1:14][1:12]` occupies `8` bytes per element. If `P[2][4]` is stored at address `4120`, find the address of `P[10][9]` in **Row-Major Order**.",
+          "marks": 2,
+          "answer": "**Row-Major Address Calculation:**\n- Rows = `14`, Cols = `12`, Element width `W = 8` bytes.\n- Offset of `[2][4]` = `15` → `Base = 4120 - 8 × 15 = 4000`\n- Offset of `[10][9]` = `116`\n- `Address(P[10][9]) = 4000 + 8 × 116 =` **`4928`**"
+        },
+        {
+          "q": "(ii) Convert the infix expression into **Postfix** notation:\n`A + (B - C * D) / E ^ F`",
+          "marks": 2,
+          "answer": "**Postfix Expression:** **`A B C D * - E F ^ / +`**\n\n*(Respect precedence: `^` right-associative > `* /` left-associative > `+ -` left-associative.)*"
+        },
+        {
+          "q": "(iii) (a) Trace the output of `Product(7, 4)`:\n```java\nclass ISC {\n    int Product(int a, int b) {\n        if (b == 0) return 0;\n        return a + Product(a, b - 1);\n    }\n}\n```",
+          "marks": 2,
+          "answer": "**Dry Run of `Product(7, 4)`:**\n1. `Product(7, 4) = 7 + Product(7, 3)`\n2. `= 7 + 7 + 7 + 7 + 0` = **`28`**"
+        },
+        {
+          "q": "(iii) (b) State in one line what the method above achieves.",
+          "marks": 1,
+          "answer": "It multiplies two non-negative integers `a` and `b` using repeated addition."
+        },
+        {
+          "q": "(iv) The method below inserts `val` at front of a Linked List and returns new head. Fill `?1?`, `?2?`, and `?3?`:\n```java\npublic class LIST {\n    Node insertFront(Node head, int val) {\n        Node temp = new Node();\n        temp.n = ?1?;\n        temp.?2? = head;\n        return ?3?;\n    }\n}\n```",
+          "marks": 3,
+          "answer": "- `?1?` → **`val`**\n- `?2?` → **`link`**\n- `?3?` → **`temp`**"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "K-Map Reduction, Boolean Laws, Propositional Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Maps, Boolean law proofs, truth tables, and diagrams. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable K-Maps & Pure Boolean Laws Proofs]\n\n(a) Given `F(A, B, C, D) = Σ(0, 1, 2, 3, 4, 5, 8, 9, 12, 13)`\n1. Reduce using a 4-variable Karnaugh Map (showing Octets, Quads, Pairs). [4]\n2. Draw/state the logic gate diagram for the reduced expression. [1]\n\n(b) Given `F(P, Q, R, S) = Σ(2, 3, 6, 7, 8, 9, 10, 11, 14, 15)`\n1. Reduce using a 4-variable Karnaugh Map (showing Octets, Quads, Pairs). [4]\n2. Draw/state the logic gate diagram for the reduced expression. [1]",
+          "marks": 10,
+          "answer": "### (a) K-Map Reduction for `F(A, B, C, D) = Σ(0, 1, 2, 3, 4, 5, 8, 9, 12, 13)` [5 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | **1** (m5) | 0 (m7) | 0 (m6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | 0 (m15) | 0 (m14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | 0 (m11) | 0 (m10) |\n\n- **Octet 1** `(m0, m1, m4, m5, m8, m9, m12, m13)` = **`C'`**\n- **Quad 1** `(m0, m1, m2, m3)` = **`A'B'`**\n\n**Reduced Expression:** **`F(A, B, C, D) = C' + A'B'`**\n\n**Step-by-Step Solution Purely Using Boolean Laws:**\n1. **Canonical SOP Expansion:** `F = A'B'C'D' + A'B'C'D + A'B'CD' + A'B'CD + A'BC'D' + A'BC'D + AB'C'D' + AB'C'D + ABC'D' + ABC'D`\n2. **Idempotent Law:** Duplicate `m0` and `m1`:\n   - Octet reduces to **`C'`**\n   - Quad `(m0..3)`: `A'B'(C'+C)(D'+D) =` **`A'B'`**\n3. **Final Result:** **`F(A, B, C, D) = C' + A'B'`**\n\n**Logic Gate Diagram:** Connect `C'` and 2-input **AND** `(A', B')` into a 2-input **OR** gate.\n\n### (b) K-Map Reduction for `F(P, Q, R, S) = Σ(2, 3, 6, 7, 8, 9, 10, 11, 14, 15)` [5 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | 0 (m0) | 0 (m1) | **1** (m3) | **1** (m2) |\n| **P'Q (01)** | 0 (m4) | 0 (m5) | **1** (m7) | **1** (m6) |\n| **PQ (11)** | 0 (m12) | 0 (m13) | **1** (m15) | **1** (m14) |\n| **PQ' (10)** | **1** (m8) | **1** (m9) | **1** (m11) | **1** (m10) |\n\n- **Octet 1** `(m2, m3, m6, m7, m10, m11, m14, m15)` = **`R`**\n- **Quad 1** `(m8, m9, m10, m11)` = **`PQ'`**\n\n**Reduced Expression:** **`F(P, Q, R, S) = R + PQ'`**\n\n**Step-by-Step Solution Purely Using Boolean Laws:**\n1. **Canonical SOP Expansion:** `F = P'Q'RS' + P'Q'RS + P'QRS' + P'QRS + PQ'R'S' + PQ'R'S + PQ'RS' + PQ'RS + PQRS' + PQRS`\n2. **Idempotent Law:** Duplicate `m10` and `m11`:\n   - Octet simplifies to **`R`**\n   - Quad `(m8..11)`: `PQ'(R'+R)(S'+S) =` **`PQ'`**\n3. **Final Result:** **`F(P, Q, R, S) = R + PQ'`**\n\n**Logic Gate Diagram:** Connect `R` and 2-input **AND** `(P, Q')` into a 2-input **OR** gate."
+        },
+        {
+          "q": "Question 4 [Truth Table Logic, Universal Gates & Simplification]\n\n(a) Railway Signal Green Clearance `F(C, T, S, E)` approves when:\n- Track Clear (`C`) AND Train On-Schedule (`T`) AND Not Emergency Stop (`E'`)\n- OR Station Master Override (`S`) AND Track Clear (`C`) AND Not Emergency (`E'`)\n\nInputs: `C` = Track Clear, `T` = On Schedule, `S` = Master Override, `E` = Emergency Stop.\nDraw the 16-row truth table and write the POS expression. [5]\n\n(b) Draw the logic circuit diagram for a 2-input **XOR** gate using **NAND** gates only. [3]\n\n(c) Simplify algebraically: `(X + Y + Z')(X' + Y + Z')(X + Y + Z)(X' + Y' + Z')` [2]",
+          "marks": 10,
+          "answer": "### (a) 16-Row Truth Table & Canonical POS [5 Marks]\n\n| C | T | S | E | F |\n| :---: | :---: | :---: | :---: | :---: |\n| 0 | 0 | 0 | 0 | **0** |\n| 0 | 0 | 0 | 1 | **0** |\n| 0 | 0 | 1 | 0 | **0** |\n| 0 | 0 | 1 | 1 | **0** |\n| 0 | 1 | 0 | 0 | **0** |\n| 0 | 1 | 0 | 1 | **0** |\n| 0 | 1 | 1 | 0 | **0** |\n| 0 | 1 | 1 | 1 | **0** |\n| 1 | 0 | 0 | 0 | **0** |\n| 1 | 0 | 0 | 1 | **0** |\n| 1 | 0 | 1 | 0 | **1** |\n| 1 | 0 | 1 | 1 | **0** |\n| 1 | 1 | 0 | 0 | **1** |\n| 1 | 1 | 0 | 1 | **0** |\n| 1 | 1 | 1 | 0 | **1** |\n| 1 | 1 | 1 | 1 | **0** |\n\n**Canonical POS Expression:** `F(C, T, S, E) = Π(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15)`\n\n### (b) 2-Input XOR Using 4 NAND Gates [3 Marks]\n`G1 = (A·B)'`, `G2 = (A·G1)'`, `G3 = (B·G1)'`, `Y = (G2·G3)' = A ⊕ B`.\n\n### (c) Simplification [2 Marks]\n- `(X + Y + Z)(X + Y + Z') = X + Y`\n- `(X' + Y + Z')(X' + Y' + Z') = X' + Z'`\n- **Simplified POS:** **`(X + Y)(X' + Z')`**"
+        },
+        {
+          "q": "Question 5 [Propositional Logic & Combinational Circuits]\n\n(a) Using a truth table, state whether `(P ⇒ Q) ∧ (Q ⇒ R) ⇒ (P ⇒ R)` is a tautology, contingency, or contradiction. [3]\n\n(b) Distinguish between an **Encoder** and a **Decoder**. [2]\n\n(c) Write the Boolean Sum and Carry equations of a **Full Adder** and show its logic structure. [5]",
+          "marks": 10,
+          "answer": "### (a) 8-Row Truth Table [3 Marks]\nAcross all 8 combinations of `(P, Q, R)`, the hypothetical syllogism `[(P ⇒ Q) ∧ (Q ⇒ R)] ⇒ (P ⇒ R)` evaluates strictly to `1` (**True**) in every row — hence it is a **Tautology**.\n\n### (b) Encoder vs Decoder [2 Marks]\n- **Encoder:** Compresses `2ⁿ` active input lines into an `n`-bit binary code.\n- **Decoder:** Expands an `n`-bit binary code into `2ⁿ` mutually exclusive minterm lines.\n\n### (c) Full Adder Logic [5 Marks]\n- `Sum = A ⊕ B ⊕ C_in`\n- `Carry = (A · B) + C_in · (A ⊕ B)`\nBuilt using two Half Adders (2 XOR + 2 AND) feeding one OR gate."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming, 2D Matrices & Recursion (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8 with clean Java code, main(), and Variable Description Tables. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Series Class — Exponent Sequence Set 9]\n\nDesign class `Series9` to compute `Sum = x²/1! + x⁴/3! + ... + xⁿ/(n-1)!` (or term count `n`) using recursive `double fact(int k)` and `double pwr(int d, int r)`, `void cal()`, and `main()`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\nclass Series9 {\n    int x, n; double sum;\n    Series9(int a, int b) { x = a; n = b; sum = 0.0; }\n    double fact(int k) { return (k <= 1) ? 1.0 : k * fact(k - 1); }\n    double pwr(int d, int r) { return (r == 0) ? 1.0 : d * pwr(d, r - 1); }\n    void cal() {\n        sum = 0.0;\n        for (int i = 2; i <= n; i += 2) sum += pwr(x, i) / fact(i - 1);\n        System.out.println(\"Sum = \" + sum);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Series9 obj = new Series9(sc.nextInt(), sc.nextInt());\n        obj.cal();\n        sc.close();\n    }\n}\n```\n\n**VDT:** `x, n, i` (`int`), `sum` (`double`), recursive `k, d, r` (`int`)."
+        },
+        {
+          "q": "Question 7 [2D Matrix Boundary & Diagonal Analysis — Set 9]\n\nDesign class `Matrix9` of size `m × n` with constructor `Matrix9(int r, int c)`, `void accept()`, `void displayBoundaryAndDiagonals()`, and `main()`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\nclass Matrix9 {\n    int arr[][], m, n;\n    Matrix9(int r, int c) { m = r; n = c; arr = new int[m][n]; }\n    void accept() {\n        Scanner sc = new Scanner(System.in);\n        for (int i = 0; i < m; i++) for (int j = 0; j < n; j++) arr[i][j] = sc.nextInt();\n    }\n    void displayBoundaryAndDiagonals() {\n        int bSum = 0;\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < n; j++) {\n                if (i == 0 || j == 0 || i == m - 1 || j == n - 1) {\n                    bSum += arr[i][j];\n                    System.out.print(arr[i][j] + \"\\t\");\n                } else System.out.print(\"\\t\");\n            }\n            System.out.println();\n        }\n        System.out.println(\"Boundary Sum = \" + bSum);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Matrix9 ob = new Matrix9(sc.nextInt(), sc.nextInt());\n        ob.accept(); ob.displayBoundaryAndDiagonals();\n    }\n}\n```\n\n**VDT:** `arr[][]` (`int[][]`), `m, n, i, j, bSum` (`int`)."
+        },
+        {
+          "q": "Question 8 [Recursive String Manipulation — Class WordTransform9]\n\nDesign class `WordTransform9` with `String str, newstr; int len;`, default constructor, `void input()`, `char swapCase(char ch)`, recursive `void build(int idx)`, `void display()`, and `main()`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\nclass WordTransform9 {\n    String str = \"\", newstr = \"\"; int len = 0;\n    void input() {\n        Scanner sc = new Scanner(System.in);\n        str = sc.next(); len = str.length();\n    }\n    char swapCase(char ch) {\n        if (Character.isUpperCase(ch)) return Character.toLowerCase(ch);\n        if (Character.isLowerCase(ch)) return Character.toUpperCase(ch);\n        return ch;\n    }\n    void build(int idx) {\n        if (idx == len) return;\n        newstr += swapCase(str.charAt(idx));\n        build(idx + 1);\n    }\n    void display() {\n        System.out.println(\"Original: \" + str + \" | Transformed: \" + newstr);\n    }\n    public static void main(String[] args) {\n        WordTransform9 w = new WordTransform9();\n        w.input(); w.build(0); w.display();\n    }\n}\n```\n\n**VDT:** `str, newstr` (`String`), `len, idx` (`int`), `ch` (`char`)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Linear Data Structures, Linked List & Binary Tree (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11. Main function need not be written. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Plane` & `Circle`]\n\nSuperclass `Plane` stores `(x1, y1)`; subclass `Circle` stores `(x2, y2)` and computes radius and area using `super.Show()`. Specify subclass `Circle` using `super` cleanly.",
+          "marks": 5,
+          "answer": "```java\nclass Circle extends Plane {\n    double x2, y2, radius, area;\n    Circle(double a, double b, double c, double d) {\n        super(a, b); x2 = c; y2 = d;\n    }\n    void findRadius() { radius = Math.hypot(x2 - x1, y2 - y1) / 2.0; }\n    void findArea() { area = Math.PI * radius * radius; }\n    void Show() {\n        super.Show();\n        System.out.println(\"Radius = \" + radius + \", Area = \" + area);\n    }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linear Data Structure: Class `JobQueue`]\n\nSpecify array-based class `JobQueue` implementing constructor, `void addJob(int id)`, and `int deleteJob()` with overflow/underflow guards.",
+          "marks": 5,
+          "answer": "```java\nclass JobQueue {\n    int job[], lim, front, rear;\n    JobQueue(int l) { lim = l; front = rear = -1; job = new int[lim]; }\n    void addJob(int id) {\n        if (rear == lim - 1) System.out.println(\"QUEUE FULL\");\n        else { if (front == -1) front = 0; job[++rear] = id; }\n    }\n    int deleteJob() {\n        if (front == -1 || front > rear) return -9999;\n        return job[front++];\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Linked List Traversal & Binary Tree Analysis]\n\n(a) Given `class Node { int n; Node link; }`, write an **Algorithm OR Java Method** to search and count occurrences of `key` in a linked list:\n`void SearchAndCount(Node start, int key)`\n\n(b) Study the binary tree shown below and answer:\n1. Write all the internal nodes.\n2. Post-order traversal of left subtree.\n3. Child node(s) of `E`.",
+          "marks": 5,
+          "svgDiagram": "<svg viewBox=\"0 0 440 306\" style=\"max-width:420px;width:100%;height:auto;display:block;margin:0 auto;\"><line x1=\"240\" y1=\"34\" x2=\"140\" y2=\"94\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"240\" y1=\"34\" x2=\"350\" y2=\"94\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"140\" y1=\"94\" x2=\"85\" y2=\"154\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"140\" y1=\"94\" x2=\"195\" y2=\"154\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"350\" y1=\"94\" x2=\"305\" y2=\"154\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"350\" y1=\"94\" x2=\"395\" y2=\"154\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"85\" y1=\"154\" x2=\"50\" y2=\"214\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"85\" y1=\"154\" x2=\"120\" y2=\"214\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"195\" y1=\"154\" x2=\"225\" y2=\"214\" stroke=\"#64748b\" stroke-width=\"2\" /><line x1=\"305\" y1=\"154\" x2=\"275\" y2=\"214\" stroke=\"#64748b\" stroke-width=\"2\" /><g><circle cx=\"240\" cy=\"34\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"240\" y=\"39\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">Q</text></g><g><circle cx=\"140\" cy=\"94\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"140\" y=\"99\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">J</text></g><g><circle cx=\"350\" cy=\"94\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"350\" y=\"99\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">V</text></g><g><circle cx=\"85\" cy=\"154\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"85\" y=\"159\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">E</text></g><g><circle cx=\"195\" cy=\"154\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"195\" y=\"159\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">M</text></g><g><circle cx=\"305\" cy=\"154\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"305\" y=\"159\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">T</text></g><g><circle cx=\"395\" cy=\"154\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"395\" y=\"159\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">Z</text></g><g><circle cx=\"50\" cy=\"214\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"50\" y=\"219\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">B</text></g><g><circle cx=\"120\" cy=\"214\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"120\" y=\"219\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">G</text></g><g><circle cx=\"225\" cy=\"214\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"225\" y=\"219\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">O</text></g><g><circle cx=\"275\" cy=\"214\" r=\"18\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"275\" y=\"219\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">S</text></g></svg>",
+          "svgPrintDiagram": "<svg viewBox=\"0 0 440 306\" style=\"max-width:420px;width:100%;height:auto;display:block;margin:0 auto;\"><line x1=\"240\" y1=\"34\" x2=\"140\" y2=\"94\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"240\" y1=\"34\" x2=\"350\" y2=\"94\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"140\" y1=\"94\" x2=\"85\" y2=\"154\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"140\" y1=\"94\" x2=\"195\" y2=\"154\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"350\" y1=\"94\" x2=\"305\" y2=\"154\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"350\" y1=\"94\" x2=\"395\" y2=\"154\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"85\" y1=\"154\" x2=\"50\" y2=\"214\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"85\" y1=\"154\" x2=\"120\" y2=\"214\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"195\" y1=\"154\" x2=\"225\" y2=\"214\" stroke=\"#333333\" stroke-width=\"2\" /><line x1=\"305\" y1=\"154\" x2=\"275\" y2=\"214\" stroke=\"#333333\" stroke-width=\"2\" /><g><circle cx=\"240\" cy=\"34\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"240\" y=\"39\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">Q</text></g><g><circle cx=\"140\" cy=\"94\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"140\" y=\"99\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">J</text></g><g><circle cx=\"350\" cy=\"94\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"350\" y=\"99\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">V</text></g><g><circle cx=\"85\" cy=\"154\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"85\" y=\"159\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">E</text></g><g><circle cx=\"195\" cy=\"154\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"195\" y=\"159\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">M</text></g><g><circle cx=\"305\" cy=\"154\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"305\" y=\"159\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">T</text></g><g><circle cx=\"395\" cy=\"154\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"395\" y=\"159\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">Z</text></g><g><circle cx=\"50\" cy=\"214\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"50\" y=\"219\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">B</text></g><g><circle cx=\"120\" cy=\"214\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"120\" y=\"219\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">G</text></g><g><circle cx=\"225\" cy=\"214\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"225\" y=\"219\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">O</text></g><g><circle cx=\"275\" cy=\"214\" r=\"18\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"2\" /><text x=\"275\" y=\"219\" text-anchor=\"middle\" fill=\"#000000\" font-size=\"13\" font-family=\"monospace\" font-weight=\"bold\">S</text></g></svg>",
+          "answer": "### (a) Linked List Search & Count — Algorithm & Java Method\n\n**Option 1: Step-by-Step Algorithm (`SearchAndCount(start, key)`)**\n1. **Start**\n2. Initialize traversal pointer `ptr ← start` and `cnt ← 0`.\n3. Repeat Steps 4–5 while `ptr != null`:\n4. If `ptr.n == key`, increment `cnt ← cnt + 1`.\n5. Advance `ptr ← ptr.link`.\n6. If `cnt > 0`, display `key` and `cnt`; otherwise display `\"Not found\"`.\n7. **Stop**\n\n**Option 2: Java Method**\n```java\nvoid SearchAndCount(Node start, int key) {\n    Node ptr = start;\n    int cnt = 0;\n    while (ptr != null) {\n        if (ptr.n == key) {\n            cnt++;\n        }\n        ptr = ptr.link;\n    }\n    if (cnt > 0) {\n        System.out.println(key + \" found \" + cnt + \" time(s).\");\n    } else {\n        System.out.println(key + \" not found.\");\n    }\n}\n```\n\n### (b) Binary Tree Answers\n1. **Internal Nodes** (nodes with ≥ 1 child): **`Q, J, V, E, M, T`** *(Leaves: Z, B, G, O, S)*\n2. **Post-order traversal of left subtree:** **`B, G, E, O, M, J`**\n3. **Child node(s) of `E`:** Left = **`B`**, Right = **`G`**"
+        }
+      ]
+    }
+  ]
+}

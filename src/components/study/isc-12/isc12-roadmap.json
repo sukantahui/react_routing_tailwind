@@ -12,6 +12,7 @@
     "lastUpdated": "2026-03-28"
   },
   "folder": "isc-12",
+  "disableBengali": true,
   "subject": "Computer Science",
   "segments": [
     {
@@ -1257,7 +1258,7 @@
             "passScore": 85
           },
           "previousModule": "isc-board-previous-year-papers",
-          "nextModule": null,
+          "nextModule": "isc-selection-school-papers",
           "teachingFlow": [
             "Complete Sample Papers 1–5 to reinforce fundamentals of Boolean Algebra, Numbers & Arrays",
             "Complete Sample Papers 6–10 focusing on Strings, Combinational Hardware & Linear Data Structures",
@@ -1280,6 +1281,77 @@
             "Algorithmic problem solving and clean Java OOP engineering"
           ],
           "badge": "ISC 2026 Pattern Grandmaster"
+        },
+        {
+          "moduleId": "isc-selection-school-papers",
+          "slug": "isc-2026-2027-selection-papers",
+          "title": "School Selection Examination Question Papers (2026–2027)",
+          "level": "Board Examination Scope",
+          "estimatedHours": 36,
+          "tags": [
+            "selection-exam",
+            "st-augustines-barrackpore",
+            "isc-class-12",
+            "2026-2027",
+            "solved-paper"
+          ],
+          "topics": [
+            "St. Augustine's Day School, Barrackpore — Selection Examination 2026–2027 (Solved Paper)",
+            "Barrackpore Selection Model Set 1 (Solved Paper)",
+            "St. Xavier's Selection Pattern Set 2 (Solved Paper)",
+            "Don Bosco ISC Selection Mock Set 3 (Solved Paper)",
+            "South Point Pre-Board Selection Set 4 (Solved Paper)",
+            "Loreto House Selection Pattern Set 5 (Solved Paper)",
+            "La Martiniere Selection Mock Set 6 (Solved Paper)",
+            "Modern High ISC Selection Set 7 (Solved Paper)",
+            "St. James' Pre-Board Selection Set 8 (Solved Paper)",
+            "Assembly of God Selection Mock Set 9 (Solved Paper)",
+            "Coder & AccoTax Grand Selection Set 10 (Solved Paper)"
+          ],
+          "learningOutcomes": [
+            "Practice real school-level ISC Class XII Computer Science Paper 1 (70 Marks) Selection Examination questions",
+            "Solve Part I Assertion-Reason, Duality, Bitwise/Mux MCQs, 2D Address Calculation, Infix-to-Postfix, and Recursive Tracing",
+            "Master Part II 4-variable K-Maps, Bank Loan POS Truth Tables, XOR-using-NAND, A-to-F Encoder, 8:1 MUX, Recursive Java classes, Inheritance, Stack, Linked List & Binary Trees"
+          ],
+          "prerequisites": [
+            "isc-2026-sample-question-papers"
+          ],
+          "difficulty": "Board Level",
+          "difficultyIndex": 10,
+          "summary": "Eleven complete 70-mark CISCE ISC Class XII Computer Science (Paper 1 Theory) School Selection Examination question papers (St. Augustine's Day School 2026–2027 + 10 full Selection Mock Sets) featuring Part I MCQs/Assertion-Reason/2D Address/Infix/Recursion, Part II K-Maps solved both graphically and purely via Boolean Laws, Java OOP/Matrix/Recursion with VDTs, Linked List Algorithms, and inline SVG Binary Trees.",
+          "miniProjects": [
+            "Timed 3-Hour Selection Exam Simulation & VDT Audit"
+          ],
+          "exercises": {
+            "mcq": 110,
+            "shortAnswer": 55,
+            "longAnswer": 66,
+            "coding": 55
+          },
+          "assessment": {
+            "type": "Full 70-Mark Selection Examination Evaluation",
+            "passScore": 80
+          },
+          "previousModule": "isc-2026-sample-question-papers",
+          "nextModule": null,
+          "teachingFlow": [
+            "Read the full 70-mark Selection paper within the 15-minute reading window before attempting Part II choices",
+            "Verify K-Map redundant groups, Row-Major base offset, and Stack class specification details",
+            "Inspect the Q4(b), Q5(c), Q5(d) logic circuits and Q11(b) binary tree visual diagrams"
+          ],
+          "commonMistakes": [
+            "Assuming B[2][1] equals Base B[1][1] instead of deducting 1 row offset in Row-Major calculation",
+            "Evaluating ^ left-to-right instead of right-associatively in C ^ D ^ E",
+            "Including redundant Quad (0,1,2,3) in Q3(a) after A'D and B'D' already cover all cells"
+          ],
+          "examTips": [
+            "Show complete intermediate dry-run calls for Happy(9, 2) and base-case trace for RevWord",
+            "Verify super(...) constructor arguments cleanly before writing Area.doarea()"
+          ],
+          "realLifeApplications": [
+            "School Selection & Pre-Board readiness for CISCE Class XII Computer Science"
+          ],
+          "badge": "Selection Paper Strategist"
         }
       ]
     }

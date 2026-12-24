@@ -1,0 +1,259 @@
+{
+  "paperId": "ST-AUGUSTINES-BARRACKPORE-SEL-2026-27",
+  "schoolName": "St. Augustine's Day School, Barrackpore",
+  "examSession": "Selection Examination · Session 2026-2027",
+  "title": "St. Augustine's Day School Barrackpore — Class X Selection Exam (2026–27)",
+  "duration": "2 Hours",
+  "totalMarks": 100,
+  "prerequisites": "ICSE Class X Computer Applications 2027 Syllabus (Java with BlueJ)",
+  "instructions": [
+    "FM: 100 | TIME: 2 HRS | Session 2026-2027.",
+    "Section A [40 Marks]: Attempt all questions from this Section.",
+    "Section B [60 Marks]: Answer any four questions from this Section. Each program should be written using Variable description/Mnemonic codes such that the logic of the program is clearly depicted."
+  ],
+  "sections": [
+    {
+      "section": "A (Part 1 — Question 1)",
+      "type": "Compulsory Multiple Choice Questions",
+      "totalQuestions": 20,
+      "marksPerQuestion": 1,
+      "description": "Choose the correct answers to the questions from the given options and write the correct answers only. [20 Marks]",
+      "questions": [
+        {
+          "q": "(i) Identify the OOP concept depicted in the picture given below [1]\n\n`[Picture: A finger pressing a wall light switch on/off without seeing the hidden internal wiring behind the wall plate]`\n(a) Switch-case construct\n(b) Data handling\n(c) Data Abstraction\n(d) Data passing",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Data Abstraction**\n\n**Explanation:** A light switch exposes only the essential ON/OFF interface while hiding the internal electrical wiring — the classic real-world analogy for **Data Abstraction**.",
+          "hint": "Essential features are shown while background implementation details remain hidden."
+        },
+        {
+          "q": "(ii) Consider the given literals: `'7'`, `14`, `5`, `'D'`, `'*'`, `'\\n'`, `(int) 'p'` [1]\nWhich of the following statement is correct?\n(a) 3-character literals and 4 integer literals\n(b) 4-character literals and 3 integer literals\n(c) All are character literals\n(d) All are integer literals",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 4-character literals and 3 integer literals**\n\n**Explanation:**\n- **4 character literals:** `'7'`, `'D'`, `'*'`, `'\\n'`\n- **3 integer values/literals:** `14`, `5`, `(int) 'p'` (`112`).",
+          "hint": "Single quotes represent `char`, whereas `(int) 'p'` casts `'p'` to integer."
+        },
+        {
+          "q": "(iii) Which of the following statement is an example for explicit typecasting? [1]\n`(p) int amount = 45;`     `(q) int amount = 24*24;`\n`(r) int amount = Integer.parseInt(\"45\");`     `(s) int amount = (int) (45.75);`\nIdentify the correct option:\n(a) p and s are implicit conversion\n(b) q is implicit and r is explicit conversion\n(c) r is explicit and s is implicit conversion\n(d) r is implicit and s is explicit conversion",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) r is implicit and s is explicit conversion**\n\n**Explanation:** Statement `(s)` `(int)(45.75)` explicitly casts a `double` value to `int` using the cast operator `(int)`. Thus among the choices, `(d)` correctly identifies `s` as explicit conversion.",
+          "hint": "Look for the option that identifies `(s)` as explicit typecasting."
+        },
+        {
+          "q": "(iv) Picture of `class: Car` and 3 `objects`: `(1) Audi`, `(2) Nissan`, `(3) Volvo`. [1]\n```\n  [ class: Car ]  |   objects:  [1] Audi   [2] Nissan   [3] Volvo\n```\nIn the above picture, *Car* is a **class** and *Audi, Nissan* and *Volvo* are the **objects**. Identify the **correct** Java statement to create the **2nd object** of the class **Car**.\n(a) `Nissan Car = new Car();`\n(b) `Car Nissan = new Nissan();`\n(c) `Car Audi = new Car();`\n(d) `Car Nissan = new Car();`",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `Car Nissan = new Car();`**\n\n**Explanation:** Java object creation follows `ClassName objectName = new ClassName();`. The class is `Car` and the 2nd object is `Nissan` → **`Car Nissan = new Car();`**.",
+          "hint": "Class name comes first on both sides, and object #2 is `Nissan`."
+        },
+        {
+          "q": "(v) Arrange the following in the descending order of number of bytes occupied. [1]\n(i) `char x[20]`     (ii) `int a[4][2]`     (iii) `double b[6]`\n(a) (iii), (ii), (i)\n(b) (iii), (i), (ii)\n(c) (ii), (iii), (i)\n(d) (i), (ii), (iii)",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) (iii), (i), (ii)**\n\n**Byte Calculation:**\n- `(iii) double b[6]` = `6 × 8 bytes = 48 bytes`\n- `(i) char x[20]` = `20 × 2 bytes = 40 bytes`\n- `(ii) int a[4][2]` = `4 × 2 × 4 bytes = 32 bytes`\n\nDescending order (`48 > 40 > 32`): **(iii), (i), (ii)**.",
+          "hint": "Sizes in Java: `double` = 8B, `int` = 4B, `char` = 2B."
+        },
+        {
+          "q": "(vi) Assertion (A): A continue statement is an appropriate choice for a menu-driven program to start fall-through in a switch-case construct.\nReason (R): Fall-through can be stopped with a break statement.\n(a) Both Assertion(A) and Reason(R) are true, and Reason is the correct explanation for Assertion.\n(b) Both Assertion(A) and Reason(R) are true, but Reason is not the correct explanation for Assertion.\n(c) Assertion(A) is true, and Reason(A) is false.\n(d) Assertion(A) is false, and Reason(R) is true.",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Assertion(A) is false, and Reason(R) is true.**\n\n**Explanation:** Fall-through occurs naturally by omitting `break;`, not by using `continue` (so A is false). A `break;` exits the switch block and stops fall-through (so R is true).",
+          "hint": "`switch` uses `break;` — `continue` belongs to loops."
+        },
+        {
+          "q": "(vii) Which of the following is NOT a property of a local variable? [1]\n(a) It is declared inside a method or block.\n(b) It comes into existence when control enters the block.\n(c) It can be accessed throughout the class.\n(d) It is destroyed when control leaves the block.",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) It can be accessed throughout the class.**\n\n**Explanation:** Local variables are strictly scoped inside the method/block where they are declared; instance variables (not local variables) can be accessed throughout the class.",
+          "hint": "Only instance/class variables have class-wide visibility."
+        },
+        {
+          "q": "(viii) Select the correct Java expression for: The average of `x` and `y` multiplied by `5` [1]\n(a) `x+y/25`\n(b) `(x+y)/2*5`\n(c) `(x+y)/(2*5)`\n(d) `x+(y/2)*5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(x+y)/2*5`**\n\n**Explanation:** Average of `x` and `y` is `(x + y) / 2`. Since `/` and `*` evaluate left-to-right, `(x+y)/2*5` equals `((x + y) / 2) * 5`.",
+          "hint": "Parentheses around `(x+y)` ensure addition happens before division and multiplication."
+        },
+        {
+          "q": "(ix) What will be the output? [1]\n`System.out.println(String.valueOf(25) + 0.5);`\n(a) 30\n(b) 250.5\n(c) 25.5\n(d) Error",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 250.5**\n\n**Explanation:** `String.valueOf(25)` returns the String `\"25\"`. Adding `0.5` performs String concatenation (`\"25\" + \"0.5\"`) → `\"250.5\"`.",
+          "hint": "`String + double` concatenates text rather than adding numerically."
+        },
+        {
+          "q": "(x) Which statement correctly prints: `He said \"Hello\"` [1]\n(a) `System.out.println(\"He said \"Hello\"\");`\n(b) `System.out.println(\"He said \\\"Hello\\\"\");`\n(c) `System.out.println(\"He said \\Hello\\\");`\n(d) `System.out.println(\"He said Hello\");`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `System.out.println(\"He said \\\"Hello\\\"\");`**\n\n**Explanation:** Double quotes inside a Java String literal must be escaped using `\\\"`.",
+          "hint": "Use escape sequence `\\\"` to print a quotation mark."
+        },
+        {
+          "q": "(xi) Evaluating the expression `96 / 4 / 2 + 17 % 5 * 3` results in [1]\n(a) 13\n(b) 6\n(c) 3\n(d) 18",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) 18**\n\n**Step-by-Step:**\n- `96 / 4 = 24`\n- `24 / 2 = 12`\n- `17 % 5 = 2`\n- `2 * 3 = 6`\n- `12 + 6 = 18`.",
+          "hint": "Evaluate `/`, `%`, `*` left-to-right before `+`."
+        },
+        {
+          "q": "(xii) A banking application displays a menu with options such as Deposit, Withdraw, Check Balance and Exit. After completing an operation, the menu is displayed again until the user selects Exit. Which loop is most appropriate for this situation? [1]\n(a) for loop\n(b) while loop\n(c) do-while loop\n(d) nested loop",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) do-while loop**\n\n**Explanation:** Menu-driven programs must display the menu at least once before checking the exit condition, making exit-controlled `do-while` ideal.",
+          "hint": "Executes at least once regardless of initial state."
+        },
+        {
+          "q": "(xiii) `Math.min(Math.ceil(-4.7), Math.floor(-4.2)) =` [1]\n(a) -5.0\n(b) -4.0\n(c) -4.2\n(d) -4.7",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) -5.0**\n\n**Explanation:** `Math.ceil(-4.7) = -4.0` and `Math.floor(-4.2) = -5.0`. `Math.min(-4.0, -5.0)` = **`-5.0`**.",
+          "hint": "On the negative number line, `floor(-4.2)` goes left to `-5.0`."
+        },
+        {
+          "q": "(xiv) A St. Augustine's Day School, Barrackpore student wants to input the registration number and Aadhaar number. Which pair of Scanner class functions is most appropriate to accept these values? [1]\n(a) `nextLong()` and `nextInt()`\n(b) `nextInt()` and `nextLong()`\n(c) `nextDouble()` and `nextLong()`\n(d) `next()` and `nextLong()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `nextInt()` and `nextLong()`**\n\n**Explanation:** A typical integer registration number fits in `int` (`nextInt()`), whereas a 12-digit Aadhaar number exceeds 32-bit `int` capacity and requires `long` (`nextLong()`).",
+          "hint": "Aadhaar is 12 digits (too large for `int`), while registration number is an `int`."
+        },
+        {
+          "q": "(xv) The output of the following code segment is, [1]\n```java\nString s = \"Curiosity opens new doors\";\nSystem.out.println((s.charAt(0) + s.indexOf('o') + s.lastIndexOf('o')) + \" \" + s.charAt(6));\n```\n(a) C26 i\n(b) 93 i\n(c) 93i\n(d) C26i",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `93 i`**\n\n**Step-by-Step Trap Trace:**\n- Inside the parentheses `(s.charAt(0) + s.indexOf('o') + s.lastIndexOf('o'))`, there is NO String yet, so Java widens `'C'` to its ASCII code **`67`**!\n- `s.indexOf('o')` = `4` (`C(0)u(1)r(2)i(3)o(4)`).\n- `s.lastIndexOf('o')` = `22` (`...d(20)o(21)o(22)r(23)s(24)`).\n- `67 + 4 + 22 = 93`.\n- `s.charAt(6)` = `'i'`, separated by `\" \"` → **`93 i`**.",
+          "hint": "`char + int` performs numeric ASCII addition (`'C'` = 67) before concatenating with `\" \"`!"
+        },
+        {
+          "q": "(xvi) Given the code segment, [1]\n```java\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= 5; j++) {\n        if (i + j == 6)\n            break;\n        System.out.print(i * j + \" \");\n    }\n    System.out.println();\n}\n```\n(a) 1 2 3 4 / 2 4 6 / 3 6 / 4\n(b) 1 2 3 4 / 2 4 6 / 3 6 / 4 8 12 16 20\n(c) 1 2 3 4 5 / 2 4 6 8 / 3 6 9 / 4 8\n(d) 1 2 3 4 / 2 4 6 / 3 6",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)**\n```\n1 2 3 4\n2 4 6\n3 6\n4\n```\n\n**Explanation:** `break;` exits the inner `j` loop as soon as `i + j == 6` (`i=1→j=5`, `i=2→j=4`, `i=3→j=3`, `i=4→j=2`).",
+          "hint": "Trace each row `i = 1..4` until `i + j == 6` triggers `break;`."
+        },
+        {
+          "q": "(xvii) Given the following code segment, [1]\n```java\nif (n % 2 == 0)\n    value = n / 2;\nelse\n    value = n * 2;\n```\nWhich of the ternary statements give the same result as above?\n(a) `value = (n%2!=0)? n/2 :n*2;`\n(b) `value = (n%2!=0) ? n*2;n/2;`\n(c) `value = (n%2==0) ? 0 : n/2;`\n(d) `value = (n%2!=0)? n*2:n/2;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `value = (n%2!=0)? n*2:n/2;`**\n\n**Explanation:** When `n % 2 != 0` (odd), `value = n * 2`; otherwise (even), `value = n / 2`. Note `(b)` uses invalid `;` instead of `:`.",
+          "hint": "Check both the inverted condition logic and valid `? ... : ...` syntax."
+        },
+        {
+          "q": "(xviii) Which one of the following Java statements assign `50` as the **second element** of a `3x3` array? [1]\n(a) `x[0][1]=50;`\n(b) `x[0][2]=50;`\n(c) `x[2][0]=50;`\n(d) `x[2][2]=50;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `x[0][1]=50;`**\n\n**Explanation:** Row `0` starts with `x[0][0]` (1st element) followed by `x[0][1]` (2nd element).",
+          "hint": "First element is `[0][0]`, second element is `[0][1]`."
+        },
+        {
+          "q": "(xix) To extract the word `NOW` from the word `\"ACKNOWLEDGEMENT\"`, the Java statement `\"ACKNOWLEDGEMENT\".substring(3, ...............)` is used. [1]\nChoose the correct number to fill in the blank.\n(a) 6\n(b) 7\n(c) 5\n(d) 8",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) 6**\n\n**Explanation:** `A(0) C(1) K(2) N(3) O(4) W(5) L(6)...` — `substring(3, 6)` extracts indices `3, 4, 5` → `\"NOW\"`.",
+          "hint": "End index in `substring(start, end)` is exclusive (`start + length = 3 + 3 = 6`)."
+        },
+        {
+          "q": "(xx) The output of the statement `\"CONCENTRATION\".compareTo(\"COINCIDE\")` is [1]\n(a) 9\n(b) 7\n(c) 5\n(d) (-1)",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) 5**\n\n**Explanation:** `'C'` and `'O'` match at indices 0 and 1. First mismatch is index 2: `'N'` (ASCII `78`) vs `'I'` (ASCII `73`). `78 - 73 = 5`.",
+          "hint": "Compute `'N' - 'I'` in ASCII."
+        }
+      ]
+    },
+    {
+      "section": "A (Part 2 — Question 2)",
+      "type": "Compulsory Short, Expression, Debug & Code Completion Questions",
+      "totalQuestions": 10,
+      "marksPerQuestion": 2,
+      "description": "Attempt all 10 short questions (i through x). Each carries 2 marks [20 Marks].",
+      "questions": [
+        {
+          "q": "(i) An integer array `a[]` contains 9 elements. Write a Java expression to find the square of the middle element divided by the sum of the first and the second-last element of the array. Store the result in an integer variable. [2]",
+          "marks": 2,
+          "answer": "**Java Expression:**\n```java\nint res = (a[4] * a[4]) / (a[0] + a[7]);\n```\n*(For 9 elements at indices `0..8`: first = `a[0]`, middle = `a[4]`, second-last = `a[7]`.)*",
+          "hint": "Middle index of `a[0..8]` is `4`, first is `0`, second-last is `7`."
+        },
+        {
+          "q": "(ii) Priti wants to include only `Scanner` class in her java program. Write a Java statement to help Priti accomplish the task. [2]",
+          "marks": 2,
+          "answer": "**Java Import Statement:**\n```java\nimport java.util.Scanner;\n```",
+          "hint": "Import the specific class rather than using `.*` wildcard."
+        },
+        {
+          "q": "(iii) Given, `p = 4, q = 6, r = 7`, evaluate the expression: [2]\n```java\np += r-- / q + ++p * --r;\n```",
+          "marks": 2,
+          "answer": "**Final Result:** `p = 30`\n\n**Step-by-Step Evaluation (`p = p + (...)` saving initial `p = 4` on LHS):**\n1. `r--` → uses `7`, `r` becomes `6`\n2. `7 / 6` (integer division) → `1`\n3. `++p` → increments `p` to `5`, uses `5`\n4. `--r` → decrements `r` to `5`, uses `5`\n5. `++p * --r` = `5 * 5 = 25`\n6. RHS = `1 + 25 = 26`\n7. `p = 4 + 26 = 30`.",
+          "hint": "Remember Java evaluates LHS operand value (`4`) before updating `p` inside `++p` on RHS."
+        },
+        {
+          "q": "(iv) Anushka was instructed to assign the **first twelve** natural numbers in a 2D array named `MyArray` of dimension `3X4`. Write a java statement to accomplish the task. [2]",
+          "marks": 2,
+          "answer": "**Java Declaration & Initialization Statement:**\n```java\nint MyArray[][] = {\n    {1, 2, 3, 4},\n    {5, 6, 7, 8},\n    {9, 10, 11, 12}\n};\n```",
+          "hint": "Natural numbers start from `1`, arranged across `3` rows of `4` integers."
+        },
+        {
+          "q": "(v) Rajat came across the following program snippet and was asked to write a statement to create an object of the above class named `Test`. What would be the correct answer for his requirement. [2]\n```java\nclass Test {\n    Test(String name, int marks) {\n        String testName = name; fullMarks = marks;\n    }\n    ...\n}\n```",
+          "marks": 2,
+          "answer": "**Object Creation Statement:**\n```java\nTest obj = new Test(\"Computer Applications\", 100);\n```\n*(Any valid `String` and `int` arguments matching the `(String, int)` constructor parameter order.)*",
+          "hint": "Pass a `String` literal and an `int` argument to the parameterized constructor."
+        },
+        {
+          "q": "(vi) `public void show(int x, char ch)` [2]\nThe above method prototype indicates a function that will accept an integer value and a character value, and returns nothing. Suggest changes in the prototype so that it will accept a `long` value and return a `character`.",
+          "marks": 2,
+          "answer": "**Updated Method Prototype:**\n```java\npublic char show(long x, char ch)\n```\n*(Change return type from `void` to `char` and parameter `int x` to `long x` — or `public char show(long x)` if replacing the parameter list with a single `long`.)*",
+          "hint": "Replace `void` with `char` and `int` with `long`."
+        },
+        {
+          "q": "(vii) Ravi has written the following code to check whether a number is a Neon Number. However, the code does not produce the desired result due to an error. Identify the error type (Syntax / Logical / Runtime) and write only the corrected statement. [2]\n```java\nclass Neon {\n    void check(int n) {\n        int sq = n * n, sum = 0;\n        do {\n            sum = sum + sq % 10;\n            sq = sq / 10;\n        }\n        while(n != 0);\n        if(sum == n)\n            System.out.println(\"Neon Number\");\n    }\n}\n```",
+          "marks": 2,
+          "answer": "**Error Type:** **Logical Error** *(infinite loop because `n` never changes inside the loop)*\n\n**Corrected Statement:**\n```java\nwhile (sq != 0);\n```",
+          "hint": "`sq` is the number being divided by `10`, not `n`."
+        },
+        {
+          "q": "(viii) Consider the following code segment which sorts the array in **descending order** using Selection sort technique. Fill in the blanks `(a)` and `(b)` with appropriate java statements. [2]\n```java\nint a[] = {45, 12, 78, 34, 56};\nfor (int i = 0; i < a.length - 1; i++) {\n    int small = a[i];\n    int pos = i;\n    for (int j = i + 1; j < a.length; j++) {\n        if (_____(a)_____) {\n            small = a[j];\n            pos = j;\n        }\n    }\n    a[pos] = _____(b)_____;\n    a[i] = small;\n}\n```",
+          "marks": 2,
+          "answer": "**Blanks:**\n- `(a)`: **`a[j] > small`** *(finds the largest element for descending order)*\n- `(b)`: **`a[i]`** *(moves original element `a[i]` into `a[pos]` during swap)*",
+          "hint": "For descending Selection Sort, select elements greater than the current candidate and swap `a[i]` with `a[pos]`."
+        },
+        {
+          "q": "(ix) What does the method call `\"ICSE\".startsWith(\"\", 0)` return in Java? [2]",
+          "marks": 2,
+          "answer": "**Return Value:** **`true`** (`boolean`)\n\n**Explanation:** In Java, an empty string `\"\"` is considered a valid prefix at any valid offset (`0 <= offset <= length`).",
+          "hint": "Index `0` is valid (`<= 4`), and every string starts with empty prefix `\"\"`."
+        },
+        {
+          "q": "(x) What is the return value and data type of the expression: [2]\n```java\nMath.round(Math.abs(Math.floor(-5.6) + Math.pow(2, 3)))\n```",
+          "marks": 2,
+          "answer": "**Return Value:** `2` | **Data Type:** `long`\n\n**Step-by-Step:**\n1. `Math.floor(-5.6)` = `-6.0`\n2. `Math.pow(2, 3)` = `8.0`\n3. `-6.0 + 8.0` = `2.0`\n4. `Math.abs(2.0)` = `2.0` (`double`)\n5. `Math.round(2.0)` returns **`2`** of type **`long`**.",
+          "hint": "`Math.round(double)` always returns `long`."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Programming Questions (Answer any 4 questions)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 15,
+      "description": "Answer any four questions from this Section [60 Marks]. Write clean BlueJ Java programs along with Variable Description Tables (VDT).",
+      "questions": [
+        {
+          "q": "Question 3 [Class Design — bmiStatus]\n\nWrite a program to design a class **`bmiStatus`** with the following specifications:\n\n**Data members / Instance variables:**\n1. `int w` - to store weight\n2. `int h` - to store height\n3. `double bmi` - to store the calculated value of bmi\n4. `String status` - to store status based on the bmi\n\n**Member functions:**\n1. `void input()` - to accept the values of weight and height of a person\n2. `void calculate()` - to calculate the value of bmi based on weight and height using the formula `bmi = w / (h)^2`\n3. `void display()` - to determine the status based on the value of bmi and display details:\n\n| Bmi | Status |\n| :--- | :--- |\n| Less than 18.5 | Underweight |\n| Greater than 18.5 but less than 25.0 | Normal Weight |\n| Greater than 25.0 but less than 30.0 | Overweight |\n| Greater than 30.0 but less than 35.0 | Class 1 Obese |\n| Greater than 35.0 | Class 2 Obese |\n\nWrite the `main` method and invoke the functions appropriately.",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class bmiStatus {\n    private int w;\n    private int h;\n    private double bmi;\n    private String status;\n\n    public void input() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter weight (w): \");\n        w = sc.nextInt();\n        System.out.print(\"Enter height (h): \");\n        h = sc.nextInt();\n    }\n\n    public void calculate() {\n        bmi = (double) w / Math.pow(h, 2);\n    }\n\n    public void display() {\n        if (bmi < 18.5) {\n            status = \"Underweight\";\n        } else if (bmi < 25.0) {\n            status = \"Normal Weight\";\n        } else if (bmi < 30.0) {\n            status = \"Overweight\";\n        } else if (bmi <= 35.0) {\n            status = \"Class 1 Obese\";\n        } else {\n            status = \"Class 2 Obese\";\n        }\n        System.out.println(\"Weight : \" + w);\n        System.out.println(\"Height : \" + h);\n        System.out.println(\"BMI    : \" + bmi);\n        System.out.println(\"Status : \" + status);\n    }\n\n    public static void main(String[] args) {\n        bmiStatus obj = new bmiStatus();\n        obj.input();\n        obj.calculate();\n        obj.display();\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `w` | `int` | Stores person's weight |\n| `h` | `int` | Stores person's height |\n| `bmi` | `double` | Stores calculated BMI value |\n| `status` | `String` | Stores health classification based on `bmi` |\n| `obj` | `bmiStatus` | Object created in `main()` |",
+          "hint": "Cast `(double) w` or use `Math.pow(h, 2)` so integer division doesn't truncate `bmi` to zero."
+        },
+        {
+          "q": "Question 4 [2D Array — Swap First and Last Rows of 4×4 Matrix]\n\nWrite a program to accept integer elements in a `4 × 4` array. Interchange (Swap) the elements of the **first row** with that of the **last row**. Display the original array and the modified array in matrix form.",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class MatrixSwapFirstLastRow {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[][] mat = new int[4][4];\n\n        System.out.println(\"Enter 16 integers for the 4x4 matrix:\");\n        for (int i = 0; i < 4; i++) {\n            for (int j = 0; j < 4; j++) {\n                mat[i][j] = sc.nextInt();\n            }\n        }\n\n        System.out.println(\"Original 4x4 Matrix:\");\n        for (int i = 0; i < 4; i++) {\n            for (int j = 0; j < 4; j++) {\n                System.out.print(mat[i][j] + \"\\t\");\n            }\n            System.out.println();\n        }\n\n        // Swap row 0 (first row) with row 3 (last row)\n        for (int j = 0; j < 4; j++) {\n            int temp = mat[0][j];\n            mat[0][j] = mat[3][j];\n            mat[3][j] = temp;\n        }\n\n        System.out.println(\"Modified 4x4 Matrix (First & Last Rows Swapped):\");\n        for (int i = 0; i < 4; i++) {\n            for (int j = 0; j < 4; j++) {\n                System.out.print(mat[i][j] + \"\\t\");\n            }\n            System.out.println();\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `mat` | `int[][]` | Stores `4 × 4` matrix integers |\n| `i, j` | `int` | Row and column loop counters |\n| `temp` | `int` | Temporary swap variable during row interchange |",
+          "hint": "Loop column index `j` from `0` to `3` and swap `mat[0][j]` with `mat[3][j]`."
+        },
+        {
+          "q": "Question 5 [Number Logic — Adam Number]\n\nWrite a program to accept a number and check if it is an **Adam number** or not.\n*(An Adam Number is such that the square of the number and the square of its reverse are reverses of each other.)*\n\n**Example:** `12` is an Adam Number:\n- Reverse of `12` → `21`\n- Square of `12` → `144`\n- Square of `21` → `441`\n- `144` and `441` are reverse of each other.",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class AdamNumberCheck {\n    public static int reverse(int num) {\n        int rev = 0;\n        while (num > 0) {\n            rev = rev * 10 + (num % 10);\n            num /= 10;\n        }\n        return rev;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a positive integer: \");\n        int n = sc.nextInt();\n\n        int revN = reverse(n);\n        int sqN = n * n;\n        int sqRevN = revN * revN;\n\n        if (reverse(sqN) == sqRevN) {\n            System.out.println(n + \" is an Adam Number.\");\n        } else {\n            System.out.println(n + \" is NOT an Adam Number.\");\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `n` | `int` | Original integer input |\n| `revN` | `int` | Reverse of `n` |\n| `sqN` | `int` | Square of original number (`n * n`) |\n| `sqRevN` | `int` | Square of reversed number (`revN * revN`) |\n| `num, rev` | `int` | Helper parameter and reversed accumulator inside `reverse()` |",
+          "hint": "Write a reusable `reverse(int num)` method and test whether `reverse(n * n) == revN * revN`."
+        },
+        {
+          "q": "Question 6 [Method Overloading — `view`]\n\nWrite a program to overload the function **`view`** as follows:\n1. `view(int n)` — Displays the sum of the given series:\n`- 1 + 3 - 7 + 15 - 31 + ....` *(up to `n` terms)*\n2. `view()` — Displays the following pattern using nested loop logic:\n```\n#  @  #\n@  #  @\n#  @  #\n```\n*(Method call need not be shown — `main()` included for completeness.)*",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\npublic class OverloadView {\n    // Overload 1: Series -1 + 3 - 7 + 15 - 31 + ... up to n terms\n    public void view(int n) {\n        int sum = 0;\n        int term = 1;\n        for (int i = 1; i <= n; i++) {\n            if (i % 2 == 1) {\n                sum -= term;\n            } else {\n                sum += term;\n            }\n            term = term * 2 + 1; // Generates 1, 3, 7, 15, 31, ...\n        }\n        System.out.println(\"Series Sum = \" + sum);\n    }\n\n    // Overload 2: 3x3 alternating checkerboard pattern\n    public void view() {\n        for (int i = 1; i <= 3; i++) {\n            for (int j = 1; j <= 3; j++) {\n                if ((i + j) % 2 == 0) {\n                    System.out.print(\"#\\t\");\n                } else {\n                    System.out.print(\"@\\t\");\n                }\n            }\n            System.out.println();\n        }\n    }\n\n    public static void main(String[] args) {\n        OverloadView obj = new OverloadView();\n        obj.view(5);\n        obj.view();\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `n` | `int` | Number of series terms |\n| `sum` | `int` | Stores alternating sum of series |\n| `term` | `int` | Generates `2^i - 1` (`1, 3, 7, 15, 31, ...`) |\n| `i, j` | `int` | Loop row and column counters |",
+          "hint": "Notice magnitudes double plus one (`1, 3, 7, 15, 31`) with alternating `-` on odd terms; checkerboard prints `#` when `(i + j) % 2 == 0`."
+        },
+        {
+          "q": "Question 7 [String Parsing — Unique Registration Number]\n\nA student is appearing for an examination where a Unique Registration Number is used. The registration number follows the format stated below:\n`7 digit number / 3 digit number` where:\n1. The first digit represents the type of stream (`1` for Humanities, `2` for Commerce or `3` for Science).\n2. The next two digits represent the year of examination (last two digits of the year).\n3. The next four digits represent the school code (a 4-digit number).\n4. The last three digits represent the student's individual registration number.\n\nDesign a class to input the student's name and his/her Unique Registration Number. Display the student details as follows:\n```\nSTUDENT NAME : AYUSH CHANDA\nUNIQUE REGISTRATION NUMBER: 1263697/102\nStream : Humanities\nYear of Examination : 26\nSchool Code :3697\nStudent's Registration number : 102\n```",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class RegistrationParser {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter Student Name: \");\n        String name = sc.nextLine().trim();\n        System.out.print(\"Enter Unique Registration Number (e.g., 1263697/102): \");\n        String reg = sc.nextLine().trim();\n\n        char streamDigit = reg.charAt(0);\n        String stream;\n        switch (streamDigit) {\n            case '1': stream = \"Humanities\"; break;\n            case '2': stream = \"Commerce\"; break;\n            case '3': stream = \"Science\"; break;\n            default:  stream = \"Invalid Stream\";\n        }\n\n        String year = reg.substring(1, 3);\n        String schoolCode = reg.substring(3, 7);\n        int slashPos = reg.indexOf('/');\n        String studRegNo = (slashPos != -1) ? reg.substring(slashPos + 1) : reg.substring(7);\n\n        System.out.println(\"STUDENT NAME : \" + name);\n        System.out.println(\"UNIQUE REGISTRATION NUMBER: \" + reg);\n        System.out.println(\"Stream : \" + stream);\n        System.out.println(\"Year of Examination : \" + year);\n        System.out.println(\"School Code :\" + schoolCode);\n        System.out.println(\"Student's Registration number : \" + studRegNo);\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `name` | `String` | Stores student full name |\n| `reg` | `String` | Stores formatted registration string `1263697/102` |\n| `streamDigit` | `char` | First digit extracting stream code (`1`, `2`, `3`) |\n| `stream, year, schoolCode, studRegNo` | `String` | Parsed fields extracted via `substring()` |",
+          "hint": "Use `substring(1, 3)` for Year, `substring(3, 7)` for School Code, and after `'/'` for Individual Registration Number."
+        },
+        {
+          "q": "Question 8 [1D Array & Bubble Sort — Ascending First Half, Descending Second Half]\n\nWrite a program to accept a `12` element integer array. Use **bubble sort** to arrange the elements of the **first half** of the array in **ascending order** and the **second half** in **descending order**. Display the original array and the modified array.",
+          "marks": 15,
+          "answer": "**Complete BlueJ Java Solution:**\n\n```java\nimport java.util.Scanner;\n\npublic class HalfBubbleSort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] arr = new int[12];\n\n        System.out.println(\"Enter 12 integers:\");\n        for (int i = 0; i < 12; i++) {\n            arr[i] = sc.nextInt();\n        }\n\n        System.out.print(\"Original Array : \");\n        for (int i = 0; i < 12; i++) System.out.print(arr[i] + \" \");\n        System.out.println();\n\n        // 1. Bubble Sort first half (indices 0..5) in Ascending order\n        for (int i = 0; i < 5; i++) {\n            for (int j = 0; j < 5 - i; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int temp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = temp;\n                }\n            }\n        }\n\n        // 2. Bubble Sort second half (indices 6..11) in Descending order\n        for (int i = 0; i < 5; i++) {\n            for (int j = 6; j < 11 - i; j++) {\n                if (arr[j] < arr[j + 1]) {\n                    int temp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = temp;\n                }\n            }\n        }\n\n        System.out.print(\"Modified Array : \");\n        for (int i = 0; i < 12; i++) System.out.print(arr[i] + \" \");\n        System.out.println();\n    }\n}\n```\n\n### Variable Description Table (VDT):\n\n| Variable | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `arr` | `int[]` | 12-element integer array |\n| `i, j` | `int` | Outer pass and inner comparison indices |\n| `temp` | `int` | Temporary swap variable during bubble sort |",
+          "hint": "Sort indices `0..5` with `arr[j] > arr[j+1]` (ascending) and indices `6..11` with `arr[j] < arr[j+1]` (descending)."
+        }
+      ]
+    }
+  ]
+}

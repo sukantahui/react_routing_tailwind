@@ -1490,7 +1490,7 @@
     },
     {
       "segmentId": "test-paper",
-      "title": "Segment 9 – Test Paper (Solved Board Papers, 20 Model Papers, 30 Probable Sets & 20 Assertion-Reason Sets)",
+      "title": "Segment 9 – Test Paper (Solved Board Papers, 20 Model Papers, 30 Probable Sets, Assertion-Reason & School Pre-Boards)",
       "level": "Board Examination Scope",
       "summary": "Authentic, solved ICSE Class X Computer Applications board examination papers (2026 – 2022), 20 comprehensive model sample papers, 30 Probable 2027 Board Exam Question Sets, and 20 exclusive Assertion (A) & Reason (R) Question Sets (400 pattern-pure board exam MCQs with answers, explanations, and printable sheets).",
       "allocatedHours": 180,
@@ -1831,6 +1831,73 @@
           ],
           "badge": "ICSE Assertion-Reason Master",
           "previousModule": "009_003_icse-2027-probable-question-sets",
+          "nextModule": "009_005_school-preboard-question-papers"
+        },
+        {
+          "moduleId": "school-preboard-question-papers",
+          "slug": "009_005_school-preboard-question-papers",
+          "title": "School Pre-Board & Selection Question Papers (2026–27 Archive)",
+          "level": "Board Examination Scope",
+          "difficulty": "Advanced",
+          "difficultyIndex": 21,
+          "estimatedHours": 8,
+          "summary": "Real ICSE Class X Computer Applications Pre-Board & Selection Examination question papers from reputed schools (St Claret School, St. Augustine's Day School Barrackpore — Session 2026–27) with complete solved Section A MCQs, trace/output questions, Section B BlueJ Java programs, and Variable Description Tables (VDT).",
+          "tags": [
+            "school-preboard",
+            "st-claret-school",
+            "st-augustines-barrackpore",
+            "icse-class-10",
+            "pre-board-2026-27",
+            "100-marks",
+            "bluej-solutions",
+            "vdt"
+          ],
+          "topics": [
+            "St Claret School — Class X Pre-Board I (Session 2026–27, F.M. 100)",
+            "St. Augustine's Day School Barrackpore — Class X Selection Exam (Session 2026–27, F.M. 100)"
+          ],
+          "learningOutcomes": [
+            "Solve authentic school-level ICSE Class X Pre-Board I examination papers strictly under 2-hour conditions",
+            "Master tricky school Section A Assertion-Reason traps, index-based String/Math expressions, and exit-control rewrites",
+            "Write modular BlueJ Section B solutions with complete Variable Description Tables"
+          ],
+          "prerequisites": [
+            "009_004_icse-assertion-reason-sets"
+          ],
+          "miniProjects": [
+            "St Claret School Pre-Board I Timed 100-Mark Assessment"
+          ],
+          "exercises": {
+            "mcq": 40,
+            "coding": 12,
+            "projects": 2
+          },
+          "assessment": {
+            "type": "Complete 100-Mark School Pre-Board Paper Archive",
+            "passScore": 85
+          },
+          "useCases": [
+            "Comparing difficulty and question patterns across actual ICSE school Pre-Board papers"
+          ],
+          "careerSkills": [
+            "Handling trickier school Pre-Board output traps cleanly",
+            "Structured class design, array searching, and menu-driven Java formatting"
+          ],
+          "commonMistakes": [
+            "Missing leading whitespace in substring traces such as \"Graphics Art\".substring(8)",
+            "Overlooking return type vs sample return value in compareTo() MCQs"
+          ],
+          "references": [
+            "St Claret School Class X Pre-Board I Question Paper (Session 2026–27)"
+          ],
+          "teachingTips": [
+            "Attempt Section A in 35 minutes without IDE assistance and verify every index and operator precedence step manually."
+          ],
+          "preReading": [
+            "All ICSE Class X Segments 1–8"
+          ],
+          "badge": "School Pre-Board Champion",
+          "previousModule": "009_004_icse-assertion-reason-sets",
           "nextModule": null
         }
       ]
