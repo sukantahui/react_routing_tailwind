@@ -4,6 +4,9 @@ import React from "react";
 import QuizEngine from "../../../QuizEngine";
 import questions from "./topic14_files/topic14_quiz.json";
 import Teacher from "../../../../../common/TeacherSukantaHui";
+import projectsWorkbookUrl from "./excel_files/001_005_projects_master.xlsx?url";
+import { excelDataEntryProjectsData } from "./topic14_files/excel_module_001_005_projects";
+import { CapstoneProjectsPanel } from "./shared/FormatWorkbenchComponents";
 
 export default function Topic14() {
   return (
@@ -67,6 +70,12 @@ export default function Topic14() {
           leaderboardTitle="Module 1.5: Custom Number Formatting & Styling Leaderboard"
         />
       </section>
+
+      {/* WORKPLACE CAPSTONE PROJECTS & WORKBOOK */}
+      <CapstoneProjectsPanel
+        projectsData={excelDataEntryProjectsData}
+        projectsWorkbookUrl={projectsWorkbookUrl}
+      />
 
       {/* TEACHER GUIDANCE */}
       <Teacher

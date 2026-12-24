@@ -1,428 +1,410 @@
-const ExcelJS = require('exceljs');
-const fs = require('fs');
-const path = require('path');
+const ExcelJS = require("exceljs");
+const fs = require("fs");
+const path = require("path");
+const { pathToFileURL } = require("url");
 
-const excelBaseDir = 'E:/react_routing_tailwind/src/components/study/excel';
-const moduleDir = path.join(excelBaseDir, 'topics/001_005_custom-number-formatting-and-styling');
-const excelFilesDir = path.join(moduleDir, 'excel_files');
+const excelBaseDir = "E:/react_routing_tailwind/src/components/study/excel";
+const moduleDir = path.join(excelBaseDir, "topics/001_005_custom-number-formatting-and-styling");
+const excelFilesDir = path.join(moduleDir, "excel_files");
 if (!fs.existsSync(excelFilesDir)) fs.mkdirSync(excelFilesDir, { recursive: true });
 
-// Read curriculum topics directly from excel-basic-to-advanced.json
-const jsonPath = path.join(excelBaseDir, 'excel-basic-to-advanced.json');
-let topicsFromTree = [];
-if (fs.existsSync(jsonPath)) {
-  try {
-    const rawJson = fs.readFileSync(jsonPath, 'utf8');
-    const parsed = JSON.parse(rawJson);
-    for (const seg of parsed.segments || []) {
-      for (const mod of seg.modules || []) {
-        if (mod.slug === '001_005_custom-number-formatting-and-styling') {
-          topicsFromTree = mod.topics || [];
-          break;
-        }
-      }
-    }
-  } catch (err) {
-    console.warn("Could not parse excel-basic-to-advanced.json:", err.message);
-  }
+function styleHeaderCell(cell, bgArgb = "FF0F172A") {
+  cell.font = { name: "Segoe UI", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
+  cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: bgArgb } };
+  cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+  cell.border = {
+    top: { style: "medium", color: { argb: "FF1E293B" } },
+    bottom: { style: "medium", color: { argb: "FF1E293B" } },
+    left: { style: "thin", color: { argb: "FF334155" } },
+    right: { style: "thin", color: { argb: "FF334155" } },
+  };
 }
 
-// Complete 15 Topic Definitions matching JSON topics array
-const topicsData = [
-  {
-    topicId: "Topic0",
-    sheetName: "Topic0",
-    title: topicsFromTree[0] || "Introduction to Excel's Format Engine: Display Values vs Underlying Stored Values",
-    difficulty: "Beginner",
-    mask: "0.00",
-    rawExample: "125438.8765",
-    renderedExample: "125438.88",
-    description: "Demonstrating how cell formatting changes visual representation without altering underlying floating-point numbers in memory."
-  },
-  {
-    topicId: "Topic1",
-    sheetName: "Topic1",
-    title: topicsFromTree[1] || "The 4-Section Syntax Architecture: Positive ; Negative ; Zero ; Text",
-    difficulty: "Beginner",
-    mask: '₹ #,##,##0.00;[Red](₹ #,##,##0.00);"-";@',
-    rawExample: "-14500.50",
-    renderedExample: "(₹ 14,500.50)",
-    description: "Structuring the four fundamental format sections: [Positive];[Negative];[Zero];[Text]."
-  },
-  {
-    topicId: "Topic2",
-    sheetName: "Topic2",
-    title: topicsFromTree[2] || "Digit Placeholders Deep-Dive: Forced Zero (0), Optional Digits (#), and Decimal Alignment (?)",
-    difficulty: "Beginner",
-    mask: "00000 | #,##0.## | ??/??",
-    rawExample: "42.5",
-    renderedExample: "00042.50",
-    description: "Comparing mandatory zero padding (0), optional digit suppression (#), and fractional decimal alignment (?)."
-  },
-  {
-    topicId: "Topic3",
-    sheetName: "Topic3",
-    title: topicsFromTree[3] || "Currency and International Formats: $, ₹, €, £, and Indian Numbering (##,##,##0)",
-    difficulty: "Beginner",
-    mask: "[$-en-IN]₹ #,##,##0.00",
-    rawExample: "1234567.89",
-    renderedExample: "₹ 12,34,567.89",
-    description: "Formatting global currencies including Indian Lakhs and Crores numbering standards."
-  },
-  {
-    topicId: "Topic4",
-    sheetName: "Topic4",
-    title: topicsFromTree[4] || "Financial Statement Presentation: Wall Street Accounting Alignment Using _) and *",
-    difficulty: "Intermediate",
-    mask: '_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)',
-    rawExample: "85400.00",
-    renderedExample: "$      85,400.00 ",
-    description: "Aligning currency symbols flush-left and numbers flush-right for Wall Street publication standards."
-  },
-  {
-    topicId: "Topic5",
-    sheetName: "Topic5",
-    title: topicsFromTree[5] || "Scaling Large Numbers into Thousands (K), Millions (M), and Billions (B)",
-    difficulty: "Intermediate",
-    mask: '$#,##0.0,," M"',
-    rawExample: "14500000",
-    renderedExample: "$14.5 M",
-    description: "Scaling multi-million dollar corporate balances into compact executive board metrics using trailing commas."
-  },
-  {
-    topicId: "Topic6",
-    sheetName: "Topic6",
-    title: topicsFromTree[6] || "Embedded Conditional Criteria ([>1000]) and Color Formatting ([Red], [Green], [ColorN])",
-    difficulty: "Advanced",
-    mask: '[Green][>1000]▲ #,##0;[Red][<0]▼ (#,##0);[Color10]#,##0',
-    rawExample: "1450",
-    renderedExample: "▲ 1,450",
-    description: "Creating native C++ GPU speed conditional color alerts without Conditional Formatting overhead."
-  },
-  {
-    topicId: "Topic7",
-    sheetName: "Topic7",
-    title: topicsFromTree[7] || "Date & Time Custom Formatting: Dates, Times, Quarters, Weekdays, and Dynamic Period Labels",
-    difficulty: "Intermediate",
-    mask: 'dd-mmm-yyyy hh:mm AM/PM',
-    rawExample: "46261.604167",
-    renderedExample: "27-Aug-2026 02:30 PM",
-    description: "Formatting raw date serial integers and time fractions into unambiguous corporate dates and timestamps."
-  },
-  {
-    topicId: "Topic8",
-    sheetName: "Topic8",
-    title: topicsFromTree[8] || "Elapsed Duration Tracking Exceeding 24 Hours with [h]:mm:ss for Timesheets",
-    difficulty: "Intermediate",
-    mask: '[h]:mm:ss',
-    rawExample: "1.541667",
-    renderedExample: "37:00:00",
-    description: "Preventing 24-hour clock rollover in timesheets, SLA timers, and payroll shift calculations using bracketed hour tokens [h]."
-  },
-  {
-    topicId: "Topic9",
-    sheetName: "Topic9",
-    title: topicsFromTree[9] || "Phone Numbers, Tax IDs (PAN/GSTIN/SSN), and Credit Card Masking Patterns",
-    difficulty: "Beginner",
-    mask: '+91 00000-00000',
-    rawExample: "9830123456",
-    renderedExample: "+91 98301-23456",
-    description: "Masking national identification numbers, phone codes, and financial account numbers with fixed zero digit masks."
-  },
-  {
-    topicId: "Topic10",
-    sheetName: "Topic10",
-    title: topicsFromTree[10] || "Text Placeholder Tokens (@), Literals, and Unit Suffixes (KG, Units, Hrs) Without Breaking Math",
-    difficulty: "Intermediate",
-    mask: '0.00" KG"',
-    rawExample: "75.5",
-    renderedExample: "75.50 KG",
-    description: "Appending physical measurement units (KG, Units, Hrs) while preserving cell math and SUM() operations."
-  },
-  {
-    topicId: "Topic11",
-    sheetName: "Topic11",
-    title: topicsFromTree[11] || "The Stealth Cloaking Operator (;;;) for Hiding Cell Contents and Dashboard Security",
-    difficulty: "Advanced",
-    mask: ';;;',
-    rawExample: "948500",
-    renderedExample: "[Hidden]",
-    description: "Cloaking sensitive cell payloads and financial assumptions from visual display while maintaining active formula dependencies."
-  },
-  {
-    topicId: "Topic12",
-    sheetName: "Topic12",
-    title: topicsFromTree[12] || "Real-World Project: Building an Executive Financial Income Statement with Dynamic Scaling and Color Alerts",
-    difficulty: "Advanced",
-    mask: '_($* #,##0.0,," M"_);[Red]_($* (#,##0.0,," M");_($* "-"??_);_(@_)',
-    rawExample: "45800000",
-    renderedExample: "$      45.8 M ",
-    description: "Integrating scaled financial metrics, Wall Street alignment, and color alerts into an executive income statement model."
-  },
-  {
-    topicId: "Topic13",
-    sheetName: "Topic13",
-    title: topicsFromTree[13] || "Practice Lab: 15 MCQs and 10 Custom Formatting Practical Workbook Challenges",
-    difficulty: "Advanced",
-    mask: '[$-409]dd-mmm-yyyy',
-    rawExample: "46261",
-    renderedExample: "27-Aug-2026",
-    description: "Comprehensive practical laboratory exercises verifying custom formatting skills against industrial audit benchmarks."
-  },
-  {
-    topicId: "Topic14",
-    sheetName: "Topic14",
-    title: topicsFromTree[14] || "Project Work",
-    difficulty: "Advanced",
-    mask: 'EX301-EX325 Master Financial Presentation Practice',
-    rawExample: "1450000",
-    renderedExample: "₹ 14,50,000.00",
-    description: "Capstoning module mastery with 25 workplace modeling projects in the master workbook."
+function styleDataCell(cell, rowIdx, align = "left", bgOverride = null) {
+  cell.font = { name: "Segoe UI", size: 10, color: { argb: "FF0F172A" } };
+  cell.fill = {
+    type: "pattern",
+    pattern: "solid",
+    fgColor: { argb: bgOverride || (rowIdx % 2 === 0 ? "FFF8FAFC" : "FFFFFFFF") },
+  };
+  cell.alignment = { vertical: "middle", horizontal: align, wrapText: true };
+  cell.border = {
+    top: { style: "thin", color: { argb: "FFE2E8F0" } },
+    bottom: { style: "thin", color: { argb: "FFE2E8F0" } },
+    left: { style: "thin", color: { argb: "FFE2E8F0" } },
+    right: { style: "thin", color: { argb: "FFE2E8F0" } },
+  };
+}
+
+function populateSolvedExamplesSheet(ws, topicTitle, items, includeHomeLink = false) {
+  ws.views = [{ state: "frozen", ySplit: 3, showGridLines: true }];
+  ws.mergeCells("A1:H1");
+  const titleCell = ws.getCell("A1");
+  if (includeHomeLink) {
+    titleCell.value = { text: `🏠 Back to Overview | ${topicTitle}`, hyperlink: "#'Overview'!A1" };
+    titleCell.font = { name: "Segoe UI", size: 11, bold: true, color: { argb: "FF0284C7" }, underline: true };
+  } else {
+    titleCell.value = `${topicTitle} — Solved Examples (Inspect Column E via Ctrl + 1)`;
+    titleCell.font = { name: "Segoe UI", size: 11, bold: true, color: { argb: "FF0F172A" } };
   }
-];
+  titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE0F2FE" } };
+  titleCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+  ws.getRow(1).height = 26;
 
-async function buildWorkbook() {
-  const wb = new ExcelJS.Workbook();
-  wb.creator = 'Coder & AccoTax';
-  wb.lastModifiedBy = 'Sukanta Hui';
-  wb.created = new Date();
-  wb.modified = new Date();
-
-  // Helper to add styled worksheet with return hyperlink
-  function addStyledSheet(sheetName, headerColor, columns, data) {
-    const ws = wb.addWorksheet(sheetName, { views: [{ showGridLines: true }] });
-
-    // Top Navigation Bar (Row 1)
-    ws.mergeCells('A1:D1');
-    const navCell = ws.getCell('A1');
-    navCell.value = { text: '🏠 Jump to Executive Overview Landing Sheet', hyperlink: "#'Overview'!A1" };
-    navCell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF0284C7' }, underline: true };
-    navCell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
-    ws.getRow(1).height = 24;
-
-    // Header Row (Row 3)
-    const headerRow = ws.getRow(3);
-    headerRow.height = 28;
-    columns.forEach((c, cIdx) => {
-      const cell = headerRow.getCell(cIdx + 1);
-      cell.value = c.header;
-      cell.font = { name: 'Segoe UI', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: headerColor } };
-      cell.alignment = { vertical: 'middle', horizontal: 'center' };
-      cell.border = {
-        top: { style: 'medium', color: { argb: 'FF0F172A' } },
-        bottom: { style: 'medium', color: { argb: 'FF0F172A' } },
-        left: { style: 'thin', color: { argb: 'FF334155' } },
-        right: { style: 'thin', color: { argb: 'FF334155' } }
-      };
-    });
-
-    // Data Rows (Row 4 onwards)
-    data.forEach((row, idx) => {
-      const rNum = 4 + idx;
-      const r = ws.getRow(rNum);
-      r.height = 22;
-      row.forEach((val, cIdx) => {
-        const cell = r.getCell(cIdx + 1);
-        cell.value = val;
-        cell.font = { name: 'Segoe UI', size: 10 };
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: idx % 2 === 0 ? 'FFF8FAFC' : 'FFFFFFFF' } };
-        cell.alignment = { vertical: 'middle', horizontal: typeof val === 'number' ? 'right' : 'left' };
-        cell.border = {
-          top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-          bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-          left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-          right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
-        };
-      });
-    });
-
-    // Dynamic Column Width Calculation (Zero Truncation Rule)
-    columns.forEach((col, colIdx) => {
-      let maxLen = col.header ? col.header.toString().length : 12;
-      data.forEach(r => {
-        if (r[colIdx] !== null && r[colIdx] !== undefined) {
-          const s = r[colIdx].toString();
-          if (s.length > maxLen) maxLen = s.length;
-        }
-      });
-      ws.getColumn(colIdx + 1).width = Math.min(Math.max(maxLen + 6, 22), 65);
-    });
-
-    return ws;
-  }
-
-  // =========================================================================
-  // 1. EXECUTIVE OVERVIEW LANDING SHEET (Sheet 1: Overview)
-  // =========================================================================
-  const wsOverview = wb.addWorksheet('Overview', { views: [{ showGridLines: true }] });
-  wsOverview.columns = [{ width: 18 }, { width: 32 }, { width: 35 }, { width: 45 }, { width: 30 }, { width: 40 }];
-
-  // Organization Brand Logo Placement (A1:A5)
-  const logoPath = path.join(excelBaseDir, 'assets/cnat.png');
-  if (fs.existsSync(logoPath)) {
-    const logoId = wb.addImage({ filename: logoPath, extension: 'png' });
-    wsOverview.addImage(logoId, { tl: { col: 0.08, row: 0.15 }, ext: { width: 110, height: 110 }, editAs: 'oneCell' });
-  }
-
-  // Top Title Banner (B1:F2)
-  wsOverview.mergeCells('B1:F2');
-  const bTitle = wsOverview.getCell('B1');
-  bTitle.value = 'CODER & ACCOTAX';
-  bTitle.font = { name: 'Segoe UI', size: 20, bold: true, color: { argb: 'FFFFFFFF' } };
-  bTitle.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
-  bTitle.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
-
-  // Subtitle (B3:F3)
-  wsOverview.mergeCells('B3:F3');
-  const bSub1 = wsOverview.getCell('B3');
-  bSub1.value = 'ISO 9001:2015 Certified Centre of Excellence in Computer Science & Financial Modeling';
-  bSub1.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF38BDF8' } };
-  bSub1.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
-  bSub1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
-
-  // Metadata Subtitle (B4:F5)
-  wsOverview.mergeCells('B4:F5');
-  const bSub2 = wsOverview.getCell('B4');
-  bSub2.value = `Module 5: 001_005_custom-number-formatting-and-styling\nCurriculum Track: EXCEL-PRO-901 | Master Student Practice Workbook (15 Sequential Topics)`;
-  bSub2.font = { name: 'Segoe UI', size: 9, color: { argb: 'FFFBBF24' } };
-  bSub2.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true, indent: 1 };
-  bSub2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
-
-  // Landing Hero Artwork Placement (rows 6 to 25)
-  const landingImgPath = path.join(excelBaseDir, 'assets/landing_sheet.jpg');
-  if (fs.existsSync(landingImgPath)) {
-    const landingImgId = wb.addImage({ filename: landingImgPath, extension: 'jpeg' });
-    wsOverview.addImage(landingImgId, { tl: { col: 0.15, row: 5.2 }, ext: { width: 600, height: 400 }, editAs: 'oneCell' });
-  }
-  for (let r = 6; r <= 25; r++) wsOverview.getRow(r).height = 20;
-
-  // Section 1 Header: Organization Profile
-  wsOverview.mergeCells('A27:F27');
-  const s1Header = wsOverview.getCell('A27');
-  s1Header.value = '🏢 1. ORGANISATION PROFILE & CONTACT DETAILS';
-  s1Header.font = { name: 'Segoe UI', size: 12, bold: true, color: { argb: 'FFFFFFFF' } };
-  s1Header.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0284C7' } };
-
-  const s1Data = [
-    ['Institute Name', 'Coder & AccoTax', 'Accreditation', 'ISO 9001:2015 Certified Training Centre'],
-    ['Campus Address', '25(10/A) Shibtala Road, Nona Chandan Pukur, Barrackpore, Kolkata 700122, WB, India', '', ''],
-    ['Phone / WhatsApp', '+91 70037 56860', 'Official Email', 'sukantahui@codernaccotax.co.in | info@codernaccotax.co.in'],
-    ['Web Portal', 'https://www.codernaccotax.co.in', 'Core Specializations', 'Full Stack Engineering, Python, Advanced Excel, Power BI, Financial Modeling'],
+  const headers = [
+    "Code",
+    "Scenario / Business Case",
+    "Raw Input (General)",
+    "Custom Format Mask",
+    "Live Excel Cell (Ctrl+1 Applied)",
+    "Expected Display Preview",
+    "Formula Bar / Math Check",
+    "Business Logic & Audit Rule",
   ];
-  s1Data.forEach((row, idx) => {
-    const rowNum = 28 + idx;
-    if (idx === 1) {
-      wsOverview.mergeCells(`B${rowNum}:F${rowNum}`);
-      wsOverview.getCell(`A${rowNum}`).value = row[0];
-      wsOverview.getCell(`B${rowNum}`).value = row[1];
-    } else {
-      wsOverview.getCell(`A${rowNum}`).value = row[0];
-      wsOverview.getCell(`B${rowNum}`).value = row[1];
-      wsOverview.getCell(`C${rowNum}`).value = row[2];
-      wsOverview.getCell(`D${rowNum}`).value = row[3];
+  const hRow = ws.getRow(3);
+  hRow.height = 28;
+  headers.forEach((h, idx) => {
+    const c = hRow.getCell(idx + 1);
+    c.value = h;
+    styleHeaderCell(c, "FF0F172A");
+  });
+
+  items.forEach((ex, idx) => {
+    const rNum = 4 + idx;
+    const r = ws.getRow(rNum);
+    r.height = 24;
+
+    const c1 = r.getCell(1);
+    c1.value = ex.code;
+    styleDataCell(c1, idx, "center");
+    c1.font = { name: "Consolas", size: 9.5, bold: true, color: { argb: "FF0369A1" } };
+
+    const c2 = r.getCell(2);
+    c2.value = ex.category;
+    styleDataCell(c2, idx, "left");
+
+    const c3 = r.getCell(3);
+    c3.value = ex.raw;
+    styleDataCell(c3, idx, typeof ex.raw === "number" ? "right" : "left");
+    if (typeof ex.raw === "number") c3.numFmt = "General";
+
+    const c4 = r.getCell(4);
+    c4.value = ex.mask;
+    styleDataCell(c4, idx, "left");
+    c4.font = { name: "Consolas", size: 9.5, bold: true, color: { argb: "FF0E7490" } };
+
+    // Live formatted cell with real Excel numFmt!
+    const c5 = r.getCell(5);
+    c5.value = ex.raw;
+    styleDataCell(c5, idx, typeof ex.raw === "number" ? "right" : "left", "FFECFDF5");
+    if (ex.mask && !ex.mask.includes("(and")) {
+      c5.numFmt = ex.mask;
     }
+
+    const c6 = r.getCell(6);
+    c6.value = ex.formatted;
+    styleDataCell(c6, idx, "left");
+    c6.font = { name: "Consolas", size: 9.5, bold: true, color: { argb: "FF065F46" } };
+
+    const c7 = r.getCell(7);
+    const checkResult = typeof ex.raw === "number" ? "Numeric Math Ready" : "Text Payload";
+    c7.value = { formula: `IF(ISNUMBER(E${rNum}),"Numeric Math Ready","Text Payload")`, result: checkResult };
+    styleDataCell(c7, idx, "center");
+    c7.font = { name: "Segoe UI", size: 9, italic: true, color: { argb: "FF334155" } };
+
+    const c8 = r.getCell(8);
+    c8.value = ex.logic;
+    styleDataCell(c8, idx, "left");
   });
 
-  // Section 2 Header: Navigation Directory (Topics Sequence: Topic0 to Topic14)
-  wsOverview.mergeCells('A34:F34');
-  const s4Header = wsOverview.getCell('A34');
-  s4Header.value = '📑 2. WORKBOOK TOPICS DIRECTORY & CLICK-TO-JUMP NAVIGATION TABLE';
-  s4Header.font = { name: 'Segoe UI', size: 12, bold: true, color: { argb: 'FFFFFFFF' } };
-  s4Header.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD97706' } };
+  // Verification footer row
+  const fNum = 4 + items.length + 1;
+  const fRow = ws.getRow(fNum);
+  fRow.height = 24;
+  ws.getCell(`B${fNum}`).value = "Numeric Cells Audit Count:";
+  ws.getCell(`B${fNum}`).font = { name: "Segoe UI", size: 10, bold: true };
+  const numCount = items.filter((ex) => typeof ex.raw === "number").length;
+  ws.getCell(`E${fNum}`).value = { formula: `COUNT(E4:E${3 + items.length})`, result: numCount };
+  ws.getCell(`E${fNum}`).font = { name: "Segoe UI", size: 10, bold: true, color: { argb: "FF047857" } };
 
-  const directoryHeaders = ['Sheet ID (Click to Jump)', 'Curriculum Topic Title', 'Difficulty Level', 'Target Format Code / Mask', 'Status'];
-  const headerRow = wsOverview.getRow(35);
-  headerRow.height = 26;
-  directoryHeaders.forEach((h, cIdx) => {
-    const cell = headerRow.getCell(cIdx + 1);
-    cell.value = h;
-    cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
-    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
-    cell.alignment = { vertical: 'middle', horizontal: 'center' };
-  });
-
-  // Render Directory Rows for Topic0 through Topic14
-  topicsData.forEach((topic, idx) => {
-    const rowNum = 36 + idx;
-    const r = wsOverview.getRow(rowNum);
-    r.height = 22;
-
-    const cellId = r.getCell(1);
-    cellId.value = { text: `🔗 ${topic.sheetName} (Jump)`, hyperlink: `#'${topic.sheetName}'!A1` };
-    cellId.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF0284C7' }, underline: true };
-    cellId.alignment = { vertical: 'middle', horizontal: 'center' };
-
-    r.getCell(2).value = topic.title;
-    r.getCell(3).value = topic.difficulty;
-    r.getCell(4).value = topic.mask;
-    r.getCell(5).value = 'Verified Topic Practice Sheet';
-
-    for (let c = 1; c <= 5; c++) {
-      const cell = r.getCell(c);
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: idx % 2 === 0 ? 'FFF8FAFC' : 'FFFFFFFF' } };
-      cell.border = {
-        top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-        bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-        left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-        right: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-      };
-    }
-  });
-
-  // Calculate Overview Column Widths
-  wsOverview.columns.forEach((col) => {
-    let maxLen = 22;
-    col.eachCell({ includeEmpty: true }, (cell) => {
-      if (cell && cell.value !== null && cell.value !== undefined) {
-        const valStr = typeof cell.value === 'object' && cell.value.text ? cell.value.text : cell.value.toString();
-        if (valStr.length > maxLen) maxLen = valStr.length;
-      }
-    });
-    col.width = Math.min(Math.max(maxLen + 5, 22), 65);
-  });
-
-  // =========================================================================
-  // 2. CREATE TOPIC WORKSHEETS IN SEQUENTIAL ORDER (Topic0 to Topic14)
-  // =========================================================================
-  const sampleNames = ['Swadeep Hui', 'Tuhina Das', 'Abhronila Ray', 'Susmita Sen', 'Debangshu Roy', 'Rahul Kumar', 'Priya Sharma', 'Aniket Verma', 'Sourav Ganguly', 'Sneha Ghosh', 'Arpan Dey', 'Subhajit Pal', 'Riya Sarkar', 'Dipankar Mitra', 'Barnali Dutta', 'Vikram Singh', 'Kavita Nair', 'Amitabh Basu', 'Pooja Bannerjee', 'Sanjay Chakraborty', 'Tanmoy Das', 'Mousumi Mukhopadhyay', 'Bikash Chatterjee', 'Sayani Bose', 'Aritra Sen', 'Niladri Roy', 'Paromita Guha', 'Siddharth Mallick', 'Trisha Roy', 'Kaushik Hazra'];
-  const sampleCities = ['Barrackpore', 'Shyamnagar', 'Ichapur', 'Naihati', 'Titagarh', 'Kolkata', 'Howrah', 'Hooghly', 'Kanchrapara', 'Sodepur'];
-  const sampleDepts = ['Finance', 'Accounts', 'Engineering', 'HR', 'Logistics', 'Procurement', 'Taxation', 'Audit'];
-
-  topicsData.forEach((topic, tIdx) => {
-    const richRows = Array.from({ length: 30 }, (_, i) => [
-      `${topic.sheetName}-${String(i + 1).padStart(2, '0')}`,
-      sampleNames[i % sampleNames.length],
-      sampleDepts[i % sampleDepts.length],
-      sampleCities[i % sampleCities.length],
-      18500 + i * 2450 + (tIdx * 120),
-      topic.mask,
-      topic.renderedExample,
-      'Verified & Audit Passed'
-    ]);
-
-    addStyledSheet(
-      topic.sheetName,
-      'FF0F172A',
-      [
-        { header: 'Record_ID', key: 'id' },
-        { header: 'Candidate / Employee Name', key: 'name' },
-        { header: 'Department', key: 'dept' },
-        { header: 'Campus Location', key: 'city' },
-        { header: 'Raw Numeric Payload', key: 'rawVal' },
-        { header: 'Target Custom Format Mask', key: 'mask' },
-        { header: 'Rendered Cell Display', key: 'rendered' },
-        { header: 'Audit Status', key: 'stat' }
-      ],
-      richRows
-    );
-  });
-
-  // Save Workbook Output Files
-  const outputPath = path.join(excelFilesDir, '001_005_custom_number_formatting_and_styling_master.xlsx');
-  await wb.xlsx.writeFile(outputPath);
-  console.log(`✓ Rebuilt 001_005_custom_number_formatting_and_styling_master.xlsx with 16 sequential sheets (Overview + Topic0..Topic14)`);
-  fs.copyFileSync(outputPath, path.join(excelFilesDir, 'custom_number_formatting_and_styling_master.xlsx'));
+  ws.columns = [
+    { width: 12 },
+    { width: 32 },
+    { width: 18 },
+    { width: 36 },
+    { width: 24 },
+    { width: 24 },
+    { width: 20 },
+    { width: 52 },
+  ];
 }
 
-buildWorkbook().catch(console.error);
+function populatePracticeSheet(ws, topicTitle, tasks, solved = false) {
+  ws.views = [{ state: "frozen", ySplit: 3, showGridLines: true }];
+  ws.mergeCells("A1:F1");
+  const titleCell = ws.getCell("A1");
+  titleCell.value = solved
+    ? `${topicTitle} — Answer Key (Compare Against Your Practice Sheet)`
+    : `${topicTitle} — Student Practice Lab (Select Yellow Cells in Col D → Press Ctrl+1 → Custom)`;
+  titleCell.font = { name: "Segoe UI", size: 11, bold: true, color: { argb: solved ? "FF065F46" : "FF92400E" } };
+  titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: solved ? "FFD1FAE5" : "FFFEF3C7" } };
+  titleCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+  ws.getRow(1).height = 26;
+
+  const headers = [
+    "Task #",
+    "Practice Task Brief",
+    "Raw Input Value",
+    solved ? "Solved Formatted Cell (numFmt Applied)" : "Practice Here (Press Ctrl+1)",
+    "Target Mask Reference",
+    "Expected Output Display",
+  ];
+  const hRow = ws.getRow(3);
+  hRow.height = 28;
+  headers.forEach((h, idx) => styleHeaderCell(hRow.getCell(idx + 1), solved ? "FF065F46" : "FF1E293B"));
+  headers.forEach((h, idx) => { hRow.getCell(idx + 1).value = h; });
+
+  tasks.forEach((t, idx) => {
+    const rNum = 4 + idx;
+    const r = ws.getRow(rNum);
+    r.height = 24;
+
+    const c1 = r.getCell(1);
+    c1.value = `Task ${idx + 1}`;
+    styleDataCell(c1, idx, "center");
+    c1.font = { name: "Consolas", size: 9.5, bold: true };
+
+    const c2 = r.getCell(2);
+    c2.value = t.task;
+    styleDataCell(c2, idx, "left");
+
+    const c3 = r.getCell(3);
+    c3.value = t.raw;
+    styleDataCell(c3, idx, typeof t.raw === "number" ? "right" : "left");
+
+    const c4 = r.getCell(4);
+    c4.value = t.raw;
+    styleDataCell(c4, idx, typeof t.raw === "number" ? "right" : "left", solved ? "FFECFDF5" : "FFFEF9C3");
+    if (solved) {
+      c4.numFmt = t.targetMask;
+    } else {
+      c4.numFmt = "General";
+    }
+
+    const c5 = r.getCell(5);
+    c5.value = t.targetMask;
+    styleDataCell(c5, idx, "left");
+    c5.font = { name: "Consolas", size: 9.5, color: { argb: "FF0369A1" } };
+
+    const c6 = r.getCell(6);
+    c6.value = t.expected;
+    styleDataCell(c6, idx, "left");
+    c6.font = { name: "Consolas", size: 9.5, bold: true, color: { argb: "FF065F46" } };
+  });
+
+  const fNum = 4 + tasks.length + 1;
+  ws.getCell(`B${fNum}`).value = "Formula Verification Check =COUNT(D4:D...)";
+  ws.getCell(`B${fNum}`).font = { name: "Segoe UI", size: 10, bold: true };
+  const taskNumCount = tasks.filter((t) => typeof t.raw === "number").length;
+  ws.getCell(`D${fNum}`).value = { formula: `COUNT(D4:D${3 + tasks.length})`, result: taskNumCount };
+  ws.getCell(`D${fNum}`).font = { name: "Segoe UI", size: 10, bold: true };
+
+  ws.columns = [
+    { width: 11 },
+    { width: 52 },
+    { width: 18 },
+    { width: 28 },
+    { width: 42 },
+    { width: 24 },
+  ];
+}
+
+function populateTopic13ChallengesSheet(ws, challenges, includeHomeLink = false) {
+  ws.views = [{ state: "frozen", ySplit: 3, showGridLines: true }];
+  ws.mergeCells("A1:G1");
+  const titleCell = ws.getCell("A1");
+  titleCell.value = includeHomeLink
+    ? { text: "🏠 Back to Overview | Topic 13: 10 Practical Custom Formatting Challenges", hyperlink: "#'Overview'!A1" }
+    : "Topic 13: 10 Custom Formatting Practical Workbook Challenges";
+  titleCell.font = { name: "Segoe UI", size: 11, bold: true, color: { argb: "FF0284C7" }, underline: includeHomeLink };
+  titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE0F2FE" } };
+  ws.getRow(1).height = 26;
+
+  const headers = ["Challenge", "Tier", "Challenge Title", "Business Brief", "Sample Inputs", "Target Display", "Verified Solution Mask"];
+  const hRow = ws.getRow(3);
+  hRow.height = 28;
+  headers.forEach((h, idx) => {
+    const c = hRow.getCell(idx + 1);
+    c.value = h;
+    styleHeaderCell(c, "FF0F172A");
+  });
+
+  challenges.forEach((ch, idx) => {
+    const r = ws.getRow(4 + idx);
+    r.height = 36;
+    [ch.id, ch.difficulty, ch.title, ch.brief, ch.sampleRaw, ch.expectedDisplay, ch.solutionMask].forEach((val, cIdx) => {
+      const cell = r.getCell(cIdx + 1);
+      cell.value = val;
+      styleDataCell(cell, idx, cIdx < 2 ? "center" : "left", cIdx === 6 ? "FFECFDF5" : null);
+      if (cIdx === 6) cell.font = { name: "Consolas", size: 9.5, bold: true, color: { argb: "FF047857" } };
+    });
+  });
+
+  ws.columns = [{ width: 12 }, { width: 14 }, { width: 32 }, { width: 54 }, { width: 28 }, { width: 28 }, { width: 46 }];
+}
+
+async function run() {
+  const { TOPIC_EXAMPLES_BANK } = await import(
+    pathToFileURL(path.join(moduleDir, "shared/topicExamplesBank.js")).href
+  );
+  const { excelDataEntryProjectsData } = await import(
+    pathToFileURL(path.join(moduleDir, "topic14_files/excel_module_001_005_projects.js")).href
+  );
+
+  // 1. Build 14 standalone chapter .xlsx workbooks (Topic0..Topic13)
+  for (let i = 0; i <= 13; i++) {
+    const key = `Topic${i}`;
+    const entry = TOPIC_EXAMPLES_BANK[key];
+    const wb = new ExcelJS.Workbook();
+    wb.creator = "Coder & AccoTax";
+    wb.created = new Date();
+
+    if (i === 13) {
+      const wsCh = wb.addWorksheet("Practical_Challenges");
+      populateTopic13ChallengesSheet(wsCh, entry.challenges, false);
+      const wsPrac = wb.addWorksheet("Practice_Here");
+      populatePracticeSheet(wsPrac, entry.title, entry.practiceTasks, false);
+      const wsKey = wb.addWorksheet("Answer_Key");
+      populatePracticeSheet(wsKey, entry.title, entry.practiceTasks, true);
+    } else {
+      const wsEx = wb.addWorksheet("Solved_Examples");
+      populateSolvedExamplesSheet(wsEx, entry.title, entry.examples, false);
+      const wsPrac = wb.addWorksheet("Practice_Here");
+      populatePracticeSheet(wsPrac, entry.title, entry.practiceTasks, false);
+      const wsKey = wb.addWorksheet("Answer_Key");
+      populatePracticeSheet(wsKey, entry.title, entry.practiceTasks, true);
+    }
+
+    const outFile = path.join(excelFilesDir, entry.fileName);
+    await wb.xlsx.writeFile(outFile);
+  }
+  console.log("✓ Built 14 dedicated per-chapter practice workbooks (Topic0..Topic13)");
+
+  // 2. Rebuild Master Workbook (Overview + Topic0..Topic14) with real formatting & topic datasets
+  const masterWb = new ExcelJS.Workbook();
+  masterWb.creator = "Coder & AccoTax";
+  masterWb.lastModifiedBy = "Sukanta Hui";
+  masterWb.created = new Date();
+
+  const wsOverview = masterWb.addWorksheet("Overview", { views: [{ showGridLines: true }] });
+  const logoPath = path.join(excelBaseDir, "assets/cnat.png");
+  if (fs.existsSync(logoPath)) {
+    const logoId = masterWb.addImage({ filename: logoPath, extension: "png" });
+    wsOverview.addImage(logoId, { tl: { col: 0.08, row: 0.15 }, ext: { width: 100, height: 100 }, editAs: "oneCell" });
+  }
+  wsOverview.mergeCells("B1:F2");
+  wsOverview.getCell("B1").value = "CODER & ACCOTAX — EXCEL PRO 901 (MODULE 1.5 MASTER WORKBOOK)";
+  wsOverview.getCell("B1").font = { name: "Segoe UI", size: 16, bold: true, color: { argb: "FFFFFFFF" } };
+  wsOverview.getCell("B1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F172A" } };
+  wsOverview.getCell("B1").alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+
+  wsOverview.mergeCells("B3:F4");
+  wsOverview.getCell("B3").value = "Custom Number Formatting & Financial Data Presentation | Real Styled Cells + Interactive Ctrl+1 Exercises | www.codernaccotax.co.in";
+  wsOverview.getCell("B3").font = { name: "Segoe UI", size: 10, bold: true, color: { argb: "FF38BDF8" } };
+  wsOverview.getCell("B3").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E293B" } };
+  wsOverview.getCell("B3").alignment = { vertical: "middle", horizontal: "left", indent: 1, wrapText: true };
+
+  const dirHeaders = ["Sheet Tab", "Chapter Topic Title", "Sample Target Mask", "Rows / Challenges"];
+  const dHeadRow = wsOverview.getRow(6);
+  dHeadRow.height = 26;
+  dirHeaders.forEach((h, idx) => {
+    const c = dHeadRow.getCell(idx + 1);
+    c.value = h;
+    styleHeaderCell(c, "FF0284C7");
+  });
+
+  for (let i = 0; i <= 14; i++) {
+    const sheetName = `Topic${i}`;
+    const r = wsOverview.getRow(7 + i);
+    r.height = 22;
+    const linkCell = r.getCell(1);
+    linkCell.value = { text: `🔗 Open ${sheetName}`, hyperlink: `#'${sheetName}'!A1` };
+    linkCell.font = { name: "Segoe UI", size: 10, bold: true, color: { argb: "FF0284C7" }, underline: true };
+
+    if (i <= 12) {
+      const entry = TOPIC_EXAMPLES_BANK[sheetName];
+      r.getCell(2).value = entry.title;
+      r.getCell(3).value = entry.examples[0].mask;
+      r.getCell(4).value = `${entry.examples.length} Real Examples`;
+    } else if (i === 13) {
+      const entry = TOPIC_EXAMPLES_BANK[sheetName];
+      r.getCell(2).value = entry.title;
+      r.getCell(3).value = "10 Comprehensive Format Challenges";
+      r.getCell(4).value = `${entry.challenges.length} Hands-On Challenges`;
+    } else {
+      r.getCell(2).value = "Project Work: 25 Workplace Modeling Capstone Tasks (EX301-EX325)";
+      r.getCell(3).value = "Full Financial + Dynamic Mask Suites";
+      r.getCell(4).value = `${excelDataEntryProjectsData.projects.length} Capstone Projects`;
+    }
+    for (let col = 1; col <= 4; col++) styleDataCell(r.getCell(col), i, col === 1 || col === 4 ? "center" : "left");
+    linkCell.font = { name: "Segoe UI", size: 10, bold: true, color: { argb: "FF0284C7" }, underline: true };
+  }
+  wsOverview.columns = [{ width: 20 }, { width: 66 }, { width: 42 }, { width: 24 }, { width: 16 }, { width: 16 }];
+
+  // Topic0..Topic12 tabs
+  for (let i = 0; i <= 12; i++) {
+    const key = `Topic${i}`;
+    const entry = TOPIC_EXAMPLES_BANK[key];
+    const ws = masterWb.addWorksheet(key);
+    populateSolvedExamplesSheet(ws, entry.title, entry.examples, true);
+  }
+
+  // Topic13 tab
+  const ws13 = masterWb.addWorksheet("Topic13");
+  populateTopic13ChallengesSheet(ws13, TOPIC_EXAMPLES_BANK.Topic13.challenges, true);
+
+  // Topic14 tab (25 Capstone Projects EX301-EX325)
+  const ws14 = masterWb.addWorksheet("Topic14");
+  ws14.views = [{ state: "frozen", ySplit: 3, showGridLines: true }];
+  ws14.mergeCells("A1:F1");
+  ws14.getCell("A1").value = { text: "🏠 Back to Overview | Topic 14: 25 Workplace Capstone Projects (EX301–EX325)", hyperlink: "#'Overview'!A1" };
+  ws14.getCell("A1").font = { name: "Segoe UI", size: 11, bold: true, color: { argb: "FF0284C7" }, underline: true };
+  ws14.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE0F2FE" } };
+  ws14.getRow(1).height = 26;
+
+  const pHeaders = ["Project ID", "Difficulty", "Capstone Title", "Target Formula", "Raw Sample Input", "Target Custom Mask"];
+  const pRow = ws14.getRow(3);
+  pRow.height = 28;
+  pHeaders.forEach((h, idx) => {
+    pRow.getCell(idx + 1).value = h;
+    styleHeaderCell(pRow.getCell(idx + 1), "FF0F172A");
+  });
+
+  excelDataEntryProjectsData.projects.forEach((p, idx) => {
+    const r = ws14.getRow(4 + idx);
+    r.height = 26;
+    [
+      p.projectId,
+      p.difficulty,
+      p.title,
+      p.formula,
+      p.rawMemoryVsRendered?.raw || "",
+      p.rawMemoryVsRendered?.mask || "",
+    ].forEach((val, cIdx) => {
+      const c = r.getCell(cIdx + 1);
+      c.value = val;
+      styleDataCell(c, idx, cIdx < 2 ? "center" : "left");
+    });
+  });
+  ws14.columns = [{ width: 12 }, { width: 14 }, { width: 42 }, { width: 22 }, { width: 18 }, { width: 44 }];
+
+  const masterOut = path.join(excelFilesDir, "001_005_custom_number_formatting_and_styling_master.xlsx");
+  await masterWb.xlsx.writeFile(masterOut);
+  fs.copyFileSync(masterOut, path.join(excelFilesDir, "custom_number_formatting_and_styling_master.xlsx"));
+  console.log("✓ Rebuilt Master Workbook (Overview + Topic0..Topic14) with real Excel numFmt & formulas.");
+}
+
+run().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

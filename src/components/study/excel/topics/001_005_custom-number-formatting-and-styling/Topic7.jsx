@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import ExcelFileLoader from "../../../../../common/ExcelFileLoader";
+import topicWorkbookUrl from "./excel_files/Topic7_Date_Time_Custom_Formats_Lab.xlsx?url";
+import { TOPIC_EXAMPLES_BANK } from "./shared/topicExamplesBank";
+import {
+  ChapterWorksheetHub,
+  ExamplesMatrixTable,
+  InteractiveFormatSandbox,
+  PracticalChallengesLab,
+} from "./shared/FormatWorkbenchComponents";
 import sampleWorkbookUrl from "./excel_files/001_005_custom_number_formatting_and_styling_master.xlsx?url";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import questions from "./topic7_files/topic7_questions";
@@ -25,219 +32,6 @@ export default function Topic7() {
     sectionsRef.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
   }, []);
-
-  const handleDownload = () => {
-    if (!sampleWorkbookUrl) return;
-    const link = document.createElement("a");
-    link.href = sampleWorkbookUrl;
-    link.download = "custom_number_formatting_and_styling_master.xlsx";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const realWorldExamples = [
-    {
-      id: "1",
-      code: "DATE-101",
-      category: "Boardroom Meeting Invite",
-      raw: "46261",
-      mask: "dddd, mmmm dd, yyyy",
-      formatted: "Thursday, August 27, 2026",
-      formulaBar: "27-08-2026",
-      logic: "Full day and month names render elegant corporate calendar dates while keeping underlying date integer intact."
-    },
-    {
-      id: "2",
-      code: "DATE-102",
-      category: "Audit Compliant Date",
-      raw: "46261",
-      mask: "dd-mmm-yyyy",
-      formatted: "27-Aug-2026",
-      formulaBar: "27-08-2026",
-      logic: "Gold standard for international audit reports; eliminates confusion between US (MM/DD) and UK/Indian (DD/MM) dates."
-    },
-    {
-      id: "3",
-      code: "DATE-103",
-      category: "Compact Manifest Stamp",
-      raw: "46261",
-      mask: "dd-mm-yy",
-      formatted: "27-08-26",
-      formulaBar: "27-08-2026",
-      logic: "Saves grid width on warehouse packing slips while preserving true serial date math."
-    },
-    {
-      id: "4",
-      code: "DATE-104",
-      category: "ISO 8601 Database Timestamp",
-      raw: "46261.604167",
-      mask: "yyyy-mm-dd hh:mm:ss",
-      formatted: "2026-08-27 14:30:00",
-      formulaBar: "27-08-2026 14:30:00",
-      logic: "Universal database ingestion format; text sorts chronologically across modern SQL ETL pipelines."
-    },
-    {
-      id: "5",
-      code: "DATE-105",
-      category: "Executive Shift Schedule",
-      raw: "46261.604167",
-      mask: "ddd, dd-mmm hh:mm AM/PM",
-      formatted: "Thu, 27-Aug 02:30 PM",
-      formulaBar: "27-08-2026 14:30:00",
-      logic: "Displays day abbreviation and 12-hour clock with AM/PM for plant shift rosters."
-    },
-    {
-      id: "6",
-      code: "DATE-106",
-      category: "Sparkline Column Header",
-      raw: "46261",
-      mask: "mmmmm",
-      formatted: "A",
-      formulaBar: "27-08-2026",
-      logic: "Renders single-letter month abbreviation ('A' for August) for ultra-compact monthly KPI trend charts."
-    },
-    {
-      id: "7",
-      code: "DATE-107",
-      category: "High-Precision Sensor Log",
-      raw: "46261.604345",
-      mask: "hh:mm:ss.000",
-      formatted: "14:30:15.408",
-      formulaBar: "27-08-2026 14:30:15",
-      logic: "Appends decimal fractions to seconds to track millisecond industrial sensor readings."
-    },
-    {
-      id: "8",
-      code: "DATE-108",
-      category: "Fiscal Quarter Period",
-      raw: "46261",
-      mask: '"Q3-"yyyy',
-      formatted: "Q3-2026",
-      formulaBar: "27-08-2026",
-      logic: "Embeds literal text prefix 'Q3-' with 4-digit year for quarterly financial balance sheets."
-    },
-    {
-      id: "9",
-      code: "DATE-109",
-      category: "Localized US Date",
-      raw: "46261",
-      mask: "[$-409]mmmm dd, yyyy",
-      formatted: "August 27, 2026",
-      formulaBar: "27-08-2026",
-      logic: "Forces US English language rendering for month names regardless of local Windows OS regional settings."
-    },
-    {
-      id: "10",
-      code: "DATE-110",
-      category: "Localized French Date",
-      raw: "46261",
-      mask: "[$-40C]dddd dd mmmm yyyy",
-      formatted: "jeudi 27 août 2026",
-      formulaBar: "27-08-2026",
-      logic: "Renders weekday and month in French for European export invoice documentation."
-    },
-    {
-      id: "11",
-      code: "DATE-111",
-      category: "12-Hour Operational Clock",
-      raw: "0.375",
-      mask: "hh:mm AM/PM",
-      formatted: "09:00 AM",
-      formulaBar: "09:00:00 AM",
-      logic: "Converts decimal fraction 0.375 into standard morning office hours."
-    },
-    {
-      id: "12",
-      code: "DATE-112",
-      category: "24-Hour Military Time",
-      raw: "0.854167",
-      mask: "hh:mm:ss",
-      formatted: "20:30:00",
-      formulaBar: "08:30:00 PM",
-      logic: "Renders 24-hour military clock without AM/PM for flight dispatch logs."
-    },
-    {
-      id: "13",
-      code: "DATE-113",
-      category: "Monthly Summary Header",
-      raw: "46261",
-      mask: "mmmm yyyy",
-      formatted: "August 2026",
-      formulaBar: "27-08-2026",
-      logic: "Formats daily transactions into clean monthly reporting headers."
-    },
-    {
-      id: "14",
-      code: "DATE-114",
-      category: "Short Day & Full Month",
-      raw: "46261",
-      mask: "ddd, dd mmmm yyyy",
-      formatted: "Thu, 27 August 2026",
-      formulaBar: "27-08-2026",
-      logic: "Combines 3-letter weekday with full month for corporate calendar entries."
-    },
-    {
-      id: "15",
-      code: "DATE-115",
-      category: "Fiscal Year Stamp",
-      raw: "46261",
-      mask: '"FY"yy" - "mmm',
-      formatted: "FY26 - Aug",
-      formulaBar: "27-08-2026",
-      logic: "Embeds fiscal year indicator with short month name for tax accounting statements."
-    },
-    {
-      id: "16",
-      code: "DATE-116",
-      category: "Single-Digit Day & Month",
-      raw: "46026",
-      mask: "d/m/yyyy",
-      formatted: "5/1/2026",
-      formulaBar: "05-01-2026",
-      logic: "Suppresses leading zeros for compact informal date logging."
-    },
-    {
-      id: "17",
-      code: "DATE-117",
-      category: "Zero-Padded Day & Month",
-      raw: "46026",
-      mask: "dd/mm/yyyy",
-      formatted: "05/01/2026",
-      formulaBar: "05-01-2026",
-      logic: "Enforces 2-digit padding across all rows to maintain uniform column character alignment."
-    },
-    {
-      id: "18",
-      code: "DATE-118",
-      category: "Custom Time Suffix",
-      raw: "0.583333",
-      mask: 'hh:mm" hrs"',
-      formatted: "14:00 hrs",
-      formulaBar: "02:00:00 PM",
-      logic: "Appends literal text ' hrs' to 24-hour time without turning the number into text."
-    },
-    {
-      id: "19",
-      code: "DATE-119",
-      category: "Weekly Shift Stamp",
-      raw: "46261",
-      mask: 'dddd" Shift A"',
-      formatted: "Thursday Shift A",
-      formulaBar: "27-08-2026",
-      logic: "Combines dynamic day of week with fixed work shift literal text."
-    },
-    {
-      id: "20",
-      code: "DATE-120",
-      category: "Epoch Origin Boundary",
-      raw: "1",
-      mask: "dd-mmm-yyyy hh:mm",
-      formatted: "01-Jan-1900 00:00",
-      formulaBar: "01-01-1900",
-      logic: "Displays day 1 of the Excel 1900 date system origin point."
-    }
-  ];
 
   return (
     <div className="dark text-slate-100 font-sans selection:bg-sky-500/30 selection:text-sky-200">
@@ -297,94 +91,22 @@ export default function Topic7() {
           </div>
         </header>
 
-        {/* =========================================================================
-            SECTION 2: INTERACTIVE EXCEL FILE VIEWER & PRACTICE WORKBOOK
-        ========================================================================= */}
-        <section
-          ref={(el) => (sectionsRef.current[1] = el)}
-          className="reveal-section rounded-xl p-4 sm:p-5 bg-slate-900/60 border border-slate-800 space-y-4 shadow-xl"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 text-sm font-mono font-bold">📅</span>
-                Interactive Master Workbook Practice &amp; Grid Inspection
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Inspect raw date serial numbers and formatted displays in the embedded interactive workbook viewer.
-              </p>
-            </div>
-            <button
-              onClick={handleDownload}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow-md transition-all shrink-0 self-start sm:self-auto"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download .XLSX Master Workbook
-            </button>
-          </div>
+        <ChapterWorksheetHub
+          topicLabel="Topic 7"
+          topicTitle="Date & Time Custom Formatting: Dates, Times, Quarters, Weekdays, and Dynamic Period Labels"
+          topicWorkbookUrl={topicWorkbookUrl}
+          topicFileName="Topic7_Date_Time_Custom_Formats_Lab.xlsx"
+          masterWorkbookUrl={sampleWorkbookUrl}
+          defaultSheet="Solved_Examples"
+        />
 
-          <ExcelFileLoader
-            fileUrl={sampleWorkbookUrl}
-            sheetName="Topic7"
-          />
-        </section>
+        <InteractiveFormatSandbox presets={TOPIC_EXAMPLES_BANK.Topic7.presets} />
 
-        {/* =========================================================================
-            SECTION 3: 20 COMPREHENSIVE REAL-WORLD EXAMPLES TABLE
-        ========================================================================= */}
-        <section
-          ref={(el) => (sectionsRef.current[2] = el)}
-          className="reveal-section rounded-xl p-4 sm:p-5 bg-slate-900/60 border border-slate-800 space-y-4 shadow-xl"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-500/20 text-teal-400 text-sm font-mono font-bold">📊</span>
-                20 Real-World Date &amp; Time Formatting Scenarios
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Comparing raw stored float values, applied format masks, formatted visual cell displays, formula bar reality, and business rationale.
-              </p>
-            </div>
-            <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800 shrink-0 font-bold">
-              20 Scenarios
-            </span>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-slate-800 text-slate-400 font-semibold bg-slate-950/70">
-                  <th className="py-2.5 px-3">#</th>
-                  <th className="py-2.5 px-3">Code &amp; Category</th>
-                  <th className="py-2.5 px-3">Raw Stored Value</th>
-                  <th className="py-2.5 px-3">Applied Format Mask</th>
-                  <th className="py-2.5 px-3">Visual Formatted Cell</th>
-                  <th className="py-2.5 px-3">Formula Bar Reality</th>
-                  <th className="py-2.5 px-3 min-w-[280px]">Business Logic &amp; Why It Matters</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                {realWorldExamples.map((ex) => (
-                  <tr key={ex.id} className="hover:bg-slate-800/40 transition-colors">
-                    <td className="py-2.5 px-3 font-mono text-slate-500">{ex.id}</td>
-                    <td className="py-2.5 px-3 font-semibold text-sky-300">
-                      <div className="font-mono text-[11px] text-slate-400">{ex.code}</div>
-                      <div>{ex.category}</div>
-                    </td>
-                    <td className="py-2.5 px-3 font-mono text-amber-300">{ex.raw}</td>
-                    <td className="py-2.5 px-3 font-mono text-cyan-300 font-bold bg-slate-950/40 rounded px-2">{ex.mask}</td>
-                    <td className="py-2.5 px-3 font-mono text-emerald-400 font-extrabold bg-emerald-950/30 rounded px-2">{ex.formatted}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-400 text-[11px]">{ex.formulaBar}</td>
-                    <td className="py-2.5 px-3 text-slate-300 leading-relaxed text-[11px]">{ex.logic}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <ExamplesMatrixTable
+          title="20 Real-World Date & Time Custom Formatting Scenarios"
+          subtitle="Compare raw stored values, click Copy on any Excel mask, verify Visual Display vs Formula Bar Reality, and inspect business logic."
+          examples={TOPIC_EXAMPLES_BANK.Topic7.examples}
+        />
 
         {/* =========================================================================
             SECTION 4: DEEP DIVE TECHNICAL MECHANICS & TOKEN ARCHITECTURE

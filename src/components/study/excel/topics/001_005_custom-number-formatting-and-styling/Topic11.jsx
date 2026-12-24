@@ -1,7 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import ExcelFileLoader from "../../../../../common/ExcelFileLoader";
+import React, { useEffect, useRef } from "react";
+import topicWorkbookUrl from "./excel_files/Topic11_Stealth_Cloaking_Lab.xlsx?url";
+import { TOPIC_EXAMPLES_BANK } from "./shared/topicExamplesBank";
+import {
+  ChapterWorksheetHub,
+  ExamplesMatrixTable,
+  InteractiveFormatSandbox,
+  PracticalChallengesLab,
+} from "./shared/FormatWorkbenchComponents";
 import sampleWorkbookUrl from "./excel_files/001_005_custom_number_formatting_and_styling_master.xlsx?url";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import questions from "./topic11_files/topic11_questions";
@@ -25,219 +32,6 @@ export default function Topic11() {
     sectionsRef.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
   }, []);
-
-  const handleDownload = () => {
-    if (!sampleWorkbookUrl) return;
-    const link = document.createElement("a");
-    link.href = sampleWorkbookUrl;
-    link.download = "custom_number_formatting_and_styling_master.xlsx";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const stealthExamples = [
-    {
-      id: "1",
-      code: "CLK-101",
-      category: "Confidential Payroll Assumption",
-      raw: "1850000",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "1850000",
-      logic: "Cloaks executive salary parameter on shared forecast sheet; downstream payroll model still calculates total budget without visual exposure."
-    },
-    {
-      id: "2",
-      code: "CLK-102",
-      category: "Interactive Toggle Parameter",
-      raw: "1",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "1",
-      logic: "Conceals underlying scenario switch integer (1=Base, 2=Bull, 3=Bear) while radio button form controls read cell value directly."
-    },
-    {
-      id: "3",
-      code: "CLK-103",
-      category: "Stealth Query Column Header",
-      raw: "Internal_SQL_ID",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: '"Internal_SQL_ID"',
-      logic: "Cloaks database query header from client view while Power Query and VLOOKUP range references stay 100% functional."
-    },
-    {
-      id: "4",
-      code: "CLK-104",
-      category: "Confidential Margin Floor",
-      raw: "0.225",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "0.225",
-      logic: "Conceals minimum acceptable gross margin rate (22.5%) during live pricing presentations with external customers."
-    },
-    {
-      id: "5",
-      code: "CLK-105",
-      category: "Redacted Customer Tax ID",
-      raw: "ABCDE1234F",
-      mask: ';;;"[REDACTED]"',
-      formatted: "[REDACTED]",
-      formulaBar: '"ABCDE1234F"',
-      logic: "Replaces confidential PAN/GSTIN text payload with '[REDACTED]' visual security stamp for public audit export sheets."
-    },
-    {
-      id: "6",
-      code: "CLK-106",
-      category: "Stealth Zero Variance Suppressor",
-      raw: "0",
-      mask: '₹ #,##0.00;[Red](₹ #,##0.00);;@',
-      formatted: " ",
-      formulaBar: "0",
-      logic: "Leaving third format section empty suppresses zero values entirely, eliminating grid noise on monthly budget variance reports."
-    },
-    {
-      id: "7",
-      code: "CLK-107",
-      category: "Security Bullet Password Mask",
-      raw: "Pass_77192A",
-      mask: ';;;"••••••••"',
-      formatted: "••••••••",
-      formulaBar: '"Pass_77192A"',
-      logic: "Replaces raw authentication string with bullet security characters on user management worksheets."
-    },
-    {
-      id: "8",
-      code: "CLK-108",
-      category: "Dashboard KPI Helper Cell",
-      raw: "46261.604",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "46261.604",
-      logic: "Hides intermediate timestamp calculation cell placed directly beneath a dynamic chart card."
-    },
-    {
-      id: "9",
-      code: "CLK-109",
-      category: "Confidential M&A Valuation Multiple",
-      raw: "12.8",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "12.8",
-      logic: "Cloaks target EV/EBITDA valuation multiple on live deal evaluation models."
-    },
-    {
-      id: "10",
-      code: "CLK-110",
-      category: "Stealth Chart Benchmark Series",
-      raw: "95.4",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "95.4",
-      logic: "Hides numeric benchmark target in table cells while Excel line chart continues plotting the target benchmark line."
-    },
-    {
-      id: "11",
-      code: "CLK-111",
-      category: "Stealth Corporate Tax Rate",
-      raw: "0.25",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "0.25",
-      logic: "Hides effective tax rate (25%) from client view while Tax Expense formula =EBIT*A1 functions cleanly."
-    },
-    {
-      id: "12",
-      code: "CLK-112",
-      category: "Hidden Solver Cap Constraint",
-      raw: "50000",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "50000",
-      logic: "Conceals maximum production unit cap constraint evaluated by Excel Solver engine."
-    },
-    {
-      id: "13",
-      code: "CLK-113",
-      category: "Restricted Performance Rating",
-      raw: "Rating 5",
-      mask: ';;;"[RESTRICTED]"',
-      formatted: "[RESTRICTED]",
-      formulaBar: '"Rating 5"',
-      logic: "Suppresses performance score text on peer review worksheets, displaying '[RESTRICTED]'."
-    },
-    {
-      id: "14",
-      code: "CLK-114",
-      category: "Stealth Audit Verification Token",
-      raw: "Audit_Pass_009",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: '"Audit_Pass_009"',
-      logic: "Stores hidden validation token in grid without disturbing executive print layout."
-    },
-    {
-      id: "15",
-      code: "CLK-115",
-      category: "Confidential WACC Discount Rate",
-      raw: "0.085",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "0.085",
-      logic: "Conceals WACC discount rate (8.5%) in DCF valuation model."
-    },
-    {
-      id: "16",
-      code: "CLK-116",
-      category: "Selective Deficit Cloak",
-      raw: "-4200",
-      mask: '₹ #,##0.00;;₹ 0.00;@',
-      formatted: " ",
-      formulaBar: "-4200",
-      logic: "Second format section left empty cloaks negative budget deficits on executive summary views."
-    },
-    {
-      id: "17",
-      code: "CLK-117",
-      category: "Confidential Unit Cost Price",
-      raw: "420.50",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "420.50",
-      logic: "Cloaks unit cost price from sales rep order entry screen while calculating margin = Price - Cost."
-    },
-    {
-      id: "18",
-      code: "CLK-118",
-      category: "Macro Checkbox State Integer",
-      raw: "0",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "0",
-      logic: "Hides toggle state integer (0/1) assigned to form control checkbox."
-    },
-    {
-      id: "19",
-      code: "CLK-119",
-      category: "Masked Bank Account Payload",
-      raw: "30948571029",
-      mask: ';;;"XXXX-XXXX-1029"',
-      formatted: "XXXX-XXXX-1029",
-      formulaBar: '"30948571029"',
-      logic: "Obfuscates bank account number for print reports while preserving complete string for electronic payouts."
-    },
-    {
-      id: "20",
-      code: "CLK-120",
-      category: "Stealth Total Row Sentinel",
-      raw: "999999",
-      mask: ";;;",
-      formatted: " ",
-      formulaBar: "999999",
-      logic: "Holds grid structure sentinel value without displaying distracting dummy numbers."
-    }
-  ];
 
   return (
     <div className="dark text-slate-100 font-sans selection:bg-sky-500/30 selection:text-sky-200">
@@ -297,94 +91,22 @@ export default function Topic11() {
           </div>
         </header>
 
-        {/* =========================================================================
-            SECTION 2: INTERACTIVE EXCEL FILE VIEWER & PRACTICE WORKBOOK
-        ========================================================================= */}
-        <section
-          ref={(el) => (sectionsRef.current[1] = el)}
-          className="reveal-section rounded-xl p-4 sm:p-5 bg-slate-900/60 border border-slate-800 space-y-4 shadow-xl"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 text-sm font-mono font-bold">🔒</span>
-                Interactive Master Workbook Stealth Cloaking Practice
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Inspect raw cell memory vs cloaked visual representations on worksheet tab Topic11.
-              </p>
-            </div>
-            <button
-              onClick={handleDownload}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow-md transition-all shrink-0 self-start sm:self-auto"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download .XLSX Master Workbook
-            </button>
-          </div>
+        <ChapterWorksheetHub
+          topicLabel="Topic 11"
+          topicTitle="The Stealth Cloaking Operator (;;;) for Hiding Cell Contents and Dashboard Security"
+          topicWorkbookUrl={topicWorkbookUrl}
+          topicFileName="Topic11_Stealth_Cloaking_Lab.xlsx"
+          masterWorkbookUrl={sampleWorkbookUrl}
+          defaultSheet="Solved_Examples"
+        />
 
-          <ExcelFileLoader
-            fileUrl={sampleWorkbookUrl}
-            sheetName="Topic11"
-          />
-        </section>
+        <InteractiveFormatSandbox presets={TOPIC_EXAMPLES_BANK.Topic11.presets} />
 
-        {/* =========================================================================
-            SECTION 3: 20 COMPREHENSIVE REAL-WORLD STEALTH CLOAKING EXAMPLES
-        ========================================================================= */}
-        <section
-          ref={(el) => (sectionsRef.current[2] = el)}
-          className="reveal-section rounded-xl p-4 sm:p-5 bg-slate-900/60 border border-slate-800 space-y-4 shadow-xl"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-teal-500/20 text-teal-400 text-sm font-mono font-bold">📊</span>
-                20 Real-World Stealth Cloaking (;;;) Scenarios
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Comparing raw stored cell payloads, applied 3-semicolon cloaking masks, rendered cell display, formula bar reality, and business rationale.
-              </p>
-            </div>
-            <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800 shrink-0 font-bold">
-              20 Stealth Scenarios
-            </span>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-slate-800 text-slate-400 font-semibold bg-slate-950/70">
-                  <th className="py-2.5 px-3">#</th>
-                  <th className="py-2.5 px-3">Code &amp; Category</th>
-                  <th className="py-2.5 px-3">Raw Stored Payload</th>
-                  <th className="py-2.5 px-3">Applied Format Mask</th>
-                  <th className="py-2.5 px-3">Visual Formatted Cell</th>
-                  <th className="py-2.5 px-3">Formula Bar Reality</th>
-                  <th className="py-2.5 px-3 min-w-[280px]">Business Logic &amp; Why It Matters</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                {stealthExamples.map((ex) => (
-                  <tr key={ex.id} className="hover:bg-slate-800/40 transition-colors">
-                    <td className="py-2.5 px-3 font-mono text-slate-500">{ex.id}</td>
-                    <td className="py-2.5 px-3 font-semibold text-sky-300">
-                      <div className="font-mono text-[11px] text-slate-400">{ex.code}</div>
-                      <div>{ex.category}</div>
-                    </td>
-                    <td className="py-2.5 px-3 font-mono text-amber-300">{ex.raw}</td>
-                    <td className="py-2.5 px-3 font-mono text-cyan-300 font-bold bg-slate-950/40 rounded px-2">{ex.mask}</td>
-                    <td className="py-2.5 px-3 font-mono text-emerald-400 font-extrabold bg-emerald-950/30 rounded px-2">{ex.formatted}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-400 text-[11px]">{ex.formulaBar}</td>
-                    <td className="py-2.5 px-3 text-slate-300 leading-relaxed text-[11px]">{ex.logic}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <ExamplesMatrixTable
+          title="20 Real-World Stealth Cloaking (;;;) & Zero Suppression Scenarios"
+          subtitle="Compare raw stored values, click Copy on any Excel mask, verify Visual Display vs Formula Bar Reality, and inspect business logic."
+          examples={TOPIC_EXAMPLES_BANK.Topic11.examples}
+        />
 
         {/* =========================================================================
             SECTION 4: TECHNICAL ARCHITECTURE & THE 3-SEMICOLON ENGINE
