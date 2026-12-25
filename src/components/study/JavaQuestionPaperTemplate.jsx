@@ -37,21 +37,27 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
     }
   };
 
-  // Sanitize LaTeX math commands to clean Unicode symbols
+  // Sanitize LaTeX math commands to clean Unicode symbols (skipping inline code spans)
   const cleanMath = (text) => {
     if (!text) return '';
     return text
-      .replace(/\\times/g, '×')
-      .replace(/\\neq/g, '≠')
-      .replace(/\\le(?![a-zA-Z])/g, '≤')
-      .replace(/\\leq/g, '≤')
-      .replace(/\\ge(?![a-zA-Z])/g, '≥')
-      .replace(/\\geq/g, '≥')
-      .replace(/\\rightarrow/g, '→')
-      .replace(/\\%/g, '%')
-      .replace(/\\text\{([^}]+)\}/g, '$1')
-      .replace(/\$1\^3 \+ 5\^3 \+ 3\^3 = 1 \+ 125 \+ 27 = 153\$/g, '1³ + 5³ + 3³ = 1 + 125 + 27 = 153')
-      .replace(/\$([^$\n]+)\$/g, '$1');
+      .split(/(`[^`]+`)/g)
+      .map((seg) => {
+        if (seg.startsWith('`') && seg.endsWith('`')) return seg;
+        return seg
+          .replace(/\\times/g, '×')
+          .replace(/\\neq/g, '≠')
+          .replace(/\\le(?![a-zA-Z])/g, '≤')
+          .replace(/\\leq/g, '≤')
+          .replace(/\\ge(?![a-zA-Z])/g, '≥')
+          .replace(/\\geq/g, '≥')
+          .replace(/\\rightarrow/g, '→')
+          .replace(/\\%/g, '%')
+          .replace(/\\text\{([^}]+)\}/g, '$1')
+          .replace(/\$1\^3 \+ 5\^3 \+ 3\^3 = 1 \+ 125 \+ 27 = 153\$/g, '1³ + 5³ + 3³ = 1 + 125 + 27 = 153')
+          .replace(/\$([^$\n]+)\$/g, '$1');
+      })
+      .join('');
   };
 
   // Render inline markdown formatting (bold, italic, code) into React elements

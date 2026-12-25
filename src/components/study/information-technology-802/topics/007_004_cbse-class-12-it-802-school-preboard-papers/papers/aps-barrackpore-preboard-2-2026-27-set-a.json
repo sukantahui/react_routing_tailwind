@@ -1,0 +1,450 @@
+{
+  "paperId": "APS-BARRACKPORE-XII-IT802-PB2-2026-27-A",
+  "schoolName": "Army Public School, Barrackpore",
+  "examSession": "Preboard-2 Examination (2026-2027) · Set-A",
+  "paperDate": "21 Dec 2026",
+  "title": "Army Public School Barrackpore — Class XII IT (802) Preboard-2 Exam (Set-A)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII Information Technology (802) Complete Syllabus (Employability Skills, RDBMS MySQL, Web Applications, Core Java & Project Management)",
+  "instructions": [
+    "This Question Paper consists of 24 questions in two sections — Section A (Objective Type Questions — 30 Marks) & Section B (Subjective Type Questions — 30 Marks).",
+    "Out of the given (6 + 18 =) 24 questions, a candidate has to answer (6 + 11 =) 17 questions in the allotted (maximum) time of 3 hours.",
+    "All questions of a particular section must be attempted in the correct order. There is no negative marking.",
+    "Section A has 06 main objective questions (Q1–Q6 = 30 Marks). Section B contains 18 subjective questions (Q7–Q24), out of which 11 must be answered (30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A — Q1 (Employability Skills)",
+      "type": "Objective Type Questions (Answer any 4 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "1. Answer any 4 out of the given 6 questions on Employability Skills. [1 × 4 = 4 Marks]",
+      "questions": [
+        {
+          "q": "i) What is a sentence?\n(A) A group of ideas that form a complete paragraph.\n(B) A group of words that communicates a complete thought or meaning.\n(C) A set of rules that we must follow to write correctly.\n(D) A set of words that contains basic punctuation marks.",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) A group of words that communicates a complete thought or meaning.**",
+          "hint": "Starts with a capital letter and conveys a complete meaning."
+        },
+        {
+          "q": "ii) Define the term \"stress\".",
+          "marks": 1,
+          "answer": "**Board Answer:** Stress is our emotional, mental, physical, and social reaction to any perceived demands, pressures, or threats (stressors) that challenge our ability to cope.",
+          "hint": "Mention mental/physical response to demanding situations."
+        },
+        {
+          "q": "iii) Cluster 'A' personality disorders are associated with individuals who are _________ in nature.\n(A) Suspicious\n(B) Emotional\n(C) Impulsive\n(D) Anxious",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Suspicious**\n\n**Explanation:** Cluster 'A' disorders (Paranoid, Schizoid, Schizotypal) are characterized by odd, eccentric, or suspicious behaviour (Cluster B = Emotional/Impulsive; Cluster C = Anxious).",
+          "hint": "Recall Cluster A vs B vs C in Employability Skills Unit 2."
+        },
+        {
+          "q": "iv) The selected and highlighted cell in a spreadsheet is called _________\n(A) Main Cell\n(B) Formula Cell\n(C) Active Cell\n(D) Left Cell",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) Active Cell**\n\n**Explanation:** The cell currently ready to receive input, outlined by a dark border in Calc/Excel, is the **Active Cell**.",
+          "hint": "Currently selected cell where typing goes."
+        },
+        {
+          "q": "v) Which of the following is *not* a component of a spreadsheet?\n(A) Cell\n(B) Worksheet\n(C) Workbook\n(D) Workarea",
+          "marks": 1,
+          "answer": "**Correct Answer: (D) Workarea**\n\n**Explanation:** **Workbook**, **Worksheet**, and **Cell** are fundamental components of spreadsheet software; *Workarea* is not a spreadsheet component.",
+          "hint": "Workbooks hold worksheets, which contain rows, columns, and cells."
+        },
+        {
+          "q": "vi) Name the flagship initiative of the Government of India that is intended to build an ecosystem for the growth of start-up businesses.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Startup India** *(launched in January 2016)*.",
+          "hint": "Promotes innovation and start-up ecosystems in India."
+        }
+      ]
+    },
+    {
+      "section": "A — Q2 (DBMS, Java & Web Applications)",
+      "type": "Objective Type Questions (Answer any 5 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "2. Answer any 5 Questions out of 7 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) The description of data stored in a DBMS is called:\n(A) Database State\n(B) Metadata\n(C) Database Schema\n(D) Tuple",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) Database Schema**\n\n**Explanation:** In the CBSE IT (802) RDBMS curriculum, the overall logical structure/description of a database (tables, columns, types, constraints) is called the **Database Schema** *(whereas Metadata refers to data dictionary entries describing stored data)*.",
+          "hint": "Structural blueprint of tables and attributes."
+        },
+        {
+          "q": "ii) A company named Alpha Innovations maintains a database of its employees. The database includes a table `Employee`, which stores a single record for each employee. The table contains the following columns: `EmployeeID, Name, Department, Salary, Email, PhoneNumber, Address, and DateofJoining`. The company currently has 91 employees. Based on the above information, what is the cardinality and degree of the Employee table?\n(A) Cardinality = 8, Degree = 91\n(B) Cardinality = 91, Degree = 8\n(C) Cardinality = 91, Degree = 91\n(D) Cardinality = 8, Degree = 8",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) Cardinality = 91, Degree = 8**\n\n**Explanation:**\n- **Cardinality** = number of tuples (rows/records) = **91**.\n- **Degree** = number of attributes (columns) = **8**.",
+          "hint": "Cardinality = rows; Degree = columns."
+        },
+        {
+          "q": "iii) If `x = 7` and `y = 10` then, what will be output of the following code?\n`System.out.println(y * x++);`",
+          "marks": 1,
+          "answer": "**Output:** `70`\n\n**Explanation:** Post-increment `x++` uses current value `x = 7` in `10 * 7 = 70` first, and increments `x` to `8` afterward.",
+          "hint": "Use-then-increment rule for postfix `x++`."
+        },
+        {
+          "q": "iv) What does `'d'` represent while using the data type `DECIMAL(m, d)`?\n(A) The total number of digits in the number.\n(B) The number of digits after the decimal point.\n(C) The default value of the column.\n(D) The degree of the relation.",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) The number of digits after the decimal point.**\n\n**Explanation:** In `DECIMAL(m, d)`, `m` is total significant digits (precision) and `d` is digits after the decimal point (scale).",
+          "hint": "`m` = total precision; `d` = decimal scale."
+        },
+        {
+          "q": "v) State True or False: Online interactive tutorials require the user to follow the instructions, perform the desired action and get feedback.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **True**",
+          "hint": "Interactive simulations verify user actions and display feedback."
+        },
+        {
+          "q": "vi) During the \"Requirement Definition Phase\" of a web application project, what is the primary purpose of conducting a \"Feasibility\" check?\n(A) To design the structure of the database tables.\n(B) To determine if the project is technically possible and economically profitable.\n(C) To write the SQL code for the backend.\n(D) To find and fix bugs in the front-end interface.",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) To determine if the project is technically possible and economically profitable.**",
+          "hint": "Technical & economic viability assessment."
+        },
+        {
+          "q": "vii) What does the Java Virtual Machine (JVM) do?\n(A) It translates high-level Java code directly into machine language.\n(B) It translates Java Bytecode into machine code.\n(C) It is a text editor used for writing Java code.\n(D) It bundles the compiler and text editor into a single application.",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) It translates Java Bytecode into machine code.**\n\n**Explanation:** `javac` compiles `.java` source to `.class` bytecode, and JVM executes/interprets that bytecode onto native machine instructions.",
+          "hint": "Platform-independent execution of `.class` bytecode."
+        }
+      ]
+    },
+    {
+      "section": "A — Q3 (Constraints, SDLC, e-Governance & Java)",
+      "type": "Objective Type Questions (Answer any 6 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "3. Answer any 6 Questions out of 7 Questions. [1 × 6 = 6 Marks]",
+      "questions": [
+        {
+          "q": "i) A company is developing an employee management system software. While designing the database, the developer wants to ensure that whenever a new employee record is inserted without specifying a salary, the system should automatically assign a salary of 75000. Which SQL constraint should be used to achieve this requirement?\n(A) NOT NULL\n(B) CHECK\n(C) UNIQUE\n(D) DEFAULT",
+          "marks": 1,
+          "answer": "**Correct Answer: (D) DEFAULT**",
+          "hint": "Provides a fallback column value when omitted in `INSERT`."
+        },
+        {
+          "q": "ii) Which `ON DELETE` action automatically deletes all records in the referencing table whose foreign key values match the primary key of a deleted record in the referenced table?\n(A) SET NULL\n(B) RESTRICT\n(C) CASCADE\n(D) NO ACTION",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) CASCADE**\n\n**Explanation:** `ON DELETE CASCADE` propagates deletion from the parent table row to matching child foreign-key rows automatically.",
+          "hint": "Cascading delete across parent-child FK links."
+        },
+        {
+          "q": "iii) What is the key distinction between the \"Design Phase\" and the \"Implementation Phase\" in project management?\n(A) Design focuses on \"what\" the application must do; Implementation focuses on \"how\".\n(B) Design focuses on \"how\" the application is to be designed; Implementation focuses on creating the actual database and frontend.\n(C) Design is about testing for bugs; Implementation is about identifying the problem statement.\n(D) There is no distinction; they are the same phase.",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) Design focuses on \"how\" the application is to be designed; Implementation focuses on creating the actual database and frontend.**\n\n**Explanation:** Requirement = *what*; Design = *how* (DB schema + UI wireframes); Implementation = coding backend, frontend & connectivity.",
+          "hint": "Blueprints belong to Design; actual building belongs to Implementation."
+        },
+        {
+          "q": "iv) What is the full form of `NeGP`?\n(A) National e-Government Programme\n(B) National e-Governance Plan\n(C) New e-Government Project\n(D) National Electronic Governance Program",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) National e-Governance Plan**",
+          "hint": "Flagship Indian government framework launched in 2006."
+        },
+        {
+          "q": "v) When registering for an account on the IRCTC website, how are mandatory fields identified on the registration form?\n(A) They are highlighted in red.\n(B) They are written in bold capital letters.\n(C) They are marked with a star (`*`).\n(D) They are the only fields that can be typed in.",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) They are marked with a star (`*`).**",
+          "hint": "Standard asterisk indicator for required fields."
+        },
+        {
+          "q": "vi) Which line of code correctly declares an array of integers in Java?\n(A) `int[] marks=new int[5];`\n(B) `integer marks[5];`\n(C) `array<int> marks;`\n(D) `int marks = new int(5);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `int[] marks=new int[5];`**",
+          "hint": "Uses square brackets `[]` on both type and `new` allocation."
+        },
+        {
+          "q": "vii) What is the purpose of the `break` statement within a `switch` block?\n(A) It terminates the switch statement and continues execution of the statement following the switch.\n(B) It stops the entire program.\n(C) It skips the current case and moves to the next one.\n(D) It indicates a syntax error.",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) It terminates the switch statement and continues execution of the statement following the switch.**",
+          "hint": "Prevents fall-through into subsequent `case` blocks."
+        }
+      ]
+    },
+    {
+      "section": "A — Q4 (SQL Clauses, SDLC, DISNIC & Arrays/Strings)",
+      "type": "Objective Type Questions (Answer any 5 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "4. Answer any 5 Questions out of 6 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) A librarian is using a database to search for book titles. She wants to find all titles that start with the letter `'S'` and have exactly 4 characters in total. Which SQL pattern matching string should be used to retrieve such titles?\n(A) `'S%'`\n(B) `'S___'` (`S` followed by 3 underscores)\n(C) `'S****'`\n(D) `'%S'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `'S___'` (`S` followed by 3 underscores)**\n\n**Explanation:** Each `_` matches exactly one single character in SQL `LIKE`.",
+          "hint": "1 literal `'S'` + 3 single-char wildcards `_` = 4 characters."
+        },
+        {
+          "q": "ii) Which SQL clause is used to sort the results of a query in descending order based on `Salary` attribute?\n(A) `SORT BY Salary DESC`\n(B) `GROUP BY Salary DESC`\n(C) `ORDER BY Salary DESC`\n(D) `ORDER BY Salary ASC`",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) `ORDER BY Salary DESC`**",
+          "hint": "`ORDER BY ... DESC` sorts descending; `GROUP BY` aggregates groups."
+        },
+        {
+          "q": "iii) Statement 1: Requirement Definition Phase is the first phase of Web Application Development Process.\nStatement 2: The scope of the application is defined during Design Phase of the Web Application Development Process.\n(A) Both Statement 1 and Statement 2 are correct.\n(B) Both Statement 1 and Statement 2 are incorrect.\n(C) Statement 1 is correct but Statement 2 is incorrect.\n(D) Statement 1 is incorrect but Statement 2 is correct.",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) Statement 1 is correct but Statement 2 is incorrect.**\n\n**Explanation:** Under CBSE IT (802) Unit 2, the **scope** of the web application is defined during **Phase 1 (Requirement Definition Phase)**, not the Design Phase.",
+          "hint": "Problem statement, feasibility, and scope all belong to Phase 1."
+        },
+        {
+          "q": "iv) Which of the following launched the `DISNIC` program to computerize all district offices in India?\n(A) Department of Human Resource\n(B) National Informatics Centre\n(C) Ministry of Foreign Affairs\n(D) Indian Railway Catering and Tourism Corporation",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) National Informatics Centre** *(NIC)*",
+          "hint": "DISNIC = District Information System of the National Informatics Centre."
+        },
+        {
+          "q": "v) An array of size `n` has elements indexed from:\n(A) `1 to n`\n(B) `1 to n-1`\n(C) `0 to n`\n(D) `0 to n-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (D) `0 to n-1`**",
+          "hint": "Java arrays are zero-indexed."
+        },
+        {
+          "q": "vi) Consider the following Java Statement:\n```java\nString myString = \"Programming\";\n```\nWhat will `myString.charAt(3)` return?\n(A) `P`\n(B) `g`\n(C) `r`\n(D) `o`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `g`**\n\n**Explanation:** Indexing `\"Programming\"` from 0: `P(0) r(1) o(2) g(3)...` → index 3 returns `'g'`.",
+          "hint": "Count carefully starting from `P = 0`."
+        }
+      ]
+    },
+    {
+      "section": "A — Q5 (SQL Aggregates, Constraints, Java Types & OOP)",
+      "type": "Objective Type Questions (Answer any 5 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "5. Answer any 5 Questions out of 7 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Which aggregate function in SQL returns the total number of rows in a table?\n(A) `COUNT(column_name)`\n(B) `SUM()`\n(C) `TOTAL()`\n(D) `COUNT(*)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (D) `COUNT(*)`**\n\n**Explanation:** `COUNT(*)` counts all rows in a table including rows containing `NULL`, whereas `COUNT(column_name)` skips `NULL` values.",
+          "hint": "Use `*` to count every row regardless of NULLs."
+        },
+        {
+          "q": "ii) The Entity Integrity Constraint states that:\n(A) A foreign key must match a primary key.\n(B) A primary key cannot have a NULL value.\n(C) All attribute values must be duplicate.\n(D) A domain must contain only integers.",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) A primary key cannot have a NULL value.**\n\n**Explanation:** Entity Integrity ensures every row is uniquely identifiable via a non-NULL primary key (whereas A describes Referential Integrity).",
+          "hint": "Entity = unique non-null Primary Key; Referential = Foreign Key."
+        },
+        {
+          "q": "iii) Which of the following is *not* one of Java's eight primitive data types?\n(A) `float`\n(B) `string`\n(C) `boolean`\n(D) `char`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `string`**\n\n**Explanation:** The 8 primitives are `byte, short, int, long, float, double, char, boolean`. `String` (capitalized) is a reference class, not a primitive.",
+          "hint": "`String` is a class in `java.lang`."
+        },
+        {
+          "q": "iv) In Java, which keyword is used to handle an exception after it occurs?\n(A) `try`\n(B) `catch`\n(C) `run`\n(D) `finally`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `catch`**\n\n**Explanation:** `try` encloses risky code, while `catch` catches and handles the thrown exception object.",
+          "hint": "Matches thrown exceptions cleanly."
+        },
+        {
+          "q": "v) What is the primary purpose of a constructor in a Java class?\n(A) To return a value from a method.\n(B) To stop the execution of a program.\n(C) To initialize the data members of a class when an object is created.\n(D) To declare the data type of a variable.",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) To initialize the data members of a class when an object is created.**",
+          "hint": "Invoked automatically during `new` object instantiation."
+        },
+        {
+          "q": "vi) Which of the following domains uses a database specifically for storing information regarding \"electoral rolls\" and \"different types of taxes\"?\n(A) Banking\n(B) Education\n(C) Government Sector\n(D) Hospitals",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) Government Sector**",
+          "hint": "Tax records and voter rolls belong to public administration."
+        },
+        {
+          "q": "vii) Which loop does not run if the loop condition is False?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **`while` loop** (or **`for` loop**) — both are entry-controlled loops that evaluate the condition before the first iteration.",
+          "hint": "Contrast entry-controlled (`while`, `for`) with exit-controlled (`do-while`)."
+        }
+      ]
+    },
+    {
+      "section": "A — Q6 (Web Portals, NICNET, Exceptions & Control Flow)",
+      "type": "Objective Type Questions (Answer any 5 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "6. Answer any 5 Questions out of 6 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Name one online educational resource website/portal.",
+          "marks": 1,
+          "answer": "**Board Answer:** **DIKSHA** / **SWAYAM** / **NPTEL** / **ePathshala** / **Khan Academy** *(any valid online educational portal)*.",
+          "hint": "Recall CBSE / NCERT e-learning portals."
+        },
+        {
+          "q": "ii) `__________` is a satellite based nation-wide computer communication network launched in 1987.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **`NICNET`** *(National Informatics Centre Network)*.",
+          "hint": "Satellite-based Indian national network started by NIC in 1987."
+        },
+        {
+          "q": "iii) An unexpected error situation that causes a program to terminate during runtime is called:\n(A) A syntax error\n(B) A compiler\n(C) An exception\n(D) A method",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) An exception**",
+          "hint": "Syntax errors fail compilation; runtime abnormal conditions throw exceptions."
+        },
+        {
+          "q": "iv) What is the key difference between a `while` loop and a `do-while` loop?\n(A) A while loop is an exit-controlled loop, while a do-while loop is an entry-controlled loop.\n(B) A do-while loop always executes its body at least once, whereas a while loop may never execute.\n(C) A while loop cannot create an infinite loop, but a do-while loop can.\n(D) There is no difference; they are interchangeable.",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) A do-while loop always executes its body at least once, whereas a while loop may never execute.**",
+          "hint": "`do-while` tests its condition at the end (`exit-controlled`)."
+        },
+        {
+          "q": "v) How can we convert a string variable `age_string` to an integer in Java?\n(A) `int age = age_string.toInt();`\n(B) `int age = age_string(int);`\n(C) `int age = Integer(age_string);`\n(D) `int age = Integer.parseInt(age_string);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (D) `int age = Integer.parseInt(age_string);`**",
+          "hint": "Uses the static `parseInt()` method of Wrapper class `Integer`."
+        },
+        {
+          "q": "vi) Which prebuilt class from the `java.util` package is used to take input from the user?\n(A) `System`\n(B) `Scanner`\n(C) `Integer`\n(D) `Arrays`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `Scanner`**",
+          "hint": "Imported via `import java.util.Scanner;`."
+        }
+      ]
+    },
+    {
+      "section": "B — Q7 to Q11 (Employability Skills)",
+      "type": "Short Answer Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 2,
+      "description": "Answer any 3 Questions out of 5 Questions. [3 × 2 = 6 Marks]",
+      "questions": [
+        {
+          "q": "7. What do you understand by the term \"communication\"?",
+          "marks": 2,
+          "answer": "**Board Answer:** Communication is the two-way process of sharing, transmitting, and receiving information, ideas, thoughts, or feelings between a sender and a receiver through spoken/written words, visuals, or non-verbal cues to achieve mutual understanding.",
+          "hint": "Include two-way exchange + sender, message, channel, receiver, feedback."
+        },
+        {
+          "q": "8. Explain any four parameters of an individual's personality related to the Big Five Factor Model.",
+          "marks": 2,
+          "answer": "**Board Answer (Any 4 from OCEAN Model):**\n1. **Openness to Experience:** Curiosity, creativity, and willingness to explore new ideas.\n2. **Conscientiousness:** Self-discipline, reliability, organization, and goal-oriented work ethic.\n3. **Extraversion:** Sociability, assertiveness, high energy, and enthusiasm in interacting with others.\n4. **Agreeableness:** Cooperative, empathetic, helpful, and polite attitude toward people.\n5. **Neuroticism:** Degree of emotional instability, anxiety, or stress sensitivity.",
+          "hint": "Use the acronym **OCEAN** and explain any 4 traits."
+        },
+        {
+          "q": "9. What is data sorting in a spreadsheet? Can data be sorted based on more than 1 column?",
+          "marks": 2,
+          "answer": "**Board Answer:**\n- **Data Sorting:** Arranging rows of worksheet data in ascending (A–Z / smallest–largest) or descending (Z–A / largest–smallest) order based on one or more key columns.\n- **Multi-column sorting:** **Yes**, spreadsheet tools (Calc/Excel) support sorting on multiple columns (primary key, secondary key, etc.) via **Data → Sort**.",
+          "hint": "Define ascending/descending arrangement and confirm multi-level sorting (`Yes`)."
+        },
+        {
+          "q": "10. State any two environmental barriers to entrepreneurship.",
+          "marks": 2,
+          "answer": "**Board Answer (Any Two Environmental Barriers):**\n1. **Lack of Infrastructure & Raw Materials:** Unreliable electricity, poor transport/logistics, or shortage of quality raw materials.\n2. **Complex Regulatory/Legal Formalities & Funding Shortage:** Strict licensing rules, heavy taxes, or difficulty securing timely bank loans/venture capital.",
+          "hint": "Cite external business environment obstacles such as infrastructure, regulations, or skilled labour scarcity."
+        },
+        {
+          "q": "11. Define the term \"green jobs\" according to the UNEP. Name two Green Jobs.",
+          "marks": 2,
+          "answer": "**Board Answer:**\n- **UNEP Definition:** Green jobs are decent jobs in agriculture, manufacturing, R&D, administrative, and service activities that contribute substantially to preserving or restoring environmental quality (reducing waste, pollution, energy use, and carbon footprint).\n- **Two Examples:**\n  1. Solar Panel Installation Technician\n  2. Water/Waste Recycling & Management Specialist *(or Organic Farmer / Wind Turbine Engineer)*.",
+          "hint": "Jobs preserving ecosystems or lowering environmental impact."
+        }
+      ]
+    },
+    {
+      "section": "B — Q12 to Q16 (Subject Specific Short Questions)",
+      "type": "Short Answer Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 2,
+      "description": "Answer any 3 out of the given 5 questions. [3 × 2 = 6 Marks]",
+      "questions": [
+        {
+          "q": "12. Consider the following table `Player`:\n\n| PCODE | POINTS |\n| :--- | :--- |\n| 1 | 50 |\n| 2 | NULL |\n| 3 | 40 |\n\nWrite the output of the following SQL queries:\n(a) `SELECT AVG(POINTS) FROM Player;`\n(b) `SELECT COUNT(POINTS) FROM Player;`",
+          "marks": 2,
+          "answer": "**Outputs:**\n- `(a)` **`45`** (or `45.0000`) — SQL `AVG()` ignores `NULL` rows, averaging `(50 + 40) / 2 = 45`.\n- `(b)` **`2`** — `COUNT(column)` counts only non-NULL values (`50` and `40`).",
+          "hint": "SQL aggregate functions (`AVG`, `COUNT(col)`) ignore `NULL`."
+        },
+        {
+          "q": "13. Explain the use of the `GROUP BY` clause in SQL. Write any one SQL query that uses the `GROUP BY` clause.",
+          "marks": 2,
+          "answer": "**Board Answer:**\n- **Use:** The `GROUP BY` clause groups rows that share the same value(s) in specified column(s) into summary rows so aggregate functions (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`) can run per group.\n- **Example Query:**\n```sql\nSELECT Department, COUNT(*) AS Total_Emp FROM Employee GROUP BY Department;\n```",
+          "hint": "Pair `GROUP BY` with an aggregate like `COUNT(*)` or `SUM()`."
+        },
+        {
+          "q": "14. Write the output of the following Java code:\n```java\npublic class JavaProg1 {\n    public static void main(String[] args) {\n        int x, y;\n        for (x = 0, y = 5; x < 4; x++, y--) {\n            System.out.println(\"x = \" + x + \" y = \" + y);\n        }\n    }\n}\n```",
+          "marks": 2,
+          "answer": "**Output:**\n```\nx = 0 y = 5\nx = 1 y = 4\nx = 2 y = 3\nx = 3 y = 2\n```",
+          "hint": "`x` increments from 0 to 3 while `y` decrements from 5 to 2."
+        },
+        {
+          "q": "15. Write a Java program to print the squares of all even numbers from `1` to `20` using a `do-while` loop.",
+          "marks": 2,
+          "answer": "**Complete Java Program:**\n```java\npublic class EvenSquaresDoWhile {\n    public static void main(String[] args) {\n        int i = 2;\n        do {\n            System.out.println(i + \"^2 = \" + (i * i));\n            i += 2;\n        } while (i <= 20);\n    }\n}\n```",
+          "hint": "Start `i = 2`, step `i += 2` until `i <= 20`."
+        },
+        {
+          "q": "16. Discuss any two purposes of using database management applications in hospitals.",
+          "marks": 2,
+          "answer": "**Board Answer (Any Two Purposes):**\n1. **Electronic Patient Records & Medical History:** Stores patient admission details, diagnoses, lab test results, prescriptions, and blood group for quick retrieval by doctors.\n2. **Appointment Scheduling & Pharmacy/Billing Inventory:** Manages doctor shift schedules, bed occupancy, medicine stock levels, and automated hospital billing.",
+          "hint": "Mention patient medical records + doctor/pharmacy scheduling & billing."
+        }
+      ]
+    },
+    {
+      "section": "B — Q17 to Q19 (Subject Specific 3-Mark Questions)",
+      "type": "Medium Answer Questions (Answer any 2 out of 3)",
+      "totalQuestions": 3,
+      "marksPerQuestion": 3,
+      "description": "Answer any 2 Questions out of the given 3 questions. [2 × 3 = 6 Marks]",
+      "questions": [
+        {
+          "q": "17. Answer the following SQL questions:\n(a) Differentiate between Data Definition Language (DDL) and Data Manipulation Language (DML).\n(b) Describe the use of `'%'` wildcard character with the `LIKE` keyword.\n(c) Explain the use of the `HAVING` clause in SQL.",
+          "marks": 3,
+          "answer": "**Board Answer:**\n- **(a) DDL vs DML:**\n  - **DDL** defines and modifies database structure/schema (e.g., `CREATE`, `ALTER`, `DROP`).\n  - **DML** inserts, retrieves, updates, and deletes table records (e.g., `INSERT`, `UPDATE`, `DELETE`, `SELECT`).\n- **(b) `'%'` Wildcard with `LIKE`:** Represents **zero, one, or multiple characters** during pattern matching (e.g., `WHERE Name LIKE 'A%'` matches all names starting with `'A'`).\n- **(c) `HAVING` Clause:** Filters **grouped rows** formed by `GROUP BY` based on aggregate conditions (e.g., `GROUP BY Dept HAVING COUNT(*) > 5`), unlike `WHERE` which filters individual rows before grouping.",
+          "hint": "Schema vs data; 0+ wildcard; post-GROUP BY filter."
+        },
+        {
+          "q": "18. Answer the following Java questions:\n(a) What are Wrapper classes in Java?\n(b) Rewrite the following Java program using `if-else` statement:\n```java\npublic class GradeCheck {\n    public static void main(String[] args) {\n        char ch = 'A';\n        switch (ch)\n        {\n            case 'A':\n                System.out.println(\"Grade A\");\n                break;\n            default:\n                System.out.println(\"Grade B\");\n        }\n    }\n}\n```",
+          "marks": 3,
+          "answer": "**Answers:**\n- **(a) Wrapper Classes:** Classes in `java.lang` (`Integer`, `Double`, `Character`, `Boolean`, etc.) that encapsulate (wrap) primitive data types into objects so they can be used where objects are needed and provide utility conversion methods like `Integer.parseInt()`.\n- **(b) Equivalent `if-else` Program:**\n```java\npublic class GradeCheck {\n    public static void main(String[] args) {\n        char ch = 'A';\n        if (ch == 'A') {\n            System.out.println(\"Grade A\");\n        } else {\n            System.out.println(\"Grade B\");\n        }\n    }\n}\n```",
+          "hint": "Replace `switch (ch)` and `default:` directly with `if (ch == 'A') ... else ...`."
+        },
+        {
+          "q": "19. A product-based company has created a database to keep track of various categories of manufactured products. The database contains a table named `CATEGORY`, whose sample data is shown below:\n\n| Category_id | Name | Quantity | Description |\n| :--- | :--- | :--- | :--- |\n| 101 | Electronics | 500 | Electronic items |\n| 102 | Furniture | 150 | Home and office furniture |\n| 103 | Clothing | 300 | Garments |\n\n(i) Mention the schema of the table.\n(ii) Write suitable data type for each column.",
+          "marks": 3,
+          "answer": "**Board Answer:**\n- **(i) Schema of the table:**\n  `CATEGORY (Category_id, Name, Quantity, Description)`\n- **(ii) Suitable SQL Data Types:**\n  - `Category_id` → `INT` (or `INTEGER`)\n  - `Name` → `VARCHAR(30)`\n  - `Quantity` → `INT` (or `INTEGER`)\n  - `Description` → `VARCHAR(100)`",
+          "hint": "Relation schema lists table name followed by attribute names in parentheses."
+        }
+      ]
+    },
+    {
+      "section": "B — Q20 to Q24 (Case Studies, Java & Project Management)",
+      "type": "Long / Application Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 4,
+      "description": "Answer any 3 Questions out of 5 Questions. [3 × 4 = 12 Marks]",
+      "questions": [
+        {
+          "q": "20. Consider the table `FURNITURE` containing columns `F_CODE`, `NAME`, `PRICE`, `MANUF_DATE`, and `W_CODE`:\n\n| F_CODE | NAME | PRICE | MANUF_DATE | W_CODE |\n| :--- | :--- | :--- | :--- | :--- |\n| 10001 | Dining table | 20500 | 2017-01-12 | W01 |\n| 10012 | Sofa | 35000 | 2016-06-06 | W02 |\n| 10023 | Coffee table | 4000 | 2016-12-19 | W03 |\n| 10024 | Chair | 2500 | | W03 |\n| 10090 | Cabinet | 18000 | 2015-03-31 | W02 |\n\nWrite SQL commands for the following:\n(a) Display `F_CODE`, `NAME`, and `PRICE` of items that have a price less than ₹5000.\n(b) Display `NAME` and `PRICE` of those furniture items whose `MANUF_DATE` is not known.\n(c) Display the warehouse codes of furniture items without repetition.\n(d) Change the price of furniture with name `'Sofa'` to `25000`.",
+          "marks": 4,
+          "answer": "**SQL Commands:**\n- **(a)**\n```sql\nSELECT F_CODE, NAME, PRICE FROM FURNITURE WHERE PRICE < 5000;\n```\n- **(b)**\n```sql\nSELECT NAME, PRICE FROM FURNITURE WHERE MANUF_DATE IS NULL;\n```\n- **(c)**\n```sql\nSELECT DISTINCT W_CODE FROM FURNITURE;\n```\n- **(d)**\n```sql\nUPDATE FURNITURE SET PRICE = 25000 WHERE NAME = 'Sofa';\n```",
+          "hint": "Use `IS NULL` for blank dates, `DISTINCT` for unique codes, and `UPDATE ... SET ... WHERE` to modify price."
+        },
+        {
+          "q": "21. Project Management & Web Application Phases:\n(a) What is Project Management?\n(b) Mention any two characteristics of a project.\n(c) List down the different phases for Web Application Project including the sub-phases.",
+          "marks": 4,
+          "answer": "**Board Answer:**\n- **(a) Project Management:** The structured discipline of planning, organizing, scheduling, tracking, and controlling resources and tasks to deliver a defined project objective safely within time, quality, and budget constraints.\n- **(b) Two Characteristics of a Project:**\n  1. **Temporary / Finite Duration:** Has a definite start date and clear completion end date.\n  2. **Unique Deliverable:** Aims to build a distinct product, system, or service through interrelated activities.\n- **(c) Phases & Sub-phases of a Web Application Project:**\n  1. **Phase 1: Requirement Definition Phase** (Problem statement, Feasibility check, Scope definition)\n  2. **Phase 2: Design Phase** (Database design / ER tables, Front-end UI wireframe design)\n  3. **Phase 3: Implementation Phase** (Backend database creation, Frontend coding, DB-Frontend connectivity)\n  4. **Phase 4: Testing Phase** (Unit testing, Integration/System testing, Acceptance testing & deployment).",
+          "hint": "List the 4 standard SDLC phases from CBSE IT (802) Unit 2 along with their sub-steps."
+        },
+        {
+          "q": "22. Predict outputs for both Java code segments:\n(a) Consider the following code and write output of the code:\n```java\nclass Pay {\n    String Name;\n    double basic, allowance, total;\n    public void Assign(String n, double b) {\n        Name = n;\n        basic = b;\n    }\n    public void Calculate() {\n        allowance = basic * 10.0 / 100;\n        total = basic + allowance;\n    }\n    public void Display() {\n        System.out.println(\"Name=\" + Name);\n        System.out.println(\"Total Salary=\" + total);\n    }\n    public static void main(String[] args) {\n        Pay P = new Pay();\n        P.Assign(\"Simran\", 44000);\n        P.Calculate();\n        P.Display();\n    }\n}\n```\n(b) Write Output of the following Java Code:\n```java\nString st = \"CBSE Board Exam 2025\";\nSystem.out.println(st.length());\nSystem.out.println(st.indexOf('2'));\nSystem.out.println(st.replace(\"2025\", \"2026\"));\nSystem.out.println(st.concat(\"-2026\"));\n```",
+          "marks": 4,
+          "answer": "**Outputs:**\n- **(a) Output of `Pay`:**\n```\nName=Simran\nTotal Salary=48400.0\n```\n(Since `allowance = 44000 × 10.0 / 100 = 4400.0`, `total = 44000 + 4400.0 = 48400.0`.)\n\n- **(b) Output of String methods on `\"CBSE Board Exam 2025\"`:**\n```\n20\n16\nCBSE Board Exam 2026\nCBSE Board Exam 2025-2026\n```\n(Because Java Strings are immutable, `.replace(\"2025\", \"2026\")` does not modify `st`, so `st.concat(\"-2026\")` appends to original `\"CBSE Board Exam 2025\"`.)",
+          "hint": "Notice `String` immutability on line 4 of `(b)`!"
+        },
+        {
+          "q": "23. Consider the given tables `STUDENT` and `PARENTS` and write SQL commands for the following:\n\n**Table: `STUDENT`**\n\n| StuID | StuName | Class | Sec | Roll | BirthYear | ParentID |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| A001 | Rakesh Kumar Singh | II | A | 1 | 2018 | P001 |\n| A002 | Sushil Kumar | II | A | 20 | 2019 | P002 |\n| A003 | Reena Malhotra | III | B | 25 | 2016 | P003 |\n| A004 | Seema Singh | II | B | 12 | 2018 | P004 |\n| A005 | Sushil Poddar | III | A | 18 | 2016 | P005 |\n| A006 | Aatishi Jaiswal | II | B | 2 | 2019 | P006 |\n\n**Table: `PARENTS`**\n\n| ParentID | ParentName |\n| :--- | :--- |\n| P001 | Suman Singh |\n| P002 | Santosh Kumar |\n| P003 | Sushant Malhotra |\n| P004 | Ashutosh Singh |\n| P005 | Jagat Narayan Poddar |\n| P006 | Hemant Jaiswal |\n\n(A) Display all students who are in Class `'II'` in the descending order of their Roll.\n(B) Display Student Name, Class, Sec, Roll and Parent Name of those students whose `BirthYear` is less than `2019`.\n(C) Add a new Column in `STUDENT` Table namely `BloodGroup` of `Char(2)`.\n(D) Display the Student Name, Parent Name of all students who are not in Class `'II'`.",
+          "marks": 4,
+          "answer": "**SQL Commands:**\n- **(A)**\n```sql\nSELECT * FROM STUDENT WHERE Class = 'II' ORDER BY Roll DESC;\n```\n- **(B)**\n```sql\nSELECT S.StuName, S.Class, S.Sec, S.Roll, P.ParentName\nFROM STUDENT S, PARENTS P\nWHERE S.ParentID = P.ParentID AND S.BirthYear < 2019;\n```\n- **(C)**\n```sql\nALTER TABLE STUDENT ADD BloodGroup CHAR(2);\n```\n- **(D)**\n```sql\nSELECT S.StuName, P.ParentName\nFROM STUDENT S, PARENTS P\nWHERE S.ParentID = P.ParentID AND S.Class <> 'II';\n```",
+          "hint": "Equi-join `STUDENT` and `PARENTS` using `S.ParentID = P.ParentID` for `(B)` and `(D)`."
+        },
+        {
+          "q": "24. Answer the following questions:\n(a) What do you mean by Webinar? How do online tutorials benefit the students? Give one benefit.\n(b) What do you mean by Assertion in Java? Write any syntax to implement assertion in a program.",
+          "marks": 4,
+          "answer": "**Board Answer:**\n- **(a) Webinar & Online Tutorials:**\n  - A **Webinar** (web-based seminar) is a live, interactive educational seminar, lecture, or workshop hosted over the Internet featuring slides, audio/video streaming, and real-time chat/Q&A.\n  - **Student Benefit:** Self-paced learning 24×7 with interactive simulations, immediate automated feedback, and anytime replay for revision.\n- **(b) Assertion in Java:**\n  - An **Assertion** is a debugging statement using the `assert` keyword that tests a boolean condition assumed to be true at runtime; if the condition evaluates to false (when assertions are enabled with `-ea`), the JVM throws an `AssertionError`.\n  - **Syntax (either form):**\n```java\nassert age >= 18;\n// OR with diagnostic message:\nassert age >= 18 : \"Age must be at least 18\";\n```",
+          "hint": "Describe `assert condition;` / `assert condition : message;`."
+        }
+      ]
+    }
+  ]
+}

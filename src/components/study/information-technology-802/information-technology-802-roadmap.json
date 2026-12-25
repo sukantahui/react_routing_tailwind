@@ -1248,7 +1248,7 @@
     },
     {
       "segmentId": "segment-7-cbse-it-802-2027-question-bank",
-      "title": "Segment 7 – CBSE IT (802) 2027 Practice Sets, 10-Year PYQs & Examiner Probable Bank",
+      "title": "Segment 7 – CBSE IT (802) 2027 Practice Sets, 10-Year PYQs, Examiner Probable & School Pre-Board Archive",
       "level": "Board Examination Scope (2027 Standard)",
       "summary": "Complete CBSE Class XII Information Technology (Code 802 · Skill Education · Domestic IT Helpdesk Assistant) Board Examination Hub: Module 1 (20 Sets, 2027 Standard), Module 2 (Last 10 Years CBSE Board Papers 2017–2026), and Module 3 (50 Examiner Probable Question Sets for 2027 predicted directly from 2017–2026 PYQ trend analysis).",
       "modules": [
@@ -1494,8 +1494,70 @@
             "Sets 41–50: Complete Examiner Reserve Sets (DP/Matrix/String/Join Grand Revision)"
           ],
           "previousModule": "007_002_cbse-class-12-it-802-last-10-years-board-questions",
-          "nextModule": null,
+          "nextModule": "007_004_cbse-class-12-it-802-school-preboard-papers",
           "badge": "2027 Examiner Probable Bank (50 Sets)"
+        },
+        {
+          "moduleId": "it-802-school-preboard-papers",
+          "slug": "007_004_cbse-class-12-it-802-school-preboard-papers",
+          "title": "CBSE Class XII IT (802) School Pre-Board Question Papers (2026–27 Archive + 10 Harder Challenge Sets)",
+          "level": "School Pre-Board & Challenge Scope",
+          "difficulty": "Board Examination Hard",
+          "difficultyIndex": 21,
+          "estimatedHours": 33,
+          "summary": "Extensible archive of real CBSE Class XII Information Technology (Subject Code 802) Pre-Board papers starting with Army Public School Barrackpore Preboard-2 (2026–27 Set-A), plus 10 harder Challenge Question Sets following the exact 24-question, 60-mark, 3-hour APS Pre-Board blueprint with deeper SQL NULL/HAVING traps, Java pass-by-value/immutability traces, and multi-table case studies.",
+          "tags": [
+            "cbse-it-802",
+            "school-preboard",
+            "army-public-school-barrackpore",
+            "preboard-2-2026-27",
+            "10-harder-challenge-sets",
+            "60-marks",
+            "sql-joins",
+            "java-output",
+            "employability-skills"
+          ],
+          "topics": [
+            "Army Public School Barrackpore — Class XII IT (802) Preboard-2 Exam (2026-27 Set-A, 60 Marks)",
+            "Preboard Challenge Set 1 — Advanced RDBMS, Calc Referencing & Exception Flow (APS Pattern — Harder)",
+            "Preboard Challenge Set 2 — Referential Cascades, SDLC Testing & Static Counters (APS Pattern — Harder)",
+            "Preboard Challenge Set 3 — Entity Constraints, Binary Search & Object Wallets (APS Pattern — Harder)",
+            "Preboard Challenge Set 4 — Multi-Table Equi-Joins, Constructors & Security (APS Pattern — Harder)",
+            "Preboard Challenge Set 5 — SQL NULL Aggregates, try-catch-finally & Threads (APS Pattern — Harder)",
+            "Preboard Challenge Set 6 — Pattern Matching, Aliasing Side-Effects & NICNET (APS Pattern — Harder)",
+            "Preboard Challenge Set 7 — Composite Constraints, Slab Methods & E-Governance (APS Pattern — Harder)",
+            "Preboard Challenge Set 8 — HAVING Filtering, Wrapper Parsing & Green IT (APS Pattern — Harder)",
+            "Preboard Challenge Set 9 — Schema Design, Compile Dispatch & SSL Signatures (APS Pattern — Harder)",
+            "Preboard Challenge Set 10 — Master Challenge: Concurrency, Arrays & Assertions (APS Pattern — Harder)"
+          ],
+          "learningOutcomes": [
+            "Attempt authentic 3-hour, 60-mark CBSE Class XII IT (802) school Pre-Board papers with exact choice structure (6 objective + 11 subjective out of 24)",
+            "Master tricky school SQL NULL aggregates, multi-table equijoins, String immutability traces, Entity vs Referential integrity, and SDLC phases",
+            "Challenge top-percentile preparedness across 10 elevated difficulty APS-pattern practice papers (570 unique sub-questions)"
+          ],
+          "prerequisites": [
+            "007_003_cbse-class-12-it-802-examiner-probable-sets"
+          ],
+          "miniProjects": [
+            "11-Paper CBSE IT (802) School Pre-Board & Harder Challenge Portfolio"
+          ],
+          "exercises": {
+            "mcq": 319,
+            "shortAnswer": 110,
+            "coding": 88,
+            "projects": 11
+          },
+          "assessment": {
+            "type": "School Pre-Board Paper + 10 Harder Challenge Sets (60 Marks Each)",
+            "passScore": 85
+          },
+          "teachingFlow": [
+            "Topic 0: Real Army Public School Barrackpore Preboard-2 Examination (Set-A)",
+            "Topics 1–10: 10 Harder APS-Pattern Preboard Challenge Sets (Expandable with more schools anytime)"
+          ],
+          "previousModule": "007_003_cbse-class-12-it-802-examiner-probable-sets",
+          "nextModule": null,
+          "badge": "School Pre-Board Archive"
         }
       ]
     }

@@ -1,0 +1,445 @@
+{
+  "paperId": "CBSE-XII-IT802-PREBOARD-CHALLENGE-05",
+  "schoolName": "Pre-Board Challenge Series (Harder Level)",
+  "examSession": "APS Pattern Mock Set 5 · Session 2026-27",
+  "paperDate": "2026-27 Board Practice",
+  "title": "CBSE Class XII IT (802) Preboard Challenge Set 5 (APS Standard — Harder)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Complete Syllabus — Higher-Order & Trap Practice",
+  "instructions": [
+    "This Question Paper follows the exact 24-question, 60-mark, 3-hour Pre-Board blueprint (Section A = 30 Marks, Section B = 30 Marks).",
+    "Out of (6 + 18 =) 24 main questions, attempt (6 + 11 =) 17 questions cleanly in proper section order.",
+    "Designed at elevated challenge level with SQL NULL/HAVING traps, Java pass-by-value/immutability traces, and multi-table case studies.",
+    "All programs and SQL queries must adhere strictly to standard CBSE Class XII MySQL & Core Java syntax."
+  ],
+  "sections": [
+    {
+      "section": "A — Q1 (Employability Skills)",
+      "type": "Objective Type Questions (Answer any 4 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "1. Answer any 4 out of the given 6 questions on Employability Skills. [1 × 4 = 4 Marks]",
+      "questions": [
+        {
+          "q": "i) Maintaining culturally respectful tone when communicating with global clients reflects:\n(A) Cultural sensitivity\n(B) Encoding error\n(C) Filtering\n(D) Bias",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Cultural sensitivity**",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "ii) Explain \"SMART\" goal setting by expanding all 5 letters.",
+          "marks": 1,
+          "answer": "**Board Answer:** **S**pecific, **M**easurable, **A**chievable (Attainable), **R**ealistic (Relevant), **T**ime-bound.",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "iii) High scores on which Big Five factor often correlate with elevated stress vulnerability and mood fluctuations?\n(A) Neuroticism\n(B) Conscientiousness\n(C) Agreeableness\n(D) Openness",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Neuroticism**",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "iv) In Calc, `#NAME?` error usually indicates:\n(A) Misspelled function name or unquoted text reference\n(B) Division by zero\n(C) Narrow column width\n(D) Deleted worksheet",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Misspelled function name or unquoted text reference**",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "v) How can an IT helpdesk reduce paper e-waste during daily shift handovers?",
+          "marks": 1,
+          "answer": "**Board Answer:** Maintain digital shared handover logs/dashboards and enforce double-sided printing only when legally mandated.",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "vi) Define \"E-waste Management\" as a Green Skill practice.",
+          "marks": 1,
+          "answer": "**Board Answer:** Safe collection, segregation, refurbishment, and authorized recycling of discarded electronic hardware to prevent toxic heavy-metal leaching.",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        }
+      ]
+    },
+    {
+      "section": "A — Q2 (DBMS, Java & Web Applications)",
+      "type": "Objective Type Questions (Answer any 5 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "2. Answer any 5 Questions out of 7 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Which DBMS concept refers to the **a Candidate Key that was NOT chosen to act as the table's Primary Key**?\n(A) Composite Key\n(B) Alternate Key\n(C) Foreign Index\n(D) Null Constraint",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) Alternate Key**",
+          "hint": "Carefully differentiate schema, live instance, metadata, and keys."
+        },
+        {
+          "q": "ii) Relation `TICKET` stores `340` records across `9` attributes. If 1 column is dropped via `ALTER TABLE` and 4 rows are deleted, what become the new **Degree** and **Cardinality**?\n(A) Degree = 8, Cardinality = 336\n(B) Degree = 336, Cardinality = 8\n(C) Degree = 9, Cardinality = 336\n(D) Degree = 8, Cardinality = 340",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Degree = 8, Cardinality = 336** — Dropping 1 column lowers Degree by 1; deleting 4 rows lowers Cardinality by 4.",
+          "hint": "Degree tracks columns; Cardinality tracks rows."
+        },
+        {
+          "q": "iii) Predict exact output of this Java snippet:\n```java\nint x = 8, y = 10;\nSystem.out.println(y * x++ + ++x);\n```",
+          "marks": 1,
+          "answer": "**Output:** `90`\n\n**Trace:** `y * x++` = 10 × 8 = 80 (then `x` becomes 9); `++x` turns `x` to 10. Sum = `90`.",
+          "hint": "Evaluate strictly left-to-right updating `x` and `y` at each operator."
+        },
+        {
+          "q": "iv) In MySQL column `Rate DECIMAL(5, 1)`, what is the maximum positive value storable without overflow?\n(A) `9999.9`\n(B) `99999.9`\n(C) `9.9999`\n(D) `5.1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `9999.9`** — `5` total digits minus `1` decimal digits leaves `4` integer digits before the decimal point.",
+          "hint": "Total digits = integer digits + decimal digits."
+        },
+        {
+          "q": "v) State True or False: In `TICKET`, writing `WHERE Remarks = NULL` matches every row where `Remarks` is empty/unknown.",
+          "marks": 1,
+          "answer": "**Correct Answer: False** — `= NULL` evaluates to `UNKNOWN`; you MUST use `WHERE Remarks IS NULL`.",
+          "hint": "Three-valued SQL NULL comparison trap."
+        },
+        {
+          "q": "vi) During Web Application development for `TICKET`, **Verifying individual menu functions before full module integration** strictly belongs to which SDLC stage?\n(A) Unit Testing (Testing Phase)\n(B) Requirement Definition Phase\n(C) Hardware Manufacturing\n(D) BIOS Booting",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Unit Testing (Testing Phase)**",
+          "hint": "Match task to Requirement, Design, Implementation, or Testing phase."
+        },
+        {
+          "q": "vii) Identify the **TRUE** technical statement about Java execution (TICKET Module):\n(A) Garbage Collector automatically reclaims unreachable heap objects in JVM memory\n(B) Java bytecode runs exclusively on Windows CPUs without any JVM\n(C) `javac` deletes constructors automatically\n(D) `java.sql` loads before `java.lang` without imports",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Garbage Collector automatically reclaims unreachable heap objects in JVM memory**",
+          "hint": "Focus on automatic heap reclamation."
+        }
+      ]
+    },
+    {
+      "section": "A — Q3 (Constraints, SDLC, e-Gov & Java)",
+      "type": "Objective Type Questions (Answer any 6 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "3. Answer any 6 Questions out of 7 Questions. [1 × 6 = 6 Marks]",
+      "questions": [
+        {
+          "q": "i) Which SQL constraint ensures column values in table `TICKET` are both **non-empty** and **cannot repeat** across any two rows (even when not chosen as Primary Key)?\n(A) `CHECK`\n(B) `DEFAULT`\n(C) `UNIQUE NOT NULL`\n(D) `FOREIGN KEY`",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) `UNIQUE NOT NULL`** — Plain `UNIQUE` permits `NULL` in MySQL, so pairing `UNIQUE NOT NULL` forbids duplicates AND nulls.",
+          "hint": "`UNIQUE` alone permits `NULL` in SQL."
+        },
+        {
+          "q": "ii) Which SQL constraint / referential rule **prevents parent record deletion if linked child records exist in `${tblName}`**?\n(A) `SET NULL`\n(B) `RESTRICT`\n(C) `CASCADE`\n(D) `RESTRICT`",
+          "marks": 1,
+          "answer": "**Correct Answer: `RESTRICT`**",
+          "hint": "Carefully match the exact SQL constraint or `ON DELETE / ON UPDATE` behaviour."
+        },
+        {
+          "q": "iii) Creating ER diagrams, primary/foreign key mappings, and page wireframes for `TICKET` Portal takes place in which SDLC phase?\n(A) Requirement Definition Phase\n(B) Design Phase\n(C) Implementation Phase\n(D) Unit Testing Phase",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) Design Phase** — Both Database Schema Design and Frontend Interface Design form the Design Phase.",
+          "hint": "Phase 2 translates *what* into *how* (DB & UI blueprints)."
+        },
+        {
+          "q": "iv) In Indian e-Governance terminology, **DISNIC** directly corresponds to:\n(A) Computerizing district administrative offices across India\n(B) Desktop bitmap painting\n(C) BIOS partition formatting\n(D) Standalone offline spreadsheet macros",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Computerizing district administrative offices across India**",
+          "hint": "Match official e-Governance initiatives & models from CBSE IT-802 Unit 2."
+        },
+        {
+          "q": "v) Why does Aadhaar/PAN verification strip extra spaces before database lookup?\n(A) Using `.trim()` avoids false mismatch rejections on leading/trailing blanks\n(B) To delete SQL databases silently\n(C) To disable HTTPS encryption\n(D) To slow CPU clock speed",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Using `.trim()` avoids false mismatch rejections on leading/trailing blanks**",
+          "hint": "Think usability + form validation + portal security."
+        },
+        {
+          "q": "vi) How many total bytes does `double grid[][] = new double[4][4];` occupy in Java memory?\n(A) `64` bytes\n(B) `128` bytes\n(C) `16` bytes\n(D) `32` bytes",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `128` bytes** (`4 × 4 = 16` doubles × `8 bytes/double`).",
+          "hint": "`double` uses 8 bytes per cell."
+        },
+        {
+          "q": "vii) Find final value of `v` (note missing `break` statements!):\n```java\nint v = 9, ch = 2;\nswitch (ch) {\n    case 1: v += 3;\n    case 2: v *= 2;\n    default: v += 1;\n}\n```",
+          "marks": 1,
+          "answer": "**Output:** `v = 19` — Due to switch fall-through from `case 2`, every subsequent branch down through `default` executes.",
+          "hint": "Trace fall-through carefully because no `break;` appears!"
+        }
+      ]
+    },
+    {
+      "section": "A — Q4 (SQL Clauses, SDLC & Arrays/Strings)",
+      "type": "Objective Type Questions (Answer any 5 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "4. Answer any 5 Questions out of 6 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Match records in `TICKET` whose code begins with `'E'`, ends with `'Z'`, and has **exact total length `6` characters** using SQL `LIKE`:\n(A) `'E%Z'`\n(B) `'E____Z'`\n(C) `'E______Z'`\n(D) `'E*Z'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `'E____Z'`** (`1` first char + `4` middle `_` wildcards + `1` last char = `6` chars).",
+          "hint": "Remember `_` matches 1 character whereas `%` matches any length (0+)."
+        },
+        {
+          "q": "ii) Sort table `TICKET` first by `Category ASC` and within identical categories by `Amount DESC`:\n(A) `GROUP BY Category, Amount DESC`\n(B) `ORDER BY Category ASC, Amount DESC`\n(C) `SORT BY Category, Amount DESC`\n(D) `ORDER BY Category DESC Amount ASC`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `ORDER BY Category ASC, Amount DESC`**",
+          "hint": "Separate multi-column sort keys with commas inside `ORDER BY`."
+        },
+        {
+          "q": "iii) **Statement 1:** `Arrays.binarySearch()` requires the array to be pre-sorted ascending.\n**Statement 2:** Running binary search on an unsorted array guarantees returning the exact linear index.\n(A) Both Statement 1 and Statement 2 are correct.\n(B) Both Statement 1 and Statement 2 are incorrect.\n(C) Statement 1 is correct but Statement 2 is incorrect.\n(D) Statement 1 is incorrect but Statement 2 is correct.",
+          "marks": 1,
+          "answer": "**Correct Answer: (C)** — Binary search fails on unsorted arrays.",
+          "hint": "Verify each technical claim independently."
+        },
+        {
+          "q": "iv) Which Indian digital initiative **provides Aadhaar-OTP-based legally valid online electronic document signing**?\n(A) e-Sign\n(B) Telnet\n(C) Paint3D\n(D) BIOS",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) e-Sign**",
+          "hint": "Matches flagship MeitY/NeGP Digital India portal."
+        },
+        {
+          "q": "v) Given `int arr[] = new int[14];`, what exception triggers on executing `arr[14] = 5;`?\n(A) NullPointerException\n(B) ArrayIndexOutOfBoundsException\n(C) NumberFormatException\n(D) Compiles cleanly and writes last cell",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `ArrayIndexOutOfBoundsException`** — Valid indices span `0` to `13`; index `14` is out of bounds.",
+          "hint": "Last valid index is `length - 1`."
+        },
+        {
+          "q": "vi) Predict exact output of:\n```java\nString word = \"Multithread\";\nSystem.out.println(word.charAt(6) + \":\" + word.length());\n```",
+          "marks": 1,
+          "answer": "**Output:** `h:11`\n\n**Explanation:** Index `6` of `\"Multithread\"` is `'h'`, and total length is `11`.",
+          "hint": "Count 0-based index for `charAt` and 1-based total characters for `length()`."
+        }
+      ]
+    },
+    {
+      "section": "A — Q5 (SQL Aggregates, Constraints, Java & Loops)",
+      "type": "Objective Type Questions (Answer any 5 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "5. Answer any 5 Questions out of 7 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Column `Tax` in table `TICKET` holds values `{200, NULL, 300, 200, 100}`. What do `COUNT(*)` and `SUM(Tax)` return?\n(A) 5 and 800\n(B) 3 and 800\n(C) 5 and NULL\n(D) 3 and 400",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `5` and `800`** — `COUNT(*)` includes NULL rows (`5`), whereas `SUM()` ignores NULLs (`800`).",
+          "hint": "`COUNT(*)` counts every row; column aggregates ignore NULLs."
+        },
+        {
+          "q": "ii) Which database rule specifies that **supplies an automatic fallback column value whenever an INSERT omits that attribute**?\n(A) View Alias\n(B) DEFAULT Constraint\n(C) Outer Projection\n(D) Cartesian Cross",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) DEFAULT Constraint**",
+          "hint": "Distinguish Entity, Referential, Domain, CHECK, and DEFAULT constraints."
+        },
+        {
+          "q": "iii) Exact memory size and range of Java `char`:\n(A) `1 byte (ASCII)`\n(B) `2 bytes (16-bit Unicode)`\n(C) `4 bytes`\n(D) `8 bytes`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `2 bytes (16-bit Unicode)`** — Java stores UTF-16 `char` in 2 bytes.",
+          "hint": "Recall core Java primitive types & conversions."
+        },
+        {
+          "q": "iv) In Java Exception Handling, which keyword / exception **declares checked exceptions that a method may pass up to its caller**?\n(A) `throw`\n(B) `ArithmeticException`\n(C) `throws`\n(D) `assert`",
+          "marks": 1,
+          "answer": "**Correct Answer: `throws`**",
+          "hint": "Distinguish exception keywords vs runtime exception classes."
+        },
+        {
+          "q": "v) Identify the **accurate** Java OOP design statement regarding `TICKET`:\n(A) Declaring a class variable `private` prevents external classes from mutating state directly without validation\n(B) Constructors can only be called explicitly with dot operator after instantiation\n(C) Instance fields cannot use `private`\n(D) Classes cannot contain overloaded methods",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Declaring a class variable `private` prevents external classes from mutating state directly without validation**",
+          "hint": "Relates to Data hiding."
+        },
+        {
+          "q": "vi) Which sector database architecture matches **Railway Freight & Passenger Grid (PNR quotas, train rake schedules & parcel weights)**?\n(A) Railway Freight & Passenger Grid\n(B) Standalone Paint Application\n(C) Raw BIOS Clock\n(D) Audio Wave Synthesizer",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Railway Freight & Passenger Grid**",
+          "hint": "Match key attributes (ISBN/PNR/EMR/IFSC/SKU) to sector DB."
+        },
+        {
+          "q": "vii) How many times does `int k = 14; while (k < 9) { System.out.print(k); k++; }` execute vs `do { ... } while (k < 9);`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `while` executes **0 times** (condition fails upfront); `do-while` executes **1 time** before checking exit condition.",
+          "hint": "0 times vs 1 time guarantee."
+        }
+      ]
+    },
+    {
+      "section": "A — Q6 (Portals, String Compare, Parsing & Exceptions)",
+      "type": "Objective Type Questions (Answer any 5 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "6. Answer any 5 Questions out of 6 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Identify the official Indian digital portal described as: **Income Tax e-Filing portal for ITR & Form 26AS assessment**.",
+          "marks": 1,
+          "answer": "**Board Answer:** **Income Tax e-Filing** (Income Tax e-Filing portal for ITR & Form 26AS assessment).",
+          "hint": "Official Indian citizen e-Governance portal."
+        },
+        {
+          "q": "ii) Evaluate `\"JAVA\".compareTo(\"JAZZ\")` in Java:",
+          "marks": 1,
+          "answer": "**Output:** `-4` (ASCII difference at the first differing character).",
+          "hint": "Compare character-by-character from index 0 and subtract ASCII codes at mismatch."
+        },
+        {
+          "q": "iii) Calling `Integer.parseInt(\"N/A\")` triggers which runtime exception?\n(A) `ArithmeticException`\n(B) `NumberFormatException`\n(C) `ArrayIndexOutOfBoundsException`\n(D) Syntax Error",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `NumberFormatException`** — `\"N/A\"` cannot parse cleanly as a base-10 integer.",
+          "hint": "Thrown by `parseInt` / `parseDouble` on invalid numeric strings."
+        },
+        {
+          "q": "iv) Identify the **accurate** Java `Scanner` input behaviour for `TICKET`:\n(A) `hasNextInt()` safely checks ahead whether the next token is a valid integer before calling `nextInt()`\n(B) `Scanner` runs MySQL JOINs automatically\n(C) `nextInt()` ignores digits completely\n(D) `Scanner` belongs to `java.lang`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A)** — `hasNextInt()` safely checks ahead whether the next token is a valid integer before calling `nextInt()`.",
+          "hint": "Verify standard `java.util.Scanner` tokenization & buffer semantics."
+        },
+        {
+          "q": "v) Convert `String amtStr = \"92.40\";` into a primitive `double amt` in Java:\n(A) `double amt = Double.parseDouble(amtStr);`\n(B) `double amt = (double) amtStr;`\n(C) `double amt = Double.toInt(amtStr);`\n(D) `double amt = String.toDouble(amtStr);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `double amt = Double.parseDouble(amtStr);`**",
+          "hint": "Wrapper class `Double` provides `parseDouble(String)`."
+        },
+        {
+          "q": "vi) Which package supplies `ActionListener` and event interfaces for Swing UI buttons?\n(A) `java.awt.event`\n(B) `java.math`\n(C) `java.sql`\n(D) `java.lang`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `java.awt.event`**",
+          "hint": "Recall core Java packages & NetBeans Swing component APIs."
+        }
+      ]
+    },
+    {
+      "section": "B — Q7 to Q11 (Employability Skills)",
+      "type": "Short Answer Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 2,
+      "description": "Answer any 3 Questions out of 5 Questions. [3 × 2 = 6 Marks]",
+      "questions": [
+        {
+          "q": "7. Why is choosing the right **Communication Channel** (Phone Call vs Written Ticket vs Chat) critical in IT support?",
+          "a": "**Board Answer:** Urgent production outages require immediate calls for speed, whereas audit trails, passwords/steps, and SLA SLAs need timestamped written tickets.",
+          "marks": 2
+        },
+        {
+          "q": "8. Explain *Emotional Intelligence* and list two practical habits that strengthen it.",
+          "a": "**Board Answer:** Recognizing, regulating, and empathetically understanding your own and others' emotions; built via pausing before angry replies and seeking peer feedback calmly.",
+          "marks": 2
+        },
+        {
+          "q": "9. Distinguish between Relative Cell Referencing (`B2`) and Mixed Cell Referencing (`$B2` vs `B$2`).",
+          "a": "**Board Answer:** `B2` shifts both row and column on copy; `$B2` locks column `B` while letting row shift; `B$2` locks row `2` while letting column shift.",
+          "marks": 2
+        },
+        {
+          "q": "10. What role does *Market Research* play in reducing startup failure?",
+          "a": "**Board Answer:** Uncovers real customer pain points, competitor pricing, and demand volume before committing full engineering budgets.",
+          "marks": 2
+        },
+        {
+          "q": "11. State two career opportunities emerging under urban Solid Waste Management & Recycling.",
+          "a": "**Board Answer:** E-Waste Disassembly/Recovery Technician and Municipal Compost/Waste-to-Energy Plant Coordinator.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B — Q12 to Q16 (Subject Specific Short Questions)",
+      "type": "Short Answer Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 2,
+      "description": "Answer any 3 out of the given 5 questions. [3 × 2 = 6 Marks]",
+      "questions": [
+        {
+          "q": "12. Consider table `LAB`:\n\n| ID | MARKS |\n| :--- | :--- |\n| 1 | 40 |\n| 2 | NULL |\n| 3 | NULL |\n| 4 | 60 |\n\nWrite exact MySQL output for:\n(a) `SELECT AVG(MARKS) FROM LAB;`\n(b) `SELECT COUNT(DISTINCT MARKS), COUNT(*) FROM LAB;`",
+          "marks": 2,
+          "answer": "**Outputs:**\n- `(a)` **`50`** (approx — SQL `AVG()` ignores `NULL` entries).\n- `(b)` **`2`** and **`4`** (`COUNT(DISTINCT)` excludes `NULL` and duplicates; `COUNT(*)` counts all 4 rows).",
+          "hint": "Carefully separate `COUNT(DISTINCT col)` vs `COUNT(*)`."
+        },
+        {
+          "q": "13. Write a query on `Sales(Region, Emp, Amount)` showing total revenue per `Region` sorted highest total first.",
+          "marks": 2,
+          "answer": "**Board Answer:** ```sql\nSELECT Region, SUM(Amount) AS Total_Sales FROM Sales GROUP BY Region ORDER BY Total_Sales DESC;\n```",
+          "hint": "Check SQL clause execution order: `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY`."
+        },
+        {
+          "q": "14. Predict exact output of this Java snippet:\n```java\nint p = 2;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) continue;\n    p += i;\n}\nSystem.out.println(p);\n```",
+          "marks": 2,
+          "answer": "**Output:**\n```\n11\n```",
+          "hint": "Trace loop bounds, `break`/`continue`, and state changes step-by-step."
+        },
+        {
+          "q": "15. Write a Java program to check whether `153` is an **Armstrong number** using a `do-while` loop.",
+          "marks": 2,
+          "answer": "**Complete Java Program:**\n```java\npublic class Armstrong153 {\n    public static void main(String[] args) {\n        int n = 153, t = n, sum = 0;\n        do { int d = t % 10; sum += d * d * d; t /= 10; } while (t > 0);\n        System.out.println(sum == n ? \"Armstrong\" : \"Not Armstrong\");\n    }\n}\n```",
+          "hint": "Keep loop initialization, condition, and update cleanly structured."
+        },
+        {
+          "q": "16. State two critical purposes of relational databases inside **Airline Operations**.",
+          "marks": 2,
+          "answer": "**Board Answer:** Synchronizing dynamic fare seats globally, and passenger manifest security audits.",
+          "hint": "Emphasize data accuracy, concurrency safety, and fast indexed lookup."
+        }
+      ]
+    },
+    {
+      "section": "B — Q17 to Q19 (Subject Specific 3-Mark Questions)",
+      "type": "Medium Answer Questions (Answer any 2 out of 3)",
+      "totalQuestions": 3,
+      "marksPerQuestion": 3,
+      "description": "Answer any 2 Questions out of the given 3 questions. [2 × 3 = 6 Marks]",
+      "questions": [
+        {
+          "q": "17. Explain the following SQL concepts clearly with short examples (Hard SQL 5):\n(a) `INT` vs `DECIMAL(m, d)`\n(b) Case-sensitivity in string literals vs keywords\n(c) `AVG()` vs `SUM()/COUNT(*)` discrepancy on NULLs",
+          "marks": 3,
+          "answer": "**Board Answer:**\n- **(a) `INT` vs `DECIMAL(m, d)`:** State syntax/behaviour distinction clearly.\n- **(b) Case-sensitivity in string literals vs keywords:** Give a valid MySQL condition/pattern demonstrating exact semantics.\n- **(c) `AVG()` vs `SUM()/COUNT(*)` discrepancy on NULLs:** Explain execution behaviour cleanly with an aggregate/join/null edge example.",
+          "hint": "Give 1 concise point + 1 valid SQL example per sub-part."
+        },
+        {
+          "q": "18. (a) Explain **`Arrays.sort()` & `Arrays.binarySearch()`** in Java.\n(b) Rewrite this Java segment cleanly replacing ternary/switch logic with `if-else-if`:\n```java\nString label = (mode == 'C' || mode == 'c') ? \"Card\" : (mode == 'U') ? \"UPI\" : \"Cash\";\nSystem.out.println(label);\n```",
+          "marks": 3,
+          "answer": "**Answers:**\n- **(a)** `Arrays.sort()` & `Arrays.binarySearch()` refers to built-in `java.util.Arrays` utilities for ascending sort and fast sorted lookup.\n- **(b) Equivalent `if-else-if`:**\n```java\nString label;\nif (mode == 'C' || mode == 'c') {\n    label = \"Card\";\n} else if (mode == 'U') {\n    label = \"UPI\";\n} else {\n    label = \"Cash\";\n}\nSystem.out.println(label);\n```",
+          "hint": "Unpack nested ternary right-to-left or top-to-bottom cleanly into `if / else if / else`."
+        },
+        {
+          "q": "19. Study table `COURSE`:\n\n| Cid | Title | Credits | Fees |\n| :--- | :--- | :--- | :--- |\n| IT802 | InfoTech | 4 | 12500.00 |\n| CS083 | CompSci | 4 | 13000.00 |\n\n(i) Write the **Relation Schema** identifying the best Primary Key.\n(ii) Write appropriate SQL data types & constraints for all 4 columns.",
+          "marks": 3,
+          "answer": "**Board Answer:**\n- **(i) Relation Schema:** `COURSE(<u>Cid</u>, Title, Credits, Fees)` with `Cid` as Primary Key.\n- **(ii) Data Types:** `Cid VARCHAR(6) PRIMARY KEY, Title VARCHAR(30), Credits INT, Fees DECIMAL(8,2)`",
+          "hint": "Match fixed vs variable lengths (`CHAR` vs `VARCHAR`), `DECIMAL(m,d)` for money/decimals, and `DATE`/`INT`."
+        }
+      ]
+    },
+    {
+      "section": "B — Q20 to Q24 (Case Studies, Java & Project Management)",
+      "type": "Long / Application Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 4,
+      "description": "Answer any 3 Questions out of 5 Questions. [3 × 4 = 12 Marks]",
+      "questions": [
+        {
+          "q": "20. Consider table `EVENT_LOG`:\n\n| EID | Event | Venue | RegFee | EvDate | Mode |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| E01 | CodeFest | Hall A | 300 | 2026-11-02 | Offline |\n| E02 | AI Summit | Web | 0 |  | Online |\n| E03 | CyberDrill | Hall B | 450 | 2026-11-18 | Offline |\n| E04 | SQL Blitz | Web | 150 | 2026-12-01 | Online |\n| E05 | UI Sprint | Hall A | 250 |  | Offline |\n| E06 | CloudTalk | Web | 0 | 2026-12-09 | Online |\n\nWrite exact SQL commands for:\n(a) Display all columns of records matching `RegFee > 0 AND Mode = 'Online'` sorted by `Event ASC`.\n(b) Display `Event` and `RegFee` where `EvDate` is missing (`NULL`).\n(c) Display distinct values of `Venue`.\n(d) Execute update: `UPDATE EVENT_LOG SET RegFee = 100 WHERE RegFee = 0;`",
+          "marks": 4,
+          "answer": "**SQL Commands:**\n- **(a)** `SELECT * FROM EVENT_LOG WHERE RegFee > 0 AND Mode = 'Online' ORDER BY Event ASC;`\n- **(b)** `SELECT Event, RegFee FROM EVENT_LOG WHERE EvDate IS NULL;`\n- **(c)** `SELECT DISTINCT Venue FROM EVENT_LOG;`\n- **(d)** `UPDATE EVENT_LOG SET RegFee = 100 WHERE RegFee = 0;`",
+          "hint": "Combine `WHERE` + `ORDER BY`, `IS NULL`, `DISTINCT`, and `UPDATE ... SET ... WHERE`."
+        },
+        {
+          "q": "21. Project Management Case (Preboard Hard Set 5):\n(a) A college startup estimated Rs.40 Lakhs hardware cost for a small 100-student quiz app. Which Feasibility dimension fails cleanly here?\n(b) State two differences between **Economic Feasibility** and **Technical Feasibility**.\n(c) Explain *Frontend-Database Connectivity* inside the Implementation Phase.",
+          "marks": 4,
+          "answer": "**Board Answer:**\n- **(a)** **Economic Feasibility** (Cost-Benefit / ROI fails because investment outweighs realistic operational return).\n- **(b)** **Technical Feasibility** verifies hardware/software capability and staff skills; **Economic Feasibility** performs cost-benefit analysis ensuring ROI.\n- **(c)** Writing server/JDBC/API logic connecting UI forms to backend SQL queries (`SELECT`/`INSERT`/`UPDATE`) cleanly.",
+          "hint": "Map the failure accurately to one of the 4 SDLC phases."
+        },
+        {
+          "q": "22. Trace the exact outputs for both tricky Java snippets:\n(a)\n```java\nclass TryDemo {\n    public static void main(String[] args) {\n        int r = 10;\n        try { r = 20 / 0; r = 99; } catch (ArithmeticException e) { r += 5; } finally { r += 2; }\n        System.out.println(r);\n    }\n}\n```\n(b)\n```java\nString st = \"Data Science Stack\";\nSystem.out.println(st.length());\nSystem.out.println(st.indexOf('S'));\nSystem.out.println(st.replace(\"Science\", \"Analytics\"));\nSystem.out.println(st.concat(\"!\"));\n```",
+          "marks": 4,
+          "answer": "**Outputs:**\n- **(a)**\n```\n17\n```\n- **(b)**\n```\n18\n5\nData Analytics Stack\nData Science Stack!\n```\n(Note: Strings are immutable — `.replace()` returns a new String leaving `st` unchanged when `.concat(\"!\")` runs!)",
+          "hint": "Check static/instance/pass-by-value rules in (a) and String immutability in (b)."
+        },
+        {
+          "q": "23. Consider the related tables:\n- **Parent:** `WARD(Wid, WardType, FloorNo)`\n- **Child:** `ADMISSION(AdmId, PName, Wid, Days, Bill)`\n\nWrite exact MySQL commands for:\n(A) Display all `ADMISSION` rows matching `Days > 3` ordered by `PName DESC`.\n(B) Display `PName`, `WardType`, and `Days` joined via `Wid` where `WardType = 'ICU'`.\n(C) Add new column `Age INT` to `ADMISSION`.\n(D) Display count of `ADMISSION` rows grouped by `Wid` having count `>= 2`.",
+          "marks": 4,
+          "answer": "**SQL Commands:**\n- **(A)**\n```sql\nSELECT * FROM ADMISSION WHERE Days > 3 ORDER BY PName DESC;\n```\n- **(B)**\n```sql\nSELECT C.PName, P.WardType, C.Days\nFROM ADMISSION C, WARD P\nWHERE C.Wid = P.Wid AND P.WardType = 'ICU';\n```\n- **(C)**\n```sql\nALTER TABLE ADMISSION ADD Age INT;\n```\n- **(D)**\n```sql\nSELECT Wid, COUNT(*) FROM ADMISSION GROUP BY Wid HAVING COUNT(*) >= 2;\n```",
+          "hint": "Use qualified table aliases (`C.` and `P.`) on shared join keys like `Wid`."
+        },
+        {
+          "q": "24. (a) State two key advantages of **MOOC / Online Interactive Tutorials** (e.g. SWAYAM, NPTEL) over static printed handouts.\n(b) Trace what happens if assertions (`assert x > 0`) fail when JVM runs WITHOUT `-ea` vs WITH `-ea`.",
+          "marks": 4,
+          "answer": "**Board Answer:**\n- **(a)** 1) Instant automated assessment feedback with video playback; 2) Self-paced anytime revision with interactive labs.\n- **(b)** Without `-ea`, assertions are skipped cleanly at runtime; WITH `java -ea`, a failed condition immediately throws `AssertionError`.",
+          "hint": "Combine clear security/web-portal reasoning with crisp Java runtime syntax."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "paperId": "CBSE-XII-IT802-PREBOARD-CHALLENGE-07",
+  "schoolName": "Pre-Board Challenge Series (Harder Level)",
+  "examSession": "APS Pattern Mock Set 7 · Session 2026-27",
+  "paperDate": "2026-27 Board Practice",
+  "title": "CBSE Class XII IT (802) Preboard Challenge Set 7 (APS Standard — Harder)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Complete Syllabus — Higher-Order & Trap Practice",
+  "instructions": [
+    "This Question Paper follows the exact 24-question, 60-mark, 3-hour Pre-Board blueprint (Section A = 30 Marks, Section B = 30 Marks).",
+    "Out of (6 + 18 =) 24 main questions, attempt (6 + 11 =) 17 questions cleanly in proper section order.",
+    "Designed at elevated challenge level with SQL NULL/HAVING traps, Java pass-by-value/immutability traces, and multi-table case studies.",
+    "All programs and SQL queries must adhere strictly to standard CBSE Class XII MySQL & Core Java syntax."
+  ],
+  "sections": [
+    {
+      "section": "A — Q1 (Employability Skills)",
+      "type": "Objective Type Questions (Answer any 4 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "1. Answer any 4 out of the given 6 questions on Employability Skills. [1 × 4 = 4 Marks]",
+      "questions": [
+        {
+          "q": "i) In written emails, using ALL CAPS for entire sentences is discouraged because it:\n(A) Improves readability\n(B) Conveys shouting / aggression\n(C) Compresses file size\n(D) Fixes grammar",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) Conveys shouting / aggression**",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "ii) Give one advantage of Self-Awareness for an IT Support Executive.",
+          "marks": 1,
+          "answer": "**Board Answer:** Helps identify personal stress triggers, technical skill gaps, and communication biases before escalating client interactions.",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "iii) Avoiding social relationships cleanly without distress but appearing emotionally detached characterizes:\n(A) Schizoid Personality Disorder (Cluster A)\n(B) Histrionic (Cluster B)\n(C) Dependent (Cluster C)\n(D) Conscientiousness",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Schizoid Personality Disorder (Cluster A)**",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "iv) In Calc, if `C5` contains `=AVERAGE(10, 20, 30)`, what shortcut copies formatting only without formula?\n(A) Paste Special → Formats\n(B) Ctrl + V\n(C) Drag Fill Handle\n(D) Delete",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Paste Special → Formats**",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "v) State the difference between `.ods` and `.csv` spreadsheet files.",
+          "marks": 1,
+          "answer": "**Board Answer:** `.ods` preserves formulas, multi-sheets, charts, and styling; `.csv` stores plain comma-separated text values only.",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        },
+        {
+          "q": "vi) Name two renewable energy green jobs expanding across rural & urban India.",
+          "marks": 1,
+          "answer": "**Board Answer:** Solar PV Technician and Wind Turbine Maintenance Engineer (or Bio-energy Plant Operator).",
+          "hint": "Recall NCERT Employability Skills Class XII concepts carefully."
+        }
+      ]
+    },
+    {
+      "section": "A — Q2 (DBMS, Java & Web Applications)",
+      "type": "Objective Type Questions (Answer any 5 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "2. Answer any 5 Questions out of 7 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Which DBMS concept refers to the **a primary key formed by combining two or more columns together**?\n(A) Domain Key\n(B) Composite Primary Key\n(C) Foreign Index\n(D) Null Constraint",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) Composite Primary Key**",
+          "hint": "Carefully differentiate schema, live instance, metadata, and keys."
+        },
+        {
+          "q": "ii) Relation `LOAN` stores `180` records across `7` attributes. If 1 column is dropped via `ALTER TABLE` and 4 rows are deleted, what become the new **Degree** and **Cardinality**?\n(A) Degree = 6, Cardinality = 176\n(B) Degree = 176, Cardinality = 6\n(C) Degree = 7, Cardinality = 176\n(D) Degree = 6, Cardinality = 180",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Degree = 6, Cardinality = 176** — Dropping 1 column lowers Degree by 1; deleting 4 rows lowers Cardinality by 4.",
+          "hint": "Degree tracks columns; Cardinality tracks rows."
+        },
+        {
+          "q": "iii) Predict exact output of this Java snippet:\n```java\nint x = 10, y = 7;\nSystem.out.println(y * x++ + ++x);\n```",
+          "marks": 1,
+          "answer": "**Output:** `82`\n\n**Trace:** `y * x++` = 7 × 10 = 70 (then `x` becomes 11); `++x` turns `x` to 12. Sum = `82`.",
+          "hint": "Evaluate strictly left-to-right updating `x` and `y` at each operator."
+        },
+        {
+          "q": "iv) In MySQL column `Rate DECIMAL(7, 3)`, what is the maximum positive value storable without overflow?\n(A) `9999.999`\n(B) `9999999.999`\n(C) `999.9999`\n(D) `7.3`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `9999.999`** — `7` total digits minus `3` decimal digits leaves `4` integer digits before the decimal point.",
+          "hint": "Total digits = integer digits + decimal digits."
+        },
+        {
+          "q": "v) State True or False: In `LOAN`, writing `WHERE Remarks = NULL` matches every row where `Remarks` is empty/unknown.",
+          "marks": 1,
+          "answer": "**Correct Answer: False** — `= NULL` evaluates to `UNKNOWN`; you MUST use `WHERE Remarks IS NULL`.",
+          "hint": "Three-valued SQL NULL comparison trap."
+        },
+        {
+          "q": "vi) During Web Application development for `LOAN`, **Designing wireframes, navigation menus, and input validations** strictly belongs to which SDLC stage?\n(A) Design Phase\n(B) Requirement Definition Phase\n(C) Hardware Manufacturing\n(D) BIOS Booting",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Design Phase**",
+          "hint": "Match task to Requirement, Design, Implementation, or Testing phase."
+        },
+        {
+          "q": "vii) Identify the **TRUE** technical statement about Java execution (LOAN Module):\n(A) Entry point signature `public static void main(String[] args)` lets JVM start without an object\n(B) Java bytecode runs exclusively on Windows CPUs without any JVM\n(C) `javac` deletes constructors automatically\n(D) `java.sql` loads before `java.lang` without imports",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Entry point signature `public static void main(String[] args)` lets JVM start without an object**",
+          "hint": "Focus on entry-point modifier rule."
+        }
+      ]
+    },
+    {
+      "section": "A — Q3 (Constraints, SDLC, e-Gov & Java)",
+      "type": "Objective Type Questions (Answer any 6 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "3. Answer any 6 Questions out of 7 Questions. [1 × 6 = 6 Marks]",
+      "questions": [
+        {
+          "q": "i) Which SQL constraint ensures column values in table `LOAN` are both **non-empty** and **cannot repeat** across any two rows (even when not chosen as Primary Key)?\n(A) `CHECK`\n(B) `DEFAULT`\n(C) `UNIQUE NOT NULL`\n(D) `FOREIGN KEY`",
+          "marks": 1,
+          "answer": "**Correct Answer: (C) `UNIQUE NOT NULL`** — Plain `UNIQUE` permits `NULL` in MySQL, so pairing `UNIQUE NOT NULL` forbids duplicates AND nulls.",
+          "hint": "`UNIQUE` alone permits `NULL` in SQL."
+        },
+        {
+          "q": "ii) Which SQL constraint / referential rule **nullifies orphaned foreign-key columns inside `${tblName}` when a parent vanishes**?\n(A) `SET NULL`\n(B) `RESTRICT`\n(C) `CASCADE`\n(D) `SET NULL`",
+          "marks": 1,
+          "answer": "**Correct Answer: `SET NULL`**",
+          "hint": "Carefully match the exact SQL constraint or `ON DELETE / ON UPDATE` behaviour."
+        },
+        {
+          "q": "iii) Creating ER diagrams, primary/foreign key mappings, and page wireframes for `LOAN` Portal takes place in which SDLC phase?\n(A) Requirement Definition Phase\n(B) Design Phase\n(C) Implementation Phase\n(D) Unit Testing Phase",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) Design Phase** — Both Database Schema Design and Frontend Interface Design form the Design Phase.",
+          "hint": "Phase 2 translates *what* into *how* (DB & UI blueprints)."
+        },
+        {
+          "q": "iv) In Indian e-Governance terminology, **NeGP** directly corresponds to:\n(A) National e-Governance Plan approved to deliver civic services electronically\n(B) Desktop bitmap painting\n(C) BIOS partition formatting\n(D) Standalone offline spreadsheet macros",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) National e-Governance Plan approved to deliver civic services electronically**",
+          "hint": "Match official e-Governance initiatives & models from CBSE IT-802 Unit 2."
+        },
+        {
+          "q": "v) Why do banking forms mask password fields with `••••` (`<input type='password'>`)?\n(A) Prevents shoulder-surfing exposure on screen\n(B) To delete SQL databases silently\n(C) To disable HTTPS encryption\n(D) To slow CPU clock speed",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Prevents shoulder-surfing exposure on screen**",
+          "hint": "Think usability + form validation + portal security."
+        },
+        {
+          "q": "vi) How many total bytes does `double grid[][] = new double[4][6];` occupy in Java memory?\n(A) `96` bytes\n(B) `192` bytes\n(C) `24` bytes\n(D) `48` bytes",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `192` bytes** (`4 × 6 = 24` doubles × `8 bytes/double`).",
+          "hint": "`double` uses 8 bytes per cell."
+        },
+        {
+          "q": "vii) Find final value of `v` (note missing `break` statements!):\n```java\nint v = 11, ch = 1;\nswitch (ch) {\n    case 1: v += 3;\n    case 2: v *= 2;\n    default: v += 1;\n}\n```",
+          "marks": 1,
+          "answer": "**Output:** `v = 29` — Due to switch fall-through from `case 1`, every subsequent branch down through `default` executes.",
+          "hint": "Trace fall-through carefully because no `break;` appears!"
+        }
+      ]
+    },
+    {
+      "section": "A — Q4 (SQL Clauses, SDLC & Arrays/Strings)",
+      "type": "Objective Type Questions (Answer any 5 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "4. Answer any 5 Questions out of 6 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Match records in `LOAN` whose code begins with `'G'`, ends with `'Z'`, and has **exact total length `5` characters** using SQL `LIKE`:\n(A) `'G%Z'`\n(B) `'G___Z'`\n(C) `'G_____Z'`\n(D) `'G*Z'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `'G___Z'`** (`1` first char + `3` middle `_` wildcards + `1` last char = `5` chars).",
+          "hint": "Remember `_` matches 1 character whereas `%` matches any length (0+)."
+        },
+        {
+          "q": "ii) Sort table `LOAN` first by `Category ASC` and within identical categories by `Amount DESC`:\n(A) `GROUP BY Category, Amount DESC`\n(B) `ORDER BY Category ASC, Amount DESC`\n(C) `SORT BY Category, Amount DESC`\n(D) `ORDER BY Category DESC Amount ASC`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `ORDER BY Category ASC, Amount DESC`**",
+          "hint": "Separate multi-column sort keys with commas inside `ORDER BY`."
+        },
+        {
+          "q": "iii) **Statement 1:** NICNET uses satellite communication links launched by NIC in 1987.\n**Statement 2:** DISNIC was launched to computerize district administrative offices across India.\n(A) Both Statement 1 and Statement 2 are correct.\n(B) Both Statement 1 and Statement 2 are incorrect.\n(C) Statement 1 is correct but Statement 2 is incorrect.\n(D) Statement 1 is incorrect but Statement 2 is correct.",
+          "marks": 1,
+          "answer": "**Correct Answer: (A)** — Both historical e-Governance facts match NCERT IT-802.",
+          "hint": "Verify each technical claim independently."
+        },
+        {
+          "q": "iv) Which Indian digital initiative **allows citizens to track court case statuses, orders, and hearing dates online**?\n(A) e-Courts Mission\n(B) Telnet\n(C) Paint3D\n(D) BIOS",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) e-Courts Mission**",
+          "hint": "Matches flagship MeitY/NeGP Digital India portal."
+        },
+        {
+          "q": "v) Given `int arr[] = new int[16];`, what exception triggers on executing `arr[16] = 5;`?\n(A) NullPointerException\n(B) ArrayIndexOutOfBoundsException\n(C) NumberFormatException\n(D) Compiles cleanly and writes last cell",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `ArrayIndexOutOfBoundsException`** — Valid indices span `0` to `15`; index `16` is out of bounds.",
+          "hint": "Last valid index is `length - 1`."
+        },
+        {
+          "q": "vi) Predict exact output of:\n```java\nString word = \"Synchronized\";\nSystem.out.println(word.charAt(3) + \":\" + word.length());\n```",
+          "marks": 1,
+          "answer": "**Output:** `c:12`\n\n**Explanation:** Index `3` of `\"Synchronized\"` is `'c'`, and total length is `12`.",
+          "hint": "Count 0-based index for `charAt` and 1-based total characters for `length()`."
+        }
+      ]
+    },
+    {
+      "section": "A — Q5 (SQL Aggregates, Constraints, Java & Loops)",
+      "type": "Objective Type Questions (Answer any 5 out of 7)",
+      "totalQuestions": 7,
+      "marksPerQuestion": 1,
+      "description": "5. Answer any 5 Questions out of 7 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Column `Qty` in table `LOAN` holds values `{4, NULL, 6, 4, 2}`. What do `COUNT(*)` and `SUM(Qty)` return?\n(A) 5 and 16\n(B) 3 and 16\n(C) 5 and NULL\n(D) 3 and 8",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `5` and `16`** — `COUNT(*)` includes NULL rows (`5`), whereas `SUM()` ignores NULLs (`16`).",
+          "hint": "`COUNT(*)` counts every row; column aggregates ignore NULLs."
+        },
+        {
+          "q": "ii) Which database rule specifies that **prevents duplicate values in non-primary columns such as `Aadhaar` or `Email`**?\n(A) View Alias\n(B) UNIQUE Constraint\n(C) Outer Projection\n(D) Cartesian Cross",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) UNIQUE Constraint**",
+          "hint": "Distinguish Entity, Referential, Domain, CHECK, and DEFAULT constraints."
+        },
+        {
+          "q": "iii) Default value of an uninitialized `String` object instance member:\n(A) `\"\"`\n(B) `null`\n(C) `'\\0'`\n(D) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `null`** — Object references default to `null`.",
+          "hint": "Recall core Java primitive types & conversions."
+        },
+        {
+          "q": "iv) In Java Exception Handling, which keyword / exception **fires when evaluating integer division by zero (`10 / 0`)**?\n(A) `throw`\n(B) `ArithmeticException`\n(C) `ArithmeticException`\n(D) `assert`",
+          "marks": 1,
+          "answer": "**Correct Answer: `ArithmeticException`**",
+          "hint": "Distinguish exception keywords vs runtime exception classes."
+        },
+        {
+          "q": "v) Identify the **accurate** Java OOP design statement regarding `LOAN`:\n(A) Mutator (`deposit()`) is impure because it alters internal balance fields\n(B) Constructors can only be called explicitly with dot operator after instantiation\n(C) Instance fields cannot use `private`\n(D) Classes cannot contain overloaded methods",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) Mutator (`deposit()`) is impure because it alters internal balance fields**",
+          "hint": "Relates to Impure mutator method."
+        },
+        {
+          "q": "vi) Which sector database architecture matches **E-Commerce Fulfillment Center (SKU inventory reservations, returns & GST invoices)**?\n(A) E-Commerce Fulfillment Center\n(B) Standalone Paint Application\n(C) Raw BIOS Clock\n(D) Audio Wave Synthesizer",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) E-Commerce Fulfillment Center**",
+          "hint": "Match key attributes (ISBN/PNR/EMR/IFSC/SKU) to sector DB."
+        },
+        {
+          "q": "vii) How many times does `int k = 16; while (k < 11) { System.out.print(k); k++; }` execute vs `do { ... } while (k < 11);`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `while` executes **0 times** (condition fails upfront); `do-while` executes **1 time** before checking exit condition.",
+          "hint": "0 times vs 1 time guarantee."
+        }
+      ]
+    },
+    {
+      "section": "A — Q6 (Portals, String Compare, Parsing & Exceptions)",
+      "type": "Objective Type Questions (Answer any 5 out of 6)",
+      "totalQuestions": 6,
+      "marksPerQuestion": 1,
+      "description": "6. Answer any 5 Questions out of 6 Questions. [1 × 5 = 5 Marks]",
+      "questions": [
+        {
+          "q": "i) Identify the official Indian digital portal described as: **SWAYAM national MOOC platform for Class IX–XII & university learners**.",
+          "marks": 1,
+          "answer": "**Board Answer:** **SWAYAM** (SWAYAM national MOOC platform for Class IX–XII & university learners).",
+          "hint": "Official Indian citizen e-Governance portal."
+        },
+        {
+          "q": "ii) Evaluate `\"CODE\".compareTo(\"COIN\")` in Java:",
+          "marks": 1,
+          "answer": "**Output:** `-5` (ASCII difference at the first differing character).",
+          "hint": "Compare character-by-character from index 0 and subtract ASCII codes at mismatch."
+        },
+        {
+          "q": "iii) Calling `Integer.parseInt(\"10 20\")` triggers which runtime exception?\n(A) `ArithmeticException`\n(B) `NumberFormatException`\n(C) `ArrayIndexOutOfBoundsException`\n(D) Syntax Error",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `NumberFormatException`** — `\"10 20\"` cannot parse cleanly as a base-10 integer.",
+          "hint": "Thrown by `parseInt` / `parseDouble` on invalid numeric strings."
+        },
+        {
+          "q": "iv) Identify the **accurate** Java `Scanner` input behaviour for `LOAN`:\n(A) `nextBoolean()` parses case-insensitive `\"true\"` or `\"false\"` strictly\n(B) `Scanner` runs MySQL JOINs automatically\n(C) `nextInt()` ignores digits completely\n(D) `Scanner` belongs to `java.lang`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A)** — `nextBoolean()` parses case-insensitive `\"true\"` or `\"false\"` strictly.",
+          "hint": "Verify standard `java.util.Scanner` tokenization & buffer semantics."
+        },
+        {
+          "q": "v) Convert `String amtStr = \"675.25\";` into a primitive `double amt` in Java:\n(A) `double amt = Double.parseDouble(amtStr);`\n(B) `double amt = (double) amtStr;`\n(C) `double amt = Double.toInt(amtStr);`\n(D) `double amt = String.toDouble(amtStr);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (A) `double amt = Double.parseDouble(amtStr);`**",
+          "hint": "Wrapper class `Double` provides `parseDouble(String)`."
+        },
+        {
+          "q": "vi) Which Swing control hides typed password characters while allowing `getPassword()` retrieval?\n(A) `JTextField`\n(B) `JPasswordField`\n(C) `JLabel`\n(D) `JList`",
+          "marks": 1,
+          "answer": "**Correct Answer: (B) `JPasswordField`**",
+          "hint": "Recall core Java packages & NetBeans Swing component APIs."
+        }
+      ]
+    },
+    {
+      "section": "B — Q7 to Q11 (Employability Skills)",
+      "type": "Short Answer Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 2,
+      "description": "Answer any 3 Questions out of 5 Questions. [3 × 2 = 6 Marks]",
+      "questions": [
+        {
+          "q": "7. Identify any two *Organizational Barriers* to smooth communication inside a large IT enterprise.",
+          "a": "**Board Answer:** Rigid multi-layer approval hierarchies that delay feedback, and unclear inter-departmental escalation policies.",
+          "marks": 2
+        },
+        {
+          "q": "8. Briefly contrast **Extraversion** and **Neuroticism** using workplace communication examples.",
+          "a": "**Board Answer:** High Extraversion drives energetic client demos and networking; high Neuroticism triggers heightened anxiety under ambiguous deadlines.",
+          "marks": 2
+        },
+        {
+          "q": "9. Why is **Protect Sheet** used alongside password locking in payroll spreadsheets?",
+          "a": "**Board Answer:** Prevents accidental deletion/alteration of critical tax formulas while still allowing data-entry clerks to type raw hours into unlocked input cells.",
+          "marks": 2
+        },
+        {
+          "q": "10. Differentiate between an *Innovative Entrepreneur* and an *Imitative (Adoptive) Entrepreneur*.",
+          "a": "**Board Answer:** Innovative entrepreneurs invent entirely new products/markets; imitative entrepreneurs successfully adapt proven models/technology to underserved local markets.",
+          "marks": 2
+        },
+        {
+          "q": "11. Mention two ways rainwater harvesting systems create skilled maintenance green jobs.",
+          "a": "**Board Answer:** Employs hydrogeology survey technicians, filtration system plumbers, and rooftop gutter retrofitting contractors.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B — Q12 to Q16 (Subject Specific Short Questions)",
+      "type": "Short Answer Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 2,
+      "description": "Answer any 3 out of the given 5 questions. [3 × 2 = 6 Marks]",
+      "questions": [
+        {
+          "q": "12. Consider table `RENTAL`:\n\n| ID | DAYS |\n| :--- | :--- |\n| 1 | 4 |\n| 2 | 6 |\n| 3 | NULL |\n| 4 | 4 |\n\nWrite exact MySQL output for:\n(a) `SELECT AVG(DAYS) FROM RENTAL;`\n(b) `SELECT COUNT(DISTINCT DAYS), COUNT(*) FROM RENTAL;`",
+          "marks": 2,
+          "answer": "**Outputs:**\n- `(a)` **`4.67`** (approx — SQL `AVG()` ignores `NULL` entries).\n- `(b)` **`2`** and **`4`** (`COUNT(DISTINCT)` excludes `NULL` and duplicates; `COUNT(*)` counts all 4 rows).",
+          "hint": "Carefully separate `COUNT(DISTINCT col)` vs `COUNT(*)`."
+        },
+        {
+          "q": "13. Correct the error: `SELECT Coach, SUM(Goals) FROM Team GROUP BY Coach ORDER BY SUM(Goals) HAVING SUM(Goals) > 20;`",
+          "marks": 2,
+          "answer": "**Board Answer:** `HAVING` MUST precede `ORDER BY`: `... GROUP BY Coach HAVING SUM(Goals) > 20 ORDER BY SUM(Goals) DESC;`.",
+          "hint": "Check SQL clause execution order: `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY`."
+        },
+        {
+          "q": "14. Predict exact output of this Java snippet:\n```java\nint[] a = {2, 4, 6, 8};\nfor (int i = 0; i < a.length - 1; i++)\n    a[i] = a[i + 1] - a[i];\nSystem.out.println(a[0] + \" \" + a[3]);\n```",
+          "marks": 2,
+          "answer": "**Output:**\n```\n2 8\n```",
+          "hint": "Trace loop bounds, `break`/`continue`, and state changes step-by-step."
+        },
+        {
+          "q": "15. Write a Java program using `for` loop to compute `S = 1/2 + 2/3 + 3/4 + ... + 9/10`.",
+          "marks": 2,
+          "answer": "**Complete Java Program:**\n```java\npublic class Series9Terms {\n    public static void main(String[] args) {\n        double sum = 0;\n        for (int i = 1; i <= 9; i++) sum += (double) i / (i + 1);\n        System.out.println(\"S = \" + sum);\n    }\n}\n```",
+          "hint": "Keep loop initialization, condition, and update cleanly structured."
+        },
+        {
+          "q": "16. State two critical purposes of relational databases inside **Smart Library Networks**.",
+          "marks": 2,
+          "answer": "**Board Answer:** Overdue fine computation on ISBN transactions, and cross-branch book availability lookup.",
+          "hint": "Emphasize data accuracy, concurrency safety, and fast indexed lookup."
+        }
+      ]
+    },
+    {
+      "section": "B — Q17 to Q19 (Subject Specific 3-Mark Questions)",
+      "type": "Medium Answer Questions (Answer any 2 out of 3)",
+      "totalQuestions": 3,
+      "marksPerQuestion": 3,
+      "description": "Answer any 2 Questions out of the given 3 questions. [2 × 3 = 6 Marks]",
+      "questions": [
+        {
+          "q": "17. Explain the following SQL concepts clearly with short examples (Hard SQL 7):\n(a) `INSERT` with partial columns + `DEFAULT`\n(b) Pattern `'_A%'` interpretation\n(c) `HAVING` condition on `MAX()`",
+          "marks": 3,
+          "answer": "**Board Answer:**\n- **(a) `INSERT` with partial columns + `DEFAULT`:** State syntax/behaviour distinction clearly.\n- **(b) Pattern `'_A%'` interpretation:** Give a valid MySQL condition/pattern demonstrating exact semantics.\n- **(c) `HAVING` condition on `MAX()`:** Explain execution behaviour cleanly with an aggregate/join/null edge example.",
+          "hint": "Give 1 concise point + 1 valid SQL example per sub-part."
+        },
+        {
+          "q": "18. (a) Explain **Default vs Parameterized Constructors** in Java.\n(b) Rewrite this Java segment cleanly replacing ternary/switch logic with `if-else-if`:\n```java\nString label = (tier == 1 || tier == 2) ? \"Priority\" : (tier == 3) ? \"Regular\" : \"Waitlist\";\nSystem.out.println(label);\n```",
+          "marks": 3,
+          "answer": "**Answers:**\n- **(a)** Default vs Parameterized Constructors refers to zero-argument default initialization vs passing caller values at `new` instantiation.\n- **(b) Equivalent `if-else-if`:**\n```java\nString label;\nif (tier == 1 || tier == 2) {\n    label = \"Priority\";\n} else if (tier == 3) {\n    label = \"Regular\";\n} else {\n    label = \"Waitlist\";\n}\nSystem.out.println(label);\n```",
+          "hint": "Unpack nested ternary right-to-left or top-to-bottom cleanly into `if / else if / else`."
+        },
+        {
+          "q": "19. Study table `TICKET`:\n\n| Tid | Passenger | Coach | Fare |\n| :--- | :--- | :--- | :--- |\n| 901 | S. Das | B2 | 1420.50 |\n| 902 | T. Pal | A1 | 2650.00 |\n\n(i) Write the **Relation Schema** identifying the best Primary Key.\n(ii) Write appropriate SQL data types & constraints for all 4 columns.",
+          "marks": 3,
+          "answer": "**Board Answer:**\n- **(i) Relation Schema:** `TICKET(<u>Tid</u>, Passenger, Coach, Fare)` with `Tid` as Primary Key.\n- **(ii) Data Types:** `Tid INT PRIMARY KEY, Passenger VARCHAR(30), Coach CHAR(2), Fare DECIMAL(7,2)`",
+          "hint": "Match fixed vs variable lengths (`CHAR` vs `VARCHAR`), `DECIMAL(m,d)` for money/decimals, and `DATE`/`INT`."
+        }
+      ]
+    },
+    {
+      "section": "B — Q20 to Q24 (Case Studies, Java & Project Management)",
+      "type": "Long / Application Questions (Answer any 3 out of 5)",
+      "totalQuestions": 5,
+      "marksPerQuestion": 4,
+      "description": "Answer any 3 Questions out of 5 Questions. [3 × 4 = 12 Marks]",
+      "questions": [
+        {
+          "q": "20. Consider table `DOCTOR_ARCHIVE`:\n\n| DocID | DName | Dept | Fee | JoinDate | City |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| D01 | Dr. Sen | Cardio | 900 | 2019-04-10 | Kolkata |\n| D02 | Dr. Roy | Ortho | 700 |  | Delhi |\n| D03 | Dr. Basu | Cardio | 1200 | 2021-06-15 | Mumbai |\n| D04 | Dr. Paul | ENT | 500 | 2020-02-11 | Kolkata |\n| D05 | Dr. Mitra | Ortho | 850 |  | Pune |\n| D06 | Dr. Kar | ENT | 600 | 2023-08-01 | Delhi |\n\nWrite exact SQL commands for:\n(a) Display all columns of records matching `Fee >= 700 AND City = 'Kolkata'` sorted by `DName ASC`.\n(b) Display `DName` and `Fee` where `JoinDate` is missing (`NULL`).\n(c) Display distinct values of `Dept`.\n(d) Execute update: `UPDATE DOCTOR_ARCHIVE SET Fee = Fee * 1.10 WHERE Dept = 'Ortho';`",
+          "marks": 4,
+          "answer": "**SQL Commands:**\n- **(a)** `SELECT * FROM DOCTOR_ARCHIVE WHERE Fee >= 700 AND City = 'Kolkata' ORDER BY DName ASC;`\n- **(b)** `SELECT DName, Fee FROM DOCTOR_ARCHIVE WHERE JoinDate IS NULL;`\n- **(c)** `SELECT DISTINCT Dept FROM DOCTOR_ARCHIVE;`\n- **(d)** `UPDATE DOCTOR_ARCHIVE SET Fee = Fee * 1.10 WHERE Dept = 'Ortho';`",
+          "hint": "Combine `WHERE` + `ORDER BY`, `IS NULL`, `DISTINCT`, and `UPDATE ... SET ... WHERE`."
+        },
+        {
+          "q": "21. Project Management Case (Preboard Hard Set 7):\n(a) Distinguish between *Alpha/Unit Testing* by developers and *User Acceptance Testing (UAT)* by real end users.\n(b) State two differences between **Economic Feasibility** and **Technical Feasibility**.\n(c) Explain *Frontend-Database Connectivity* inside the Implementation Phase.",
+          "marks": 4,
+          "answer": "**Board Answer:**\n- **(a)** Unit testing validates individual functions/queries in isolation; UAT validates full real-world workflows against client business rules before release.\n- **(b)** **Technical Feasibility** verifies hardware/software capability and staff skills; **Economic Feasibility** performs cost-benefit analysis ensuring ROI.\n- **(c)** Writing server/JDBC/API logic connecting UI forms to backend SQL queries (`SELECT`/`INSERT`/`UPDATE`) cleanly.",
+          "hint": "Map the failure accurately to one of the 4 SDLC phases."
+        },
+        {
+          "q": "22. Trace the exact outputs for both tricky Java snippets:\n(a)\n```java\nclass Taxi {\n    double fare(int km) { return (km <= 3) ? 50 : 50 + (km - 3) * 12.5; }\n    public static void main(String[] args) {\n        System.out.println(new Taxi().fare(7));\n    }\n}\n```\n(b)\n```java\nString st = \"Cyber Security Audit\";\nSystem.out.println(st.length());\nSystem.out.println(st.indexOf('S'));\nSystem.out.println(st.replace(\"Security\", \"Defense\"));\nSystem.out.println(st.concat(\"!\"));\n```",
+          "marks": 4,
+          "answer": "**Outputs:**\n- **(a)**\n```\n100.0\n```\n- **(b)**\n```\n20\n6\nCyber Defense Audit\nCyber Security Audit!\n```\n(Note: Strings are immutable — `.replace()` returns a new String leaving `st` unchanged when `.concat(\"!\")` runs!)",
+          "hint": "Check static/instance/pass-by-value rules in (a) and String immutability in (b)."
+        },
+        {
+          "q": "23. Consider the related tables:\n- **Parent:** `CLUB(ClubId, ClubName, Coach)`\n- **Child:** `PLAYER(Pid, PName, ClubId, Age, Matches)`\n\nWrite exact MySQL commands for:\n(A) Display all `PLAYER` rows matching `Matches > 15` ordered by `PName DESC`.\n(B) Display `PName`, `ClubName`, and `Age` joined via `ClubId` where `ClubName = 'Eagles'`.\n(C) Add new column `JerseyNo INT` to `PLAYER`.\n(D) Display count of `PLAYER` rows grouped by `ClubId` having count `>= 2`.",
+          "marks": 4,
+          "answer": "**SQL Commands:**\n- **(A)**\n```sql\nSELECT * FROM PLAYER WHERE Matches > 15 ORDER BY PName DESC;\n```\n- **(B)**\n```sql\nSELECT C.PName, P.ClubName, C.Age\nFROM PLAYER C, CLUB P\nWHERE C.ClubId = P.ClubId AND P.ClubName = 'Eagles';\n```\n- **(C)**\n```sql\nALTER TABLE PLAYER ADD JerseyNo INT;\n```\n- **(D)**\n```sql\nSELECT ClubId, COUNT(*) FROM PLAYER GROUP BY ClubId HAVING COUNT(*) >= 2;\n```",
+          "hint": "Use qualified table aliases (`C.` and `P.`) on shared join keys like `ClubId`."
+        },
+        {
+          "q": "24. (a) Explain how **Parameterized Queries / Input Validation** safeguard web login forms against malformed database input.\n(b) Differentiate between **Checked** (`InterruptedException`, `IOException`) and **Unchecked** (`NullPointerException`, `ArithmeticException`) exceptions.",
+          "marks": 4,
+          "answer": "**Board Answer:**\n- **(a)** Separates user text from SQL command structure so injected `' OR '1'='1` payloads cannot alter query logic.\n- **(b)** Checked exceptions must be handled/declared at compile time; Unchecked (`RuntimeException` subclasses) check programmer logic at runtime.",
+          "hint": "Combine clear security/web-portal reasoning with crisp Java runtime syntax."
+        }
+      ]
+    }
+  ]
+}
