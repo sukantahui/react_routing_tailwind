@@ -6,6 +6,48 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic2_files/topic2_questions";
 import noteText from "./topic2_files/topic2_note.txt?raw";
 import demoCode from "./topic2_files/circular_queue_demo.c?raw";
+import { allocRandomHeapAddress, attachRandomAddresses } from "../001_002_linked-list-structures/heapAddressUtils";
+
+const LINKED_Q_CODE = `#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct QNode {
+    int data;
+    struct QNode *next;
+} QNode;
+
+typedef struct {
+    QNode *front; // Dequeue happens here in O(1)
+    QNode *rear;  // Enqueue appends here in O(1)
+} LinkedQueue;
+
+void enqueueLinked(LinkedQueue *q, int val) {
+    QNode *n = (QNode *)malloc(sizeof(*n));
+    if (!n) exit(EXIT_FAILURE);
+    n->data = val;
+    n->next = NULL;
+    if (q->rear == NULL) {
+        q->front = q->rear = n;
+        return;
+    }
+    q->rear->next = n;
+    q->rear = n;
+}
+
+int dequeueLinked(LinkedQueue *q) {
+    if (q->front == NULL) return -1;
+    QNode *temp = q->front;
+    int val = temp->data;
+    q->front = q->front->next;
+    if (q->front == NULL) {
+        q->rear = NULL; // CRITICAL: sync rear when queue becomes empty!
+    }
+    free(temp);
+    return val;
+}`;
+
+const makeInitialLinkedQueue = () =>
+  attachRandomAddresses([{ id: 1, val: 10 }, { id: 2, val: 20 }, { id: 3, val: 30 }], 0x2400);
 
 const MAX = 5;
 const EMPTY_SLOTS = [null, null, null, null, null];
@@ -31,6 +73,41 @@ export default function Topic2() {
   const [cirLog, setCirLog] = useState(
     "Circular Queue ready with [10, 20] at slots 0..1 (front = 0, rear = 1)."
   );
+  const [lqNodes, setLqNodes] = useState(() => makeInitialLinkedQueue());
+  const [lqInput, setLqInput] = useState("40");
+  const [lqLog, setLqLog] = useState(
+    "Linked Queue ready: maintaining BOTH front and rear heap pointers for unbounded O(1) enqueue/dequeue!"
+  );
+
+  const handleLinkedEnqueue = () => {
+    const val = lqInput.trim() !== "" ? parseInt(lqInput, 10) : Math.floor(Math.random() * 89 + 10);
+    if (isNaN(val)) return;
+    const addr = allocRandomHeapAddress(new Set(lqNodes.map((n) => n.addr)), 0x2400);
+    const newNode = { id: Date.now(), val, addr };
+    const next = [...lqNodes, newNode];
+    setLqNodes(next);
+    setLqInput("");
+    setLqLog(
+      lqNodes.length === 0
+        ? `O(1) Enqueue (Empty): malloc() @ ${addr} (data=${val}); set front = ${addr} AND rear = ${addr}.`
+        : `O(1) Enqueue: malloc() @ ${addr} (data=${val}), linked rear(${lqNodes[lqNodes.length - 1].addr})->next = ${addr}, updated rear = ${addr}.`
+    );
+  };
+
+  const handleLinkedDequeue = () => {
+    if (lqNodes.length === 0) {
+      setLqLog("Linked Queue Underflow: front == NULL, rear == NULL.");
+      return;
+    }
+    const removed = lqNodes[0];
+    const next = lqNodes.slice(1);
+    setLqNodes(next);
+    setLqLog(
+      next.length === 0
+        ? `O(1) Dequeue last item (${removed.val} @ ${removed.addr}): freed node, set BOTH front = NULL AND rear = NULL!`
+        : `O(1) Dequeue (${removed.val} @ ${removed.addr}): updated front = ${next[0].addr}, rear remains ${next[next.length - 1].addr}, free(${removed.addr}).`
+    );
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -722,6 +799,119 @@ export default function Topic2() {
           </div>
         </section>
 
+        {/* SECTION 3B: LINKED-LIST QUEUE (FRONT & REAR POINTERS) */}
+        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
+          <div className="bg-slate-900/90 border border-sky-500/30 rounded-2xl p-6 md:p-8 shadow-2xl space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <h2 className="text-xl font-bold text-sky-300 flex items-center gap-2">
+                  <span>🔗</span> Dynamic Linked-List Queue (<code className="font-mono text-emerald-300">front</code> &amp; <code className="font-mono text-cyan-300">rear</code> Heap Pointers)
+                </h2>
+                <p className="text-xs text-slate-400 mt-1">
+                  Unlike fixed-size circular arrays, a linked queue grows dynamically on the heap with zero wasted capacity while keeping both operations O(1).
+                </p>
+              </div>
+              <div className="flex gap-2 text-xs font-mono">
+                <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300">
+                  front = <strong>{lqNodes.length ? lqNodes[0].addr : "NULL"}</strong>
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300">
+                  rear = <strong>{lqNodes.length ? lqNodes[lqNodes.length - 1].addr : "NULL"}</strong>
+                </span>
+              </div>
+            </div>
+
+            <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 overflow-x-auto">
+              <div className="flex flex-wrap items-center gap-2.5 min-h-[96px]">
+                <div className="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-center min-w-[82px]">
+                  <div className="text-[9px] font-mono text-emerald-300 font-bold">FRONT ptr</div>
+                  <div className="text-xs font-mono font-bold text-white">{lqNodes.length ? lqNodes[0].addr : "NULL"}</div>
+                </div>
+                <span className="text-sky-400 font-bold">→</span>
+
+                {lqNodes.length === 0 ? (
+                  <span className="text-xs font-mono text-rose-400">NULL (Empty Linked Queue)</span>
+                ) : (
+                  lqNodes.map((node, idx) => {
+                    const nextAddr = idx < lqNodes.length - 1 ? lqNodes[idx + 1].addr : "NULL";
+                    return (
+                      <React.Fragment key={node.id}>
+                        <div className="rounded-xl border border-slate-700 bg-slate-900 overflow-hidden font-mono text-xs min-w-[120px]">
+                          <div className="px-2.5 py-0.5 bg-slate-950 border-b border-slate-800 text-[9px] text-cyan-400 font-bold flex justify-between">
+                            <span>@ {node.addr}</span>
+                            {idx === 0 && <span className="text-emerald-300">F</span>}
+                            {idx === lqNodes.length - 1 && <span className="text-cyan-300">R</span>}
+                          </div>
+                          <div className="flex items-stretch">
+                            <div className="px-3 py-1.5 border-r border-slate-800 font-bold text-white">{node.val}</div>
+                            <div className={`px-2.5 py-1.5 text-[10px] ${nextAddr === "NULL" ? "text-rose-400 font-bold" : "text-sky-300"}`}>
+                              {nextAddr}
+                            </div>
+                          </div>
+                        </div>
+                        <span className="text-cyan-500 font-bold">→</span>
+                      </React.Fragment>
+                    );
+                  })
+                )}
+
+                {lqNodes.length > 0 && (
+                  <>
+                    <span className="px-2 py-1 rounded bg-slate-900 border border-rose-500/40 text-rose-400 font-mono text-xs font-bold">NULL</span>
+                    <span className="text-slate-600 font-mono text-xs">←</span>
+                  </>
+                )}
+
+                <div className="px-3 py-2 rounded-xl bg-cyan-950/60 border border-cyan-500/40 text-center min-w-[82px]">
+                  <div className="text-[9px] font-mono text-cyan-300 font-bold">REAR ptr</div>
+                  <div className="text-xs font-mono font-bold text-white">{lqNodes.length ? lqNodes[lqNodes.length - 1].addr : "NULL"}</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <input
+                type="number"
+                value={lqInput}
+                onChange={(e) => setLqInput(e.target.value)}
+                placeholder="Val"
+                className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-cyan-300 font-mono w-24"
+              />
+              <button
+                type="button"
+                onClick={handleLinkedEnqueue}
+                className="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer"
+              >
+                + Enqueue Rear O(1)
+              </button>
+              <button
+                type="button"
+                onClick={handleLinkedDequeue}
+                className="px-3.5 py-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-700 font-bold text-xs sm:text-sm cursor-pointer"
+              >
+                - Dequeue Front O(1)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const fresh = makeInitialLinkedQueue();
+                  setLqNodes(fresh);
+                  setLqLog(`Reset Linked Queue: front = ${fresh[0].addr}, rear = ${fresh[fresh.length - 1].addr}.`);
+                }}
+                className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-400 border border-slate-800 text-xs sm:text-sm cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+
+            <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-sky-300">
+              {lqLog}
+            </div>
+
+            <EditableCCodeBlock code={LINKED_Q_CODE} initialCode={LINKED_Q_CODE} title="linked_list_queue_front_rear.c" />
+          </div>
+        </section>
+
         {/* SECTION 4: STEP-BY-STEP MECHANICS, TRAPS & COMPLEXITY */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 space-y-6">
           <h2 className="text-2xl font-bold text-cyan-300 flex items-center gap-2">
@@ -806,6 +996,13 @@ export default function Topic2() {
                   <td className="py-2.5 pr-4 text-emerald-300 font-bold">O(1)</td>
                   <td className="py-2.5 pr-4 text-emerald-300 font-bold">O(1)</td>
                   <td className="py-2.5 text-emerald-300 font-bold">Zero wasted slots</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 text-sky-300 font-bold">Linked Queue (front + rear ptrs)</td>
+                  <td className="py-2.5 pr-4 text-emerald-300 font-bold">O(1)</td>
+                  <td className="py-2.5 pr-4 text-emerald-300 font-bold">O(1)</td>
+                  <td className="py-2.5 pr-4 text-emerald-300 font-bold">O(1)</td>
+                  <td className="py-2.5 text-sky-300 font-bold">Unbounded; +8B next ptr/node</td>
                 </tr>
               </tbody>
             </table>

@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic2_files/topic2_questions";
 import noteText from "./topic2_files/topic2_note.txt?raw";
 import demoCode from "./topic2_files/floyd_cycle_demo.c?raw";
+import { attachRandomAddresses } from "./heapAddressUtils";
 import { 
   BookOpen, 
   HelpCircle, 
@@ -25,14 +26,16 @@ import {
   Terminal 
 } from "lucide-react";
 
-// Base list nodes used in the visualizer
-const BASE_NODES = [
-  { idx: 0, val: 10, addr: "0x1000" },
-  { idx: 1, val: 20, addr: "0x1018" },
-  { idx: 2, val: 30, addr: "0x1030" },
-  { idx: 3, val: 40, addr: "0x1048" },
-  { idx: 4, val: 50, addr: "0x1060" },
+// Base list values (each node receives a realistic non-contiguous heap address on init/reset)
+const BASE_CYCLE_VALUES = [
+  { idx: 0, val: 10 },
+  { idx: 1, val: 20 },
+  { idx: 2, val: 30 },
+  { idx: 3, val: 40 },
+  { idx: 4, val: 50 },
 ];
+
+const makeCycleNodes = () => attachRandomAddresses(BASE_CYCLE_VALUES, 0x4000);
 
 // Comprehensive Glossary of Terms for Students
 const GLOSSARY_TERMS = [
@@ -212,13 +215,14 @@ export default function Topic2() {
   const [phase, setPhase] = useState("phase1"); // "phase1" | "met" | "phase2" | "found_start" | "no_cycle" | "broken"
   const [slowIdx, setSlowIdx] = useState(0);
   const [fastIdx, setFastIdx] = useState(0);
+  const [nodes, setNodes] = useState(() => makeCycleNodes());
   const [entryIdx, setEntryIdx] = useState(null);
   const [stepCount, setStepCount] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const autoPlayTimerRef = useRef(null);
 
   const [statusMessage, setStatusMessage] = useState(
-    "Phase 1 Ready: Both 🐢 slow and 🐇 fast start at Head [10]. Click 'Step Tortoise & Hare' or 'Auto Play'!"
+    () => "Phase 1 Ready: Both 🐢 slow and 🐇 fast hold HEAD's address. Click 'Step Tortoise & Hare' or 'Auto Play'!"
   );
 
   useEffect(() => {
@@ -242,12 +246,14 @@ export default function Topic2() {
 
   const getNextIndex = (idx) => {
     if (idx === null || idx === -1) return -1;
-    if (idx < BASE_NODES.length - 1) return idx + 1;
+    if (idx < nodes.length - 1) return idx + 1;
     return loopTarget !== null ? loopTarget : -1;
   };
 
   const resetSim = (target = loopTarget) => {
     if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
+    const fresh = makeCycleNodes();
+    setNodes(fresh);
     setIsAutoPlaying(false);
     setLoopTarget(target);
     setPhase("phase1");
@@ -257,8 +263,8 @@ export default function Topic2() {
     setStepCount(0);
     setStatusMessage(
       target === null
-        ? "No-Cycle Mode: Tail [50] points to NULL. Watch fast safely reach NULL without crashing!"
-        : `Cycle Mode: Tail [50] loops back to [${BASE_NODES[target].val}]. Both runners start at Head [10].`
+        ? `No-Cycle Mode: Tail (${fresh[fresh.length - 1].addr})->next = NULL. Watch fast safely reach NULL!`
+        : `Cycle Mode: Tail (${fresh[fresh.length - 1].addr})->next = ${fresh[target].addr} (data=${fresh[target].val}). Both start at ${fresh[0].addr}.`
     );
   };
 
@@ -290,11 +296,11 @@ export default function Topic2() {
         setPhase("met");
         setIsAutoPlaying(false);
         setStatusMessage(
-          `Step ${nextStep}: 💥 COLLISION at [${BASE_NODES[nextSlow].val}]! slow == fast proves a cycle exists! Notice: this is the Meeting Point (M), which is NOT necessarily the Loop Start. Now click 'Start Phase 2'!`
+          `Step ${nextStep}: 💥 COLLISION at ${nodes[nextSlow].addr} (data=${nodes[nextSlow].val})! slow == fast proves a cycle exists! Now click 'Start Phase 2'!`
         );
       } else {
         setStatusMessage(
-          `Step ${nextStep}: 🐢 slow moved +1 to [${BASE_NODES[nextSlow].val}], 🐇 fast sprinted +2 to [${BASE_NODES[nextFast].val}]. Gap is closing by 1 node!`
+          `Step ${nextStep}: 🐢 slow moved +1 to ${nodes[nextSlow].addr} (${nodes[nextSlow].val}), 🐇 fast sprinted +2 to ${nodes[nextFast].addr} (${nodes[nextFast].val}).`
         );
       }
     } else if (phase === "phase2") {
@@ -302,7 +308,7 @@ export default function Topic2() {
         setPhase("found_start");
         setIsAutoPlaying(false);
         setStatusMessage(
-          `🎯 FOUND LOOP START at [${BASE_NODES[entryIdx].val}]! entry and slow collided at the exact cycle entrance!`
+          `🎯 FOUND LOOP START at ${nodes[entryIdx].addr} (data=${nodes[entryIdx].val})! entry == slow at the exact cycle entrance!`
         );
         return;
       }
@@ -317,11 +323,11 @@ export default function Topic2() {
         setPhase("found_start");
         setIsAutoPlaying(false);
         setStatusMessage(
-          `Step ${nextStep}: 🎯 entry == slow at [${BASE_NODES[nextEntry].val}]! That is the EXACT Loop Start Node (Entrance)! Now click 'Break Loop' to heal the list.`
+          `Step ${nextStep}: 🎯 entry == slow at ${nodes[nextEntry].addr} (data=${nodes[nextEntry].val})! Exact Loop Start Node found — click 'Break Loop'.`
         );
       } else {
         setStatusMessage(
-          `Phase 2 Step ${nextStep}: 📍 entry moved +1 to [${BASE_NODES[nextEntry].val}], 🐢 slow moved +1 to [${BASE_NODES[nextSlow].val}].`
+          `Phase 2 Step ${nextStep}: 📍 entry moved +1 to ${nodes[nextEntry].addr}, 🐢 slow moved +1 to ${nodes[nextSlow].addr}.`
         );
       }
     }
@@ -334,11 +340,11 @@ export default function Topic2() {
     if (slowIdx === 0) {
       setPhase("found_start");
       setStatusMessage(
-        "📍 entry = Head [10] and 🐢 slow is already at [10]! Head itself is the Loop Start!"
+        `📍 entry = Head (${nodes[0].addr}) and 🐢 slow is already at ${nodes[0].addr}! Head itself is the Loop Start!`
       );
     } else {
       setStatusMessage(
-        `Phase 2 Initiated: 📍 entry placed at Head [10], 🐢 slow remains at Meeting Point [${BASE_NODES[slowIdx].val}]. Both move forward 1 step at a time!`
+        `Phase 2 Initiated: 📍 entry placed at Head (${nodes[0].addr}), 🐢 slow remains at Meeting Point (${nodes[slowIdx].addr}). Both step +1!`
       );
     }
   };
@@ -347,8 +353,9 @@ export default function Topic2() {
     setLoopTarget(null);
     setPhase("broken");
     setIsAutoPlaying(false);
+    const tail = nodes[nodes.length - 1];
     setStatusMessage(
-      "✂️ Phase 3 Complete: Loop Snipped! We walked around the loop to Node [50] (whose next pointed to loopStart) and set [50]->next = NULL. The list is now 100% linear and safe for free()!"
+      `✂️ Phase 3 Complete: Loop Snipped! Located Tail (${tail.addr}) whose next pointed to loopStart, set ${tail.addr}->next = NULL!`
     );
   };
 
@@ -786,23 +793,35 @@ export default function Topic2() {
 
             {/* Visual Linked List Track */}
             <div className="p-5 md:p-6 bg-slate-950/95 rounded-2xl border border-slate-800/90 overflow-x-auto space-y-4">
-              <div className="text-[11px] font-mono text-slate-400 flex items-center justify-between">
-                <span>📍 Memory Chain (Track Length: 5 Nodes)</span>
+              <div className="text-[11px] font-mono text-slate-400 flex flex-wrap items-center justify-between gap-2">
+                <span>📍 Memory Chain · HEAD ptr = <strong className="text-indigo-300">{nodes[0].addr}</strong> (Track Length: 5 Nodes)</span>
                 <span className="text-cyan-400">Step Count: {stepCount}</span>
               </div>
 
-              <div className="flex items-center gap-2 sm:gap-3 min-w-[620px] py-4">
-                {BASE_NODES.map((n, idx) => {
+              <div className="flex items-center gap-2 sm:gap-3 min-w-[700px] py-4">
+                <div className="px-3 py-2 rounded-xl bg-indigo-950/70 border border-indigo-500/50 text-center shrink-0 mb-1">
+                  <div className="text-[9px] font-mono text-indigo-300 font-bold">HEAD ptr</div>
+                  <div className="text-xs font-mono font-bold text-white">{nodes[0].addr}</div>
+                </div>
+                <span className="text-cyan-500/80 font-bold text-lg select-none pb-1">→</span>
+
+                {nodes.map((n, idx) => {
                   const hasSlow = slowIdx === idx;
                   const hasFast = fastIdx === idx && (phase === "phase1" || phase === "met");
                   const hasEntry = entryIdx === idx && (phase === "phase2" || phase === "found_start");
                   const isLoopTargetNode = loopTarget === idx;
                   const isCollisionNode = phase === "met" && hasSlow && hasFast;
                   const isStartFoundNode = phase === "found_start" && entryIdx === idx;
+                  const nextAddr =
+                    idx < nodes.length - 1
+                      ? nodes[idx + 1].addr
+                      : loopTarget !== null
+                      ? nodes[loopTarget].addr
+                      : "NULL";
 
                   return (
                     <React.Fragment key={n.idx}>
-                      <div className="flex flex-col items-center gap-1.5 flex-1 max-w-[130px]">
+                      <div className="flex flex-col items-center gap-1.5 flex-1 max-w-[140px]">
                         
                         {/* Runner Badges Above Node */}
                         <div className="h-7 flex items-center justify-center gap-1">
@@ -839,25 +858,23 @@ export default function Topic2() {
                               : "border-slate-800 bg-slate-900/80"
                           }`}
                         >
-                          <div className="text-[10px] font-mono flex items-center justify-between text-slate-400 mb-0.5">
-                            <span>{idx === 0 ? "HEAD" : `Node ${idx}`}</span>
-                            <span className="text-[9px] text-slate-500">{n.addr}</span>
+                          <div className="text-[10px] font-mono flex items-center justify-between text-cyan-400 mb-0.5">
+                            <span>@ {n.addr}</span>
+                            {isLoopTargetNode && loopTarget !== null && (
+                              <span className="text-amber-300 font-bold">★ S</span>
+                            )}
                           </div>
                           
                           <div className="text-xl font-extrabold text-white">{n.val}</div>
 
-                          <div className="text-[9px] font-mono mt-1 text-slate-400">
-                            {isLoopTargetNode && loopTarget !== null ? (
-                              <span className="text-amber-300 font-bold">★ GATE S</span>
-                            ) : (
-                              <span>next →</span>
-                            )}
+                          <div className={`text-[9px] font-mono mt-1 border-t border-slate-800 pt-1 ${nextAddr === "NULL" ? "text-rose-400 font-bold" : "text-sky-300"}`}>
+                            next: {nextAddr}
                           </div>
                         </div>
                       </div>
 
                       {/* Arrow between nodes */}
-                      {idx < BASE_NODES.length - 1 && (
+                      {idx < nodes.length - 1 && (
                         <span className="text-cyan-500/80 font-bold text-lg select-none pb-4">→</span>
                       )}
                     </React.Fragment>
@@ -866,14 +883,14 @@ export default function Topic2() {
 
                 {/* Final pointer indicator */}
                 <span className="text-cyan-500 font-bold text-lg select-none pb-4">→</span>
-                <div className="pb-4">
+                <div className="pb-4 shrink-0">
                   {loopTarget !== null ? (
                     <div className="px-3 py-2 rounded-xl bg-amber-950/70 border border-amber-500/60 text-amber-300 font-mono text-xs font-bold shadow-md">
-                      ↩ Loops back to [{BASE_NODES[loopTarget].val}]
+                      ↩ tail-&gt;next = {nodes[loopTarget].addr} (data={nodes[loopTarget].val})
                     </div>
                   ) : (
                     <div className="px-3 py-2 rounded-xl bg-slate-900 border border-rose-500/50 text-rose-400 font-mono text-xs font-bold shadow-md">
-                      NULL (End)
+                      NULL (0x0)
                     </div>
                   )}
                 </div>

@@ -23,6 +23,7 @@ const SortingVisualizer = lazy(() => import('../components/SortingVisualizer'));
 const PancakeSortVisualizer = lazy(() => import('../components/PancakeSortVisualizer'));
 const TowerOfHanoiVisualizer = lazy(() => import('../components/TowerOfHanoiVisualizer'));
 const GraphAlgorithmVisualizer = lazy(() => import('../components/GraphAlgorithmVisualizer'));
+const GraphTraversalVisualizer = lazy(() => import('../components/GraphTraversalVisualizer'));
 const BigOCalculator = lazy(() => import('../components/BigOCalculator'));
 const TimeComplexityCalculator = lazy(() => import('../components/TimeComplexityCalculator'));
 const TimeComplexityVisualizer = lazy(() => import('../components/TimeComplexityVisualizer'));
@@ -163,6 +164,7 @@ const ROUTES = {
   PANCAKE_SORT_VISUALIZER: '/tools/pancake-sort',
   TOWER_OF_HANOI: '/tools/tower-of-hanoi',
   GRAPH_ALGORITHM_VISUALIZER: '/tools/graph-algorithm-visualizer',
+  GRAPH_TRAVERSAL_VISUALIZER: '/tools/graph-traversal-visualizer',
   BIG_O_CALCULATOR: '/tools/big-o-calculator',
   TIME_COMPLEXITY_CALCULATOR: '/tools/time-complexity-calculator',
   TIME_COMPLEXITY_VISUALIZER: '/tools/time-complexity-visualizer',
@@ -726,6 +728,9 @@ export default function AppRoutes() {
         <Route path="/tools/hanoi" element={<TowerOfHanoiVisualizer />} />
         <Route path={ROUTES.GRAPH_ALGORITHM_VISUALIZER} element={<GraphAlgorithmVisualizer />} />
         <Route path="/tools/graph-algorithms" element={<GraphAlgorithmVisualizer />} />
+        <Route path={ROUTES.GRAPH_TRAVERSAL_VISUALIZER} element={<GraphTraversalVisualizer />} />
+        <Route path="/tools/graph-traversal" element={<GraphTraversalVisualizer />} />
+        <Route path="/tools/bfs-dfs-visualizer" element={<GraphTraversalVisualizer />} />
         <Route path={ROUTES.BIG_O_CALCULATOR} element={<BigOCalculator />} />
         <Route path={ROUTES.TIME_COMPLEXITY_CALCULATOR} element={<TimeComplexityCalculator />} />
         <Route path="/tools/complexity-calculator" element={<TimeComplexityCalculator />} />

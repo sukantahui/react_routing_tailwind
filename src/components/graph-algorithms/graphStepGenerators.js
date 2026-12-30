@@ -267,9 +267,9 @@ function generateDfsSteps(nodes, edges, isDirected, startId) {
 
     steps.push(
       makeStep({
-        title: `Visit ${u} (Order #${order.length})`,
-        explanation: `Pop ${u} from Stack, mark visited, and push unvisited neighbors in reverse lexical order so smallest neighbor pops next.`,
-        ruleApplied: "Rule: Visit deepest active node before sibling branches",
+        title: `Pop & Visit ${u} (Order #${order.length})`,
+        explanation: `Pop ${u} from Top of Stack, mark visited[${u}] = true, then inspect outgoing neighbors (pushed in reverse lexical order so smallest letter sits on Top next).`,
+        ruleApplied: "Rule: Pop Top -> Visit -> Push unvisited neighbors to Top",
         activeLine: 5,
         nodeStates,
         edgeStates,
@@ -282,12 +282,41 @@ function generateDfsSteps(nodes, edges, isDirected, startId) {
 
     const neighbors = [...(adj[u] || [])].reverse();
     for (const edge of neighbors) {
+      edgeStates[edge.edgeId] = "checking";
       if (!visited.has(edge.to)) {
         stack.push(edge.to);
         nodeStates[edge.to] = "frontier";
         edgeStates[edge.edgeId] = "tree";
-      } else if (edgeStates[edge.edgeId] !== "tree") {
-        edgeStates[edge.edgeId] = "rejected";
+        steps.push(
+          makeStep({
+            title: `Push ${edge.to} onto Stack`,
+            explanation: `Edge (${u} -> ${edge.to}): ${edge.to} is unvisited — push ${edge.to} onto Top of LIFO Stack.`,
+            ruleApplied: "Rule: Last pushed neighbor will be explored NEXT (deepest-first)",
+            activeLine: 7,
+            nodeStates,
+            edgeStates,
+            badges,
+            auxTitle: "LIFO Stack",
+            auxItems: [...stack],
+            resultOrder: order,
+          })
+        );
+      } else {
+        edgeStates[edge.edgeId] = edgeStates[edge.edgeId] === "tree" ? "tree" : "rejected";
+        steps.push(
+          makeStep({
+            title: `Skip Already-Visited ${edge.to}`,
+            explanation: `Edge (${u} -> ${edge.to}): ${edge.to} is already visited — skip to prevent infinite cycle.`,
+            ruleApplied: "Rule: Never revisit already-explored vertices",
+            activeLine: 6,
+            nodeStates,
+            edgeStates,
+            badges,
+            auxTitle: "LIFO Stack",
+            auxItems: [...stack],
+            resultOrder: order,
+          })
+        );
       }
     }
 

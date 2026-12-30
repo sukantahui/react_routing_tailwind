@@ -15,31 +15,34 @@ Think of a Singly Linked List as a line of train coaches:
   • To unlink or insert in the middle, you MUST stop ONE coach BEFORE
     the target (`prev` or `curr` where `curr->next` is the target).
 
-2. CORE OPERATIONS & POINTER ORDERING RULES
+2. CORE OPERATIONS & POINTER ORDERING RULES (MAINTAINING BOTH HEAD & TAIL)
 --------------------------------------------------------------------------------
 A. Insert at Head — O(1) Time, O(1) Space
    1. newNode->next = head;   // MUST happen FIRST!
    2. head = newNode;         // Now update head.
+   3. if (tail == NULL) tail = newNode; // Sync tail when list was empty!
    Trap: Updating `head = newNode` first orphans the rest of the list!
 
-B. Insert at Tail — O(N) Time (or O(1) if a `tail` pointer is kept)
-   1. If head == NULL: head = newNode; return;
-   2. Walk: while (curr->next != NULL) curr = curr->next;
-   3. curr->next = newNode;
+B. Insert at Tail — O(1) Time with `tail` pointer!
+   1. If tail == NULL: head = newNode; tail = newNode; return;
+   2. tail->next = newNode;
+   3. tail = newNode;
 
-C. Delete Middle Node by Value — O(N) Time, O(1) Space
+C. Delete Node by Value (Head, Middle, or Tail) — O(N) Time, O(1) Space
    1. Empty guard: if (head == NULL) return;
-   2. Head match: if (head->data == key) { temp = head; head = head->next; free(temp); }
-   3. Middle search: while (curr->next != NULL && curr->next->data != key) curr = curr->next;
+   2. Head match: if (head->data == key) { temp = head; head = head->next; if (!head) tail = NULL; free(temp); }
+   3. Search predecessor: while (curr->next != NULL && curr->next->data != key) curr = curr->next;
    4. Relink & Free:
       Node *toDelete = curr->next;
       curr->next = toDelete->next;
+      if (toDelete == tail) tail = curr; // Keep tail accurate!
       free(toDelete);
 
 3. ITERATIVE 3-POINTER REVERSAL — O(N) Time, O(1) Space
 --------------------------------------------------------------------------------
 Goal: Flip every `->` arrow backward in a single pass without extra arrays.
 Pointers:
+  Node *oldHead = head;
   Node *prev = NULL;
   Node *curr = head;
   Node *next = NULL;
@@ -52,13 +55,14 @@ Inside `while (curr != NULL)`:
 
 After loop finishes (`curr == NULL`):
   head = prev;            // `prev` now stands on the new first node!
+  tail = oldHead;         // Old first node becomes the new tail!
 
 4. TIME & SPACE COMPLEXITY SUMMARY
 --------------------------------------------------------------------------------
 Operation                  Time Complexity     Extra Space
 --------------------------------------------------------------------------------
 Insert at Head             O(1)                O(1)
-Insert at Tail (no tail)   O(N)                O(1)
+Insert at Tail (with tail) O(1)                O(1)
 Insert / Delete at Middle  O(N)                O(1)
 Search for Value           O(N)                O(1)
 3-Pointer Reversal         O(N)                O(1)

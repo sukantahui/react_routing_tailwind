@@ -6,24 +6,27 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic4_files/topic4_questions";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import demoCode from "./topic4_files/circular_round_robin_demo.c?raw";
+import { allocRandomHeapAddress, attachRandomAddresses } from "./heapAddressUtils";
 
-const INITIAL_PROCS = [
+const BASE_PROCS = [
   { id: 1, pid: "P1", burst: 7 },
   { id: 2, pid: "P2", burst: 4 },
   { id: 3, pid: "P3", burst: 6 },
 ];
 
+const makeInitialProcs = () => attachRandomAddresses(BASE_PROCS, 0x3000);
+
 export default function Topic4() {
   const sectionRefs = useRef([]);
 
-  const [procs, setProcs] = useState(INITIAL_PROCS);
+  const [procs, setProcs] = useState(() => makeInitialProcs());
   const [activeIdx, setActiveIdx] = useState(0); // Current CPU turn (starts at head = tail->next)
   const [quantum, setQuantum] = useState(3);
   const [isLoopBroken, setIsLoopBroken] = useState(false);
   const [newBurst, setNewBurst] = useState("5");
   const [nextPidNum, setNextPidNum] = useState(4);
   const [statusMessage, setStatusMessage] = useState(
-    "Circular Ready Queue initialized! TAIL [P3] points back to HEAD [P1]. Run 1 CPU Quantum!"
+    () => "Circular Ready Queue ready! TAIL->next stores HEAD's heap address. Run 1 CPU Quantum!"
   );
 
   useEffect(() => {
@@ -48,12 +51,14 @@ export default function Topic4() {
   const handleAddProcess = () => {
     const burst = parseInt(newBurst, 10);
     if (isNaN(burst) || burst <= 0) return;
-    const added = { id: Date.now(), pid: `P${nextPidNum}`, burst };
+    const addr = allocRandomHeapAddress(new Set(procs.map((p) => p.addr)), 0x3000);
+    const added = { id: Date.now(), pid: `P${nextPidNum}`, burst, addr };
+    const headAddr = procs.length ? procs[0].addr : addr;
     setProcs((prev) => [...prev, added]);
     setNextPidNum((n) => n + 1);
     setIsLoopBroken(false);
     setStatusMessage(
-      `O(1) Tail Insert: Added ${added.pid} (${added.burst}ms) after old tail, linked ${added.pid}->next = HEAD, and updated tail = ${added.pid}.`
+      `O(1) Tail Insert: malloc() @ ${addr} (${added.pid}, ${added.burst}ms), linked ${addr}->next = ${headAddr} (HEAD), and updated tail = ${addr}.`
     );
   };
 
@@ -95,18 +100,22 @@ export default function Topic4() {
       return;
     }
     setIsLoopBroken(true);
+    const tailNode = procs[procs.length - 1];
     setStatusMessage(
-      `✂️ Break-Loop Executed: tail (${procs[procs.length - 1].pid})->next set to NULL! Now safe to run while (curr != NULL) free()!`
+      `✂️ Break-Loop Executed: tail (${tailNode.addr}, ${tailNode.pid})->next set to NULL! Now safe to run while (curr != NULL) free()!`
     );
   };
 
   const handleReset = () => {
-    setProcs(INITIAL_PROCS);
+    const fresh = makeInitialProcs();
+    setProcs(fresh);
     setActiveIdx(0);
     setIsLoopBroken(false);
     setNextPidNum(4);
     setNewBurst("5");
-    setStatusMessage("Reset Circular Queue: P1 (7ms) -> P2 (4ms) -> P3 (6ms) -> back to P1.");
+    setStatusMessage(
+      `Reset Circular Queue: ${fresh.map((p) => `${p.pid}@${p.addr}`).join(" -> ")} -> loops back to ${fresh[0].addr}.`
+    );
   };
 
   return (
@@ -220,8 +229,16 @@ export default function Topic4() {
             </div>
 
             {/* Circular Ring Chain */}
-            <div className="p-5 bg-slate-950/90 rounded-2xl border border-slate-800 overflow-x-auto">
-              <div className="flex flex-wrap items-center gap-3 min-h-[115px]">
+            <div className="p-5 bg-slate-950/90 rounded-2xl border border-slate-800 overflow-x-auto space-y-4">
+              <div className="flex flex-wrap gap-3 text-xs font-mono">
+                <span className="px-3 py-1 rounded-lg bg-indigo-950/70 border border-indigo-500/40 text-indigo-200">
+                  HEAD (tail-&gt;next) = <strong className="text-white">{procs.length ? (isLoopBroken ? procs[0].addr : procs[0].addr) : "NULL"}</strong>
+                </span>
+                <span className="px-3 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200">
+                  TAIL ptr = <strong className="text-white">{procs.length ? procs[procs.length - 1].addr : "NULL"}</strong>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 min-h-[125px]">
                 {procs.length === 0 ? (
                   <span className="text-sm font-mono text-emerald-400 px-3">
                     ✅ All tasks completed! tail == NULL (Empty Circular List)
@@ -231,13 +248,19 @@ export default function Topic4() {
                     const isHead = idx === 0;
                     const isTail = idx === procs.length - 1;
                     const isCpuTurn = !isLoopBroken && idx === activeIdx % procs.length;
+                    const nextAddr =
+                      idx < procs.length - 1
+                        ? procs[idx + 1].addr
+                        : isLoopBroken
+                        ? "NULL"
+                        : procs[0].addr;
                     return (
                       <React.Fragment key={p.id}>
                         <div className="flex flex-col items-center gap-1.5">
                           <div className="h-5 flex items-center gap-1 text-[10px] font-mono">
                             {isHead && (
                               <span className="px-1.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-400 text-indigo-300 font-bold">
-                                HEAD (tail-&gt;next)
+                                HEAD
                               </span>
                             )}
                             {isTail && (
@@ -253,14 +276,28 @@ export default function Topic4() {
                           </div>
 
                           <div
-                            className={`px-4 py-2.5 rounded-xl border text-center transition-all min-w-[100px] ${
+                            className={`rounded-xl border overflow-hidden transition-all min-w-[138px] ${
                               isCpuTurn
                                 ? "border-amber-400 bg-amber-950/50 shadow-lg scale-105 ring-2 ring-amber-400/50"
                                 : "border-slate-700 bg-slate-900"
                             }`}
                           >
-                            <div className="text-xs font-mono text-cyan-300 font-bold">{p.pid}</div>
-                            <div className="text-base font-bold text-white">{p.burst} ms</div>
+                            <div className="px-2.5 py-0.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-[9px] font-mono">
+                              <span className="text-cyan-400 font-bold">@ {p.addr}</span>
+                              <span className="text-cyan-300 font-bold">{p.pid}</span>
+                            </div>
+                            <div className="flex items-stretch">
+                              <div className="px-3 py-2 text-center border-r border-slate-800 flex-1">
+                                <div className="text-[8px] font-mono text-slate-400">burst</div>
+                                <div className="text-sm font-bold text-white">{p.burst} ms</div>
+                              </div>
+                              <div className="px-2.5 py-2 text-center bg-slate-950/60 min-w-[68px]">
+                                <div className="text-[8px] font-mono text-slate-400">next</div>
+                                <div className={`text-[10px] font-mono font-bold ${nextAddr === "NULL" ? "text-rose-400" : "text-sky-300"}`}>
+                                  {nextAddr}
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
 
@@ -277,11 +314,11 @@ export default function Topic4() {
                     <span className="text-cyan-400 font-bold text-lg">→</span>
                     {isLoopBroken ? (
                       <span className="px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-500/50 text-rose-300 font-mono text-xs font-bold">
-                        NULL (Loop Broken!)
+                        NULL (0x0 · Loop Broken!)
                       </span>
                     ) : (
                       <span className="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold">
-                        ↩ Loops back to HEAD ({procs[0].pid})
+                        ↩ tail-&gt;next = {procs[0].addr} ({procs[0].pid})
                       </span>
                     )}
                   </>

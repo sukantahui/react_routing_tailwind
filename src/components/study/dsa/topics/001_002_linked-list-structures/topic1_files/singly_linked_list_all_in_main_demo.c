@@ -2,153 +2,110 @@
  * ============================================================================
  * Course: Data Structures & Algorithms in C (Coder & AccoTax, Barrackpore Lab)
  * Mentor: Sukanta Hui
- * Topic 1: Singly Linked List — 100% Monolithic Example inside main()
- * 
+ * Topic 1: Singly Linked List — Head & Tail Pointers inside main()
+ *
  * SPECIAL PEDAGOGICAL EDITION FOR BEGINNER STUDENTS:
- * - NO helper functions (no createNode, no insertHead, no printList).
- * - NO double pointers (NO Node **headRef).
- * - Everything is written sequentially inside main() so students can see
- *   raw heap allocations, pointer wire connections, traversal, insertion,
- *   deletion, and memory cleanup step-by-step without confusion!
+ * - Maintains BOTH `head` and `tail` pointers right inside main().
+ * - Shows O(1) Head Insertion AND O(1) Tail Insertion directly with raw pointers.
+ * - Prints real hexadecimal heap addresses (`%p`) so students see pointers store
+ *   memory addresses—not data values!
  * ============================================================================
  */
 
 #include <stdio.h>
 #include <stdlib.h>
 
-// Define the blueprint for each node
 struct Node {
     int data;               // Value stored in this node
-    struct Node *next;      // Address of the next node in RAM
+    struct Node *next;      // Heap address of the next node in RAM
 };
 
 int main(void) {
     printf("============================================================\n");
-    printf("   SINGLY LINKED LIST: ALL OPERATIONS INSIDE main()\n");
-    printf("   (Zero helper functions, Zero double pointers!)\n");
+    printf("   SINGLY LINKED LIST (head & tail) INSIDE main()\n");
     printf("============================================================\n\n");
 
-    /* =====================================================================
-     * STEP 1: ALLOCATE 3 INDIVIDUAL NODES ON THE HEAP
-     * =====================================================================
-     * Initially, these 3 nodes live at random, scattered addresses in RAM.
-     * They are completely disconnected from one another.
-     */
-    struct Node *head   = (struct Node *)malloc(sizeof(struct Node));
+    // Allocate 3 scattered heap nodes
+    struct Node *first  = (struct Node *)malloc(sizeof(struct Node));
     struct Node *second = (struct Node *)malloc(sizeof(struct Node));
     struct Node *third  = (struct Node *)malloc(sizeof(struct Node));
 
-    // Defensive check: verify heap allocation succeeded
-    if (head == NULL || second == NULL || third == NULL) {
+    if (first == NULL || second == NULL || third == NULL) {
         printf("Heap allocation failed! Out of memory.\n");
         return 1;
     }
 
-    /* =====================================================================
-     * STEP 2: ASSIGN VALUES AND LINK THEM SEQUENTIALLY
-     * =====================================================================
-     */
-    // Configure Node 1 (Head)
-    head->data = 10;
-    head->next = second;    // Point Node 1 -> Node 2
+    first->data  = 10; first->next  = second;
+    second->data = 20; second->next = third;
+    third->data  = 30; third->next  = NULL;
 
-    // Configure Node 2
-    second->data = 20;
-    second->next = third;   // Point Node 2 -> Node 3
+    // Maintain TWO endpoint pointers: head & tail
+    struct Node *head = first;
+    struct Node *tail = third;
 
-    // Configure Node 3 (Tail)
-    third->data = 30;
-    third->next = NULL;     // End of the list (Universal dead-end sign)
-
-    /* =====================================================================
-     * STEP 3: TRAVERSE AND PRINT THE INITIAL 3-NODE LIST
-     * =====================================================================
-     * CRITICAL RULE: Never move 'head' to print!
-     * If you do `head = head->next`, you permanently lose the start of list.
-     * Always create a temporary walker pointer 'temp'.
-     */
-    printf("[1] Initial 3-Node Linked List:\n    ");
+    printf("[1] Initial List (head=%p, tail=%p):\n    ", (void *)head, (void *)tail);
     struct Node *temp = head;
     while (temp != NULL) {
-        printf("[%d | %p] -> ", temp->data, (void *)temp->next);
+        printf("[%d @ %p | next=%p] -> ", temp->data, (void *)temp, (void *)temp->next);
         temp = temp->next;
     }
     printf("NULL\n\n");
 
-    /* =====================================================================
-     * STEP 4: INSERT A NEW NODE (VAL = 5) AT THE HEAD DIRECTLY IN main()
-     * =====================================================================
-     * Without functions or double pointers, watch how simple this is:
-     * 1. Create the new node.
-     * 2. Point newNode->next = old head.
-     * 3. Update head = newNode.
-     */
-    printf("[2] Inserting value 5 at HEAD:\n");
-    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
-    if (newNode != NULL) {
-        newNode->data = 5;
-        newNode->next = head;   // Connect new node to previous head
-        head = newNode;         // Move head pointer to new node
-
-        printf("    Successfully inserted [5] at the front!\n    New List: ");
-        temp = head;
-        while (temp != NULL) {
-            printf("[%d] -> ", temp->data);
-            temp = temp->next;
-        }
-        printf("NULL\n\n");
+    // STEP 2: O(1) Insert at HEAD
+    struct Node *newFront = (struct Node *)malloc(sizeof(struct Node));
+    if (newFront != NULL) {
+        newFront->data = 5;
+        newFront->next = head;
+        head = newFront; // tail stays at third!
     }
 
-    /* =====================================================================
-     * STEP 5: DELETE A MIDDLE NODE (VAL = 20) DIRECTLY IN main()
-     * =====================================================================
-     * To delete Node 2 (value 20), we must stop one node BEFORE it:
-     * temp currently needs to point to Node 1 (head->next).
-     */
-    printf("[3] Deleting Middle Node with value 20:\n");
-    temp = head;
+    // STEP 3: O(1) Insert at TAIL using the tail pointer (zero loops!)
+    struct Node *newBack = (struct Node *)malloc(sizeof(struct Node));
+    if (newBack != NULL) {
+        newBack->data = 40;
+        newBack->next = NULL;
+        tail->next = newBack; // Attach directly after tail
+        tail = newBack;       // Move tail forward in O(1)!
+    }
 
-    // Walk until temp->next is the node with value 20
+    printf("[2] After O(1) Head(5) & O(1) Tail(40) [head=%p, tail=%p]:\n    ",
+           (void *)head, (void *)tail);
+    temp = head;
+    while (temp != NULL) {
+        printf("[%d @ %p] -> ", temp->data, (void *)temp);
+        temp = temp->next;
+    }
+    printf("NULL\n\n");
+
+    // STEP 4: Delete middle node (val = 20)
+    temp = head;
     while (temp != NULL && temp->next != NULL && temp->next->data != 20) {
         temp = temp->next;
     }
-
     if (temp != NULL && temp->next != NULL) {
-        struct Node *toDelete = temp->next; // Store address of node to remove
-        temp->next = toDelete->next;        // BYPASS: Link around toDelete
-        free(toDelete);                     // Return memory to operating system
-        printf("    Bypassed and freed node [20]!\n    List after deletion: ");
-        
-        temp = head;
-        while (temp != NULL) {
-            printf("[%d] -> ", temp->data);
-            temp = temp->next;
-        }
-        printf("NULL\n\n");
+        struct Node *toDelete = temp->next;
+        temp->next = toDelete->next;
+        if (toDelete == tail) tail = temp; // Keep tail valid if tail was removed
+        free(toDelete);
     }
 
-    /* =====================================================================
-     * STEP 6: CLEANUP & FREE ALL REMAINING NODES (AVOID MEMORY LEAKS)
-     * =====================================================================
-     * Walk through the list freeing each node one by one.
-     * Remember to save temp->next before calling free(temp)!
-     */
-    printf("[4] Freeing all remaining heap memory:\n");
+    printf("[3] After Deleting Middle Node 20:\n    ");
     temp = head;
-    int freedCount = 0;
     while (temp != NULL) {
-        struct Node *nextPtr = temp->next; // 1. Save next address
-        printf("    Freeing node [%d] at address %p\n", temp->data, (void *)temp);
-        free(temp);                        // 2. Free current node
-        temp = nextPtr;                    // 3. Step forward
-        freedCount++;
+        printf("[%d @ %p] -> ", temp->data, (void *)temp);
+        temp = temp->next;
     }
-    head = NULL; // Reset head to NULL so it is not a dangling pointer
+    printf("NULL\n\n");
 
-    printf("    Cleanup complete: %d nodes safely freed. head = NULL.\n", freedCount);
-    printf("============================================================\n");
-    printf("   PROGRAM FINISHED SAFELY WITH ZERO MEMORY LEAKS!\n");
-    printf("============================================================\n");
-
+    // STEP 5: Free every remaining heap node safely
+    temp = head;
+    while (temp != NULL) {
+        struct Node *nextPtr = temp->next;
+        free(temp);
+        temp = nextPtr;
+    }
+    head = NULL;
+    tail = NULL;
+    printf("[4] Cleanup complete: head = NULL, tail = NULL.\n");
     return 0;
 }

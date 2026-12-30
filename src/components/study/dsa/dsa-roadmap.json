@@ -277,6 +277,57 @@
             "Thinking 0/1 Knapsack O(n*W) proves P = NP (it is Pseudo-Polynomial in numeric magnitude W)",
             "Ignoring O(n) recursion stack space when analyzing recursive DFS or unbalanced QuickSort"
           ]
+        },
+        {
+          "moduleId": "dsa-c-readiness-foundations",
+          "slug": "000_004_c-readiness-and-core-foundations",
+          "title": "C Pointers Readiness Gate, Linear Search & Binary Tree Array Indexing",
+          "level": "Prerequisite Gate (Before Segment 1)",
+          "estimatedHours": 2,
+          "tags": [
+            "c-pointers",
+            "malloc-free",
+            "readiness-check",
+            "linear-search",
+            "indirect-recursion",
+            "binary-tree-array"
+          ],
+          "difficulty": "Beginner",
+          "difficultyIndex": 0,
+          "summary": "Quick diagnostic checkpoint covering C pointer arithmetic, self-referential structs, double pointers (**headRef), malloc/calloc/realloc safety, Linear vs Sentinel Search, Direct vs Indirect Recursion, and 0-indexed Binary Tree array formulas before starting Data Structures.",
+          "learningOutcomes": [
+            "Verify safe pointer arithmetic *(arr + i), struct arrow indirection (->), and safe realloc() temporary checks",
+            "Pass caller pointers by reference (Node **ptr) without leaking heap memory",
+            "Contrast Linear Search & Sentinel Linear Search against Binary Search preconditions",
+            "Map Binary Tree parent and children using 0-indexed array formulas (2i+1, 2i+2, (i-1)/2)"
+          ],
+          "topics": [
+            "C Readiness Diagnostic: Pointers, Structs, Double Pointers & Safe malloc/calloc/realloc/free",
+            "Foundational Mechanics: Linear Search, Direct vs Indirect Recursion & Binary Tree Array Mapping"
+          ],
+          "miniProjects": [
+            "Leak-Free Dynamic Array & Node Allocator Diagnostic in C"
+          ],
+          "exercises": {
+            "mcq": 10,
+            "coding": 4,
+            "diagnostics": 5
+          },
+          "assessment": {
+            "type": "C Prerequisite Gate Check",
+            "passScore": 80
+          },
+          "useCases": [
+            "Preventing dangling pointers and SIGSEGV crashes in Linked Lists & Trees"
+          ],
+          "careerSkills": [
+            "Safe C heap memory diagnostics",
+            "Implicit binary tree indexing"
+          ],
+          "commonMistakes": [
+            "Overwriting `arr = realloc(arr, ...)` without checking a temporary pointer first",
+            "Forgetting `Node **headRef` when updating a caller's pointer inside a C helper function"
+          ]
         }
       ]
     },
@@ -466,8 +517,253 @@
       ]
     },
     {
+      "segmentId": "segment-3-searching-windowing",
+      "title": "Segment 2 - Searching, Two-Pointer, Sliding Window & Recursion / Backtracking",
+      "level": "Foundational to Advanced",
+      "summary": "Master fundamental and advanced searching paradigms in C: Binary Search on sorted arrays and answer spaces, Two-Pointer opposite and fast-slow pointer techniques, Sliding Window variable frames, and Prefix Sum / Difference Array optimizations.",
+      "modules": [
+        {
+          "moduleId": "dsa-search-binary",
+          "slug": "003_001_binary-search-and-search-space-optimization",
+          "title": "Binary Search & Search Space Optimization: Lower/Upper Bounds & Monotonic Predicates",
+          "level": "Foundational to Advanced",
+          "estimatedHours": 5,
+          "tags": [
+            "binary-search",
+            "lower-bound",
+            "upper-bound",
+            "rotated-array",
+            "search-on-answer",
+            "monotonicity"
+          ],
+          "difficulty": "Intermediate to Advanced",
+          "difficultyIndex": 2,
+          "summary": "Go far beyond standard binary search: master Lower Bound and Upper Bound derivations, searching in Rotated Sorted Arrays, Peak Element finding, and the powerful 'Binary Search on Answer' paradigm for optimization problems.",
+          "learningOutcomes": [
+            "Implement bug-free Binary Search with mid = low + (high - low) / 2 to avoid 32-bit integer overflow",
+            "Derive exact Lower Bound (first index with value >= X) and Upper Bound (first index > X) in C",
+            "Search in Rotated Sorted Arrays in O(log n) by identifying the sorted half",
+            "Apply the Binary Search on Answer paradigm using monotonic boolean predicate functions",
+            "Solve classical optimization challenges: Aggressive Cows, Book Allocation, and Ship Packages within D Days"
+          ],
+          "topics": [
+            "Binary Search Architecture: Mid calculation math, loop termination conditions (low <= high vs low < high), and integer overflow prevention",
+            "Lower Bound and Upper Bound Mechanics: Mathematical derivation, insertion index location, and frequency counting in O(log n)",
+            "Rotated Sorted Array Search: Pivot detection, single-pass decision tree, and handling duplicates",
+            "Peak Element Detection in Mountain Arrays: Binary search on gradients without full array sorting",
+            "Binary Search on Answer Space: Formulating the isPossible() monotonic predicate function and bound estimation",
+            "Example & Discussion: The Painter's Partition / Book Allocation Problem Step-by-Step in C",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Binary Search Optimization)"
+          ],
+          "miniProjects": [
+            "Search Engine Query Range Locator using Lower & Upper Bound Binary Search in C"
+          ],
+          "exercises": {
+            "mcq": 12,
+            "coding": 7,
+            "diagnostics": 4
+          },
+          "assessment": {
+            "type": "Binary Search & Monotonic Predicate Exam",
+            "passScore": 75
+          },
+          "useCases": [
+            "Database range query index lookups (B-Tree leaf binary search)",
+            "Resource allocation scheduling and capacity threshold optimization"
+          ],
+          "careerSkills": [
+            "Logarithmic search space pruning",
+            "Optimization problem reduction via monotonic predicates"
+          ],
+          "commonMistakes": [
+            "Calculating mid = (low + high) / 2 which overflows 32-bit signed integers when low + high > 2^31 - 1",
+            "Infinite loops due to incorrect pointer updates (using high = mid instead of high = mid - 1 in <= loops)",
+            "Failing to verify monotonicity of the solution space before applying Binary Search on Answer"
+          ]
+        },
+        {
+          "moduleId": "dsa-two-pointers",
+          "slug": "003_002_two-pointer-and-fast-slow-mechanics",
+          "title": "Two-Pointer Paradigm: Opposite-End, Partitioning & Fast-Slow Pointer Mechanics",
+          "level": "Intermediate",
+          "estimatedHours": 4,
+          "tags": [
+            "two-pointer",
+            "fast-slow-pointers",
+            "floyds-algorithm",
+            "3-sum",
+            "container-most-water",
+            "in-place"
+          ],
+          "difficulty": "Intermediate",
+          "difficultyIndex": 2,
+          "summary": "Master the Two-Pointer paradigm in C: opposite-end converging pointers for sorted arrays and optimization, in-place partitioning pointers, and Floyd's Fast & Slow Tortoise and Hare pointer mechanics for cycle detection and middle element location.",
+          "learningOutcomes": [
+            "Apply opposite-end converging pointers to solve 2-Sum and 3-Sum in O(n^2) without extra hash memory",
+            "Solve the Container with Most Water problem with O(n) greedy two-pointer shrinking proof",
+            "Implement in-place partitioning pointers (Dutch National Flag 3-way sort: 0s, 1s, and 2s)",
+            "Apply Fast and Slow pointers to find the exact middle node of a linked list in a single pass",
+            "Prove mathematically why Floyd's fast pointer meets slow pointer at the exact cycle node"
+          ],
+          "topics": [
+            "Opposite-End Converging Pointers: Invariant maintenance in sorted arrays and reducing O(n^2) to O(n)",
+            "3-Sum & 4-Sum Generalization: Sorting, duplicate skipping mechanics, and avoiding hash set memory allocations",
+            "Container with Most Water: Proof of correctness for moving the shorter boundary pointer",
+            "Dutch National Flag 3-Way Partitioning: Low, Mid, and High pointer array sorting in single pass O(n)",
+            "Fast and Slow Pointer Mechanics: Finding linked list middle, detecting cycles, and palindrome linked list verification",
+            "Example & Discussion: Trapping Rain Water using Two Pointers in O(n) Time and O(1) Auxiliary Space",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Two-Pointer Mechanics)"
+          ],
+          "miniProjects": [
+            "In-Place Memory Buffer Squeezer and Dutch Flag Memory Partitioner in C"
+          ],
+          "exercises": {
+            "mcq": 10,
+            "coding": 6,
+            "diagnostics": 4
+          },
+          "assessment": {
+            "type": "Two-Pointer Optimization Coding Lab",
+            "passScore": 75
+          },
+          "useCases": [
+            "High-throughput real-time stream packet deduplication",
+            "In-place memory buffer compaction without auxiliary array allocations"
+          ],
+          "careerSkills": [
+            "In-place O(1) auxiliary space optimization",
+            "Multi-pointer index synchronization"
+          ],
+          "commonMistakes": [
+            "Forgetting to skip duplicate elements in 3-Sum, leading to duplicate result triplets",
+            "Moving the wrong pointer in Container with Most Water (moving taller bar instead of shorter bar)",
+            "Null pointer dereference when advancing fast pointer (must check fast != NULL && fast->next != NULL)"
+          ]
+        },
+        {
+          "moduleId": "dsa-sliding-window-prefix",
+          "slug": "003_003_sliding-window-and-prefix-difference-arrays",
+          "title": "Sliding Window & Prefix/Difference Arrays: Range Queries & Dynamic Frames",
+          "level": "Intermediate to Advanced",
+          "estimatedHours": 5,
+          "tags": [
+            "sliding-window",
+            "prefix-sum",
+            "difference-array",
+            "range-query",
+            "dynamic-window",
+            "subarray"
+          ],
+          "difficulty": "Intermediate to Advanced",
+          "difficultyIndex": 3,
+          "summary": "Master contiguous subarray optimizations in C: Fixed-size sliding windows, Dynamic-size expanding/shrinking sliding windows with frequency arrays, 1D/2D Prefix Sums for O(1) range queries, and Difference Arrays for O(1) range updates.",
+          "learningOutcomes": [
+            "Implement fixed-size sliding window algorithms in O(n) time (Maximum sum subarray of size K)",
+            "Implement dynamic-size sliding windows with frequency state tracking in C (Longest Substring Without Repeating Characters)",
+            "Construct 1D and 2D Prefix Sum arrays for O(1) range sum queries across matrices",
+            "Apply Difference Arrays to perform multiple range increment operations [L, R] += V in O(1) time",
+            "Solve Minimum Window Substring using character frequency arrays and window validity counters"
+          ],
+          "topics": [
+            "Fixed-Size Sliding Window: Window sliding mechanics, state difference updates, and avoiding repeated sum calculations",
+            "Dynamic-Size Sliding Window: Right pointer expansion, Left pointer contraction, and valid window state invariants",
+            "Frequency Array State Tracking: Fast 128/256-element ASCII lookup arrays in C for zero-overhead character counting",
+            "1D Prefix Sum Arrays: Construction in O(n) and answering arbitrary range queries Sum(L, R) = P[R] - P[L-1] in O(1)",
+            "2D Prefix Sum Matrices: Submatrix sum formula Sum(r1,c1,r2,c2) = P[r2][c2] - P[r1-1][c2] - P[r2][c1-1] + P[r1-1][c1-1]",
+            "Difference Array Technique: Range updates diff[L] += val, diff[R+1] -= val followed by prefix sum reconstruction",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Sliding Window & Prefix Arrays)",
+            "Classroom Lab Dialogue: Sukanta Sir on Sliding Window vs Prefix Sum Decision Framework"
+          ],
+          "miniProjects": [
+            "Real-Time Network Bandwidth Traffic Monitor with Sliding Window Rate Limiter"
+          ],
+          "exercises": {
+            "mcq": 12,
+            "coding": 7,
+            "diagnostics": 4
+          },
+          "assessment": {
+            "type": "Sliding Window & Prefix Array Lab Exam",
+            "passScore": 75
+          },
+          "useCases": [
+            "API rate limiting (sliding window log / counter algorithms)",
+            "Image processing integral images (2D prefix sum for box blur filters)"
+          ],
+          "careerSkills": [
+            "Subarray optimization mechanics",
+            "Constant-time range query design"
+          ],
+          "commonMistakes": [
+            "Off-by-one errors when querying 0-indexed prefix arrays (failing to handle L == 0 boundary)",
+            "Shrinking sliding window past right boundary when window is invalid",
+            "Forgetting that Difference Arrays require a final prefix sum pass to materialize actual array values"
+          ]
+        },
+        {
+          "moduleId": "dsa-recursion-backtracking",
+          "slug": "003_004_recursion-and-backtracking-in-c",
+          "title": "Recursion & Backtracking Mastery in C: Call Stack, Subsets, N-Queens & Sudoku",
+          "level": "Intermediate to Pro",
+          "estimatedHours": 6,
+          "tags": [
+            "recursion",
+            "backtracking",
+            "call-stack",
+            "tower-of-hanoi",
+            "n-queens",
+            "rat-in-a-maze",
+            "sudoku"
+          ],
+          "difficulty": "Intermediate to Advanced",
+          "difficultyIndex": 3,
+          "summary": "Build rock-solid recursive intuition from C Call Stack frames and Tail-Call optimization to exponential decision trees (Tower of Hanoi, Subsets, Permutations) and constraint-pruned Backtracking (4-Way Rat in a Maze, O(1) Diagonal N-Queens, Sudoku 3x3 Pruning).",
+          "learningOutcomes": [
+            "Trace active C Call Stack frames and distinguish worst-case stack memory depth from total call count",
+            "Implement Tower of Hanoi, Choose/Skip Subsets (2^N), and in-place Swap Permutations (N!) with clean state restoration",
+            "Solve 4-way grid traversal in Rat in a Maze with visited cleanup and lexicographical D-L-R-U ordering",
+            "Optimize N-Queens safety validation from O(N) scans to O(1) using Column, Main-Diagonal, and Anti-Diagonal lookup arrays",
+            "Prune Sudoku and Combination Sum search trees using 3x3 sub-box indexing and sorted early-break bounds"
+          ],
+          "topics": [
+            "Call Stack Mechanics, Base Case & Tail Recursion (TCO vs Stack Unwinding)",
+            "Tower of Hanoi & Exponential Recursion Trees (T(n) = 2^n - 1 vs O(n) Stack Space)",
+            "Backtracking Decision Trees: Choose, Explore, Undo (Subsets & Permutations)",
+            "Grid Backtracking: 4-Way Rat in a Maze with Visited Cleanup & D-L-R-U Ordering",
+            "Constraint Pruning: N-Queens Problem with O(1) Diagonal Lookup Arrays",
+            "Sudoku 3x3 Sub-Box Pruning, Combination Sum & Pen-and-Paper Backtracking Drills"
+          ],
+          "miniProjects": [
+            "Interactive C Backtracking Suite: N-Queens & 9x9 Sudoku Constraint Solver"
+          ],
+          "exercises": {
+            "mcq": 15,
+            "coding": 8,
+            "diagnostics": 4
+          },
+          "assessment": {
+            "type": "Recursion & Backtracking Mastery Exam",
+            "passScore": 75
+          },
+          "useCases": [
+            "Compiler AST expression evaluators and recursive-descent parsers",
+            "Constraint satisfaction solvers, puzzle engines, and automated timetabling"
+          ],
+          "careerSkills": [
+            "Recursive state-space modeling",
+            "Branch-and-bound pruning optimization"
+          ],
+          "commonMistakes": [
+            "Missing base case or recursive call failing to move parameters strictly closer to the base case",
+            "Forgetting to undo shared C array mutations or `vis[r][c] = 0` after returning from recursion",
+            "Confusing total recursion tree calls (O(2^N)) with active stack depth space complexity (O(N))"
+          ]
+        }
+      ]
+    },
+    {
       "segmentId": "segment-2-non-linear",
-      "title": "Segment 2 - Non-Linear Data Structures, Trees, Hashing & Complete Graphs",
+      "title": "Segment 3 - Non-Linear Data Structures, Trees, BST, AVL, Heaps, Hashing & Graphs",
       "level": "Intermediate to Advanced",
       "summary": "Explore hierarchical and networked non-linear data structures: Binary Trees, BST, self-balancing AVL trees, Heaps, Hash Tables, and a complete Graph Mastery module (Representations, Traversals, Shortest Paths, MST & DAGs).",
       "modules": [
@@ -805,192 +1101,6 @@
           ],
           "previousModule": "002_003_hash-tables-and-hashing",
           "nextModule": "003_001_binary-search-and-search-space-optimization"
-        }
-      ]
-    },
-    {
-      "segmentId": "segment-3-searching-windowing",
-      "title": "Segment 3 - Searching, Two-Pointer & Sliding Window Masterclass",
-      "level": "Foundational to Advanced",
-      "summary": "Master fundamental and advanced searching paradigms in C: Binary Search on sorted arrays and answer spaces, Two-Pointer opposite and fast-slow pointer techniques, Sliding Window variable frames, and Prefix Sum / Difference Array optimizations.",
-      "modules": [
-        {
-          "moduleId": "dsa-search-binary",
-          "slug": "003_001_binary-search-and-search-space-optimization",
-          "title": "Binary Search & Search Space Optimization: Lower/Upper Bounds & Monotonic Predicates",
-          "level": "Foundational to Advanced",
-          "estimatedHours": 5,
-          "tags": [
-            "binary-search",
-            "lower-bound",
-            "upper-bound",
-            "rotated-array",
-            "search-on-answer",
-            "monotonicity"
-          ],
-          "difficulty": "Intermediate to Advanced",
-          "difficultyIndex": 2,
-          "summary": "Go far beyond standard binary search: master Lower Bound and Upper Bound derivations, searching in Rotated Sorted Arrays, Peak Element finding, and the powerful 'Binary Search on Answer' paradigm for optimization problems.",
-          "learningOutcomes": [
-            "Implement bug-free Binary Search with mid = low + (high - low) / 2 to avoid 32-bit integer overflow",
-            "Derive exact Lower Bound (first index with value >= X) and Upper Bound (first index > X) in C",
-            "Search in Rotated Sorted Arrays in O(log n) by identifying the sorted half",
-            "Apply the Binary Search on Answer paradigm using monotonic boolean predicate functions",
-            "Solve classical optimization challenges: Aggressive Cows, Book Allocation, and Ship Packages within D Days"
-          ],
-          "topics": [
-            "Binary Search Architecture: Mid calculation math, loop termination conditions (low <= high vs low < high), and integer overflow prevention",
-            "Lower Bound and Upper Bound Mechanics: Mathematical derivation, insertion index location, and frequency counting in O(log n)",
-            "Rotated Sorted Array Search: Pivot detection, single-pass decision tree, and handling duplicates",
-            "Peak Element Detection in Mountain Arrays: Binary search on gradients without full array sorting",
-            "Binary Search on Answer Space: Formulating the isPossible() monotonic predicate function and bound estimation",
-            "Example & Discussion: The Painter's Partition / Book Allocation Problem Step-by-Step in C",
-            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Binary Search Optimization)"
-          ],
-          "miniProjects": [
-            "Search Engine Query Range Locator using Lower & Upper Bound Binary Search in C"
-          ],
-          "exercises": {
-            "mcq": 12,
-            "coding": 7,
-            "diagnostics": 4
-          },
-          "assessment": {
-            "type": "Binary Search & Monotonic Predicate Exam",
-            "passScore": 75
-          },
-          "useCases": [
-            "Database range query index lookups (B-Tree leaf binary search)",
-            "Resource allocation scheduling and capacity threshold optimization"
-          ],
-          "careerSkills": [
-            "Logarithmic search space pruning",
-            "Optimization problem reduction via monotonic predicates"
-          ],
-          "commonMistakes": [
-            "Calculating mid = (low + high) / 2 which overflows 32-bit signed integers when low + high > 2^31 - 1",
-            "Infinite loops due to incorrect pointer updates (using high = mid instead of high = mid - 1 in <= loops)",
-            "Failing to verify monotonicity of the solution space before applying Binary Search on Answer"
-          ]
-        },
-        {
-          "moduleId": "dsa-two-pointers",
-          "slug": "003_002_two-pointer-and-fast-slow-mechanics",
-          "title": "Two-Pointer Paradigm: Opposite-End, Partitioning & Fast-Slow Pointer Mechanics",
-          "level": "Intermediate",
-          "estimatedHours": 4,
-          "tags": [
-            "two-pointer",
-            "fast-slow-pointers",
-            "floyds-algorithm",
-            "3-sum",
-            "container-most-water",
-            "in-place"
-          ],
-          "difficulty": "Intermediate",
-          "difficultyIndex": 2,
-          "summary": "Master the Two-Pointer paradigm in C: opposite-end converging pointers for sorted arrays and optimization, in-place partitioning pointers, and Floyd's Fast & Slow Tortoise and Hare pointer mechanics for cycle detection and middle element location.",
-          "learningOutcomes": [
-            "Apply opposite-end converging pointers to solve 2-Sum and 3-Sum in O(n^2) without extra hash memory",
-            "Solve the Container with Most Water problem with O(n) greedy two-pointer shrinking proof",
-            "Implement in-place partitioning pointers (Dutch National Flag 3-way sort: 0s, 1s, and 2s)",
-            "Apply Fast and Slow pointers to find the exact middle node of a linked list in a single pass",
-            "Prove mathematically why Floyd's fast pointer meets slow pointer at the exact cycle node"
-          ],
-          "topics": [
-            "Opposite-End Converging Pointers: Invariant maintenance in sorted arrays and reducing O(n^2) to O(n)",
-            "3-Sum & 4-Sum Generalization: Sorting, duplicate skipping mechanics, and avoiding hash set memory allocations",
-            "Container with Most Water: Proof of correctness for moving the shorter boundary pointer",
-            "Dutch National Flag 3-Way Partitioning: Low, Mid, and High pointer array sorting in single pass O(n)",
-            "Fast and Slow Pointer Mechanics: Finding linked list middle, detecting cycles, and palindrome linked list verification",
-            "Example & Discussion: Trapping Rain Water using Two Pointers in O(n) Time and O(1) Auxiliary Space",
-            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Two-Pointer Mechanics)"
-          ],
-          "miniProjects": [
-            "In-Place Memory Buffer Squeezer and Dutch Flag Memory Partitioner in C"
-          ],
-          "exercises": {
-            "mcq": 10,
-            "coding": 6,
-            "diagnostics": 4
-          },
-          "assessment": {
-            "type": "Two-Pointer Optimization Coding Lab",
-            "passScore": 75
-          },
-          "useCases": [
-            "High-throughput real-time stream packet deduplication",
-            "In-place memory buffer compaction without auxiliary array allocations"
-          ],
-          "careerSkills": [
-            "In-place O(1) auxiliary space optimization",
-            "Multi-pointer index synchronization"
-          ],
-          "commonMistakes": [
-            "Forgetting to skip duplicate elements in 3-Sum, leading to duplicate result triplets",
-            "Moving the wrong pointer in Container with Most Water (moving taller bar instead of shorter bar)",
-            "Null pointer dereference when advancing fast pointer (must check fast != NULL && fast->next != NULL)"
-          ]
-        },
-        {
-          "moduleId": "dsa-sliding-window-prefix",
-          "slug": "003_003_sliding-window-and-prefix-difference-arrays",
-          "title": "Sliding Window & Prefix/Difference Arrays: Range Queries & Dynamic Frames",
-          "level": "Intermediate to Advanced",
-          "estimatedHours": 5,
-          "tags": [
-            "sliding-window",
-            "prefix-sum",
-            "difference-array",
-            "range-query",
-            "dynamic-window",
-            "subarray"
-          ],
-          "difficulty": "Intermediate to Advanced",
-          "difficultyIndex": 3,
-          "summary": "Master contiguous subarray optimizations in C: Fixed-size sliding windows, Dynamic-size expanding/shrinking sliding windows with frequency arrays, 1D/2D Prefix Sums for O(1) range queries, and Difference Arrays for O(1) range updates.",
-          "learningOutcomes": [
-            "Implement fixed-size sliding window algorithms in O(n) time (Maximum sum subarray of size K)",
-            "Implement dynamic-size sliding windows with frequency state tracking in C (Longest Substring Without Repeating Characters)",
-            "Construct 1D and 2D Prefix Sum arrays for O(1) range sum queries across matrices",
-            "Apply Difference Arrays to perform multiple range increment operations [L, R] += V in O(1) time",
-            "Solve Minimum Window Substring using character frequency arrays and window validity counters"
-          ],
-          "topics": [
-            "Fixed-Size Sliding Window: Window sliding mechanics, state difference updates, and avoiding repeated sum calculations",
-            "Dynamic-Size Sliding Window: Right pointer expansion, Left pointer contraction, and valid window state invariants",
-            "Frequency Array State Tracking: Fast 128/256-element ASCII lookup arrays in C for zero-overhead character counting",
-            "1D Prefix Sum Arrays: Construction in O(n) and answering arbitrary range queries Sum(L, R) = P[R] - P[L-1] in O(1)",
-            "2D Prefix Sum Matrices: Submatrix sum formula Sum(r1,c1,r2,c2) = P[r2][c2] - P[r1-1][c2] - P[r2][c1-1] + P[r1-1][c1-1]",
-            "Difference Array Technique: Range updates diff[L] += val, diff[R+1] -= val followed by prefix sum reconstruction",
-            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Sliding Window & Prefix Arrays)",
-            "Classroom Lab Dialogue: Sukanta Sir on Sliding Window vs Prefix Sum Decision Framework"
-          ],
-          "miniProjects": [
-            "Real-Time Network Bandwidth Traffic Monitor with Sliding Window Rate Limiter"
-          ],
-          "exercises": {
-            "mcq": 12,
-            "coding": 7,
-            "diagnostics": 4
-          },
-          "assessment": {
-            "type": "Sliding Window & Prefix Array Lab Exam",
-            "passScore": 75
-          },
-          "useCases": [
-            "API rate limiting (sliding window log / counter algorithms)",
-            "Image processing integral images (2D prefix sum for box blur filters)"
-          ],
-          "careerSkills": [
-            "Subarray optimization mechanics",
-            "Constant-time range query design"
-          ],
-          "commonMistakes": [
-            "Off-by-one errors when querying 0-indexed prefix arrays (failing to handle L == 0 boundary)",
-            "Shrinking sliding window past right boundary when window is invalid",
-            "Forgetting that Difference Arrays require a final prefix sum pass to materialize actual array values"
-          ]
         }
       ]
     },
@@ -1550,6 +1660,59 @@
             "Confusing B-Tree leaf nodes (which store data) with B+ Tree leaf nodes (which store all data linked in a doubly-linked chain)",
             "Attempting range updates on basic Fenwick Trees without secondary difference tree arrays"
           ]
+        },
+        {
+          "moduleId": "dsa-pro-red-black-trees",
+          "slug": "006_004_red-black-trees-recoloring-and-rotations",
+          "title": "Red-Black Trees (DSA Pro Extension): 5 Invariants, Recoloring & Rotations",
+          "level": "Pro Extension (Advanced Balanced Trees)",
+          "estimatedHours": 5,
+          "tags": [
+            "red-black-tree",
+            "balanced-bst",
+            "recoloring",
+            "linux-cfs",
+            "std-map",
+            "dsa-pro"
+          ],
+          "difficulty": "Advanced",
+          "difficultyIndex": 4,
+          "summary": "Deep dive into Red-Black Trees as a DSA Pro Extension: the 5 coloring invariants, Black-Height O(log N) proof, Case 1 Red-Uncle recoloring vs Case 2/3 Black-Uncle rotations in C, and engineering comparisons vs AVL Trees and B+ Trees.",
+          "learningOutcomes": [
+            "Verify all 5 Red-Black invariants and prove worst-case height <= 2 * log2(N + 1)",
+            "Distinguish Case 1 Red Uncle (recolor-only) from Case 2/3 Black/NIL Uncle (rotate + recolor)",
+            "Implement parent-tracked Left/Right rotations and insertion fixup in ANSI C",
+            "Select between AVL (read-heavy), Red-Black (write-heavy OS/std::map), and B+ Trees (on-disk DB)"
+          ],
+          "topics": [
+            "The 5 Red-Black Invariants, NIL Sentinels & Black-Height O(log N) Proof",
+            "Red-Black Insertion Fixup: Red Uncle Recoloring vs Black Uncle Rotations",
+            "Engineering Trade-Offs: AVL vs Red-Black Trees (Linux CFS & std::map) + C Rotations",
+            "Red-Black NULL Sentinel Traps, Trace Exercises & Exam Drills"
+          ],
+          "miniProjects": [
+            "In-Memory Ordered Symbol Map Backed by Red-Black Insertion Fixup in C"
+          ],
+          "exercises": {
+            "mcq": 12,
+            "coding": 5,
+            "diagnostics": 4
+          },
+          "assessment": {
+            "type": "Balanced Pro Trees Audit",
+            "passScore": 80
+          },
+          "useCases": [
+            "Linux CFS process scheduler, epoll, C++ std::map/std::set, Java TreeMap"
+          ],
+          "careerSkills": [
+            "Balanced tree invariant verification",
+            "Kernel-grade rotation mechanics"
+          ],
+          "commonMistakes": [
+            "Dereferencing `gp->right->color` when Uncle is NULL instead of treating NULL as BLACK",
+            "Forgetting to repaint the root BLACK after Case 1 recoloring reaches the top"
+          ]
         }
       ]
     },
@@ -1746,10 +1909,68 @@
     },
     {
       "segmentId": "segment-8-dynamic-programming",
-      "title": "Segment 8 - Master Class: Dynamic Programming (DP) Archetypes",
+      "title": "Segment 8 - Greedy Algorithms & Dynamic Programming (DP) Masterclass",
       "level": "Comprehensive All-Level Masterclass",
-      "summary": "An exhaustive, pattern-driven master class on Dynamic Programming in C: 1D linear subproblems, 2D grid & knapsack archetypes, string editing & interval DP, and state-space bitmask optimizations.",
+      "summary": "Starts with Greedy Choice foundations (Activity Selection, Fractional Knapsack, Job Sequencing, Huffman Prefix Trees, and Greedy vs DP counterexamples), then moves into full Dynamic Programming mastery: 1D linear patterns, 2D grids & knapsack, interval DP, and bitmask optimizations.",
       "modules": [
+        {
+          "moduleId": "dsa-greedy-algorithms",
+          "slug": "008_000_greedy-algorithms-and-interval-scheduling",
+          "title": "Greedy Algorithms & Interval Scheduling: Choice Property, Huffman Trees & Sweep Lines",
+          "level": "Intermediate to Advanced",
+          "estimatedHours": 5,
+          "tags": [
+            "greedy",
+            "activity-selection",
+            "fractional-knapsack",
+            "job-sequencing",
+            "minimum-platforms",
+            "huffman-coding"
+          ],
+          "difficulty": "Intermediate",
+          "difficultyIndex": 3,
+          "summary": "Master Greedy Choice intuition in C before tackling Dynamic Programming: exchange-argument proofs, non-canonical coin counterexamples, Earliest Finish Activity Selection, Fractional vs 0/1 Knapsack divergence, Job Sequencing & Min Platforms, and Huffman Optimal Prefix Trees.",
+          "learningOutcomes": [
+            "Test Greedy hypotheses quickly using small counterexamples before committing to code",
+            "Prove and implement O(N log N) Earliest Finish Time Activity Selection on interval timelines",
+            "Contrast Value/Weight Fractional Knapsack (Greedy exact) against indivisible 0/1 Knapsack (requires DP)",
+            "Implement Job Sequencing by latest free slot and Minimum Railway Platforms using two-pointer event sweeps",
+            "Construct Huffman optimal variable-length binary prefix codes using a Min-Heap in O(N log N)"
+          ],
+          "topics": [
+            "Greedy Choice Property vs Dynamic Programming: Exchange Proofs & Coin Counterexamples",
+            "Interval Scheduling Mastery: Activity Selection & Earliest Finish Time Sort",
+            "Knapsack Divergence: Fractional Density Sort vs Indivisible 0/1 Knapsack Trap",
+            "Deadlines & Event Sweeps: Job Sequencing with Deadlines & Minimum Railway Platforms",
+            "Optimal Compression: Huffman Coding Prefix Trees & Weighted Path Length",
+            "Greedy vs DP Decision Matrix, Jump Game II & Exam Trace Drills"
+          ],
+          "miniProjects": [
+            "Huffman Lossless File Frequency Encoder & Interval Resource Scheduler in C"
+          ],
+          "exercises": {
+            "mcq": 12,
+            "coding": 6,
+            "diagnostics": 4
+          },
+          "assessment": {
+            "type": "Greedy Paradigms & Interval Optimization Lab",
+            "passScore": 75
+          },
+          "useCases": [
+            "Lossless text compression codecs (DEFLATE / ZIP Huffman coding)",
+            "CPU task scheduling, room allocation, and network packet bandwidth scheduling"
+          ],
+          "careerSkills": [
+            "Greedy exchange proof validation",
+            "Sweep-line & interval sorting algorithms"
+          ],
+          "commonMistakes": [
+            "Sorting Activity Selection intervals by Start Time or shortest Duration instead of Earliest Finish Time",
+            "Assuming non-canonical coin denominations (like {1, 3, 4} -> 6) can always be solved greedily",
+            "Treating 0/1 Knapsack greedily by value/weight ratio instead of switching to Dynamic Programming"
+          ]
+        },
         {
           "moduleId": "dsa-dp-1d-linear",
           "slug": "008_001_1d-dp-and-linear-subproblem-patterns",
@@ -2843,9 +3064,9 @@
     },
     {
       "segmentId": "segment-11-cnatcode-arena",
-      "title": "Segment 11 - CnatCode Arena: Algorithmic Patterns, Solving Logic & Live Judge",
-      "level": "Easy -> Medium -> Hard (Interview & Contest Practice)",
-      "summary": "CnatCode interactive problem-solving workspace inside the DSA roadmap: 205 sequential interview challenges (#1–#205) across 5 core algorithmic patterns (35 Arrays/Hashing + 55 Two Pointers/Sliding Window/Binary Search + 55 Stacks/Queues/Monotonic + 55 Dynamic Programming/Greedy + 5 Graphs/Intervals). Every problem includes a How-to-Solve Intuition & Discussion guide, interactive step-by-step Dry Run traces, Graphical Problem + Solution SVG previews, C/Python/JS reference solutions, and an instant Live Test Judge (1230 sample + hidden edge cases).",
+      "title": "Segment 11 - CnatCode Arena & DSA Technical Interview Question Bank",
+      "level": "Easy -> Medium -> Hard (Interview, Live Judge & Mock Rounds)",
+      "summary": "Flagship interview preparation studio combining 205 CnatCode live-judge coding challenges (#1–#205) with the complete 6-chapter DSA Technical Interview Question Bank covering Arrays, Linked Lists, Stacks/Queues, Trees/BST/AVL/Red-Black, Heaps, Hashing, Graphs, Greedy/DP, Sorting, Complexity, and a Randomized Mock Interview Simulator.",
       "modules": [
         {
           "moduleId": "dsa-cnatcode-arrays-hashing",
@@ -3310,6 +3531,67 @@
             "Number of Islands (Grid Graph Flood Fill): In iterative BFS, marking visited upon dequeue instead of enqueue inserts exponential duplicate queue items -> Memory Limit / Time Limit Exceeded!",
             "Subsets (Power Set Backtracking): Writing 'res.push(path)' instead of 'res.push([...path])' pushes 8 references to the exact same mutated array ending empty '[[],[],[],...]'!",
             "Course Schedule (Directed Cycle / Topo Sort): Reversing edge direction ('a -> b' vs 'b -> a' doesn't break cycle detection, wait!) — actually using 2-color 'visited' instead of 3-color '(unvisited, visiting, visited)' in DFS breaks directed DAG diamond graphs!"
+          ]
+        },
+        {
+          "moduleId": "dsa-technical-interview-question-bank",
+          "slug": "011_006_dsa-technical-interview-question-bank",
+          "title": "DSA Technical Interview Question Bank: Core Structures, Proofs, Traps & Mock Simulator",
+          "level": "Service-Company to Product/FAANG Interviews",
+          "estimatedHours": 8,
+          "tags": [
+            "interview-questions",
+            "whiteboard-dsa",
+            "mock-interview",
+            "c-pointers",
+            "complexity-proofs",
+            "faang-prep"
+          ],
+          "difficulty": "All Levels (Easy to Hard)",
+          "difficultyIndex": 3,
+          "summary": "Comprehensive conceptual and coding interview bank collecting 75 teacher-explained verbal, whiteboard, pointer-trap, and complexity questions across Arrays, Linked Lists, Stacks/Queues, Trees/BST/AVL/Red-Black, Heaps, Hashing, Graphs, Recursion/Greedy/DP, Sorting Stability, Strings/Tries, Bit Manipulation, DSU/Segment/BIT/B+ Trees, and C Memory Debugging—paired with interactive whiteboard visuals, runnable C blueprints, localStorage mastery tracking, and a Randomized Mock Interview Simulator.",
+          "learningOutcomes": [
+            "Deliver crisp 45-second whiteboard explanations naming the invariant, Time/Space bounds, and boundary traps",
+            "Defend system design choices (AVL vs Red-Black, B+ Tree vs BST, Separate Chaining vs Tombstones, QuickSort vs MergeSort on Linked Lists)",
+            "Avoid classic interview failure traps (negative subarray sliding window, BFS mark-on-dequeue, 1D knapsack loop order, signed bit shifts, struct alignment padding)",
+            "Self-test under randomized timed mock conditions across Easy, Medium, and Hard difficulty pools"
+          ],
+          "topics": [
+            "Linear DS Interviews: Arrays, C Pointers, Dynamic Growth, Linked Lists, LRU Cache & Monotonic Stacks",
+            "Tree & Heap Interviews: Reconstruction Proofs, O(N) Diameter, BST Bounds, AVL vs Red-Black & Two-Heap Median",
+            "Hashing & Graph Interviews: Linear Probing Tombstones, BFS Enqueue Marking, 3-Color Cycles, Dijkstra & MST",
+            "Paradigm & DP Interviews: Call Stack Depth vs Time, N-Queens Diagonals, Greedy Counterexamples & Knapsack Loops",
+            "Search, Sort & Complexity Interviews: Overflow-Safe Binary Search, IntroSort vs Merge Sort, Stability & Pseudo-Polynomial Time",
+            "Strings, Tries & Pattern Matching Interviews: KMP LPS, Rabin-Karp Rolling Hash, Prefix Trees & C String Traps",
+            "Bit Manipulation & Bitmasks Interviews: Two-Unique XOR Split, n & (n - 1), Subset Masks & Unsigned Shift Rules",
+            "Advanced Range Trees & Graphs Pro Interviews: DSU Path Compression, 4N Segment Tree, Lazy Propagation, Fenwick & B+ Trees",
+            "C Memory, Struct Alignment & Pointer Debugging Interviews: 64-bit Padding, Leaks vs Dangling Pointers & **headRef",
+            "Interactive Timed DSA Mock Interview Simulator & Complete Printable Master Cheat Sheet (75 Q&As)"
+          ],
+          "miniProjects": [
+            "Pass a 15-Question Mixed Product-Company Whiteboard Mock Round with Zero Trap Misses"
+          ],
+          "exercises": {
+            "mcq": 75,
+            "coding": 18,
+            "diagnostics": 15
+          },
+          "assessment": {
+            "type": "Mock Whiteboard & Conceptual Interview Readiness",
+            "passScore": 80
+          },
+          "useCases": [
+            "Product-company & campus placement technical interview rounds (TCS Digital, Infosys SP, Amazon, Microsoft, Google)",
+            "Rapid 2-hour full-syllabus revision right before live coding/theory interviews"
+          ],
+          "careerSkills": [
+            "Structured algorithmic communication",
+            "Complexity defense and corner-case verification"
+          ],
+          "commonMistakes": [
+            "Confusing `O(2^N)` recursion tree call count with `O(N)` call-stack space complexity",
+            "Forgetting Tombstone (`DELETED`) markers when deleting from Linear Probing hash tables",
+            "Confusing `NP` ('verifiable in polynomial time') with 'not polynomial'"
           ]
         }
       ]

@@ -2,8 +2,8 @@
  * ============================================================================
  * Course: Data Structures & Algorithms in C (Coder & AccoTax, Barrackpore)
  * Mentor: Sukanta Hui
- * Topic 1: Singly Linked List — Head/Tail Insertion, Middle Deletion &
- *          Iterative 3-Pointer Reversal
+ * Topic 1: Singly Linked List — Maintaining BOTH head & tail Pointers
+ *          (O(1) Head/Tail Insertion, Middle/Tail Deletion & Reversal)
  * ============================================================================
  */
 
@@ -15,7 +15,11 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-// Helper: Create a single node on the heap
+typedef struct {
+    Node *head;
+    Node *tail;
+} LinkedList;
+
 Node* createNode(int val) {
     Node *newNode = (Node *)malloc(sizeof(*newNode));
     if (newNode == NULL) {
@@ -27,44 +31,48 @@ Node* createNode(int val) {
     return newNode;
 }
 
-// 1. Insert at Head: O(1) time
-void insertHead(Node **headRef, int val) {
+// 1. Insert at Head: O(1) time (updates tail too if list was empty)
+void insertHead(LinkedList *list, int val) {
     Node *newNode = createNode(val);
-    newNode->next = *headRef; // Step 1: Point new node to old head
-    *headRef = newNode;       // Step 2: Move head to new node
+    newNode->next = list->head;
+    list->head = newNode;
+    if (list->tail == NULL) {
+        list->tail = newNode; // First node is BOTH head and tail!
+    }
 }
 
-// 2. Insert at Tail: O(N) time (without a tail pointer)
-void insertTail(Node **headRef, int val) {
+// 2. Insert at Tail: O(1) time using tail pointer (zero traversal!)
+void insertTail(LinkedList *list, int val) {
     Node *newNode = createNode(val);
-    if (*headRef == NULL) {
-        *headRef = newNode;
+    if (list->tail == NULL) {
+        list->head = newNode;
+        list->tail = newNode;
         return;
     }
-    Node *curr = *headRef;
-    while (curr->next != NULL) {
-        curr = curr->next;
-    }
-    curr->next = newNode;
+    list->tail->next = newNode;
+    list->tail = newNode;
 }
 
-// 3. Delete first occurrence of target (handles Head & Middle): O(N) time
-void deleteByValue(Node **headRef, int target) {
-    if (*headRef == NULL) {
+// 3. Delete first occurrence of target (keeps head & tail consistent): O(N) time
+void deleteByValue(LinkedList *list, int target) {
+    if (list->head == NULL) {
         printf("List is empty. Nothing to delete.\n");
         return;
     }
 
-    Node *curr = *headRef;
-    // Case A: Target is the head node
+    Node *curr = list->head;
+    // Case A: Target is head (and possibly the only node == tail!)
     if (curr->data == target) {
-        *headRef = curr->next;
+        list->head = curr->next;
+        if (list->head == NULL) {
+            list->tail = NULL; // List became empty!
+        }
         free(curr);
         printf("Deleted head node (%d).\n", target);
         return;
     }
 
-    // Case B: Stop ONE node BEFORE the target node
+    // Case B: Stop ONE node BEFORE target
     while (curr->next != NULL && curr->next->data != target) {
         curr = curr->next;
     }
@@ -75,66 +83,71 @@ void deleteByValue(Node **headRef, int target) {
     }
 
     Node *toDelete = curr->next;
-    curr->next = toDelete->next; // Bypass toDelete safely
-    free(toDelete);              // Free heap memory
-    printf("Deleted middle/tail node (%d).\n", target);
+    curr->next = toDelete->next;
+    if (toDelete == list->tail) {
+        list->tail = curr; // Tail was deleted -> pull tail back to predecessor!
+    }
+    free(toDelete);
+    printf("Deleted node (%d).\n", target);
 }
 
-// 4. Iterative 3-Pointer Reversal: O(N) time, O(1) extra space
-void reverseList(Node **headRef) {
+// 4. Iterative 3-Pointer Reversal: O(N) time, swaps head & tail cleanly
+void reverseList(LinkedList *list) {
+    Node *oldHead = list->head;
     Node *prev = NULL;
-    Node *curr = *headRef;
+    Node *curr = list->head;
     Node *next = NULL;
 
     while (curr != NULL) {
-        next = curr->next; // 1. Save rest of the list before breaking link
+        next = curr->next; // 1. Save rest of chain
         curr->next = prev; // 2. Flip arrow backward
-        prev = curr;       // 3. Advance prev
-        curr = next;       // 4. Advance curr
+        prev = curr;       // 3. Slide prev
+        curr = next;       // 4. Slide curr
     }
 
-    *headRef = prev; // prev now sits at the new head!
+    list->head = prev;     // Former tail is now head
+    list->tail = oldHead;  // Former head is now tail
 }
 
-void printList(const Node *head, const char *label) {
-    printf("%s: ", label);
-    const Node *curr = head;
+void printList(const LinkedList *list, const char *label) {
+    printf("%s [head=%p, tail=%p]: ", label, (void *)list->head, (void *)list->tail);
+    const Node *curr = list->head;
     while (curr != NULL) {
-        printf("[%d] -> ", curr->data);
+        printf("[%d @ %p] -> ", curr->data, (const void *)curr);
         curr = curr->next;
     }
     printf("NULL\n");
 }
 
-void freeList(Node **headRef) {
-    Node *curr = *headRef;
+void freeList(LinkedList *list) {
+    Node *curr = list->head;
     while (curr != NULL) {
         Node *temp = curr->next;
         free(curr);
         curr = temp;
     }
-    *headRef = NULL; // Neutralize dangling head pointer
+    list->head = NULL;
+    list->tail = NULL;
 }
 
 int main(void) {
-    Node *head = NULL;
+    LinkedList list = {NULL, NULL};
 
-    // Build: 10 -> 20 -> 30 -> 40 -> NULL
-    insertTail(&head, 20);
-    insertTail(&head, 30);
-    insertTail(&head, 40);
-    insertHead(&head, 10);
-    printList(head, "Initial List");
+    // Build: 10 -> 20 -> 30 -> 40 -> NULL in O(1) per insert!
+    insertTail(&list, 20);
+    insertTail(&list, 30);
+    insertTail(&list, 40);
+    insertHead(&list, 10);
+    printList(&list, "Initial List");
 
-    // Delete middle node 30
-    deleteByValue(&head, 30);
-    printList(head, "After Deleting 30");
+    // Delete middle node 30, then tail 40
+    deleteByValue(&list, 30);
+    printList(&list, "After Deleting 30");
 
-    // Reverse using 3 pointers (prev, curr, next)
-    reverseList(&head);
-    printList(head, "After 3-Pointer Reversal");
+    // Reverse using 3 pointers (updates BOTH head & tail)
+    reverseList(&list);
+    printList(&list, "After 3-Pointer Reversal");
 
-    // Clean up all heap memory
-    freeList(&head);
+    freeList(&list);
     return 0;
 }

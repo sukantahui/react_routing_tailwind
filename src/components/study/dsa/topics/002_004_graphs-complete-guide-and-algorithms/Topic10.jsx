@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { GraphTopicLayout, RuleBanner } from "./graphShared";
+import { GraphTopicLayout, RuleBanner, StudyGraphSvg } from "./graphShared";
 import { TOPIC_DATA_PART3 } from "./graphCurriculumDataPart3";
 import { Grid, RotateCcw } from "lucide-react";
 
@@ -179,6 +179,37 @@ export default function Topic10() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Graphical View: Disjoint Connected Components Discovered by Outer Driver Loop */}
+      <section className="rounded-3xl bg-slate-900/80 border border-emerald-500/30 p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base sm:text-lg font-bold text-white">
+            Visual Graph Model: 3 Disjoint Connected Components Discovered by Outer Loop
+          </h3>
+          <span className="text-xs font-mono text-emerald-300">for (v = 0..V-1) if (!vis[v]) &#123; comp++; bfs(v); &#125;</span>
+        </div>
+        <StudyGraphSvg
+          nodes={[
+            { id: "A", x: 100, y: 100 },
+            { id: "B", x: 185, y: 215 },
+            { id: "C", x: 310, y: 85 },
+            { id: "D", x: 405, y: 195 },
+            { id: "E", x: 295, y: 240 },
+            { id: "F", x: 540, y: 155 },
+          ]}
+          edges={[
+            { id: "g1", from: "A", to: "B" },
+            { id: "g2", from: "C", to: "D" },
+            { id: "g3", from: "D", to: "E" },
+            { id: "g4", from: "C", to: "E" },
+          ]}
+          showWeights={false}
+          nodeStates={{ A: "done", B: "done", C: "frontier", D: "frontier", E: "frontier", F: "active" }}
+          edgeStates={{ g1: "tree", g2: "relaxed", g3: "relaxed", g4: "relaxed" }}
+          badges={{ A: "C#1", B: "C#1", C: "C#2", D: "C#2", E: "C#2", F: "C#3 (iso)" }}
+          height={215}
+        />
       </section>
     </GraphTopicLayout>
   );

@@ -23,6 +23,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic3_files/topic3_questions";
 import noteText from "./topic3_files/topic3_note.txt?raw";
 import demoCode from "./topic3_files/doubly_linked_list_demo.c?raw";
+import { allocRandomHeapAddress, attachRandomAddresses } from "./heapAddressUtils";
 import {
   BookOpen,
   HelpCircle,
@@ -175,14 +176,15 @@ const GLOSSARY_TERMS = [
   }
 ];
 
-// Initial nodes for interactive lab
-const INITIAL_NODES = [
-  { id: 1, val: 10, addr: "0x2000" },
-  { id: 2, val: 20, addr: "0x2018" },
-  { id: 3, val: 30, addr: "0x2030" },
-  { id: 4, val: 40, addr: "0x2048" },
-  { id: 5, val: 50, addr: "0x2060" }
+const DLL_BASE_VALUES = [
+  { id: 1, val: 10 },
+  { id: 2, val: 20 },
+  { id: 3, val: 30 },
+  { id: 4, val: 40 },
+  { id: 5, val: 50 },
 ];
+
+const makeInitialDllNodes = () => attachRandomAddresses(DLL_BASE_VALUES, 0x2000);
 
 export default function Topic3() {
   const sectionRefs = useRef([]);
@@ -193,11 +195,11 @@ export default function Topic3() {
   const [activeGlossaryTerm, setActiveGlossaryTerm] = useState("dnode");
 
   // Interactive Simulator state
-  const [nodes, setNodes] = useState(INITIAL_NODES);
+  const [nodes, setNodes] = useState(() => makeInitialDllNodes());
   const [cursorIdx, setCursorIdx] = useState(1);
   const [inputValue, setInputValue] = useState("");
   const [statusMessage, setStatusMessage] = useState(
-    "Cursor sits on node [20]. Click backward (prev), forward (next), delete O(1), or swap with next neighbor!"
+    () => "Cursor sits on a heap node. Click backward (prev), forward (next), delete O(1), or swap with next neighbor!"
   );
   const [simStepDescription, setSimStepDescription] = useState(null);
   const [isSwapping, setIsSwapping] = useState(false);
@@ -281,26 +283,26 @@ export default function Topic3() {
   const handleInsertHead = () => {
     const val = inputValue.trim() !== "" ? parseInt(inputValue, 10) : Math.floor(Math.random() * 89 + 10);
     if (isNaN(val)) return;
-    const newAddr = `0x${(0x1fa0 + Math.floor(Math.random() * 50) * 16).toString(16)}`;
+    const newAddr = allocRandomHeapAddress(new Set(nodes.map((n) => n.addr)), 0x2000);
     const newNode = { id: Date.now(), val, addr: newAddr };
     const nextNodes = [newNode, ...nodes];
     setNodes(nextNodes);
     setCursorIdx(0);
     setInputValue("");
-    setStatusMessage(`O(1) Insert Head [${val}]: newNode->next = head; head->prev = newNode; head = newNode;`);
+    setStatusMessage(`O(1) Insert Head [${val}] @ ${newAddr}: newNode->next = ${nodes.length ? nodes[0].addr : "NULL"}; head = ${newAddr};`);
     setSimStepDescription(`Allocated new node at ${newAddr}. Linked old head to new node symmetrically.`);
   };
 
   const handleInsertTail = () => {
     const val = inputValue.trim() !== "" ? parseInt(inputValue, 10) : Math.floor(Math.random() * 89 + 10);
     if (isNaN(val)) return;
-    const newAddr = `0x${(0x2080 + Math.floor(Math.random() * 50) * 16).toString(16)}`;
+    const newAddr = allocRandomHeapAddress(new Set(nodes.map((n) => n.addr)), 0x2000);
     const newNode = { id: Date.now(), val, addr: newAddr };
     const nextNodes = [...nodes, newNode];
     setNodes(nextNodes);
     setCursorIdx(nextNodes.length - 1);
     setInputValue("");
-    setStatusMessage(`O(1) Insert Tail [${val}]: newNode->prev = tail; tail->next = newNode; tail = newNode;`);
+    setStatusMessage(`O(1) Insert Tail [${val}] @ ${newAddr}: newNode->prev = ${nodes.length ? nodes[nodes.length - 1].addr : "NULL"}; tail = ${newAddr};`);
     setSimStepDescription(`Appended to tail in O(1) time without traversing list from head!`);
   };
 
@@ -364,10 +366,11 @@ export default function Topic3() {
   };
 
   const handleReset = () => {
-    setNodes(INITIAL_NODES);
+    const fresh = makeInitialDllNodes();
+    setNodes(fresh);
     setCursorIdx(1);
     setInputValue("");
-    setStatusMessage("Reset Doubly Linked List to NULL <- [10] <-> [20] <-> [30] <-> [40] <-> [50] -> NULL.");
+    setStatusMessage(`Reset DLL with fresh random heap addresses: HEAD = ${fresh[0].addr}, TAIL = ${fresh[fresh.length - 1].addr}.`);
     setSimStepDescription(null);
   };
 
@@ -678,7 +681,15 @@ export default function Topic3() {
             </div>
 
             {/* Visual Bidirectional Chain */}
-            <div className="p-5 bg-slate-950/90 rounded-2xl border border-slate-800 overflow-x-auto">
+            <div className="p-5 bg-slate-950/90 rounded-2xl border border-slate-800 overflow-x-auto space-y-4">
+              <div className="flex flex-wrap gap-3 text-xs font-mono">
+                <span className="px-3 py-1 rounded-lg bg-indigo-950/70 border border-indigo-500/40 text-indigo-200">
+                  HEAD ptr = <strong className="text-white">{nodes.length ? nodes[0].addr : "NULL"}</strong>
+                </span>
+                <span className="px-3 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200">
+                  TAIL ptr = <strong className="text-white">{nodes.length ? nodes[nodes.length - 1].addr : "NULL"}</strong>
+                </span>
+              </div>
               <div className="flex flex-wrap items-center gap-2 min-h-[140px]">
                 <div className="flex flex-col items-center">
                   <span className="text-[10px] font-mono text-slate-500 mb-1">HEAD BOUNDARY</span>

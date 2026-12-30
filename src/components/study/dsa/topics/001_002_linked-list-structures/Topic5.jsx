@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic5_files/topic5_questions";
 import noteText from "./topic5_files/topic5_note.txt?raw";
 import demoCode from "./topic5_files/ExampleDiscussionPolynomialAddDemo.c?raw";
+import { allocRandomHeapAddress, attachRandomAddresses } from "./heapAddressUtils";
 
 const PRESETS = {
   sparse: {
@@ -51,22 +52,35 @@ function multiplyPolys(p1, p2) {
     .map(([exp, coeff]) => ({ coeff, exp }));
 }
 
+function makePresetLists(key) {
+  const used = new Set();
+  const raw = PRESETS[key];
+  return {
+    p1: raw.p1.map((t) => ({ ...t, addr: allocRandomHeapAddress(used, 0x5000) })),
+    p2: raw.p2.map((t) => ({ ...t, addr: allocRandomHeapAddress(used, 0x5000) })),
+  };
+}
+
 export default function Topic5() {
   const sectionRefs = useRef([]);
 
   const [presetKey, setPresetKey] = useState("sparse");
+  const [polyLists, setPolyLists] = useState(() => makePresetLists("sparse"));
   const [i1, setI1] = useState(0);
   const [i2, setI2] = useState(0);
   const [sumTerms, setSumTerms] = useState([]);
   const [mode, setMode] = useState("add"); // "add" | "multiply"
   const [statusMessage, setStatusMessage] = useState(
-    "Pointers p1 and p2 sit at the highest exponents. Click 'Step Merge (+)' to watch O(N + M) addition!"
+    "Pointers p1 and p2 hold head node addresses of descending polynomials. Click 'Step Merge (+)'!"
   );
 
-  const p1 = PRESETS[presetKey].p1;
-  const p2 = PRESETS[presetKey].p2;
+  const p1 = polyLists.p1;
+  const p2 = polyLists.p2;
   const isAddDone = i1 >= p1.length && i2 >= p2.length;
-  const productTerms = multiplyPolys(p1, p2);
+  const productTerms = useMemo(
+    () => attachRandomAddresses(multiplyPolys(p1, p2), 0x6000),
+    [p1, p2]
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -89,12 +103,22 @@ export default function Topic5() {
 
   const resetMerge = (nextPreset = presetKey) => {
     setPresetKey(nextPreset);
+    setPolyLists(makePresetLists(nextPreset));
     setI1(0);
     setI2(0);
     setSumTerms([]);
     setStatusMessage(
-      "Merge reset! Click 'Step Merge (+)' to compare p1->exp and p2->exp one node at a time."
+      "Merge reset with fresh heap addresses! Click 'Step Merge (+)' to compare p1->exp and p2->exp."
     );
+  };
+
+  const allocSumTerm = (coeff, exp) => {
+    const used = new Set([
+      ...p1.map((t) => t.addr),
+      ...p2.map((t) => t.addr),
+      ...sumTerms.map((t) => t.addr),
+    ]);
+    return { coeff, exp, addr: allocRandomHeapAddress(used, 0x5800) };
   };
 
   const handleStepMerge = () => {
@@ -104,16 +128,18 @@ export default function Topic5() {
       const t1 = p1[i1];
       const t2 = p2[i2];
       if (t1.exp > t2.exp) {
-        setSumTerms((prev) => [...prev, t1]);
+        const node = allocSumTerm(t1.coeff, t1.exp);
+        setSumTerms((prev) => [...prev, node]);
         setI1(i1 + 1);
         setStatusMessage(
-          `Case 1 (p1->exp ${t1.exp} > p2->exp ${t2.exp}): Copied ${t1.coeff}x^${t1.exp} to sum and advanced p1.`
+          `Case 1 (p1->exp ${t1.exp} > p2->exp ${t2.exp}): malloc() @ ${node.addr} (${t1.coeff}x^${t1.exp}) appended; p1 moved to ${i1 + 1 < p1.length ? p1[i1 + 1].addr : "NULL"}.`
         );
       } else if (t1.exp < t2.exp) {
-        setSumTerms((prev) => [...prev, t2]);
+        const node = allocSumTerm(t2.coeff, t2.exp);
+        setSumTerms((prev) => [...prev, node]);
         setI2(i2 + 1);
         setStatusMessage(
-          `Case 2 (p1->exp ${t1.exp} < p2->exp ${t2.exp}): Copied ${t2.coeff}x^${t2.exp} to sum and advanced p2.`
+          `Case 2 (p1->exp ${t1.exp} < p2->exp ${t2.exp}): malloc() @ ${node.addr} (${t2.coeff}x^${t2.exp}) appended; p2 moved to ${i2 + 1 < p2.length ? p2[i2 + 1].addr : "NULL"}.`
         );
       } else {
         const combined = t1.coeff + t2.coeff;
@@ -121,25 +147,28 @@ export default function Topic5() {
         setI2(i2 + 1);
         if (combined === 0) {
           setStatusMessage(
-            `Case 3 (exp == ${t1.exp}): ${t1.coeff} + (${t2.coeff}) = 0! Terms CANCELLED OUT (skipped node!) and advanced both p1 & p2.`
+            `Case 3 (exp == ${t1.exp}): ${t1.coeff} + (${t2.coeff}) = 0! Terms CANCELLED OUT (no malloc!) and advanced p1 & p2.`
           );
         } else {
-          setSumTerms((prev) => [...prev, { coeff: combined, exp: t1.exp }]);
+          const node = allocSumTerm(combined, t1.exp);
+          setSumTerms((prev) => [...prev, node]);
           setStatusMessage(
-            `Case 3 (exp == ${t1.exp}): Summed coefficients ${t1.coeff} + (${t2.coeff}) = ${combined}x^${t1.exp} and advanced both p1 & p2.`
+            `Case 3 (exp == ${t1.exp}): malloc() @ ${node.addr} (${combined}x^${t1.exp}) appended; advanced p1 & p2.`
           );
         }
       }
     } else if (i1 < p1.length) {
       const t1 = p1[i1];
-      setSumTerms((prev) => [...prev, t1]);
+      const node = allocSumTerm(t1.coeff, t1.exp);
+      setSumTerms((prev) => [...prev, node]);
       setI1(i1 + 1);
-      setStatusMessage(`p2 finished — copied remaining p1 term ${t1.coeff}x^${t1.exp}.`);
+      setStatusMessage(`p2 == NULL — copied remaining p1 term @ ${node.addr} (${t1.coeff}x^${t1.exp}).`);
     } else if (i2 < p2.length) {
       const t2 = p2[i2];
-      setSumTerms((prev) => [...prev, t2]);
+      const node = allocSumTerm(t2.coeff, t2.exp);
+      setSumTerms((prev) => [...prev, node]);
       setI2(i2 + 1);
-      setStatusMessage(`p1 finished — copied remaining p2 term ${t2.coeff}x^${t2.exp}.`);
+      setStatusMessage(`p1 == NULL — copied remaining p2 term @ ${node.addr} (${t2.coeff}x^${t2.exp}).`);
     }
   };
 
@@ -276,23 +305,28 @@ export default function Topic5() {
             {/* P1 and P2 Chains */}
             <div className="space-y-4 bg-slate-950/90 p-5 rounded-2xl border border-slate-800 overflow-x-auto">
               {[
-                { name: "P1(x)", list: p1, ptrIdx: i1, ptrName: "p1", color: "cyan" },
-                { name: "P2(x)", list: p2, ptrIdx: i2, ptrName: "p2", color: "sky" },
+                { name: "P1(x)", list: p1, ptrIdx: i1, ptrName: "p1" },
+                { name: "P2(x)", list: p2, ptrIdx: i2, ptrName: "p2" },
               ].map((poly) => (
                 <div key={poly.name} className="flex flex-wrap items-center gap-2.5">
-                  <span className="w-14 text-xs font-mono font-bold text-slate-300">{poly.name}</span>
+                  <div className="px-2.5 py-1.5 rounded-lg bg-indigo-950/60 border border-indigo-500/40 text-center min-w-[78px]">
+                    <div className="text-[9px] font-mono text-indigo-300 font-bold">{poly.name} HEAD</div>
+                    <div className="text-[11px] font-mono text-white font-bold">{poly.list[0]?.addr || "NULL"}</div>
+                  </div>
+                  <span className="text-cyan-500 font-bold">→</span>
                   {poly.list.map((term, idx) => {
                     const isActive = mode === "add" && idx === poly.ptrIdx;
+                    const nextAddr = idx < poly.list.length - 1 ? poly.list[idx + 1].addr : "NULL";
                     return (
-                      <React.Fragment key={idx}>
+                      <React.Fragment key={term.addr}>
                         <div className="flex flex-col items-center">
                           {isActive && (
                             <span className="text-[10px] font-mono font-bold text-amber-300 mb-0.5">
-                              ▼ {poly.ptrName}
+                              ▼ {poly.ptrName} ({term.addr})
                             </span>
                           )}
                           <div
-                            className={`px-3 py-1.5 rounded-xl border font-mono text-xs transition-all ${
+                            className={`rounded-xl border font-mono text-xs overflow-hidden transition-all ${
                               isActive
                                 ? "border-amber-400 bg-amber-950/50 text-white scale-105"
                                 : idx < poly.ptrIdx && mode === "add"
@@ -300,9 +334,16 @@ export default function Topic5() {
                                 : "border-slate-700 bg-slate-900 text-slate-200"
                             }`}
                           >
-                            <span className="text-emerald-300 font-bold">{term.coeff}</span>
-                            <span className="text-slate-400"> | </span>
-                            <span className="text-cyan-300">x^{term.exp}</span>
+                            <div className="px-2.5 py-0.5 bg-slate-950 border-b border-slate-800 text-[9px] text-cyan-400 font-bold text-center">
+                              @ {term.addr}
+                            </div>
+                            <div className="px-3 py-1.5">
+                              <span className="text-emerald-300 font-bold">{term.coeff}</span>
+                              <span className="text-slate-400"> | </span>
+                              <span className="text-cyan-300">x^{term.exp}</span>
+                              <span className="text-slate-400"> | </span>
+                              <span className={nextAddr === "NULL" ? "text-rose-400" : "text-sky-300"}>{nextAddr}</span>
+                            </div>
                           </div>
                         </div>
                         <span className="text-slate-600 font-bold">→</span>
@@ -314,30 +355,51 @@ export default function Topic5() {
               ))}
 
               {/* Result Chain */}
-              <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2.5">
-                <span className="w-14 text-xs font-mono font-bold text-emerald-300">
-                  {mode === "add" ? "SUM" : "PROD"}
-                </span>
-                {(mode === "add" ? sumTerms : productTerms).length === 0 ? (
-                  <span className="text-xs font-mono text-slate-500 italic">
-                    {mode === "add" ? "(Click 'Step Merge (+)' below to build the sum list)" : "0"}
-                  </span>
-                ) : (
-                  (mode === "add" ? sumTerms : productTerms).map((term, idx) => (
-                    <React.Fragment key={idx}>
-                      <div className="px-3 py-1.5 rounded-xl border border-emerald-500/50 bg-emerald-950/30 font-mono text-xs text-white">
-                        <span className="text-emerald-300 font-bold">{term.coeff}</span>
-                        <span className="text-slate-400"> | </span>
-                        <span className="text-cyan-300">x^{term.exp}</span>
+              {(() => {
+                const resList = mode === "add" ? sumTerms : productTerms;
+                return (
+                  <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2.5">
+                    <div className="px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-center min-w-[78px]">
+                      <div className="text-[9px] font-mono text-emerald-300 font-bold">
+                        {mode === "add" ? "SUM" : "PROD"} HEAD
                       </div>
-                      <span className="text-emerald-500 font-bold">→</span>
-                    </React.Fragment>
-                  ))
-                )}
-                {(mode === "add" ? sumTerms : productTerms).length > 0 && (
-                  <span className="text-xs font-mono text-rose-400">NULL</span>
-                )}
-              </div>
+                      <div className="text-[11px] font-mono text-white font-bold">
+                        {resList[0]?.addr || "NULL"}
+                      </div>
+                    </div>
+                    <span className="text-emerald-500 font-bold">→</span>
+                    {resList.length === 0 ? (
+                      <span className="text-xs font-mono text-slate-500 italic">
+                        {mode === "add" ? "(Click 'Step Merge (+)' below to allocate & link sum nodes)" : "0"}
+                      </span>
+                    ) : (
+                      resList.map((term, idx) => {
+                        const nextAddr = idx < resList.length - 1 ? resList[idx + 1].addr : "NULL";
+                        return (
+                          <React.Fragment key={term.addr}>
+                            <div className="rounded-xl border border-emerald-500/50 bg-emerald-950/30 font-mono text-xs text-white overflow-hidden">
+                              <div className="px-2.5 py-0.5 bg-slate-950 border-b border-emerald-900/60 text-[9px] text-emerald-300 font-bold text-center">
+                                @ {term.addr}
+                              </div>
+                              <div className="px-3 py-1.5">
+                                <span className="text-emerald-300 font-bold">{term.coeff}</span>
+                                <span className="text-slate-400"> | </span>
+                                <span className="text-cyan-300">x^{term.exp}</span>
+                                <span className="text-slate-400"> | </span>
+                                <span className={nextAddr === "NULL" ? "text-rose-400" : "text-sky-300"}>{nextAddr}</span>
+                              </div>
+                            </div>
+                            <span className="text-emerald-500 font-bold">→</span>
+                          </React.Fragment>
+                        );
+                      })
+                    )}
+                    {resList.length > 0 && (
+                      <span className="text-xs font-mono text-rose-400">NULL</span>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Controls */}

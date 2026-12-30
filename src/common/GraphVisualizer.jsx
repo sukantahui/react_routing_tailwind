@@ -14,7 +14,7 @@
 // - Live C Pointer & Graph Execution Trace Console
 // ============================================================================
 
-import React, { useState, useCallback, memo, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Code2,
@@ -22,6 +22,8 @@ import {
   Sparkles,
   Play,
   Pause,
+  SkipBack,
+  SkipForward,
   RotateCcw,
   Trash2,
   Plus,
@@ -449,6 +451,9 @@ export default function GraphVisualizer() {
   const [inQueueNodes, setInQueueNodes] = useState(new Set());
   const [activeExploringNode, setActiveExploringNode] = useState(null);
   const [activeEdges, setActiveEdges] = useState(new Set());
+  const [treeEdges, setTreeEdges] = useState(new Set());
+  const [checkingEdge, setCheckingEdge] = useState(null);
+  const [rejectedEdges, setRejectedEdges] = useState(new Set());
   const [shortestPathEdges, setShortestPathEdges] = useState(new Set());
   const [cycleEdges, setCycleEdges] = useState(new Set());
 
@@ -456,9 +461,20 @@ export default function GraphVisualizer() {
   const [queueOrStackDisplay, setQueueOrStackDisplay] = useState([]);
   const [structureType, setStructureType] = useState("Queue"); // "Queue" | "Call Stack" | "Priority Queue"
   const [dijkstraDistances, setDijkstraDistances] = useState({});
+  const [bfsMeta, setBfsMeta] = useState({
+    action: "READY",
+    levels: {},
+    parents: {},
+    order: [],
+    activeCodeLine: 0,
+    highlightQueueItem: null,
+  });
   const [stepCommentary, setStepCommentary] = useState(
-    "Graph visualizer ready. Choose a preset or algorithm, then click 'Run Algorithm' to start."
+    "Graph visualizer ready. Choose a preset or algorithm, then click 'Run Algorithm' or 'Step BFS' to start."
   );
+  const [bfsFrames, setBfsFrames] = useState([]);
+  const [bfsCursor, setBfsCursor] = useState(0);
+  const [bfsAutoPlay, setBfsAutoPlay] = useState(false);
 
   // Live Execution Logs
   const [executionLogs, setExecutionLogs] = useState([
@@ -492,14 +508,21 @@ export default function GraphVisualizer() {
   };
 
   const clearVisualHighlights = () => {
+    setBfsAutoPlay(false);
+    setBfsFrames([]);
+    setBfsCursor(0);
     setVisitedNodes(new Set());
     setInQueueNodes(new Set());
     setActiveExploringNode(null);
     setActiveEdges(new Set());
+    setTreeEdges(new Set());
+    setCheckingEdge(null);
+    setRejectedEdges(new Set());
     setShortestPathEdges(new Set());
     setCycleEdges(new Set());
     setQueueOrStackDisplay([]);
     setDijkstraDistances({});
+    setBfsMeta({ action: "READY", levels: {}, parents: {}, order: [], activeCodeLine: 0, highlightQueueItem: null });
   };
 
   const handleStopAnimation = () => {
@@ -511,6 +534,44 @@ export default function GraphVisualizer() {
     setStepCommentary("Animation stopped. Canvas reset.");
     addLog("[Execution] Graph algorithm cancelled by user.");
   };
+
+  const applyBfsFrame = useCallback((frames, idx, writeLog = false) => {
+    const f = frames[idx];
+    if (!f) return;
+    setStructureType("FIFO Queue");
+    setVisitedNodes(new Set(f.visited));
+    setInQueueNodes(new Set(f.inQueue));
+    setActiveExploringNode(f.active);
+    setActiveEdges(new Set(f.edges));
+    setTreeEdges(new Set(f.tree || []));
+    setCheckingEdge(f.checking || null);
+    setRejectedEdges(new Set(f.rejected || []));
+    setQueueOrStackDisplay([...f.queue]);
+    setBfsMeta({
+      action: f.action || "STEP",
+      levels: f.levels || {},
+      parents: f.parents || {},
+      order: f.order || [],
+      activeCodeLine: f.codeLine || 0,
+      highlightQueueItem: f.highlightQueueItem || null,
+    });
+    setStepCommentary(f.commentary);
+    if (writeLog && f.log) addLog(f.log);
+  }, []);
+
+  useEffect(() => {
+    if (!bfsAutoPlay || bfsFrames.length === 0) return undefined;
+    if (bfsCursor >= bfsFrames.length - 1) {
+      setBfsAutoPlay(false);
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      const next = bfsCursor + 1;
+      setBfsCursor(next);
+      applyBfsFrame(bfsFrames, next, true);
+    }, animationSpeed);
+    return () => clearTimeout(timer);
+  }, [bfsAutoPlay, bfsCursor, bfsFrames, animationSpeed, applyBfsFrame]);
 
   // Switch Presets
   const loadPreset = (presetKey) => {
@@ -606,83 +667,151 @@ export default function GraphVisualizer() {
   };
 
   // ==========================================================================
-  // ALGORITHM 1: BREADTH-FIRST SEARCH (BFS)
+  // ALGORITHM 1: BREADTH-FIRST SEARCH (BFS) — Rich Realizable Frames
   // ==========================================================================
-  const runBFS = async () => {
-    if (isProcessing) return;
-    setIsProcessing(true);
-    isCancelledRef.current = false;
-    clearVisualHighlights();
-    setStructureType("FIFO Queue");
-
+  const buildBfsFrames = () => {
     const adj = getAdjacencyMap();
-    const visited = new Set();
-    const inQueue = new Set();
-    const q = [];
+    const visited = new Set([startVertex]);
+    const inQueue = new Set([startVertex]);
+    const q = [startVertex];
     const activeE = new Set();
+    const treeE = new Set();
+    const rejectedE = new Set();
+    const levels = { [startVertex]: 0 };
+    const parents = { [startVertex]: "—" };
+    const order = [];
+    const frames = [];
 
-    addLog(`[BFS] Starting Breadth-First Search from vertex ${startVertex}...`);
-    setStepCommentary(`[BFS Step 1] Initializing Queue: Enqueue start vertex ${startVertex} and mark visited.`);
+    const snap = (extra) => ({
+      visited: new Set(visited),
+      inQueue: new Set(inQueue),
+      edges: new Set(activeE),
+      tree: new Set(treeE),
+      rejected: new Set(rejectedE),
+      queue: [...q],
+      levels: { ...levels },
+      parents: { ...parents },
+      order: [...order],
+      ...extra,
+    });
 
-    visited.add(startVertex);
-    inQueue.add(startVertex);
-    q.push(startVertex);
-
-    setVisitedNodes(new Set(visited));
-    setInQueueNodes(new Set(inQueue));
-    setQueueOrStackDisplay([...q]);
-    await sleep(animationSpeed);
+    frames.push(
+      snap({
+        active: null,
+        checking: null,
+        action: `INIT · ENQUEUE ${startVertex}`,
+        codeLine: 2,
+        highlightQueueItem: startVertex,
+        commentary: `Start BFS at ${startVertex}: Mark visited[${startVertex}] = true (Level 0) and push ${startVertex} into the empty FIFO Queue.`,
+        log: `[BFS] Initialized Queue with ${startVertex} (Level 0).`,
+      })
+    );
 
     while (q.length > 0) {
-      if (isCancelledRef.current) return;
-
       const u = q.shift();
       inQueue.delete(u);
-      setActiveExploringNode(u);
-      setInQueueNodes(new Set(inQueue));
-      setQueueOrStackDisplay([...q]);
+      order.push(u);
 
-      setStepCommentary(`[BFS] Dequeued vertex ${u}! Exploring all adjacent unvisited neighbors...`);
-      addLog(`[BFS] Dequeued ${u}. Exploring outgoing edges...`);
-      await sleep(animationSpeed);
+      frames.push(
+        snap({
+          active: u,
+          checking: null,
+          action: `DEQUEUE ${u} (Level ${levels[u]})`,
+          codeLine: 4,
+          commentary: `Dequeue FRONT node ${u} (at distance ${levels[u]} hops from ${startVertex}) and add ${u} to Traversal Output #${order.length}.`,
+          log: `[BFS] Dequeued ${u} (L=${levels[u]}) -> Output #${order.length}.`,
+        })
+      );
 
       const neighbors = adj[u] || [];
       for (const edge of neighbors) {
-        if (isCancelledRef.current) return;
         const v = edge.to;
-        const edgeKey = `${u}->${v}`;
-        const edgeKeyUndirected = `${v}->${u}`;
-
-        activeE.add(edgeKey);
-        activeE.add(edgeKeyUndirected);
-        setActiveEdges(new Set(activeE));
+        const ek1 = `${u}->${v}`;
+        const ek2 = `${v}->${u}`;
 
         if (!visited.has(v)) {
           visited.add(v);
           inQueue.add(v);
           q.push(v);
+          levels[v] = levels[u] + 1;
+          parents[v] = u;
+          treeE.add(ek1);
+          treeE.add(ek2);
 
-          setVisitedNodes(new Set(visited));
-          setInQueueNodes(new Set(inQueue));
-          setQueueOrStackDisplay([...q]);
-
-          setStepCommentary(`[BFS] Discovered unvisited neighbor ${v}! Enqueued into Queue.`);
-          addLog(`[BFS] Enqueued neighbor ${v} from ${u}.`);
-          await sleep(animationSpeed);
+          frames.push(
+            snap({
+              active: u,
+              checking: ek1,
+              action: `DISCOVER & ENQUEUE ${v} (Level ${levels[v]})`,
+              codeLine: 7,
+              highlightQueueItem: v,
+              commentary: `Edge (${u} -> ${v}): ${v} is UNVISITED! Mark visited[${v}] = true, set Level = ${levels[v]}, and Enqueue ${v} at REAR.`,
+              log: `[BFS] Discovered ${v} from ${u} (L=${levels[v]}) -> Enqueued.`,
+            })
+          );
         } else {
-          setStepCommentary(`[BFS] Neighbor ${v} already visited. Skipping.`);
-          await sleep(animationSpeed * 0.5);
+          if (!treeE.has(ek1) && !treeE.has(ek2)) {
+            rejectedE.add(ek1);
+            rejectedE.add(ek2);
+          }
+          frames.push(
+            snap({
+              active: u,
+              checking: ek1,
+              action: `SKIP ${v} (ALREADY VISITED)`,
+              codeLine: 6,
+              commentary: `Edge (${u} -> ${v}): ${v} is ALREADY visited (Level ${levels[v]}), so we skip it — preventing loops & duplicate Queue entries.`,
+            })
+          );
         }
       }
-
-      setActiveExploringNode(null);
     }
 
-    if (isCancelledRef.current) return;
-    setStepCommentary(`🎉 BFS Traversal Complete! Explored ${visited.size} vertices level-by-level.`);
-    addLog(`[BFS] Finished! Total visited vertices: ${visited.size}.`);
-    setIsProcessing(false);
+    frames.push(
+      snap({
+        active: null,
+        checking: null,
+        action: `BFS COMPLETE (${visited.size} VISITED)`,
+        codeLine: 8,
+        commentary: `Queue is empty! BFS visited all ${visited.size} reachable vertices level-by-level in order: ${order.join(" → ")}.`,
+        log: `[BFS] Complete! Order: ${order.join(" -> ")}.`,
+      })
+    );
+    return frames;
   };
+
+  const startBfsSession = (autoPlay) => {
+    if (isProcessing) return;
+    isCancelledRef.current = false;
+    clearVisualHighlights();
+    const frames = buildBfsFrames();
+    setBfsFrames(frames);
+    setBfsCursor(0);
+    applyBfsFrame(frames, 0, true);
+    setBfsAutoPlay(autoPlay);
+  };
+
+  const handleBfsPrev = () => {
+    if (bfsFrames.length === 0 || bfsCursor <= 0) return;
+    setBfsAutoPlay(false);
+    const prevIdx = bfsCursor - 1;
+    setBfsCursor(prevIdx);
+    applyBfsFrame(bfsFrames, prevIdx, false);
+  };
+
+  const handleBfsNext = () => {
+    if (bfsFrames.length === 0) {
+      startBfsSession(false);
+      return;
+    }
+    if (bfsCursor >= bfsFrames.length - 1) return;
+    setBfsAutoPlay(false);
+    const nextIdx = bfsCursor + 1;
+    setBfsCursor(nextIdx);
+    applyBfsFrame(bfsFrames, nextIdx, true);
+  };
+
+  const runBFS = () => startBfsSession(true);
 
   // ==========================================================================
   // ALGORITHM 2: DEPTH-FIRST SEARCH (DFS with Call Stack & Backtracking)
@@ -1472,6 +1601,16 @@ export default function GraphVisualizer() {
               </button>
 
               <button
+                onClick={() => startBfsSession(false)}
+                disabled={isProcessing}
+                className="px-3 py-1.5 bg-sky-950/80 hover:bg-sky-900 border border-sky-500/50 text-sky-200 rounded-xl font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                title="Initialize BFS and step Back / Next manually one step at a time"
+              >
+                <SkipForward className="w-3.5 h-3.5 text-sky-400" />
+                <span>Step BFS</span>
+              </button>
+
+              <button
                 onClick={runDFS}
                 disabled={isProcessing}
                 className="px-3 py-1.5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white rounded-xl font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
@@ -1508,6 +1647,66 @@ export default function GraphVisualizer() {
             </div>
 
           </div>
+
+          {/* Interactive BFS Back / Next / Auto-Play Control Strip */}
+          {bfsFrames.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-cyan-500/25 bg-cyan-950/20 px-3 py-2.5 rounded-xl">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-mono font-bold text-cyan-300 uppercase text-[11px] mr-1">
+                  BFS Step Controls:
+                </span>
+                <button
+                  type="button"
+                  onClick={handleBfsPrev}
+                  disabled={bfsCursor <= 0}
+                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <SkipBack className="w-3.5 h-3.5" /> Back
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (bfsCursor >= bfsFrames.length - 1) {
+                      setBfsCursor(0);
+                      applyBfsFrame(bfsFrames, 0, true);
+                    }
+                    setBfsAutoPlay((p) => !p);
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  {bfsAutoPlay ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  <span>{bfsAutoPlay ? "Pause" : "Auto Play"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleBfsNext}
+                  disabled={bfsCursor >= bfsFrames.length - 1}
+                  className="px-3 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 text-sky-100 disabled:opacity-40 font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  Next <SkipForward className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-3 flex-1 min-w-[180px] max-w-xs text-xs font-mono">
+                <input
+                  type="range"
+                  min={0}
+                  max={bfsFrames.length - 1}
+                  value={bfsCursor}
+                  onChange={(e) => {
+                    setBfsAutoPlay(false);
+                    const val = Number(e.target.value);
+                    setBfsCursor(val);
+                    applyBfsFrame(bfsFrames, val, false);
+                  }}
+                  className="flex-1 accent-cyan-400 cursor-pointer"
+                />
+                <span className="text-cyan-300 font-bold shrink-0">
+                  Step {bfsCursor + 1} / {bfsFrames.length}
+                </span>
+              </div>
+            </div>
+          )}
 
           {/* View Mode Tabs: Canvas vs Adj List vs Adj Matrix */}
           <div className="flex items-center justify-between pt-2 border-t border-slate-800/80">
@@ -1558,12 +1757,24 @@ export default function GraphVisualizer() {
         <section className="bg-slate-900/95 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4">
           
           {/* Live Step Commentary Pill */}
-          <div className="bg-gradient-to-r from-cyan-950/80 via-slate-950 to-indigo-950/80 border border-cyan-500/40 rounded-2xl p-3.5 font-mono text-xs sm:text-sm text-cyan-200 flex items-center gap-3 shadow-inner">
-            <span className="text-lg animate-pulse">⚡</span>
-            <div className="flex-1">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-cyan-400 block mb-0.5">
-                Live Graph Traversal State
-              </span>
+          <div className="bg-gradient-to-r from-cyan-950/80 via-slate-950 to-indigo-950/80 border border-cyan-500/40 rounded-2xl p-3.5 font-mono text-xs sm:text-sm text-cyan-200 flex flex-wrap items-center gap-3 shadow-inner">
+            <span className="text-lg">⚡</span>
+            <div className="flex-1 min-w-[220px] space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-cyan-400">
+                  Live Graph Traversal State
+                </span>
+                {bfsFrames.length > 0 && (
+                  <span className="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-[10px] font-bold text-sky-200">
+                    {bfsMeta.action}
+                  </span>
+                )}
+                {bfsMeta.order?.length > 0 && (
+                  <span className="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/40 text-[10px] font-bold text-emerald-300">
+                    Output: {bfsMeta.order.join(" → ")}
+                  </span>
+                )}
+              </div>
               <p className="leading-relaxed text-slate-100 font-semibold">{stepCommentary}</p>
             </div>
             {isProcessing && (
@@ -1646,25 +1857,43 @@ export default function GraphVisualizer() {
 
                     const edgeKey = `${e.from}->${e.to}`;
                     const edgeKeyReverse = `${e.to}->${e.from}`;
+                    const isChecking = checkingEdge === edgeKey || (!isDirected && checkingEdge === edgeKeyReverse);
+                    const isTree = treeEdges.has(edgeKey) || (!isDirected && treeEdges.has(edgeKeyReverse));
+                    const isRejected = rejectedEdges.has(edgeKey) || (!isDirected && rejectedEdges.has(edgeKeyReverse));
                     const isCycle = cycleEdges.has(edgeKey) || cycleEdges.has(edgeKeyReverse);
                     const isShortest = shortestPathEdges.has(edgeKey) || shortestPathEdges.has(edgeKeyReverse);
                     const isActive = activeEdges.has(edgeKey) || activeEdges.has(edgeKeyReverse);
 
                     let strokeColor = "#334155";
                     let strokeW = "2";
+                    let dashArray = "none";
                     let markerId = "arrowhead";
 
                     if (isCycle) {
                       strokeColor = "#f43f5e";
                       strokeW = "3.5";
                       markerId = "arrowheadCycle";
+                    } else if (isChecking) {
+                      strokeColor = "#fbbf24";
+                      strokeW = "4";
+                      dashArray = "6,4";
+                      markerId = "arrowheadShortest";
                     } else if (isShortest) {
                       strokeColor = "#fbbf24";
                       strokeW = "3.5";
                       markerId = "arrowheadShortest";
+                    } else if (isTree) {
+                      strokeColor = "#10b981";
+                      strokeW = "3.5";
+                      markerId = "arrowheadActive";
+                    } else if (isRejected) {
+                      strokeColor = "#475569";
+                      strokeW = "1.8";
+                      dashArray = "4,4";
                     } else if (isActive) {
                       strokeColor = "#38bdf8";
                       strokeW = "3";
+                      dashArray = "4,4";
                       markerId = "arrowheadActive";
                     }
 
@@ -1680,7 +1909,8 @@ export default function GraphVisualizer() {
                           y2={toNode.y}
                           stroke={strokeColor}
                           strokeWidth={strokeW}
-                          strokeDasharray={isActive ? "4,4" : "none"}
+                          strokeDasharray={dashArray}
+                          strokeOpacity={isRejected && !isChecking ? 0.55 : 1}
                           markerEnd={isDirected ? `url(#${markerId})` : undefined}
                           className="transition-all duration-300"
                         />
@@ -1744,6 +1974,7 @@ export default function GraphVisualizer() {
                     }
 
                     const distVal = dijkstraDistances[n.id];
+                    const bfsLvl = bfsMeta.levels[n.id];
 
                     return (
                       <g
@@ -1787,6 +2018,32 @@ export default function GraphVisualizer() {
                         >
                           {n.label}
                         </text>
+
+                        {/* BFS Level badge (L=0, L=1, L=2...) */}
+                        {distVal === undefined && bfsLvl !== undefined && (
+                          <g transform="translate(0, -28)">
+                            <rect
+                              x="-16"
+                              y="-8"
+                              width="32"
+                              height="15"
+                              rx="4"
+                              fill="#0f172a"
+                              stroke={isExploring ? "#fbbf24" : isInQueue ? "#22d3ee" : "#10b981"}
+                              strokeWidth="1.2"
+                            />
+                            <text
+                              textAnchor="middle"
+                              dy="3"
+                              fill="#e2e8f0"
+                              fontSize="9"
+                              fontFamily="monospace"
+                              fontWeight="bold"
+                            >
+                              L={bfsLvl}
+                            </text>
+                          </g>
+                        )}
 
                         {/* Dijkstra distance badge above node */}
                         {distVal !== undefined && (
@@ -1914,7 +2171,7 @@ export default function GraphVisualizer() {
         {/* ================================================================== */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
-          {/* Active Data Structure Visualizer (Queue / Call Stack / PQ) (5 cols) */}
+          {/* Active Data Structure Visualizer (Queue / Call Stack / PQ) + BFS Algorithm/State Table */}
           <div className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3 text-xs">
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
               <span className="font-bold text-slate-200 flex items-center gap-1.5">
@@ -1922,32 +2179,103 @@ export default function GraphVisualizer() {
                 <span>Active {structureType}</span>
               </span>
               <span className="font-mono text-cyan-400 text-[10px] font-bold">
-                {queueOrStackDisplay.length} item(s)
+                {queueOrStackDisplay.length} waiting
               </span>
             </div>
 
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 min-h-[90px] flex items-center justify-center">
+            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 min-h-[84px] flex items-center justify-center overflow-x-auto">
               {queueOrStackDisplay.length === 0 ? (
-                <span className="text-slate-500 font-mono text-xs">Structure is currently empty</span>
+                <span className="text-slate-500 font-mono text-xs">Queue / Stack is currently empty</span>
               ) : (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-mono text-slate-500 font-bold">FRONT ➔</span>
-                  {queueOrStackDisplay.map((item, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 rounded-lg bg-cyan-950 border border-cyan-500/60 text-cyan-300 font-bold font-mono text-xs shadow"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                  <span className="text-[10px] font-mono text-slate-500 font-bold">➔ BACK</span>
+                <div className="flex items-center gap-1.5 min-w-max">
+                  <div className="px-2 py-1 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-mono text-[10px] font-bold">
+                    ◀ DEQUEUE (FRONT)
+                  </div>
+                  {queueOrStackDisplay.map((item, idx) => {
+                    const isFront = idx === 0;
+                    const isNewlyAdded = bfsMeta.highlightQueueItem === item;
+                    const lvl = bfsMeta.levels[item];
+                    return (
+                      <div
+                        key={`${item}-${idx}`}
+                        className={`px-2.5 py-1.5 rounded-lg border font-mono text-center min-w-[46px] transition ${
+                          isNewlyAdded
+                            ? "bg-cyan-500/25 border-cyan-400 text-white shadow"
+                            : isFront
+                            ? "bg-amber-500/20 border-amber-400 text-amber-200 font-bold"
+                            : "bg-slate-900 border-slate-700 text-slate-200"
+                        }`}
+                      >
+                        <div className="text-xs font-extrabold">{item}</div>
+                        {lvl !== undefined && <div className="text-[9px] text-slate-400">L={lvl}</div>}
+                      </div>
+                    );
+                  })}
+                  <div className="px-2 py-1 rounded bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 font-mono text-[10px] font-bold">
+                    (REAR) ENQUEUE ◀
+                  </div>
                 </div>
               )}
             </div>
 
-            <div className="text-[11px] text-slate-400 leading-relaxed bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80">
-              💡 <strong>Algorithm Insight:</strong> BFS uses a FIFO Queue to guarantee shortest paths level-by-level; DFS uses a LIFO Call Stack for deep branch exploration; Dijkstra uses a Min-Heap Priority Queue for optimal edge relaxation.
-            </div>
+            {/* Live BFS Line-by-Line Logic + Vertex Discovery Table */}
+            {bfsFrames.length > 0 ? (
+              <div className="space-y-2.5">
+                <div className="rounded-xl bg-slate-950 border border-slate-800 p-2.5 font-mono text-[11px] space-y-1">
+                  {[
+                    { line: 2, code: "visited[start] = true; enqueue(Q, start);" },
+                    { line: 4, code: "u = dequeue(Q); print(u);" },
+                    { line: 6, code: "for each neighbor v of u: if (visited[v]) skip;" },
+                    { line: 7, code: "else { visited[v] = true; L[v] = L[u]+1; enqueue(Q, v); }" },
+                    { line: 8, code: "Queue empty -> BFS shortest-hop tree complete!" },
+                  ].map((r) => (
+                    <div
+                      key={r.line}
+                      className={`px-2 py-1 rounded ${
+                        bfsMeta.activeCodeLine === r.line
+                          ? "bg-cyan-500/20 border-l-2 border-cyan-400 text-cyan-200 font-bold"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      {r.code}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-xl bg-slate-950 border border-slate-800 p-2.5 overflow-x-auto">
+                  <div className="text-[10px] font-mono text-slate-400 uppercase font-bold mb-1.5">
+                    BFS Discovery Table (Level = Shortest Hops from {startVertex})
+                  </div>
+                  <table className="w-full text-[11px] font-mono text-center border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-slate-400">
+                        <th className="py-1">Vertex</th>
+                        <th className="py-1">Visited</th>
+                        <th className="py-1">Level</th>
+                        <th className="py-1">Parent</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {nodes.map((n) => {
+                        const vis = visitedNodes.has(n.id);
+                        return (
+                          <tr key={n.id} className="border-b border-slate-900">
+                            <td className="py-1 font-bold text-white">{n.label}</td>
+                            <td className={vis ? "text-emerald-400 font-bold" : "text-slate-600"}>{vis ? "YES" : "NO"}</td>
+                            <td className="text-sky-300">{bfsMeta.levels[n.id] ?? "—"}</td>
+                            <td className="text-amber-300">{bfsMeta.parents[n.id] ?? "—"}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : (
+              <div className="text-[11px] text-slate-400 leading-relaxed bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80">
+                💡 <strong>BFS vs DFS Rule:</strong> Click <strong>Step BFS</strong> above to see every Level badge (<code>L=0, L=1, L=2</code>), discovery tree edges (green), skipped edges (dashed), active Queue Front/Rear, and live Vertex Table!
+              </div>
+            )}
           </div>
 
           {/* Live C Pointer Execution Trace Console (7 cols) */}

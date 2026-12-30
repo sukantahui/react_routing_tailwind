@@ -7,24 +7,28 @@ import questions from "./topic1_files/topic1_questions";
 import noteText from "./topic1_files/topic1_note.txt?raw";
 import demoCode from "./topic1_files/singly_linked_list_demo.c?raw";
 import mainOnlyDemoCode from "./topic1_files/singly_linked_list_all_in_main_demo.c?raw";
+import { allocRandomHeapAddress, attachRandomAddresses } from "./heapAddressUtils";
 
-const INITIAL_NODES = [
+const BASE_VALUES = [
   { id: 1, val: 10 },
   { id: 2, val: 20 },
   { id: 3, val: 30 },
   { id: 4, val: 40 },
 ];
 
+const makeInitialNodes = () => attachRandomAddresses(BASE_VALUES, 0x1000);
+
 export default function Topic1() {
   const sectionRefs = useRef([]);
 
   // Interactive Singly Linked List State
-  const [nodes, setNodes] = useState(INITIAL_NODES);
+  const [nodes, setNodes] = useState(() => makeInitialNodes());
   const [inputValue, setInputValue] = useState("");
   const [deleteValue, setDeleteValue] = useState("20");
   const [highlightIdx, setHighlightIdx] = useState(null);
   const [statusMessage, setStatusMessage] = useState(
-    "List ready: Head points to [10]. Try inserting, deleting a middle node, or stepping through 3-Pointer Reversal!"
+    () =>
+      "List ready: maintaining BOTH head and tail pointers (each holds a node heap address, never a value). Both Insert Head & Insert Tail are now O(1)!"
   );
 
   // Interactive 3-Pointer Reversal Stepper State
@@ -71,11 +75,16 @@ export default function Topic1() {
     exitRevIfActive();
     const val = inputValue.trim() !== "" ? parseInt(inputValue, 10) : Math.floor(Math.random() * 89 + 10);
     if (isNaN(val)) return;
-    const newNode = { id: Date.now(), val };
-    setNodes((prev) => [newNode, ...prev]);
+    const addr = allocRandomHeapAddress(new Set(nodes.map((n) => n.addr)));
+    const oldHeadAddr = nodes.length ? nodes[0].addr : "NULL";
+    const newNode = { id: Date.now(), val, addr };
+    const nextNodes = [newNode, ...nodes];
+    setNodes(nextNodes);
     setHighlightIdx(0);
     setStatusMessage(
-      `O(1) Insert Head: Created [${val}], set newNode->next = oldHead, then updated head = [${val}].`
+      nodes.length === 0
+        ? `O(1) Insert Head (Empty): malloc() @ ${addr} (data=${val}); set head = ${addr} AND tail = ${addr}!`
+        : `O(1) Insert Head: malloc() @ ${addr} (data=${val}), set newNode->next = ${oldHeadAddr}, head = ${addr} (tail remains ${nodes[nodes.length - 1].addr}).`
     );
     setInputValue("");
   };
@@ -84,14 +93,15 @@ export default function Topic1() {
     exitRevIfActive();
     const val = inputValue.trim() !== "" ? parseInt(inputValue, 10) : Math.floor(Math.random() * 89 + 10);
     if (isNaN(val)) return;
-    const newNode = { id: Date.now(), val };
+    const addr = allocRandomHeapAddress(new Set(nodes.map((n) => n.addr)));
+    const newNode = { id: Date.now(), val, addr };
     const nextNodes = [...nodes, newNode];
     setNodes(nextNodes);
     setHighlightIdx(nextNodes.length - 1);
     setStatusMessage(
       nodes.length === 0
-        ? `List was empty: head now points to [${val}].`
-        : `O(N) Insert Tail: Walked to [${nodes[nodes.length - 1].val}] and set its next pointer to [${val}].`
+        ? `O(1) Insert Tail (Empty): malloc() @ ${addr} (data=${val}); set head = ${addr} AND tail = ${addr}!`
+        : `O(1) Insert Tail: No traversal needed! Set tail(${nodes[nodes.length - 1].addr})->next = ${addr} (data=${val}), then updated tail = ${addr}!`
     );
     setInputValue("");
   };
@@ -109,30 +119,41 @@ export default function Topic1() {
       setHighlightIdx(null);
       return;
     }
+    const delNode = nodes[idx];
     const nextNodes = nodes.filter((_, i) => i !== idx);
     setNodes(nextNodes);
     setHighlightIdx(idx > 0 ? idx - 1 : 0);
     if (idx === 0) {
       setStatusMessage(
-        `Deleted Head (${target}): Moved head to ${nextNodes.length ? `[${nextNodes[0].val}]` : "NULL"} and called free().`
+        nextNodes.length === 0
+          ? `Deleted sole node (${delNode.addr}, data=${target}): Set BOTH head = NULL and tail = NULL, then free(${delNode.addr}).`
+          : `Deleted Head (${delNode.addr}, data=${target}): Updated head = ${nextNodes[0].addr} (tail remains ${nextNodes[nextNodes.length - 1].addr}), freed ${delNode.addr}.`
+      );
+    } else if (idx === nodes.length - 1) {
+      const prevNode = nodes[idx - 1];
+      setStatusMessage(
+        `Deleted Tail (${delNode.addr}, data=${target}): Set ${prevNode.addr}->next = NULL, updated tail = ${prevNode.addr}, freed ${delNode.addr}!`
       );
     } else {
-      const prevVal = nodes[idx - 1].val;
-      const afterVal = idx + 1 < nodes.length ? `[${nodes[idx + 1].val}]` : "NULL";
+      const prevNode = nodes[idx - 1];
+      const afterAddr = nodes[idx + 1].addr;
       setStatusMessage(
-        `Deleted [${target}]: Stopped at predecessor [${prevVal}], set [${prevVal}]->next = ${afterVal}, and freed [${target}]!`
+        `Deleted Middle ${delNode.addr} (data=${target}): Set ${prevNode.addr}->next = ${afterAddr} (tail remains ${nodes[nodes.length - 1].addr}), freed ${delNode.addr}!`
       );
     }
   };
 
   const handleReset = () => {
-    setNodes(INITIAL_NODES);
+    const fresh = makeInitialNodes();
+    setNodes(fresh);
     setHighlightIdx(null);
     setInputValue("");
     setDeleteValue("20");
     setRevMode(false);
     setRevPhase("idle");
-    setStatusMessage("Reset to [10] -> [20] -> [30] -> [40] -> NULL.");
+    setStatusMessage(
+      `Reset: head = ${fresh[0].addr}, tail = ${fresh[fresh.length - 1].addr} (${fresh.map((n) => n.addr).join(" -> ")} -> NULL).`
+    );
   };
 
   // Start / Step 3-Pointer Reversal Animator
@@ -149,7 +170,7 @@ export default function Topic1() {
     setNextIdx(null);
     setRevPhase("save_next");
     setStatusMessage(
-      `3-Pointer Reversal Started: prev = NULL, curr = [${nodes[0].val}], next = NULL. Click "Next Reversal Step"!`
+      `3-Pointer Reversal Started: prev = NULL, curr = ${nodes[0].addr} (data=${nodes[0].val}), next = NULL. Click "Next Reversal Step"!`
     );
   };
 
@@ -161,7 +182,7 @@ export default function Topic1() {
       setNextIdx(nIdx);
       setRevPhase("flip");
       setStatusMessage(
-        `Step 1 (Save): next = curr->next (${nIdx === -1 ? "NULL" : `[${nodes[nIdx].val}]`}) — so we don't lose the rest of the train!`
+        `Step 1 (Save): next = curr->next (${nIdx === -1 ? "NULL" : nodes[nIdx].addr}) — holding remaining chain safely!`
       );
     } else if (revPhase === "flip") {
       const updated = [...revLinks];
@@ -169,7 +190,7 @@ export default function Topic1() {
       setRevLinks(updated);
       setRevPhase("advance");
       setStatusMessage(
-        `Step 2 (Flip Arrow): curr->next = prev (${prevIdx === -1 ? "NULL" : `[${nodes[prevIdx].val}]`}). Notice [${nodes[currIdx].val}] now points backward!`
+        `Step 2 (Flip Arrow): curr(${nodes[currIdx].addr})->next = prev (${prevIdx === -1 ? "NULL" : nodes[prevIdx].addr}). Link now points backward!`
       );
     } else if (revPhase === "advance") {
       const newPrev = currIdx;
@@ -181,12 +202,12 @@ export default function Topic1() {
         const reversed = [...nodes].reverse();
         setNodes(reversed);
         setStatusMessage(
-          `Loop Done (curr == NULL)! head = prev ([${nodes[newPrev].val}]). The list is now completely reversed in O(1) extra space!`
+          `Loop Done (curr == NULL)! Swapped endpoints: head = ${reversed[0].addr} (prev), tail = ${reversed[reversed.length - 1].addr} (old head).`
         );
       } else {
         setRevPhase("save_next");
         setStatusMessage(
-          `Step 3 (Slide): prev = [${nodes[newPrev].val}], curr = [${nodes[newCurr].val}]. Ready to reverse the next node!`
+          `Step 3 (Slide): prev = ${nodes[newPrev].addr}, curr = ${nodes[newCurr].addr}. Ready to reverse next node!`
         );
       }
     }
@@ -298,29 +319,29 @@ export default function Topic1() {
                   Add/delete nodes or step through iterative <code className="text-amber-300 font-mono">prev / curr / next</code> reversal one click at a time.
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
                 <span className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-400">
                   Length: <strong className="text-white">{nodes.length}</strong>
                 </span>
+                <span className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-indigo-300">
+                  Head: <strong className="text-white">{nodes.length ? nodes[0].addr : "NULL"}</strong>
+                </span>
                 <span className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-400">
-                  Head: <strong className="text-white">{nodes.length ? `[${nodes[0].val}]` : "NULL"}</strong>
+                  Tail: <strong className="text-white">{nodes.length ? nodes[nodes.length - 1].addr : "NULL"}</strong>
                 </span>
               </div>
             </div>
 
             {/* Visual Chain */}
             <div className="p-5 bg-slate-950/90 rounded-2xl border border-slate-800 overflow-x-auto">
-              <div className="flex flex-wrap items-center gap-3 min-h-[115px]">
-                {/* Head badge */}
-                <div className="px-3 py-2 rounded-xl bg-indigo-950/70 border border-indigo-500/50 text-center">
-                  <div className="text-[10px] font-mono text-indigo-300 font-bold">HEAD</div>
-                  <div className="text-xs font-mono text-white">
-                    {revMode && revPhase === "done"
-                      ? `[${nodes[0]?.val}]`
-                      : nodes.length
-                      ? `[${nodes[0].val}]`
-                      : "NULL"}
+              <div className="flex flex-wrap items-center gap-3 min-h-[125px]">
+                {/* Head pointer variable (stores first node address, NOT its value!) */}
+                <div className="px-3.5 py-2.5 rounded-xl bg-indigo-950/70 border border-indigo-500/50 text-center min-w-[92px]">
+                  <div className="text-[10px] font-mono text-indigo-300 font-bold">HEAD ptr</div>
+                  <div className="text-xs font-mono font-bold text-white mt-0.5">
+                    {nodes.length ? nodes[0].addr : "NULL"}
                   </div>
+                  <div className="text-[9px] font-mono text-indigo-300/70">0x0 / addr</div>
                 </div>
                 <span className="text-cyan-500 font-bold">→</span>
 
@@ -335,6 +356,16 @@ export default function Topic1() {
                     const isNext = revMode && idx === nextIdx;
                     const isHighlighted = !revMode && idx === highlightIdx;
                     const arrowDir = revMode ? revLinks[idx] : idx === nodes.length - 1 ? "null" : "right";
+                    const storedNextAddr =
+                      arrowDir === "null"
+                        ? "NULL"
+                        : arrowDir === "left"
+                        ? idx > 0
+                          ? nodes[idx - 1].addr
+                          : "NULL"
+                        : idx < nodes.length - 1
+                        ? nodes[idx + 1].addr
+                        : "NULL";
 
                     return (
                       <React.Fragment key={node.id}>
@@ -358,9 +389,9 @@ export default function Topic1() {
                             )}
                           </div>
 
-                          {/* Node Box */}
+                          {/* Node Box with realistic heap address + data + next address */}
                           <div
-                            className={`flex items-stretch rounded-xl border overflow-hidden transition-all duration-300 ${
+                            className={`flex flex-col rounded-xl border overflow-hidden transition-all duration-300 ${
                               isCurr || isHighlighted
                                 ? "border-cyan-400 bg-cyan-950/60 shadow-lg shadow-cyan-950/80 scale-105"
                                 : isPrev
@@ -368,18 +399,28 @@ export default function Topic1() {
                                 : "border-slate-700 bg-slate-900"
                             }`}
                           >
-                            <div className="px-4 py-2.5 text-center border-r border-slate-700/80">
-                              <div className="text-[9px] font-mono text-slate-400">data</div>
-                              <div className="text-base font-bold text-white">{node.val}</div>
+                            <div className="px-3 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-2 text-[9px] font-mono">
+                              <span className="text-cyan-400 font-bold">@ {node.addr}</span>
+                              <span className="text-slate-500">Node</span>
                             </div>
-                            <div className="px-3 py-2.5 text-center flex flex-col justify-center bg-slate-950/50">
-                              <div className="text-[9px] font-mono text-slate-400">next</div>
-                              <div className="text-xs font-mono font-bold text-sky-300">
-                                {arrowDir === "left"
-                                  ? "← prev"
-                                  : arrowDir === "null"
-                                  ? "NULL"
-                                  : "→"}
+                            <div className="flex items-stretch">
+                              <div className="px-4 py-2 text-center border-r border-slate-700/80">
+                                <div className="text-[9px] font-mono text-slate-400">data</div>
+                                <div className="text-base font-bold text-white">{node.val}</div>
+                              </div>
+                              <div className="px-3 py-2 text-center flex flex-col justify-center bg-slate-950/50 min-w-[78px]">
+                                <div className="text-[9px] font-mono text-slate-400">next</div>
+                                <div
+                                  className={`text-xs font-mono font-bold ${
+                                    storedNextAddr === "NULL"
+                                      ? "text-rose-400"
+                                      : arrowDir === "left"
+                                      ? "text-amber-300"
+                                      : "text-sky-300"
+                                  }`}
+                                >
+                                  {storedNextAddr}
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -412,24 +453,47 @@ export default function Topic1() {
                   <>
                     <span className="text-cyan-500 font-bold">→</span>
                     <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-rose-500/40 text-rose-400 font-mono text-xs font-bold">
-                      NULL
+                      NULL (0x0)
                     </span>
+                    <span className="text-slate-600 font-mono text-xs select-none pl-1">←</span>
                   </>
                 )}
+
+                {/* Tail pointer variable (stores last node address, enabling O(1) tail insert!) */}
+                <div className="px-3.5 py-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-center min-w-[92px]">
+                  <div className="text-[10px] font-mono text-emerald-300 font-bold">TAIL ptr</div>
+                  <div className="text-xs font-mono font-bold text-white mt-0.5">
+                    {nodes.length ? nodes[nodes.length - 1].addr : "NULL"}
+                  </div>
+                  <div className="text-[9px] font-mono text-emerald-300/70">O(1) tail</div>
+                </div>
               </div>
             </div>
 
             {/* Live Reversal Step Checklist */}
             {revMode && (
-              <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono">
-                <div className={`p-2 rounded-lg border ${revPhase === "save_next" ? "bg-purple-950/50 border-purple-400 text-purple-200" : "border-slate-800 text-slate-400"}`}>
-                  1. next = curr-&gt;next;
+              <div className="space-y-2">
+                <div className="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap gap-4 text-[11px] font-mono">
+                  <span className="text-amber-300">
+                    prev = <strong>{prevIdx === -1 ? "NULL" : nodes[prevIdx]?.addr}</strong>
+                  </span>
+                  <span className="text-cyan-300">
+                    curr = <strong>{currIdx === -1 ? "NULL" : nodes[currIdx]?.addr}</strong>
+                  </span>
+                  <span className="text-purple-300">
+                    next = <strong>{nextIdx === null ? "—" : nextIdx === -1 ? "NULL" : nodes[nextIdx]?.addr}</strong>
+                  </span>
                 </div>
-                <div className={`p-2 rounded-lg border ${revPhase === "flip" ? "bg-amber-950/50 border-amber-400 text-amber-200" : "border-slate-800 text-slate-400"}`}>
-                  2. curr-&gt;next = prev;
-                </div>
-                <div className={`p-2 rounded-lg border ${revPhase === "advance" ? "bg-cyan-950/50 border-cyan-400 text-cyan-200" : "border-slate-800 text-slate-400"}`}>
-                  3. prev = curr; curr = next;
+                <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono">
+                  <div className={`p-2 rounded-lg border ${revPhase === "save_next" ? "bg-purple-950/50 border-purple-400 text-purple-200" : "border-slate-800 text-slate-400"}`}>
+                    1. next = curr-&gt;next;
+                  </div>
+                  <div className={`p-2 rounded-lg border ${revPhase === "flip" ? "bg-amber-950/50 border-amber-400 text-amber-200" : "border-slate-800 text-slate-400"}`}>
+                    2. curr-&gt;next = prev;
+                  </div>
+                  <div className={`p-2 rounded-lg border ${revPhase === "advance" ? "bg-cyan-950/50 border-cyan-400 text-cyan-200" : "border-slate-800 text-slate-400"}`}>
+                    3. prev = curr; curr = next;
+                  </div>
                 </div>
               </div>
             )}
@@ -453,7 +517,7 @@ export default function Topic1() {
                 onClick={handleInsertTail}
                 className="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-slate-950 font-bold text-xs sm:text-sm transition"
               >
-                + Insert Tail O(N)
+                + Insert Tail O(1)
               </button>
 
               <div className="flex items-center gap-1.5">
@@ -513,13 +577,13 @@ export default function Topic1() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <h3 className="text-lg font-bold text-cyan-400">1️⃣ Head vs Tail Insertion</h3>
+              <h3 className="text-lg font-bold text-cyan-400">1️⃣ Head &amp; Tail Insertion (Both O(1)!)</h3>
               <p className="text-sm text-slate-300 leading-relaxed">
-                <strong>Head Insertion</strong> takes <code className="text-emerald-300 font-mono">O(1)</code> because you already hold <code className="font-mono">head</code>. <strong>Tail Insertion</strong> takes <code className="text-amber-300 font-mono">O(N)</code> because you must walk until <code className="font-mono">curr-&gt;next == NULL</code> (unless you maintain an extra <code className="font-mono">tail</code> pointer).
+                By maintaining two pointers—<code className="text-indigo-300 font-mono">head</code> and <code className="text-emerald-300 font-mono">tail</code>—BOTH <strong>Head Insertion</strong> and <strong>Tail Insertion</strong> execute in <code className="text-emerald-300 font-mono">O(1)</code> constant time without walking to the end! (Just remember to update <code className="font-mono">tail</code> if deleting the last node or reversing!)
               </p>
               <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono text-xs text-emerald-300">
-                newNode-&gt;next = *headRef; // Always connect FIRST<br />
-                *headRef = newNode;       // Then move head
+                (*tailRef)-&gt;next = newNode; // Link O(1)<br />
+                *tailRef = newNode;         // Advance tail ptr
               </div>
             </div>
 

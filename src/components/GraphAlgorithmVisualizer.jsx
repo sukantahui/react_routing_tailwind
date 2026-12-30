@@ -18,6 +18,7 @@ import { GRAPH_PRESETS } from "./graph-algorithms/graphPresets";
 import { generateAlgorithmSteps, validateGraphRules } from "./graph-algorithms/graphStepGenerators";
 import GraphCanvas from "./graph-algorithms/GraphCanvas";
 import AlgorithmRulesPanel from "./graph-algorithms/AlgorithmRulesPanel";
+import TraversalAuxVisualizer from "./graph-algorithms/TraversalAuxVisualizer";
 
 const ALGO_CATEGORIES = ["All", "Traversal", "Shortest Path", "Spanning Tree (MST)", "Structural & DAG"];
 
@@ -495,33 +496,8 @@ export default function GraphAlgorithmVisualizer() {
                 onDeleteEdge={handleDeleteEdge}
               />
 
-              {/* Auxiliary Data Structure Live Strip */}
-              {currentStep && (
-                <div className="rounded-2xl bg-slate-950 border border-slate-800 p-3.5 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-amber-300 font-bold uppercase">{currentStep.auxTitle}</span>
-                    {currentStep.resultOrder?.length > 0 && (
-                      <span className="text-emerald-300">
-                        Result: {currentStep.resultOrder.join(" → ")}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {currentStep.auxItems.length === 0 ? (
-                      <span className="text-xs font-mono text-slate-500">(empty)</span>
-                    ) : (
-                      currentStep.auxItems.map((item, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200"
-                        >
-                          {item}
-                        </span>
-                      ))
-                    )}
-                  </div>
-                </div>
-              )}
+              {/* Auxiliary Data Structure Live Strip (Visual Queue, Stack & Visited Strip) */}
+              {currentStep && <TraversalAuxVisualizer step={currentStep} nodes={nodes} />}
             </div>
           </div>
 

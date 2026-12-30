@@ -149,6 +149,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
   const [expandedTopics, setExpandedTopics] = useState({});
   const [copiedSlug, setCopiedSlug] = useState(null);
   const searchSectionRef = React.useRef(null);
+  const searchInputRef = React.useRef(null);
   const [toastMessage, setToastMessage] = useState(null);
   const [lastVisited, setLastVisited] = useState(null);
   const [authVersion, setAuthVersion] = useState(0);
@@ -401,6 +402,29 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
     });
     setExpandedSegments(map);
   };
+
+  // Keyboard shortcut ('/' or Ctrl+K) to jump straight to the Find bar
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      const isTyping = tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable;
+      if ((e.key === "/" && !isTyping) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        searchSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => searchInputRef.current?.focus(), 120);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const focusAndFind = useCallback((presetTerm) => {
+    if (typeof presetTerm === "string") {
+      setSearch(presetTerm);
+    }
+    searchSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => searchInputRef.current?.focus(), 120);
+  }, []);
 
   if (!roadmapData) {
     return (
@@ -929,6 +953,16 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
           {/* Quick Academic Modals / Action Trigger Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <button
+              type="button"
+              onClick={() => focusAndFind()}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-md shadow-sky-950/50 transition-all cursor-pointer"
+            >
+              <Search size={14} />
+              <span>Find Topic / Module</span>
+              <kbd className="px-1.5 py-0.5 rounded bg-slate-950/20 text-slate-950 font-mono text-[10px]">/</kbd>
+            </button>
+
+            <button
               onClick={() => setActiveTabModal(activeTabModal === "outcomes" ? null : "outcomes")}
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
                 activeTabModal === "outcomes"
@@ -1278,66 +1312,151 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
         {/* ========================================================== */}
         {/* Filter, Search & View Controls */}
         {/* ========================================================== */}
-        <section ref={searchSectionRef} className="mb-8 space-y-3.5 scroll-mt-20">
+        <section ref={searchSectionRef} className="mb-8 space-y-4 scroll-mt-20">
           
-          {/* Top Row: Search Input & View Mode Toggles */}
-          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-            
-            {/* Search Box */}
-            <div className="relative flex-1 max-w-xl">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-              <input
-                type="text"
-                placeholder="Search modules and topics..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-9 py-2 rounded-xl bg-slate-900/60 border border-slate-800/55 text-slate-200 placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-slate-600/70 transition"
-              />
-              {search && (
-                <button
-                  onClick={() => setSearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition"
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
+          {/* Prominent Find Card: High-Contrast Input + Dedicated Find Button + Quick-Find Topics */}
+          <div className="rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/85 to-sky-950/35 border border-sky-500/35 p-4 sm:p-5 shadow-xl space-y-3.5 backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="p-1.5 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-300">
+                  <Search size={15} />
+                </span>
+                <div>
+                  <h2 className="text-xs sm:text-sm font-bold text-slate-100">
+                    Find Modules, Algorithms &amp; Topics
+                  </h2>
+                  <p className="text-[11px] text-slate-400">
+                    Type a keyword (e.g., <span className="text-sky-300 font-mono">AVL</span>, <span className="text-sky-300 font-mono">Linked List</span>, <span className="text-sky-300 font-mono">N-Queens</span>) or press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px]">/</kbd> anywhere
+                  </p>
+                </div>
+              </div>
 
-            {/* View Mode & Filter Quick Indicators */}
-            <div className="flex items-center gap-2 self-end sm:self-auto">
-              <span className="text-xs text-slate-400 hidden sm:inline">
-                Showing <strong className="text-slate-200">{totalFilteredCount}</strong> of {stats.total}
-              </span>
+              {/* View Mode & Result Count */}
+              <div className="flex items-center gap-2.5">
+                <span className="text-xs text-slate-400">
+                  Showing <strong className="text-sky-300">{totalFilteredCount}</strong> of {stats.total} modules
+                </span>
 
-              <div className="flex items-center p-0.5 rounded-lg bg-slate-900/60 border border-slate-800/55">
-                <button
-                  onClick={() => setViewMode("grid")}
-                  title="Grid View"
-                  className={`p-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition ${
-                    viewMode === "grid"
-                      ? "bg-slate-800 text-slate-200 shadow-sm"
-                      : "text-slate-500 hover:text-slate-300"
-                  }`}
-                >
-                  <LayoutGrid size={14} />
-                  <span className="hidden md:inline">Grid</span>
-                </button>
+                <div className="flex items-center p-0.5 rounded-lg bg-slate-950/70 border border-slate-800">
+                  <button
+                    onClick={() => setViewMode("grid")}
+                    title="Grid View"
+                    className={`p-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
+                      viewMode === "grid"
+                        ? "bg-slate-800 text-slate-100 shadow-sm"
+                        : "text-slate-500 hover:text-slate-300"
+                    }`}
+                  >
+                    <LayoutGrid size={14} />
+                    <span className="hidden md:inline">Grid</span>
+                  </button>
 
-                <button
-                  onClick={() => setViewMode("timeline")}
-                  title="Timeline / Sequential View"
-                  className={`p-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition ${
-                    viewMode === "timeline"
-                      ? "bg-slate-800 text-slate-200 shadow-sm"
-                      : "text-slate-500 hover:text-slate-300"
-                  }`}
-                >
-                  <ListOrdered size={14} />
-                  <span className="hidden md:inline">Timeline</span>
-                </button>
+                  <button
+                    onClick={() => setViewMode("timeline")}
+                    title="Timeline / Sequential View"
+                    className={`p-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
+                      viewMode === "timeline"
+                        ? "bg-slate-800 text-slate-100 shadow-sm"
+                        : "text-slate-500 hover:text-slate-300"
+                    }`}
+                  >
+                    <ListOrdered size={14} />
+                    <span className="hidden md:inline">Timeline</span>
+                  </button>
+                </div>
               </div>
             </div>
 
+            {/* Search Input + Explicit Prominent FIND Button */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!search.trim()) {
+                  searchInputRef.current?.focus();
+                } else {
+                  expandAllSegments();
+                }
+              }}
+              className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center"
+            >
+              <div className="relative flex-1">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-sky-400 pointer-events-none" />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  placeholder="Find module, algorithm, C code topic, or concept..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full pl-10 pr-20 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/80 text-slate-100 placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 transition shadow-inner"
+                />
+                {search ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearch("");
+                      searchInputRef.current?.focus();
+                    }}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-medium transition cursor-pointer inline-flex items-center gap-1"
+                  >
+                    <X size={12} /> Clear
+                  </button>
+                ) : (
+                  <span className="hidden sm:inline-flex items-center gap-1 absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500 pointer-events-none">
+                    Ctrl+K
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-md shadow-sky-950/50 inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+              >
+                <Search size={15} />
+                <span>Find</span>
+              </button>
+            </form>
+
+            {/* Quick-Find Topic Chips for DSA */}
+            {(subjectKey === "dsa" || roadmapData?.folder === "dsa") && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span className="text-[11px] font-semibold text-slate-400 mr-1">Quick Find:</span>
+                {[
+                  "Linked List",
+                  "AVL",
+                  "Recursion",
+                  "Backtracking",
+                  "Binary Search",
+                  "Greedy",
+                  "DP",
+                  "Graphs",
+                  "Sorting",
+                  "Complexity",
+                ].map((tag) => {
+                  const active = search.trim().toLowerCase() === tag.toLowerCase();
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => {
+                        if (active) {
+                          setSearch("");
+                        } else {
+                          setSearch(tag);
+                          expandAllSegments();
+                        }
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer border ${
+                        active
+                          ? "bg-sky-500 text-slate-950 border-sky-300 font-bold"
+                          : "bg-slate-950/75 hover:bg-slate-800 border-slate-800 hover:border-sky-500/40 text-slate-300 hover:text-sky-200"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* ========================================================== */}

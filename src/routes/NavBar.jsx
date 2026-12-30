@@ -159,6 +159,13 @@ const NavBar = () => {
           tag: "Recursion",
         },
         {
+          to: "/tools/graph-traversal-visualizer",
+          label: "Graph Traversal (BFS Queue & DFS Stack)",
+          desc: "Side-by-side BFS FIFO Queue vs DFS LIFO Stack animations, visited[] & custom graph builder",
+          icon: "bi-diagram-2-fill",
+          tag: "BFS / DFS",
+        },
+        {
           to: "/tools/graph-algorithm-visualizer",
           label: "Graph Algorithm Studio",
           desc: "8 Graph algorithms (BFS, DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Topo, Bipartite) with rules",
