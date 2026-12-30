@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 // Shared SVG renderer, interactive navigation, and clean chapter layout helpers
 // for DSA Segment 2 Module 4: Complete Graph Theory & Algorithms Mastery
 
@@ -21,6 +22,12 @@ export const GRAPH_CHAPTERS = [
   { idx: 7, label: "7: Floyd-Warshall APSP" },
   { idx: 8, label: "8: Kruskal & Prim MST" },
   { idx: 9, label: "9: Exam Lab & Decision Matrix" },
+  { idx: 10, label: "10: Components & Flood Fill" },
+  { idx: 11, label: "11: DAG Shortest & Longest Path" },
+  { idx: 12, label: "12: Tarjan Bridges & Cut Nodes" },
+  { idx: 13, label: "13: SCC (Kosaraju & Tarjan)" },
+  { idx: 14, label: "14: Eulerian vs Hamiltonian" },
+  { idx: 15, label: "15: Max-Flow & Min-Cut" },
 ];
 
 export function GraphModuleNav({ current }) {
@@ -168,30 +175,34 @@ export function StudyGraphSvg({
                 opacity={st.opacity}
                 markerEnd={edgeDirected && e.from !== e.to ? `url(#sg-arrow-${stKey})` : undefined}
               />
-              {showWeights && e.weight !== undefined && (
-                <g transform={`translate(${lx}, ${ly})`}>
-                  <rect
-                    x="-13"
-                    y="-9"
-                    width="26"
-                    height="18"
-                    rx="5"
-                    fill={Number(e.weight) < 0 ? "#4c0519" : "#0f172a"}
-                    stroke={st.stroke}
-                    strokeWidth="1.1"
-                  />
-                  <text
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fill={Number(e.weight) < 0 ? "#fda4af" : "#f8fafc"}
-                    fontSize="10.5"
-                    fontFamily="monospace"
-                    fontWeight="bold"
-                  >
-                    {e.weight}
-                  </text>
-                </g>
-              )}
+              {showWeights && e.weight !== undefined && (() => {
+                const wStr = String(e.weight);
+                const pillW = Math.max(26, wStr.length * 7 + 8);
+                return (
+                  <g transform={`translate(${lx}, ${ly})`}>
+                    <rect
+                      x={-pillW / 2}
+                      y="-9"
+                      width={pillW}
+                      height="18"
+                      rx="5"
+                      fill={Number(e.weight) < 0 ? "#4c0519" : "#0f172a"}
+                      stroke={st.stroke}
+                      strokeWidth="1.1"
+                    />
+                    <text
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fill={Number(e.weight) < 0 ? "#fda4af" : "#f8fafc"}
+                      fontSize="10.5"
+                      fontFamily="monospace"
+                      fontWeight="bold"
+                    >
+                      {e.weight}
+                    </text>
+                  </g>
+                );
+              })()}
             </g>
           );
         })}

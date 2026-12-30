@@ -726,24 +726,33 @@
             "graphs",
             "bfs",
             "dfs",
+            "connected-components",
+            "flood-fill",
             "dijkstra",
             "bellman-ford",
             "floyd-warshall",
             "kruskal",
             "prim",
             "topological-sort",
-            "bipartite"
+            "bipartite",
+            "tarjan-bridges",
+            "articulation-points",
+            "scc",
+            "kosaraju",
+            "eulerian",
+            "max-flow"
           ],
           "difficulty": "Beginner to Advanced",
           "difficultyIndex": 3,
-          "summary": "Everything you need to master Graphs from zero to expert: mathematical foundations & Handshaking Lemma, C memory layouts (Adjacency Matrix, List & Edge List), BFS/DFS traversals, cycle detection & Bipartite 2-coloring, Kahn's Topological Sort on DAGs, Dijkstra vs Bellman-Ford, Floyd-Warshall APSP, Kruskal & Prim MSTs, and a full exam decision lab.",
+          "summary": "Everything you need to master Graphs from zero to expert: mathematical foundations & Handshaking Lemma, C memory layouts (Adjacency Matrix, List & Edge List), BFS/DFS traversals, cycle detection & Bipartite 2-coloring, Kahn's Topological Sort, Shortest & Longest Path in DAGs, Connected Components & Flood Fill Grids, Dijkstra vs Bellman-Ford, Floyd-Warshall APSP, Kruskal & Prim MSTs, Tarjan Bridges & Articulation Points, Kosaraju & Tarjan SCCs, Eulerian vs Hamiltonian paths, Edmonds-Karp Max-Flow Min-Cut, and a complete exam decision lab.",
           "learningOutcomes": [
             "Classify graphs (directed, weighted, complete, bipartite, tree) and apply Handshaking Lemma proofs",
             "Choose and implement Adjacency Matrix O(V^2), Adjacency List O(V+E), and Edge List O(E) cleanly in C",
-            "Execute and trace BFS level-order shortest-hop trees and DFS discovery/finish timestamps & edge types",
+            "Execute and trace BFS level-order shortest-hop trees, DFS timestamps & edge types, and Connected Component / Grid Flood Fill",
             "Detect cycles reliably in undirected vs directed graphs and test 2-Coloring Bipartite odd-cycle conflicts",
-            "Schedule DAG dependencies with Kahn's Topological Sort and distinguish Dijkstra (w >= 0) vs Bellman-Ford vs Floyd-Warshall",
-            "Construct Minimum Spanning Trees with Kruskal (Union-Find) and Prim (Cut Min-Heap) and apply an exam decision matrix"
+            "Schedule DAG dependencies with Kahn's Topological Sort and solve DAG Shortest/Longest paths in O(V+E)",
+            "Distinguish Dijkstra (w >= 0) vs Bellman-Ford vs Floyd-Warshall and build MSTs with Kruskal (Union-Find) vs Prim",
+            "Find Bridges/Articulation Points (Tarjan), Strongly Connected Components (Kosaraju/Tarjan), Eulerian Circuits (Hierholzer), and Network Max-Flow / Min-Cut (Edmonds-Karp)"
           ],
           "topics": [
             "Graph Foundations, Types & Mathematical Rules: Formal G=(V,E), Degrees & Handshaking Lemma",
@@ -755,15 +764,21 @@
             "Single-Source Shortest Paths: Dijkstra Greedy Relaxation (w >= 0) vs Bellman-Ford Negative Edges",
             "Floyd-Warshall All-Pairs Shortest Paths (APSP): Outer Pivot k Rule & Negative Diagonal Cycles",
             "Minimum Spanning Trees (MST): Cut Property, Kruskal (Union-Find) vs Prim Single-Edge Cuts",
-            "Graph Exam Lab & Complete Decision Matrix: Worked Paper Proofs, 8-Algorithm Rules Table & Studio"
+            "Graph Exam Lab & Complete Decision Matrix: Worked Paper Proofs, 8-Algorithm Rules Table & Studio",
+            "Connected Components, Flood Fill & Implicit Grid Graphs: Outer Driver Loop & 4/8-Way Matrix Islands",
+            "Shortest & Longest Path in a DAG: Single-Pass O(V + E) Topological Relaxation & PERT Critical Path",
+            "Tarjan's Bridges (Cut Edges) & Articulation Points (Cut Vertices): Discovery tin[] vs Low-Link low[] Rules",
+            "Strongly Connected Components (Kosaraju & Tarjan) & Condensation DAG: Finish Stack, Transpose G^T & Meta-DAG",
+            "Eulerian Paths & Circuits (Hierholzer) vs Hamiltonian Paths: Degree Parity Theorems & Sub-Loop Splicing",
+            "Network Max-Flow (Edmonds-Karp) & Max-Flow Min-Cut Theorem: BFS Augmenting Paths & Residual Cancellation"
           ],
           "miniProjects": [
             "Interactive Multi-Algorithm Graph Visualizer & C Network Toolkit"
           ],
           "exercises": {
-            "mcq": 80,
-            "coding": 10,
-            "diagnostics": 6
+            "mcq": 128,
+            "coding": 16,
+            "diagnostics": 10
           },
           "assessment": {
             "type": "Complete Graph Theory & Algorithm Mastery Lab",

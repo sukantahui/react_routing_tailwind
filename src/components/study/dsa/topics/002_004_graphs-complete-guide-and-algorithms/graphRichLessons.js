@@ -163,4 +163,107 @@ export const GRAPH_RICH_LESSONS = {
       ["All-Pairs Table + Small V (<= 400)", "Floyd-Warshall O(V^3)", "Running Bellman V times O(V^2 E)"],
     ],
   },
+
+  10: {
+    analogyTitle: "Mental Model: Satellite Ocean Radar & Paint Bucket Flood Fill",
+    analogy:
+      "Imagine looking down at an archipelago map made of 1s (Land) and 0s (Water). Calling DFS/BFS from a single coordinate paints EVERY connected land tile of that island before returning. Your outer grid loop simply discovers the next unpainted island — NEVER needing to allocate a massive Adjacency Matrix!",
+    whyRuleTitle: "Why Implicit (dr, dc) Offsets Beat Explicit Graph Structures on Grids",
+    whyRule:
+      "On a 500 × 500 grid there are V = 250,000 cells. Building an explicit V × V Adjacency Matrix requires 62.5 BILLION entries! Computing `nr = r + dr[d], nc = c + dc[d]` generates each cell's 4 or 8 neighbors dynamically in O(1) memory, keeping total algorithm complexity strictly linear O(R × C).",
+    traceTitle: "Worked Dry-Run: Counting Islands on a 4×5 Land/Water Grid",
+    traceCols: ["Outer Scan (r,c)", "Grid Value", "Already Visited?", "Flood Action & Island Count"],
+    traceRows: [
+      ["(0, 0)", "1 (Land)", "No", "Start Island #1 -> floods (0,0),(0,1),(1,0) [3 cells]"],
+      ["(0, 1) & (1, 0)", "1 (Land)", "YES (Painted!)", "Skipped automatically — already part of Island #1"],
+      ["(1, 3)", "1 (Land)", "No", "Start Island #2 -> floods (1,3),(1,4),(2,4),(3,4),(3,3) [5 cells]"],
+      ["(2, 2)", "1 (Land)", "No (4-way)", "Diagonal to (1,3)/(3,3)! Start Island #3 [1 cell]"],
+      ["Scan Ends", "—", "All 1s visited", "4-Connected Total = 3 Islands (vs 2 if 8-Connected!)"],
+    ],
+  },
+
+  11: {
+    analogyTitle: "Mental Model: Assembly Line Timing (No Loops Allowed!)",
+    analogy:
+      "Because tasks in a DAG only point strictly downstream, you NEVER have to circle back and re-evaluate a finished station. Computing stations in Topological Order settles shortest AND longest path costs in ONE clean O(V + E) sweep — even when edges carry negative cashback weights!",
+    whyRuleTitle: "Why Longest Path Works on a DAG Despite Being NP-Hard Generally",
+    whyRule:
+      "In a graph with cycles, avoiding infinite loops forces exponential backtracking (NP-Hard). In a DAG, cycles CANNOT exist, so Topological Order turns Longest Path (PERT Critical Path) into simple single-pass Dynamic Programming: `maxDist[v] = max(maxDist[v], maxDist[u] + w)`!",
+    traceTitle: "Worked Trace from Source B on 6-Node Weighted DAG (Topo: A -> B -> C -> D -> E -> F)",
+    traceCols: ["Popped u", "Min Dist So Far", "Max (Critical) Dist So Far", "Outgoing Relaxations Executed"],
+    traceRows: [
+      ["A", "INF", "-INF", "Skipped (A lies BEFORE source B in Topo Order)"],
+      ["B (Src)", "0", "0", "Updates C(min=2,max=2), D(min=6,max=6)"],
+      ["C", "2", "2", "C->E(4): E=6 | C->D(7): D max becomes 2+7=9! | C->F(2): F=4"],
+      ["D", "6 (min)", "9 (max)", "D->E(-1): min E=5, max E=8! | D->F(1): max F=10"],
+      ["E", "5 (min)", "8 (max)", "E->F(-2): min F=5-2=3 (< 4)! | max stays F=10"],
+    ],
+  },
+
+  12: {
+    analogyTitle: "Mental Model: Single Point of Failure Detection (Tin & Low-Link)",
+    analogy:
+      "Suppose server u passes an expedition downward to child v. Ask one question: 'From v's entire subtree, can ANY emergency bypass cable climb back ABOVE u?' If the earliest reachable ancestor `low[v]` stays strictly below u (`low[v] > tin[u]`), edge u—v is a fragile BRIDGE!",
+    whyRuleTitle: "Why Bridges Require Strict `>` While Articulation Points Require `>=`",
+    whyRule:
+      "If v's loop climbs back ONLY as high as u itself (`low[v] == tin[u]`), edge u—v is safe from single-cable failure because a loop returns to u. HOWEVER, if server u itself catches fire and disappears, both edge u—v and that return cable break — stranding v! Thus Articulation Points trigger at `low[v] >= tin[u]` (except Root, which needs `children > 1`).",
+    traceTitle: "Worked Tarjan Trace on Triangle (0-1-2) + Bridge (1-3) + Triangle (3-4-5) + Leaf Bridge (5-6)",
+    traceCols: ["Vertex u", "tin[u]", "Final low[u]", "Rule Evaluation Verdict"],
+    traceRows: [
+      ["2 (via 0->1->2)", "3", "1 (back-edge 2->0!)", "Triangle 0-1-2 returns safely above 1 -> NO Bridge inside triangle"],
+      ["3 (via 1->3)", "4", "4 (triangle 3-4-5 never climbs < 4!)", "low[3]=4 > tin[1]=2 -> BRIDGE (1--3)! & Node 1 + Node 3 are APs!"],
+      ["5 (via 3->4->5)", "6", "4 (back-edge 5->3!)", "Back-edge 5->3 pulls low[5]=tin[3]=4 -> 3-4-5 edges NOT Bridges"],
+      ["6 (via 5->6)", "7", "7 (leaf, zero back-edges)", "low[6]=7 > tin[5]=6 -> BRIDGE (5--6)! & Node 5 is an AP!"],
+    ],
+  },
+
+  13: {
+    analogyTitle: "Mental Model: Round-Trip Transit Hubs & One-Way Bridges",
+    analogy:
+      "Inside Kolkata's Metro loop you can ride from any station to any other and return (one Strongly Connected Component). Take a one-way expressway bridge out to an isolated satellite station and you can NEVER drive back! Collapsing each loop into a single super-city always leaves a loop-free DAG.",
+    whyRuleTitle: "Why Kosaraju Reverses Edges AND Why Tarjan Checks `inStack[v]`",
+    whyRule:
+      "In Kosaraju, pushing finish-times places Upstream Source SCCs on top of the stack; reversing edges flips every one-way exit bridge backward so Pass-2 DFS cannot leak out of the top SCC! In single-pass Tarjan, checking `inStack[v]` ensures an edge pointing into an already-completed SCC is ignored.",
+    traceTitle: "Worked Kosaraju Two-Pass Trace: Cycle (0 -> 2 -> 1 -> 0) + Bridge (0 -> 3 -> 4)",
+    traceCols: ["Phase", "DFS Order / Action", "Stack / Component State"],
+    traceRows: [
+      ["Pass 1 (DFS G)", "0 -> 2 -> 1 (finishes 1,2), then 0 -> 3 -> 4 (finishes 4,3,0)", "Finish Stack (bottom -> top): [1, 2, 4, 3, 0]"],
+      ["Transpose G^T", "Reverse ALL edges: 0<-2<-1<-0 (cycle intact!) & 3<-0, 4<-3", "Bridge 0->3 flips to 3->0 (0 can NO LONGER reach 3!)"],
+      ["Pass 2 Pop 0", "DFS on G^T from 0 visits 1, 2 -> stopped at flipped 3->0!", "SCC #1 Discovered: {0, 1, 2}"],
+      ["Pass 2 Pop 3, 4", "Pop 3 -> SCC #2 {3} (4->3 flipped!); Pop 4 -> SCC #3 {4}", "Condensation DAG: SCC#1 -> SCC#2 -> SCC#3"],
+    ],
+  },
+
+  14: {
+    analogyTitle: "Mental Model: One-Stroke Pen Drawing (Euler) vs World Tour (Hamilton)",
+    analogy:
+      "Euler's 1736 Konigsberg bridge puzzle asks whether you can trace every bridge/street with a pen WITHOUT lifting it or retracing any line (revisiting intersections IS allowed!). Every intermediate stop must pair 1 arriving line with 1 departing line — forcing EVEN degrees everywhere except at most Start & End!",
+    whyRuleTitle: "Why Degree Counting Solves Euler in O(V+E) While Hamilton Remains Hard",
+    whyRule:
+      "Local vertex parity completely determines whether edges can pair up into one continuous stroke (Hierholzer's Algorithm splices trapped sub-loops in O(V + E)). Visiting every VERTEX once (Hamiltonian Path) has no local degree shortcut — deciding existence on arbitrary graphs is famously NP-Complete.",
+    traceTitle: "Worked Eulerian Verdict & Hierholzer Trace",
+    traceCols: ["Graph / Step", "Odd-Degree Vertices / Stack State", "Verdict / Output Trail"],
+    traceRows: [
+      ["Konigsberg Bridges", "Degrees {3, 3, 3, 5} -> 4 Odd Vertices", "IMPOSSIBLE (> 2 odd vertices -> breaks entry/exit pairing!)"],
+      ["House Envelope (4+roof)", "Bottom corners deg=3 (2 odd); others even", "EULER PATH ONLY: Must start at one deg=3 corner & end at the other!"],
+      ["Hierholzer Sub-loop", "Walk 0->1->2->0 stuck, rewind to 1 -> detour 1->3->4->1", "Spliced Circuit: 0 -> 1 -> 3 -> 4 -> 1 -> 2 -> 0 (Every Edge Once!)"],
+    ],
+  },
+
+  15: {
+    analogyTitle: "Mental Model: Water Pipes & Refundable Routing Mistakes",
+    analogy:
+      "Imagine pushing water through city mains from Reservoir S to City T. Suppose your first route greedily hogs a diagonal cross-pipe that steals capacity from two parallel highways. Adding a REVERSE 'cancel/refund' pipe lets later water push backward along that diagonal, effectively splitting flow into optimal parallel lanes!",
+    whyRuleTitle: "Why Max-Flow MUST Equal Min-Cut When BFS Can No Longer Reach Sink T",
+    whyRule:
+      "Every unit of flow pushed from S to T reduces remaining capacity along some cut boundary. When Edmonds-Karp BFS cannot find ANY residual path from S to T, the set of still-reachable vertices S_cut vs unreachable vertices T_cut defines an S-T partition whose forward pipes are 100% full — proving Max-Flow = Min-Cut!",
+    traceTitle: "Worked Edmonds-Karp BFS Trace (CLRS 6-Node Network: Nodes 0..5, Cap S->T Max = 23)",
+    traceCols: ["BFS Step", "Shortest Hop Path Chosen", "Bottleneck Push", "Residual Note & Cumulative Flow"],
+    traceRows: [
+      ["Pass 1", "0 -> 1 -> 3 -> 5", "+12 units", "Saturates 1->3 (cap 12)! Flow = 12"],
+      ["Pass 2", "0 -> 2 -> 4 -> 5", "+4 units", "Saturates 4->5 (cap 4)! Flow = 16"],
+      ["Pass 3", "0 -> 2 -> 4 -> 3 -> 5", "+7 units", "Detours 4->3 (cap 7) -> 3->5! Flow = 23"],
+      ["Pass 4", "BFS from 0 stops at {0, 1, 2, 4}", "No path to 5!", "Min-Cut {0,1,2,4} | {3,5}: Caps (1->3:12)+(4->3:7)+(4->5:4) = 23!"],
+    ],
+  },
 };
