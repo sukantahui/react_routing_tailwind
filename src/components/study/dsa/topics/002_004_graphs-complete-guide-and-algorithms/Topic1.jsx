@@ -158,6 +158,54 @@ export default function Topic1() {
           </div>
         </div>
       </section>
+
+      {/* Sparse vs Dense Visual Representation Selector */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-3xl bg-slate-900/80 border border-emerald-500/30 p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm sm:text-base font-bold text-emerald-300">Sparse Graph → Adjacency List O(V + E)</h3>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-300">|E| = 4 ≈ |V|</span>
+          </div>
+          <StudyGraphSvg
+            nodes={[
+              { id: "A", x: 140, y: 155 },
+              { id: "B", x: 280, y: 80 },
+              { id: "C", x: 280, y: 230 },
+              { id: "D", x: 430, y: 155 },
+              { id: "E", x: 540, y: 155 },
+            ]}
+            edges={[
+              { id: "s1", from: "A", to: "B" },
+              { id: "s2", from: "A", to: "C" },
+              { id: "s3", from: "B", to: "D" },
+              { id: "s4", from: "D", to: "E" },
+            ]}
+            showWeights={false}
+            height={190}
+          />
+          <p className="text-xs text-slate-300">Only 4 edges across 5 nodes: an Adjacency Matrix wastes 17 zero cells out of 25, while Adjacency Lists store strictly existing neighbors.</p>
+        </div>
+
+        <div className="rounded-3xl bg-slate-900/80 border border-amber-500/30 p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm sm:text-base font-bold text-amber-300">Dense K4 Mesh → Matrix / Edge List</h3>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300">|E| = 6 (100% Full)</span>
+          </div>
+          <StudyGraphSvg
+            nodes={NODES}
+            edges={[
+              { id: "d1", from: "A", to: "B", weight: 2 },
+              { id: "d2", from: "B", to: "C", weight: 3 },
+              { id: "d3", from: "C", to: "D", weight: 4 },
+              { id: "d4", from: "D", to: "A", weight: 1 },
+              { id: "d5", from: "A", to: "C", weight: 7 },
+              { id: "d6", from: "B", to: "D", weight: 6 },
+            ]}
+            height={190}
+          />
+          <p className="text-xs text-slate-300">Every vertex connects to every other vertex (`adj[u][v]` filled): O(1) Matrix edge checks &amp; Floyd-Warshall thrive with minimal pointer overhead.</p>
+        </div>
+      </section>
     </GraphTopicLayout>
   );
 }

@@ -93,6 +93,57 @@ export default function Topic8() {
           )}
         </div>
       </section>
+
+      {/* Prim Cut-Edge vs Dijkstra Path Visual Contrast */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-3xl bg-slate-900/80 border border-emerald-500/30 p-5 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-emerald-300">
+            Prim MST Goal: Min Total Wire (S—A + A—B = 2 + 4 = 6)
+          </h3>
+          <StudyGraphSvg
+            nodes={[
+              { id: "S", x: 115, y: 155 },
+              { id: "A", x: 345, y: 75 },
+              { id: "B", x: 345, y: 235 },
+            ]}
+            edges={[
+              { id: "sa", from: "S", to: "A", weight: 2 },
+              { id: "ab", from: "A", to: "B", weight: 4 },
+              { id: "sb", from: "S", to: "B", weight: 5 },
+            ]}
+            isDirected={false}
+            nodeStates={{ S: "done", A: "done", B: "done" }}
+            edgeStates={{ sa: "tree", ab: "tree", sb: "rejected" }}
+            badges={{ S: "key=0", A: "key=2", B: "key=4✓" }}
+            height={195}
+          />
+          <p className="text-xs text-slate-300">Prim compares single-edge cut weights (`4 &lt; 5`), choosing <code className="text-emerald-300">A—B (4)</code> so total spanning cable is minimized to <strong>6</strong>.</p>
+        </div>
+
+        <div className="rounded-3xl bg-slate-900/80 border border-amber-500/30 p-5 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-amber-300">
+            Dijkstra SSSP Goal: Min Root Path (S—B = 5 &lt; 2+4 = 6)
+          </h3>
+          <StudyGraphSvg
+            nodes={[
+              { id: "S", x: 115, y: 155 },
+              { id: "A", x: 345, y: 75 },
+              { id: "B", x: 345, y: 235 },
+            ]}
+            edges={[
+              { id: "sa", from: "S", to: "A", weight: 2 },
+              { id: "ab", from: "A", to: "B", weight: 4 },
+              { id: "sb", from: "S", to: "B", weight: 5 },
+            ]}
+            isDirected={false}
+            nodeStates={{ S: "done", A: "done", B: "done" }}
+            edgeStates={{ sa: "tree", sb: "relaxed", ab: "rejected" }}
+            badges={{ S: "d=0", A: "d=2", B: "d=5✓" }}
+            height={195}
+          />
+          <p className="text-xs text-slate-300">Dijkstra minimizes cumulative distance from <code className="text-cyan-300">S</code> (`5 &lt; 2+4`), choosing direct <code className="text-amber-300">S—B (5)</code> even though total wires = 7!</p>
+        </div>
+      </section>
     </GraphTopicLayout>
   );
 }

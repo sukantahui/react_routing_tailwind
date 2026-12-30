@@ -103,6 +103,63 @@ export default function Topic4() {
           badges={st.badges}
         />
       </section>
+
+      {/* Directed Cycle (GRAY) vs Diamond DAG (BLACK) Visual Contrast */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-3xl bg-slate-900/80 border border-emerald-500/30 p-5 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-emerald-300">
+            Diamond DAG → NO Cycle (Hitting BLACK Node is Safe!)
+          </h3>
+          <StudyGraphSvg
+            nodes={[
+              { id: "A", x: 110, y: 155 },
+              { id: "B", x: 310, y: 75 },
+              { id: "C", x: 310, y: 235 },
+              { id: "D", x: 520, y: 155 },
+            ]}
+            edges={[
+              { id: "d1", from: "A", to: "B" },
+              { id: "d2", from: "A", to: "C" },
+              { id: "d3", from: "B", to: "D" },
+              { id: "d4", from: "C", to: "D" },
+            ]}
+            isDirected={true}
+            showWeights={false}
+            nodeStates={{ A: "done", B: "done", C: "active", D: "done" }}
+            edgeStates={{ d1: "tree", d2: "tree", d3: "tree", d4: "relaxed" }}
+            badges={{ A: "GRAY", B: "BLACK", C: "GRAY", D: "BLACK✓" }}
+            height={195}
+          />
+          <p className="text-xs text-slate-300">When DFS reaches <code className="text-cyan-300">D</code> via <code className="text-cyan-300">C→D</code>, <code className="text-emerald-300">D</code> is already <strong>BLACK</strong> (finished), NOT GRAY — so there is ZERO cycle!</p>
+        </div>
+
+        <div className="rounded-3xl bg-slate-900/80 border border-rose-500/30 p-5 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-rose-300">
+            Directed Loop → CYCLE FOUND (Back-Edge Hits GRAY Ancestor!)
+          </h3>
+          <StudyGraphSvg
+            nodes={[
+              { id: "A", x: 120, y: 155 },
+              { id: "B", x: 310, y: 75 },
+              { id: "C", x: 510, y: 155 },
+              { id: "D", x: 310, y: 235 },
+            ]}
+            edges={[
+              { id: "c1", from: "A", to: "B" },
+              { id: "c2", from: "B", to: "C" },
+              { id: "c3", from: "C", to: "D" },
+              { id: "c4", from: "D", to: "B" },
+            ]}
+            isDirected={true}
+            showWeights={false}
+            nodeStates={{ A: "done", B: "conflict", C: "active", D: "active" }}
+            edgeStates={{ c1: "tree", c2: "tree", c3: "tree", c4: "conflict" }}
+            badges={{ A: "GRAY", B: "GRAY!", C: "GRAY", D: "GRAY" }}
+            height={195}
+          />
+          <p className="text-xs text-slate-300">Edge <code className="text-rose-300">D→B</code> targets <code className="text-rose-300">B</code> while <code className="text-rose-300">B</code> is still <strong>GRAY</strong> on the active recursion stack — proving cycle <code className="text-amber-300">B→C→D→B</code>!</p>
+        </div>
+      </section>
     </GraphTopicLayout>
   );
 }

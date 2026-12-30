@@ -47,6 +47,17 @@ export default function Topic7() {
   }, [pivotK]);
 
   const nodeStates = pivotK >= 0 ? { [String(pivotK)]: "active" } : {};
+  const edgeStates = {};
+  if (pivotK >= 0) {
+    FW_EDGES.forEach((e) => {
+      if (e.from === String(pivotK) || e.to === String(pivotK)) {
+        edgeStates[e.id] = "active";
+      }
+    });
+  }
+  const badges = Object.fromEntries(
+    FW_NODES.map((n, idx) => [n.id, matrix[0][idx] >= INF ? "d0=∞" : `d0=${matrix[0][idx]}`])
+  );
 
   return (
     <GraphTopicLayout
@@ -103,7 +114,7 @@ export default function Topic7() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-6">
-            <StudyGraphSvg nodes={FW_NODES} edges={FW_EDGES} isDirected={true} nodeStates={nodeStates} />
+            <StudyGraphSvg nodes={FW_NODES} edges={FW_EDGES} isDirected={true} nodeStates={nodeStates} edgeStates={edgeStates} badges={badges} />
           </div>
 
           <div className="lg:col-span-6 rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-3">

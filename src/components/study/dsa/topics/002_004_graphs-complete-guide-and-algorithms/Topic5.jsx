@@ -5,9 +5,27 @@ import { GRAPH_PRESETS } from "../../../../graph-algorithms/graphPresets";
 import { generateAlgorithmSteps } from "../../../../graph-algorithms/graphStepGenerators";
 import { ListOrdered, SkipBack, SkipForward, RotateCcw } from "lucide-react";
 
+const CYCLIC_DEADLOCK = {
+  nodes: [
+    { id: "A", x: 115, y: 155 },
+    { id: "B", x: 295, y: 80 },
+    { id: "C", x: 495, y: 80 },
+    { id: "D", x: 400, y: 235 },
+    { id: "E", x: 195, y: 235 },
+  ],
+  edges: [
+    { id: "e1", from: "A", to: "B" },
+    { id: "e2", from: "B", to: "C" },
+    { id: "e3", from: "C", to: "D" },
+    { id: "e4", from: "D", to: "B" },
+    { id: "e5", from: "A", to: "E" },
+  ],
+};
+
 export default function Topic5() {
+  const [mode, setMode] = useState("dag");
   const [stepIdx, setStepIdx] = useState(0);
-  const preset = GRAPH_PRESETS.course_dag;
+  const preset = mode === "dag" ? GRAPH_PRESETS.course_dag : CYCLIC_DEADLOCK;
   const data = TOPIC_DATA_PART2[5];
 
   const steps = useMemo(
@@ -47,7 +65,9 @@ export default function Topic5() {
           <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
             <ListOrdered className="w-6 h-6 text-cyan-400" /> Interactive Kahn&apos;s In-Degree Scheduler
           </h2>
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" onClick={() => { setMode("dag"); setStepIdx(0); }} className={`px-3 py-1.5 rounded-xl font-bold border cursor-pointer ${mode === "dag" ? "bg-emerald-500 text-slate-950 border-emerald-400" : "bg-slate-950 border-slate-800 text-slate-300"}`}>Valid Course DAG</button>
+            <button type="button" onClick={() => { setMode("cyclic"); setStepIdx(0); }} className={`px-3 py-1.5 rounded-xl font-bold border cursor-pointer ${mode === "cyclic" ? "bg-rose-500 text-white border-rose-400" : "bg-slate-950 border-slate-800 text-slate-300"}`}>Cycle Deadlock Graph</button>
             <button type="button" onClick={() => setStepIdx(0)} className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 cursor-pointer"><RotateCcw className="w-4 h-4" /></button>
             <button type="button" disabled={stepIdx <= 0} onClick={() => setStepIdx((i) => Math.max(0, i - 1))} className="px-3 py-1.5 rounded-xl bg-slate-800 disabled:opacity-40 font-bold cursor-pointer inline-flex items-center gap-1"><SkipBack className="w-3.5 h-3.5" /> Prev</button>
             <button type="button" disabled={stepIdx >= steps.length - 1} onClick={() => setStepIdx((i) => Math.min(steps.length - 1, i + 1))} className="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 disabled:opacity-40 font-bold cursor-pointer inline-flex items-center gap-1">Next <SkipForward className="w-3.5 h-3.5" /></button>

@@ -100,6 +100,57 @@ export default function Topic6() {
           ))}
         </div>
       </section>
+
+      {/* Side-by-Side Visual Trap: Why Dijkstra Fails & Bellman-Ford Succeeds */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-3xl bg-slate-900/80 border border-rose-500/30 p-5 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-rose-300">
+            Dijkstra Negative Trap (Greedy Lock Wrongly Returns dist[B] = 2)
+          </h3>
+          <StudyGraphSvg
+            nodes={[
+              { id: "S", x: 115, y: 155 },
+              { id: "A", x: 345, y: 75 },
+              { id: "B", x: 345, y: 235 },
+            ]}
+            edges={[
+              { id: "sa", from: "S", to: "A", weight: 5 },
+              { id: "sb", from: "S", to: "B", weight: 2 },
+              { id: "ab", from: "A", to: "B", weight: -4 },
+            ]}
+            isDirected={true}
+            nodeStates={{ S: "done", A: "active", B: "conflict" }}
+            edgeStates={{ sb: "tree", sa: "active", ab: "conflict" }}
+            badges={{ S: "0", A: "5", B: "2✗" }}
+            height={195}
+          />
+          <p className="text-xs text-slate-300">Dijkstra pops smallest <code className="text-rose-300">B=2</code> and permanently locks <code className="text-rose-300">B</code>, ignoring the cheaper negative path <code className="text-cyan-300">S→A→B = 1</code>!</p>
+        </div>
+
+        <div className="rounded-3xl bg-slate-900/80 border border-emerald-500/30 p-5 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-emerald-300">
+            Bellman-Ford V−1 Relaxation Fix (Exact dist[B] = 1 via S → A → B)
+          </h3>
+          <StudyGraphSvg
+            nodes={[
+              { id: "S", x: 115, y: 155 },
+              { id: "A", x: 345, y: 75 },
+              { id: "B", x: 345, y: 235 },
+            ]}
+            edges={[
+              { id: "sa", from: "S", to: "A", weight: 5 },
+              { id: "sb", from: "S", to: "B", weight: 2 },
+              { id: "ab", from: "A", to: "B", weight: -4 },
+            ]}
+            isDirected={true}
+            nodeStates={{ S: "done", A: "done", B: "done" }}
+            edgeStates={{ sa: "tree", ab: "relaxed", sb: "rejected" }}
+            badges={{ S: "0", A: "5", B: "1✓" }}
+            height={195}
+          />
+          <p className="text-xs text-slate-300">Full edge relaxation updates <code className="text-emerald-300">dist[B] = min(2, 5 + (-4)) = 1</code> cleanly across all <code className="text-cyan-300">V - 1</code> passes.</p>
+        </div>
+      </section>
     </GraphTopicLayout>
   );
 }

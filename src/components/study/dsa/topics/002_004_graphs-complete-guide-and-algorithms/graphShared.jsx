@@ -2,7 +2,7 @@
 // Shared SVG renderer, interactive navigation, and clean chapter layout helpers
 // for DSA Segment 2 Module 4: Complete Graph Theory & Algorithms Mastery
 
-import React from "react";
+import React, { useId } from "react";
 import { Link } from "react-router-dom";
 import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
@@ -98,6 +98,7 @@ export function StudyGraphSvg({
   onNodeClick,
   height = 290,
 }) {
+  const uid = useId().replace(/:/g, "");
   const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
   return (
@@ -107,7 +108,7 @@ export function StudyGraphSvg({
           {Object.entries(EDGE_COLORS).map(([k, v]) => (
             <marker
               key={k}
-              id={`sg-arrow-${k}`}
+              id={`sg-arrow-${uid}-${k}`}
               markerWidth="8"
               markerHeight="8"
               refX="23"
@@ -119,10 +120,10 @@ export function StudyGraphSvg({
           ))}
         </defs>
 
-        <pattern id="sg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <pattern id={`sg-grid-${uid}`} width="32" height="32" patternUnits="userSpaceOnUse">
           <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" strokeWidth="0.6" opacity="0.5" />
         </pattern>
-        <rect width="640" height="310" fill="url(#sg-grid)" />
+        <rect width="640" height="310" fill={`url(#sg-grid-${uid})`} />
 
         {edges.map((e, idx) => {
           const u = nodeMap[e.from];
@@ -173,7 +174,7 @@ export function StudyGraphSvg({
                 strokeWidth={st.width}
                 strokeDasharray={st.dash}
                 opacity={st.opacity}
-                markerEnd={edgeDirected && e.from !== e.to ? `url(#sg-arrow-${stKey})` : undefined}
+                markerEnd={edgeDirected && e.from !== e.to ? `url(#sg-arrow-${uid}-${stKey})` : undefined}
               />
               {showWeights && e.weight !== undefined && (() => {
                 const wStr = String(e.weight);

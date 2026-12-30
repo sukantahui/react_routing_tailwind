@@ -106,7 +106,7 @@ export default function Topic0() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <Network className="w-6 h-6 text-cyan-400" /> Interactive SVG Graph Inspector (13 Live Diagrams)
+            <Network className="w-6 h-6 text-cyan-400" /> Interactive SVG Graph Inspector (20 Live Diagrams)
           </h2>
           <span className="text-xs font-mono px-3 py-1 rounded-full bg-slate-950 border border-slate-700 text-amber-300">
             Active: {preset.label}
@@ -281,7 +281,9 @@ export default function Topic0() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredCatalog.map((item) => (
+          {filteredCatalog.map((item) => {
+            const cardPreset = GRAPH_SVG_PRESETS.find((p) => p.id === item.presetId);
+            return (
             <article
               key={item.id}
               className="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 transition p-5 flex flex-col justify-between space-y-3 shadow-lg"
@@ -304,6 +306,18 @@ export default function Topic0() {
                   </button>
                 </div>
 
+                {cardPreset && (
+                  <StudyGraphSvg
+                    nodes={cardPreset.nodes}
+                    edges={cardPreset.edges}
+                    isDirected={cardPreset.isDirected}
+                    showWeights={cardPreset.showWeights}
+                    nodeStates={cardPreset.nodeStates || {}}
+                    edgeStates={cardPreset.edgeStates || {}}
+                    height={165}
+                  />
+                )}
+
                 <div className="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-[11px] font-mono text-amber-300">
                   Formal: {item.formal}
                 </div>
@@ -324,7 +338,8 @@ export default function Topic0() {
                 <span><strong>Pitfall:</strong> {item.pitfall}</span>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 

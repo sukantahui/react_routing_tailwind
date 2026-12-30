@@ -81,6 +81,40 @@ export default function Topic3() {
           </div>
         </div>
       </section>
+
+      {/* All 4 DFS Edge Classifications Visual Diagram */}
+      <section className="rounded-3xl bg-slate-900/80 border border-indigo-500/30 p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base sm:text-lg font-bold text-white">
+            Visual Map: All 4 DFS Directed Edge Types at a Glance
+          </h3>
+          <span className="text-xs font-mono text-amber-300">Green=Tree · Red=Back (Cycle!) · Cyan=Forward · Amber Dashed=Cross</span>
+        </div>
+        <StudyGraphSvg
+          nodes={[
+            { id: "A", x: 115, y: 155 },
+            { id: "B", x: 280, y: 75 },
+            { id: "C", x: 460, y: 75 },
+            { id: "D", x: 280, y: 235 },
+            { id: "E", x: 485, y: 235 },
+          ]}
+          edges={[
+            { id: "t1", from: "A", to: "B" },
+            { id: "t2", from: "B", to: "C" },
+            { id: "back", from: "C", to: "A" },
+            { id: "fwd", from: "A", to: "C" },
+            { id: "t3", from: "A", to: "D" },
+            { id: "crs", from: "D", to: "E" },
+            { id: "crs2", from: "B", to: "E" },
+          ]}
+          isDirected={true}
+          showWeights={false}
+          nodeStates={{ A: "done", B: "active", C: "conflict", D: "done", E: "frontier" }}
+          edgeStates={{ t1: "tree", t2: "tree", t3: "tree", back: "conflict", fwd: "relaxed", crs: "active", crs2: "tree" }}
+          badges={{ A: "1/10", B: "2/7", C: "3/4", D: "8/9", E: "5/6" }}
+          height={230}
+        />
+      </section>
     </GraphTopicLayout>
   );
 }

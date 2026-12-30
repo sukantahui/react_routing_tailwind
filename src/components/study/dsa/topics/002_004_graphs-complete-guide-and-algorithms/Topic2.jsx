@@ -89,6 +89,37 @@ export default function Topic2() {
           </div>
         </div>
       </section>
+
+      {/* Diamond BFS Duplicate Prevention Visual */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center rounded-3xl bg-slate-900/80 border border-emerald-500/30 p-5">
+        <div className="space-y-2">
+          <h3 className="text-base sm:text-lg font-bold text-emerald-300">
+            Visual Proof: Why Diamond Graphs Need Enqueue-Time Marking
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            In this 4-node diamond, both <code className="text-cyan-300">B</code> and <code className="text-cyan-300">C</code> reach <code className="text-amber-300">D</code> at Level 2. Because <code className="text-cyan-300">B</code> marks <code className="text-amber-300">visited[D] = true</code> <strong>the instant B pushes D</strong>, node <code className="text-cyan-300">C</code> safely skips edge <code className="text-rose-300">C—D</code> without creating duplicate Queue entries!
+          </p>
+        </div>
+        <StudyGraphSvg
+          nodes={[
+            { id: "A", x: 110, y: 155 },
+            { id: "B", x: 310, y: 75 },
+            { id: "C", x: 310, y: 235 },
+            { id: "D", x: 520, y: 155 },
+          ]}
+          edges={[
+            { id: "b1", from: "A", to: "B" },
+            { id: "b2", from: "A", to: "C" },
+            { id: "b3", from: "B", to: "D" },
+            { id: "b4", from: "C", to: "D" },
+          ]}
+          showWeights={false}
+          nodeStates={{ A: "done", B: "active", C: "frontier", D: "frontier" }}
+          edgeStates={{ b1: "tree", b2: "tree", b3: "relaxed", b4: "rejected" }}
+          badges={{ A: "L=0", B: "L=1", C: "L=1", D: "L=2✓" }}
+          height={200}
+        />
+      </section>
     </GraphTopicLayout>
   );
 }
