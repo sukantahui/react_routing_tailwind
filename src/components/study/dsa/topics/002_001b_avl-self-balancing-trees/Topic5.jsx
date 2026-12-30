@@ -3,18 +3,22 @@ import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
-import { AvlModuleNav, AvlTreeSvg, computeDynamicH, insertAVLWithLog } from "./avlShared";
+import { AvlModuleNav, AvlTreeSvg, computeDynamicH, insertAVLWithLog, insertRawBST } from "./avlShared";
 import questions from "./topic5_files/topic5_questions";
 import noteText from "./topic5_files/topic5_note.txt?raw";
 import demoCode from "./topic5_files/avl_vs_bst_benchmark_demo.c?raw";
 import { Gauge, Terminal } from "lucide-react";
 
 export default function Topic5() {
-  const [nCount, setNCount] = useState(15);
+  const [nCount, setNCount] = useState(7);
 
-  // Build AVL from 1..nCount
+  // Build both Skewed BST and Balanced AVL side-by-side from sorted 1..nCount
   let avlTree = null;
-  for (let i = 1; i <= nCount; i++) avlTree = insertAVLWithLog(avlTree, i * 5).root;
+  let bstTree = null;
+  for (let i = 1; i <= nCount; i++) {
+    avlTree = insertAVLWithLog(avlTree, i * 5).root;
+    if (i <= 7) bstTree = insertRawBST(bstTree, i * 5);
+  }
   const avlH = computeDynamicH(avlTree);
 
   return (
@@ -75,8 +79,19 @@ export default function Topic5() {
           </div>
         </div>
 
-        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4">
-          <AvlTreeSvg tree={avlTree} showBF={true} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="bg-slate-950 border border-rose-500/30 rounded-2xl p-4 space-y-2">
+            <div className="text-xs font-mono font-bold text-rose-300">
+              Unbalanced Sorted BST (First 7 Keys &rarr; Height 7 Skewed Chain!)
+            </div>
+            <AvlTreeSvg tree={bstTree} showBF={true} heightPx={320} />
+          </div>
+          <div className="bg-slate-950 border border-emerald-500/30 rounded-2xl p-4 space-y-2">
+            <div className="text-xs font-mono font-bold text-emerald-300">
+              AVL Self-Balanced ({nCount} Sorted Keys &rarr; Height {avlH} Log Tree!)
+            </div>
+            <AvlTreeSvg tree={avlTree} showBF={true} heightPx={320} />
+          </div>
         </div>
       </section>
 

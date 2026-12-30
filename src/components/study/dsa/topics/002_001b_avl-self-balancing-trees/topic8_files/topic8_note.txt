@@ -1,0 +1,29 @@
+======================================================================
+AVL TOPIC 8: AUGMENTED ORDER-STATISTIC AVL TREES (K-th & RANK)
+Coder & AccoTax — DSA Mastery
+======================================================================
+
+1. AUGMENTED NODE INVARIANT
+   struct OsAVLNode {
+       int key;
+       int height;   // Balanced structural invariant (1-based)
+       int size;     // Augmented data invariant: 1 + size(L) + size(R)
+       OsAVLNode *left, *right;
+   };
+
+2. WHY ORDER-STATISTICS MATTER
+   - Plain Inorder k-th smallest takes O(k) -> O(N) time.
+   - Augmented AVL computes kthSmallest(k), rank(x), and countInRange(L, R)
+     in strict O(log N) worst-case time!
+
+3. ROTATION UPDATE ORDER (CRITICAL!)
+   Inside rotateRight(z) or rotateLeft(z):
+     z->left = T3; y->right = z;
+     updateStats(z);  // CHILD first!
+     updateStats(y);  // PARENT second!
+
+4. K-th SMALLEST TRACE RULE (1-INDEXED)
+   Let currRank = getSize(root->left) + 1;
+   - If k == currRank -> Return root->key (FOUND!)
+   - If k < currRank  -> Descend LEFT keeping k unchanged
+   - If k > currRank  -> Descend RIGHT with remaining k - currRank

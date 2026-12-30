@@ -3,7 +3,7 @@ import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
-import { AvlTreeSvg, AvlModuleNav, buildMinimalFibonacciAVL, countNodes, computeDynamicH, deleteAVLWithLog, getInorder, insertAVLWithLog } from "./avlShared";
+import { AvlTreeSvg, AvlModuleNav, MiniAvlSvg, buildMinimalFibonacciAVL, countNodes, computeDynamicH, deleteAVLWithLog, getInorder, insertAVLWithLog } from "./avlShared";
 import questions from "./topic4_files/topic4_questions";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import demoCode from "./topic4_files/avl_deletion_complete_demo.c?raw";
@@ -126,6 +126,49 @@ export default function Topic4() {
             {showAns ? "Hide Exam Question" : "Show Exam Question"}
           </button>
         </div>
+
+        {/* Visual Contrast: Why L0 Stops vs Why L+1 / L-1 Cascades Upward */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <MiniAvlSvg
+            label="L0 / R0: BF(Child)=0 (STOPS!)"
+            nodes={[
+              { v: 30, x: 145, y: 35, bf: "+2", role: "danger" },
+              { v: 20, x: 85, y: 80, bf: "0", role: "ok" },
+              { v: 10, x: 45, y: 125, bf: "0", role: "ok" },
+              { v: 25, x: 125, y: 125, bf: "0", role: "ok" },
+            ]}
+            edges={[
+              { x1: 145, y1: 35, x2: 85, y2: 80 },
+              { x1: 85, y1: 80, x2: 45, y2: 125 },
+              { x1: 85, y1: 80, x2: 125, y2: 125 },
+            ]}
+          />
+          <MiniAvlSvg
+            label="L+1 / R-1: Same Sign (CASCADES)"
+            nodes={[
+              { v: 30, x: 145, y: 35, bf: "+2", role: "danger" },
+              { v: 20, x: 85, y: 80, bf: "+1", role: "warn" },
+              { v: 10, x: 45, y: 125, bf: "0", role: "ok" },
+            ]}
+            edges={[
+              { x1: 145, y1: 35, x2: 85, y2: 80 },
+              { x1: 85, y1: 80, x2: 45, y2: 125 },
+            ]}
+          />
+          <MiniAvlSvg
+            label="L-1 / R+1: Opposite (DOUBLE + CASCADE)"
+            nodes={[
+              { v: 30, x: 145, y: 35, bf: "+2", role: "danger" },
+              { v: 10, x: 80, y: 80, bf: "-1", role: "warn" },
+              { v: 20, x: 120, y: 125, bf: "0", role: "ok" },
+            ]}
+            edges={[
+              { x1: 145, y1: 35, x2: 80, y2: 80 },
+              { x1: 80, y1: 80, x2: 120, y2: 125, highlight: true },
+            ]}
+          />
+        </div>
+
         <div className="overflow-x-auto">
           <table className="w-full text-xs font-mono text-left border-collapse border border-slate-800">
             <thead className="bg-slate-950 text-amber-300">

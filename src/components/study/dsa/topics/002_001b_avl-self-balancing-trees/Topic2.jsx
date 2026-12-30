@@ -3,7 +3,7 @@ import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
-import { AvlTreeSvg, AvlModuleNav, makeNode, rotateLeft, rotateRight } from "./avlShared";
+import { AvlTreeSvg, AvlModuleNav, MiniAvlSvg, makeNode, rotateLeft, rotateRight } from "./avlShared";
 import questions from "./topic2_files/topic2_questions";
 import noteText from "./topic2_files/topic2_note.txt?raw";
 import demoCode from "./topic2_files/avl_double_rotations_demo.c?raw";
@@ -149,7 +149,7 @@ export default function Topic2() {
               <div className="font-bold text-purple-300 text-sm">{cur.title}</div>
               <p className="text-slate-300 leading-relaxed">{cur.explain}</p>
             </div>
-            <div className="bg-amber-950/30 border border-amber-500/30 rounded-2xl p-4 space-y-1.5">
+          <div className="bg-amber-950/30 border border-amber-500/30 rounded-2xl p-4 space-y-1.5">
               <div className="font-bold text-amber-300 flex items-center gap-1.5">
                 <PenTool className="w-3.5 h-3.5" /> Exam Paper Shortcut
               </div>
@@ -158,6 +158,40 @@ export default function Topic2() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Visual 3-Step Strip At A Glance */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+          <MiniAvlSvg
+            label={caseType === "LR" ? "Step 0: Bent LR (+2, -1)" : "Step 0: Bent RL (-2, +1)"}
+            nodes={caseType === "LR"
+              ? [{ v: 30, x: 145, y: 35, bf: "+2", role: "danger" }, { v: 10, x: 80, y: 80, bf: "-1", role: "warn" }, { v: 20, x: 120, y: 125, bf: "0", role: "warn" }]
+              : [{ v: 10, x: 95, y: 35, bf: "-2", role: "danger" }, { v: 30, x: 160, y: 80, bf: "+1", role: "warn" }, { v: 20, x: 120, y: 125, bf: "0", role: "warn" }]}
+            edges={caseType === "LR"
+              ? [{ x1: 145, y1: 35, x2: 80, y2: 80 }, { x1: 80, y1: 80, x2: 120, y2: 125, highlight: true }]
+              : [{ x1: 95, y1: 35, x2: 160, y2: 80 }, { x1: 160, y1: 80, x2: 120, y2: 125, highlight: true }]}
+          />
+          <MiniAvlSvg
+            label={caseType === "LR" ? "Step 1: LeftRotate(10) -> LL" : "Step 1: RightRotate(30) -> RR"}
+            nodes={caseType === "LR"
+              ? [{ v: 30, x: 155, y: 35, bf: "+2", role: "danger" }, { v: 20, x: 110, y: 80, bf: "+1", role: "warn" }, { v: 10, x: 65, y: 125, bf: "0", role: "ok" }]
+              : [{ v: 10, x: 85, y: 35, bf: "-2", role: "danger" }, { v: 20, x: 130, y: 80, bf: "-1", role: "warn" }, { v: 30, x: 175, y: 125, bf: "0", role: "ok" }]}
+            edges={caseType === "LR"
+              ? [{ x1: 155, y1: 35, x2: 110, y2: 80 }, { x1: 110, y1: 80, x2: 65, y2: 125, highlight: true }]
+              : [{ x1: 85, y1: 35, x2: 130, y2: 80 }, { x1: 130, y1: 80, x2: 175, y2: 125, highlight: true }]}
+          />
+          <MiniAvlSvg
+            label="Step 2: Rotate Root -> Balanced!"
+            nodes={[
+              { v: 20, x: 120, y: 40, bf: "0", role: "ok" },
+              { v: 10, x: 65, y: 105, bf: "0", role: "ok" },
+              { v: 30, x: 175, y: 105, bf: "0", role: "ok" },
+            ]}
+            edges={[
+              { x1: 120, y1: 40, x2: 65, y2: 105, highlight: true },
+              { x1: 120, y1: 40, x2: 175, y2: 105, highlight: true },
+            ]}
+          />
         </div>
       </section>
 

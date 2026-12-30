@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import {
   AvlTreeSvg,
   AvlModuleNav,
+  MiniAvlSvg,
   buildMinimalFibonacciAVL,
   computeDynamicH,
   countNodes,
@@ -157,9 +158,53 @@ export default function Topic0() {
           <strong>Exam Drill:</strong> Calculate the minimum &amp; maximum nodes in an AVL tree of height <strong>h = 5</strong> (1-based).
         </p>
         {showFibAns && (
-          <div className="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-4 text-xs font-mono text-emerald-300 space-y-1">
-            <div>Min Nodes: N(1)=1, N(2)=2, N(3)=4, N(4)=7, N(5)=7+4+1 = 12 nodes!</div>
-            <div>Max Nodes (Full Binary Tree): 2^5 - 1 = 31 nodes!</div>
+          <div className="space-y-4">
+            <div className="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-4 text-xs font-mono text-emerald-300 space-y-1">
+              <div>Min Nodes Recurrence: N(h) = N(h-1) + N(h-2) + 1</div>
+              <div>N(1)=1, N(2)=2, N(3)=4, N(4)=7, N(5)=7+4+1 = 12 nodes! | Max Full Nodes (h=5): 2^5 - 1 = 31.</div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <MiniAvlSvg label="N(1) = 1 node" nodes={[{ v: 10, x: 120, y: 70, bf: "0", role: "ok" }]} />
+              <MiniAvlSvg
+                label="N(2) = 2 nodes"
+                nodes={[{ v: 20, x: 120, y: 45, bf: "+1", role: "warn" }, { v: 10, x: 75, y: 100, bf: "0", role: "ok" }]}
+                edges={[{ x1: 120, y1: 45, x2: 75, y2: 100 }]}
+              />
+              <MiniAvlSvg
+                label="N(3) = 4 nodes"
+                nodes={[
+                  { v: 30, x: 120, y: 35, bf: "+1", role: "warn" },
+                  { v: 20, x: 70, y: 80, bf: "+1", role: "warn" },
+                  { v: 40, x: 170, y: 80, bf: "0", role: "ok" },
+                  { v: 10, x: 40, y: 128, bf: "0", role: "ok" },
+                ]}
+                edges={[
+                  { x1: 120, y1: 35, x2: 70, y2: 80 },
+                  { x1: 120, y1: 35, x2: 170, y2: 80 },
+                  { x1: 70, y1: 80, x2: 40, y2: 128 },
+                ]}
+              />
+              <MiniAvlSvg
+                label="N(4) = 7 nodes"
+                nodes={[
+                  { v: 50, x: 120, y: 30, bf: "+1", role: "warn" },
+                  { v: 30, x: 70, y: 72, bf: "+1", role: "warn" },
+                  { v: 60, x: 170, y: 72, bf: "+1", role: "warn" },
+                  { v: 20, x: 42, y: 112, bf: "+1", role: "warn" },
+                  { v: 40, x: 96, y: 112, bf: "0", role: "ok" },
+                  { v: 70, x: 196, y: 112, bf: "0", role: "ok" },
+                  { v: 10, x: 25, y: 142, bf: "0", role: "ok" },
+                ]}
+                edges={[
+                  { x1: 120, y1: 30, x2: 70, y2: 72 },
+                  { x1: 120, y1: 30, x2: 170, y2: 72 },
+                  { x1: 70, y1: 72, x2: 42, y2: 112 },
+                  { x1: 70, y1: 72, x2: 96, y2: 112 },
+                  { x1: 170, y1: 72, x2: 196, y2: 112 },
+                  { x1: 42, y1: 112, x2: 25, y2: 142 },
+                ]}
+              />
+            </div>
           </div>
         )}
       </section>

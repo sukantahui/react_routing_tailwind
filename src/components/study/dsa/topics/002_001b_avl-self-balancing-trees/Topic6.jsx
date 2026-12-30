@@ -128,20 +128,29 @@ export default function Topic6() {
         <h2 className="text-xl font-bold text-white">Self-Test Notebook Drills (Draw First, Then Reveal!)</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start text-xs">
           {[
-            { id: "d1", q: "Insert [50, 40, 30, 20, 10] into an empty AVL tree.", a: "Step 1: [50,40,30] -> LL at 50 -> 40(30,50). Step 2: add 20,10 -> LL at 30 -> 20(10,30). Final Root=40 (L=20(10,30), R=50), Height=3!" },
-            { id: "d2", q: "Insert [15, 20, 24, 10, 13, 7, 30, 36, 25] into an empty AVL tree.", a: "Check key milestones: [15,20,24]->RR->20(15,24); +10,13->LR at 15->13(10,15); +7->LL at 20->13 rises to Root! +30,36->RR at 24->30; +25->Preorder ends centered around Root 13/20!" }
+            { id: "d1", keys: [50, 40, 30, 20, 10], q: "Insert [50, 40, 30, 20, 10] into an empty AVL tree.", a: "Step 1: [50,40,30] -> LL at 50 -> 40(30,50). Step 2: add 20,10 -> LL at 30 -> 20(10,30). Final Root=40 (L=20(10,30), R=50), Height=3!" },
+            { id: "d2", keys: [15, 20, 24, 10, 13, 7, 30, 36, 25], q: "Insert [15, 20, 24, 10, 13, 7, 30, 36, 25] into an empty AVL tree.", a: "[15,20,24]->RR->20(15,24); +10,13->LR->13(10,15); +7->LL at 20->Root 13; +30,36->RR->30; +25->RL at 24 -> Balanced Height=4!" }
           ].map((item) => {
             const shown = Boolean(showDrills[item.id]);
+            let solTree = null;
+            if (shown) {
+              for (const kv of item.keys) solTree = insertAVLWithLog(solTree, kv).root;
+            }
             return (
               <div key={item.id} className="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="font-semibold text-white">{item.q}</div>
-                  <button type="button" onClick={() => setShowDrills((p) => ({ ...p, [item.id]: !p[item.id] }))} className="px-3 py-1 rounded-lg bg-amber-600 text-white font-bold shrink-0 flex items-center gap-1">
+                  <button type="button" onClick={() => setShowDrills((p) => ({ ...p, [item.id]: !p[item.id] }))} className="px-3 py-1 rounded-lg bg-amber-600 text-white font-bold shrink-0 flex items-center gap-1 cursor-pointer">
                     {shown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     {shown ? "Hide" : "Reveal"}
                   </button>
                 </div>
-                {shown && <div className="font-mono text-emerald-300 bg-emerald-950/30 p-3 rounded-lg border border-emerald-500/30">{item.a}</div>}
+                {shown && (
+                  <div className="space-y-3">
+                    <div className="font-mono text-emerald-300 bg-emerald-950/30 p-3 rounded-lg border border-emerald-500/30">{item.a}</div>
+                    <AvlTreeSvg tree={solTree} showBF={true} heightPx={260} />
+                  </div>
+                )}
               </div>
             );
           })}

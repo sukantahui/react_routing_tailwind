@@ -172,7 +172,8 @@ export const layoutAVLTree = (node, depth = 0, minX = 36, maxX = 724, yStep = 66
   const y = 46 + depth * yStep;
   const h = computeDynamicH(node);
   const bf = getBF(node);
-  const cur = { val: node.val, x, y, h, bf, unbalanced: Math.abs(bf) > 1 };
+  const sz = countNodes(node);
+  const cur = { val: node.val, x, y, h, bf, sz, unbalanced: Math.abs(bf) > 1 };
   const nodes = [cur];
   const edges = [];
 
@@ -213,13 +214,16 @@ export function AvlTreeSvg({
   successNodes = [],
   showBF = true,
   showHeight = false,
+  showSize = false,
   onNodeClick = null,
   heightPx = 360,
 }) {
-  const layout = layoutAVLTree(tree, 0, 36, 724, 66);
+  const depth = computeDynamicH(tree);
+  const viewH = Math.max(360, 76 + depth * 64);
+  const layout = layoutAVLTree(tree, 0, 36, 724, 64);
 
   return (
-    <svg viewBox="0 0 760 360" className="w-full h-auto bg-slate-950 rounded-xl" style={{ maxHeight: `${heightPx}px` }}>
+    <svg viewBox={`0 0 760 ${viewH}`} className="w-full h-auto bg-slate-950 rounded-xl" style={{ maxHeight: `${Math.max(heightPx, viewH)}px` }}>
       {layout.edges.map((e, idx) => (
         <line key={idx} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke="#334155" strokeWidth="2.2" />
       ))}
@@ -285,6 +289,11 @@ export function AvlTreeSvg({
               {showHeight && (
                 <text x={n.x - 24} y={n.y - 13} textAnchor="middle" fill="#94a3b8" fontSize="9" fontFamily="monospace">
                   h={n.h}
+                </text>
+              )}
+              {showSize && (
+                <text x={n.x} y={n.y + 33} textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                  sz={n.sz}
                 </text>
               )}
             </g>
@@ -371,29 +380,41 @@ const AVL_CHAPTERS = [
   { idx: 5, label: "5: Complexity & AVL vs BST" },
   { idx: 6, label: "6: Pen & Paper Exam Lab" },
   { idx: 7, label: "7: 12 C Practical Projects" },
+  { idx: 8, label: "8: Order-Statistic AVL (K-th)" },
+  { idx: 9, label: "9: Bug Hunter & Conventions" },
 ];
 
 export function AvlModuleNav({ current }) {
   return (
-    <div className="flex flex-wrap gap-1.5 pt-2">
-      {AVL_CHAPTERS.map((ch) =>
-        ch.idx === current ? (
-          <span
-            key={ch.idx}
-            className="px-2.5 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold"
-          >
-            {ch.label}
-          </span>
-        ) : (
-          <Link
-            key={ch.idx}
-            to={`/dsa/topic/002_001b_avl-self-balancing-trees/${ch.idx}`}
-            className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium transition"
-          >
-            {ch.label}
-          </Link>
-        )
-      )}
+    <div className="space-y-2.5 pt-2">
+      <div className="flex flex-wrap gap-1.5">
+        {AVL_CHAPTERS.map((ch) =>
+          ch.idx === current ? (
+            <span
+              key={ch.idx}
+              className="px-2.5 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold"
+            >
+              {ch.label}
+            </span>
+          ) : (
+            <Link
+              key={ch.idx}
+              to={`/dsa/topic/002_001b_avl-self-balancing-trees/${ch.idx}`}
+              className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium transition"
+            >
+              {ch.label}
+            </Link>
+          )
+        )}
+      </div>
+      <div>
+        <Link
+          to="/BinaryTreeVisualizer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-teal-500/20 to-indigo-500/20 border border-teal-400/40 text-teal-200 hover:text-white text-xs font-bold transition"
+        >
+          Open Full Interactive AVL &amp; Binary Tree Visualizer Tool &rarr;
+        </Link>
+      </div>
     </div>
   );
 }

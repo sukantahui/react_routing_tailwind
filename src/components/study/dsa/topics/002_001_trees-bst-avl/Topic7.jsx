@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
@@ -1598,6 +1599,30 @@ T2  T3                   T3  T4`}
 
         {/* SECTION 9: MENTOR CARD */}
         <section ref={addRef} className="reveal-section max-w-6xl mx-auto mb-12">
+          <div className="mb-8 rounded-2xl bg-gradient-to-r from-teal-950/70 via-slate-900 to-sky-950/70 border border-teal-500/40 p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-xs font-mono uppercase tracking-wider text-teal-300 font-bold">
+                Dedicated 10-Chapter AVL Deep-Dive Module
+              </div>
+              <div className="text-sm sm:text-base font-bold text-white">
+                Explore AVL Insertion, Cascading Deletion (L0/L+1/L-1), Order-Statistics (k-th Smallest), &amp; Bug Hunter
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to="/dsa/module/002_001b_avl-self-balancing-trees"
+                className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition"
+              >
+                Open Full AVL Module (10 Chapters) &rarr;
+              </Link>
+              <Link
+                to="/BinaryTreeVisualizer"
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 text-xs font-bold transition"
+              >
+                Interactive AVL Visualizer
+              </Link>
+            </div>
+          </div>
           <Teacher
             topicName="AVL Balance Factor & Rotations (LL, RR, LR, RL)"
             note="Whenever you trace an AVL rotation on paper, write the Inorder sequence first! A valid rotation never changes left-to-right sorted order — it only lifts the middle key to equalize left and right subtree heights."

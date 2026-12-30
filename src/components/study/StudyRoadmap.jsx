@@ -50,44 +50,68 @@ import TeacherProfileCard, { defaultTeacher } from "./common/TeacherProfileCard"
 const TopicBengaliExplanationModal = lazy(() => import("../../common/TopicBengaliExplanationModal"));
 const ExcelTeachingWorkbench = lazy(() => import("./excel/ExcelTeachingWorkbench"));
 
-// Subtle, refined segment themes (calm & soothing)
+// Subtle, refined segment themes (calm, low-glare & soothing)
 const SEGMENT_THEMES = [
   {
     name: "sky",
-    badge: "bg-slate-900/70 text-sky-300 border-slate-700/50",
-    accent: "text-sky-400",
-    border: "border-slate-800/50 hover:border-slate-700/60",
-    dot: "bg-sky-400"
+    badge: "bg-sky-950/50 text-sky-300 border-sky-700/40",
+    accent: "text-sky-300",
+    border: "border-slate-800/60 hover:border-sky-700/45",
+    leftBar: "border-l-sky-400/60",
+    dot: "bg-sky-400",
+    bar: "from-sky-400/80 to-cyan-400/80",
   },
   {
     name: "teal",
-    badge: "bg-slate-900/70 text-teal-300 border-slate-700/50",
-    accent: "text-teal-400",
-    border: "border-slate-800/50 hover:border-slate-700/60",
-    dot: "bg-teal-400"
-  },
-  {
-    name: "amber",
-    badge: "bg-slate-900/70 text-amber-300 border-slate-700/50",
-    accent: "text-amber-400",
-    border: "border-slate-800/50 hover:border-slate-700/60",
-    dot: "bg-amber-400"
+    badge: "bg-teal-950/50 text-teal-300 border-teal-700/40",
+    accent: "text-teal-300",
+    border: "border-slate-800/60 hover:border-teal-700/45",
+    leftBar: "border-l-teal-400/60",
+    dot: "bg-teal-400",
+    bar: "from-teal-400/80 to-emerald-400/80",
   },
   {
     name: "indigo",
-    badge: "bg-slate-900/70 text-indigo-300 border-slate-700/50",
-    accent: "text-indigo-400",
-    border: "border-slate-800/50 hover:border-slate-700/60",
-    dot: "bg-indigo-400"
+    badge: "bg-indigo-950/50 text-indigo-300 border-indigo-700/40",
+    accent: "text-indigo-300",
+    border: "border-slate-800/60 hover:border-indigo-700/45",
+    leftBar: "border-l-indigo-400/60",
+    dot: "bg-indigo-400",
+    bar: "from-indigo-400/80 to-sky-400/80",
   },
   {
-    name: "rose",
-    badge: "bg-slate-900/70 text-rose-300 border-slate-700/50",
-    accent: "text-rose-400",
-    border: "border-slate-800/50 hover:border-slate-700/60",
-    dot: "bg-rose-400"
-  }
+    name: "amber",
+    badge: "bg-amber-950/45 text-amber-300 border-amber-700/40",
+    accent: "text-amber-300",
+    border: "border-slate-800/60 hover:border-amber-700/45",
+    leftBar: "border-l-amber-400/60",
+    dot: "bg-amber-400",
+    bar: "from-amber-400/80 to-orange-300/80",
+  },
+  {
+    name: "violet",
+    badge: "bg-violet-950/45 text-violet-300 border-violet-700/40",
+    accent: "text-violet-300",
+    border: "border-slate-800/60 hover:border-violet-700/45",
+    leftBar: "border-l-violet-400/60",
+    dot: "bg-violet-400",
+    bar: "from-violet-400/80 to-indigo-400/80",
+  },
 ];
+
+function formatSegmentChipLabel(rawTitle = "") {
+  const clean = String(rawTitle).replace(/–/g, "-");
+  const dashIdx = clean.indexOf(" - ");
+  if (dashIdx === -1) return clean.slice(0, 28);
+  const rawPrefix = clean.slice(0, dashIdx).trim();
+  const shortPrefix = rawPrefix
+    .replace(/^Special Segment/i, "Special")
+    .replace(/^Segment\s+/i, "Seg ");
+  let rest = clean.slice(dashIdx + 3).trim();
+  rest = rest.replace(/^Master Class:\s*/i, "").split(/[:]/)[0].trim();
+  if (rest.length > 22) rest = `${rest.slice(0, 20).trim()}…`;
+  return `${shortPrefix} · ${rest}`;
+}
 
 // Helper to highlight matching search words in titles & topics
 function HighlightedText({ text, search }) {
@@ -795,7 +819,13 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-slate-800 selection:text-slate-200">
+    <div className="min-h-screen bg-[#0b1120] text-slate-100 selection:bg-sky-500/20 selection:text-sky-100 relative overflow-x-hidden">
+      {/* Gentle diffused ambient glow (soothing low-contrast atmosphere) */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -top-40 -left-32 w-[34rem] h-[34rem] rounded-full bg-sky-500/[0.06] blur-3xl" />
+        <div className="absolute top-1/4 -right-32 w-[30rem] h-[30rem] rounded-full bg-teal-500/[0.05] blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 w-[28rem] h-[28rem] rounded-full bg-indigo-500/[0.04] blur-3xl" />
+      </div>
       <StudyTrackSeo type="roadmap" roadmapData={roadmapData} />
       
       {/* ========================================================== */}
@@ -815,40 +845,86 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
         )}
       </AnimatePresence>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
 
         {/* ========================================================== */}
         {/* Course Header & Hero */}
         {/* ========================================================== */}
-        <header className="mb-10 text-center relative">
+        <header className="mb-8 text-center relative rounded-3xl bg-gradient-to-b from-slate-900/75 via-slate-900/50 to-slate-900/30 border border-slate-700/45 px-5 sm:px-10 py-7 sm:py-9 shadow-xl backdrop-blur-md">
           
           {/* Top Pill Badges */}
           <div className="inline-flex flex-wrap items-center justify-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-950/60 text-slate-200 border border-slate-700/50">
               <GraduationCap size={13} className="text-sky-400" />
               {roadmapData.subjectCode || "LLM104"} · {roadmapData.course?.program || "Master of Law"}
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-950/60 text-slate-200 border border-slate-700/50">
               <Compass size={13} className="text-indigo-400" />
               {roadmapData.course?.semester || "Semester-I"} · {roadmapData.course?.academicYear || "2026"}
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-950/60 text-slate-200 border border-slate-700/50">
               <Clock size={13} className="text-emerald-400" />
               {roadmapData.course?.credits || 4} Credits ({roadmapData.course?.totalAllottedHours || 60} Total Hours)
             </span>
           </div>
 
           {/* Main Title */}
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white mb-3">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-slate-50 via-sky-100 to-teal-200 bg-clip-text text-transparent mb-3">
             {roadmapData.trackTitle || "Quantitative Analysis"}
           </h1>
 
           {/* Description */}
-          <p className="max-w-3xl mx-auto text-slate-400 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
+          <p className="max-w-3xl mx-auto text-slate-300/85 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
             {roadmapData.description}
           </p>
+
+          {/* DSA Quick Visual Studios Ribbon */}
+          {(subjectKey === "dsa" || roadmapData?.folder === "dsa") && (
+            <div className="max-w-4xl mx-auto mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-left">
+              <Link
+                to="/dsa/module/000_000_how-to-calculate-time-complexity-easy-guide"
+                className="group p-3 rounded-2xl bg-slate-950/55 hover:bg-slate-900/85 border border-sky-500/25 hover:border-sky-400/50 transition"
+              >
+                <div className="text-[10px] font-mono uppercase tracking-wider text-sky-300 font-semibold">Start Easy</div>
+                <div className="text-xs font-semibold text-slate-100 group-hover:text-sky-200 mt-0.5 flex items-center justify-between">
+                  <span>Time Complexity Guide</span>
+                  <ArrowRight size={12} className="text-sky-400 shrink-0" />
+                </div>
+              </Link>
+              <Link
+                to="/dsa/module/002_001b_avl-self-balancing-trees"
+                className="group p-3 rounded-2xl bg-slate-950/55 hover:bg-slate-900/85 border border-teal-500/25 hover:border-teal-400/50 transition"
+              >
+                <div className="text-[10px] font-mono uppercase tracking-wider text-teal-300 font-semibold">10 Chapters</div>
+                <div className="text-xs font-semibold text-slate-100 group-hover:text-teal-200 mt-0.5 flex items-center justify-between">
+                  <span>AVL Self-Balancing Trees</span>
+                  <ArrowRight size={12} className="text-teal-400 shrink-0" />
+                </div>
+              </Link>
+              <Link
+                to="/BinaryTreeVisualizer"
+                className="group p-3 rounded-2xl bg-slate-950/55 hover:bg-slate-900/85 border border-indigo-500/25 hover:border-indigo-400/50 transition"
+              >
+                <div className="text-[10px] font-mono uppercase tracking-wider text-indigo-300 font-semibold">Interactive Tool</div>
+                <div className="text-xs font-semibold text-slate-100 group-hover:text-indigo-200 mt-0.5 flex items-center justify-between">
+                  <span>BST / AVL Visualizer</span>
+                  <ArrowRight size={12} className="text-indigo-400 shrink-0" />
+                </div>
+              </Link>
+              <Link
+                to="/tools/graph-algorithm-visualizer"
+                className="group p-3 rounded-2xl bg-slate-950/55 hover:bg-slate-900/85 border border-emerald-500/25 hover:border-emerald-400/50 transition"
+              >
+                <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 font-semibold">Interactive Tool</div>
+                <div className="text-xs font-semibold text-slate-100 group-hover:text-emerald-200 mt-0.5 flex items-center justify-between">
+                  <span>Graph Algorithm Studio</span>
+                  <ArrowRight size={12} className="text-emerald-400 shrink-0" />
+                </div>
+              </Link>
+            </div>
+          )}
 
           {/* Quick Academic Modals / Action Trigger Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -1087,7 +1163,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
         {/* ========================================================== */}
         {/* Progress Analytics Dashboard & Quick Resume Bar */}
         {/* ========================================================== */}
-        <section className="mb-8 p-5 sm:p-6 rounded-2xl bg-slate-900/55 border border-slate-800/50 shadow-sm">
+        <section className="mb-8 p-5 sm:p-6 rounded-3xl bg-slate-900/55 border border-slate-700/40 shadow-lg backdrop-blur-md">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             
             {/* Left: Overall Progress Metric */}
@@ -1375,23 +1451,25 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
             </motion.div>
           )}
 
+          {/* Organized Segment Navigator & Secondary Filters */}
+          <div className="rounded-2xl bg-slate-900/50 border border-slate-800/60 p-3.5 sm:p-4 space-y-3 backdrop-blur-sm">
           {/* Segment Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="text-xs font-medium text-slate-400 mr-1 flex items-center gap-1">
-              <Layers size={12} /> Segments:
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-medium text-slate-400 mr-1 flex items-center gap-1 shrink-0">
+              <Layers size={12} className="text-sky-400" /> Track Segments:
             </span>
 
             <button
               onClick={() => {
                 setSelectedSegment("all");
               }}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
                 selectedSegment === "all"
-                  ? "bg-slate-200 text-slate-950 font-semibold"
-                  : "bg-slate-900/60 border border-slate-800/50 text-slate-400 hover:border-slate-700/60 hover:text-slate-200"
+                  ? "bg-sky-500/20 border border-sky-400/50 text-sky-100 font-semibold"
+                  : "bg-slate-950/50 border border-slate-800/60 text-slate-400 hover:border-slate-700 hover:text-slate-200"
               }`}
             >
-              All Segments ({(search.trim() || difficultyFilter !== "all" || statusFilter !== "all") ? totalFilteredCount : (visibleSegments?.length || 0)})
+              All ({(search.trim() || difficultyFilter !== "all" || statusFilter !== "all") ? totalFilteredCount : (visibleSegments?.length || 0)})
             </button>
 
             {visibleSegments?.map((seg, idx) => {
@@ -1412,17 +1490,18 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                       expandOnlySegment(seg.segmentId);
                     }
                   }}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition flex items-center gap-1.5 ${
+                  title={seg.title}
+                  className={`px-2.5 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? "bg-slate-800/80 border border-slate-600/60 text-slate-100 font-semibold"
+                      ? "bg-sky-500/20 border border-sky-400/50 text-sky-100 font-semibold shadow-sm"
                       : isFilteringActive && matchCount === 0
                       ? "bg-slate-950/35 border border-slate-800/35 text-slate-600 opacity-50"
-                      : "bg-slate-900/55 border border-slate-800/50 text-slate-400 hover:border-slate-700/60 hover:text-slate-200"
+                      : "bg-slate-950/50 border border-slate-800/60 text-slate-300 hover:border-slate-700 hover:text-white"
                   }`}
                 >
-                  <span className={`inline-block w-1.5 h-1.5 rounded-full ${theme.dot}`} />
+                  <span className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${theme.dot}`} />
                   <span>
-                    {(seg.title || seg.segmentTitle || "").split("–")[0].split("-")[0].trim()} ({isFilteringActive ? matchCount : totalCount})
+                    {formatSegmentChipLabel(seg.title || seg.segmentTitle || "")} ({isFilteringActive ? matchCount : totalCount})
                   </span>
                 </button>
               );
@@ -1509,12 +1588,13 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                   setStatusFilter("all");
                   setSearch("");
                 }}
-                className="px-2 py-0.5 rounded-md text-[11px] text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-slate-800 transition flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/70 transition flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw size={10} /> Reset Filters
               </button>
             )}
 
+          </div>
           </div>
 
         </section>
@@ -1610,14 +1690,14 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 <section
                   key={segment.segmentId}
                   id={`segment-${segment.segmentId}`}
-                  className={`rounded-2xl border transition-all duration-200 backdrop-blur-sm ${
+                  className={`rounded-2xl border border-l-4 ${theme.leftBar} transition-all duration-200 backdrop-blur-md ${
                     isExpanded
                       ? isCurrent
-                        ? "border-sky-500/20 bg-slate-900/60 shadow-lg shadow-slate-950/30 p-5 sm:p-6 md:p-7"
-                        : "border-slate-800/55 bg-slate-900/50 p-5 sm:p-6 md:p-7"
+                        ? "border-slate-700/60 bg-slate-900/65 shadow-xl shadow-slate-950/30 p-5 sm:p-6 md:p-7"
+                        : "border-slate-800/65 bg-slate-900/50 p-5 sm:p-6 md:p-7"
                       : isCurrent
-                      ? "border-sky-500/20 bg-slate-900/40 hover:bg-slate-900/60 hover:border-sky-500/30 p-4 sm:p-5 md:py-4 md:px-6"
-                      : "border-slate-800/45 bg-slate-900/30 hover:bg-slate-900/50 hover:border-slate-700/55 p-4 sm:p-5 md:py-4 md:px-6"
+                      ? "border-slate-700/50 bg-slate-900/45 hover:bg-slate-900/65 p-4 sm:px-6 sm:py-4"
+                      : "border-slate-800/55 bg-slate-900/35 hover:bg-slate-900/55 hover:border-slate-700/50 p-4 sm:px-6 sm:py-4"
                   }`}
                 >
                   {/* Segment Header (Clickable Accordion) */}
@@ -1731,19 +1811,13 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                     </div>
                   </div>
 
-                  {/* Minimized Hint Bar */}
+                  {/* Clean Single-Row Progress + Toggle */}
                   {!isExpanded && (
-                    <div
-                      onClick={() => toggleSegment(segment.segmentId)}
-                      className="mt-2.5 py-1.5 px-3 rounded-xl bg-slate-950/30 hover:bg-slate-950/55 border border-slate-800/40 hover:border-slate-700/50 text-xs text-slate-400 hover:text-slate-200 flex items-center justify-between cursor-pointer transition select-none"
-                    >
-                      <span className="flex items-center gap-2">
-                        <span className={`w-1.5 h-1.5 rounded-full ${theme.dot}`} />
-                        <span className="text-[11px] text-slate-400">{segment.filteredModules.length} modules hidden</span>
-                      </span>
-                      <span className="text-[11px] font-medium text-sky-400/90 flex items-center gap-1 group-hover:text-sky-300">
-                        View Modules <ChevronDown size={12} />
-                      </span>
+                    <div className="mt-2 h-1 w-full bg-slate-800/60 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full bg-gradient-to-r ${theme.bar}`}
+                        style={{ width: `${segmentPercent}%` }}
+                      />
                     </div>
                   )}
 
@@ -1935,29 +2009,25 @@ function ModuleCard({
 
   return (
     <div
-      className={`rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between ${
+      className={`rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between shadow-sm ${
         isCompleted
-          ? "border border-slate-800/40 bg-slate-900/35"
+          ? "border border-emerald-900/40 bg-slate-900/45 hover:bg-slate-900/65"
           : isLocked
-          ? "border border-slate-800/35 bg-slate-900/25"
-          : "border border-slate-800/50 bg-slate-900/55 hover:bg-slate-900/80 hover:border-slate-700/60"
+          ? "border border-slate-800/40 bg-slate-900/30"
+          : "border border-slate-800/65 bg-slate-900/65 hover:bg-slate-900/85 hover:border-slate-600/60 hover:shadow-md"
       }`}
     >
       <div>
         
-        {/* Top Header Line: Module Index + Meta Pills + Bookmark */}
-        <div className="flex items-center justify-between gap-2 mb-2.5">
+        {/* Top Header Line: Module Index + Clean Meta Pill + Bookmark */}
+        <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-5 px-1.5 items-center justify-center rounded-md bg-slate-950 border border-slate-800 text-[10px] font-mono font-semibold text-slate-400">
-              #{module.moduleIndexInSegment || module.indexOverall || "M"}
-            </span>
-
-            <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
-              {module.moduleId}
+            <span className={`inline-flex h-5 px-2 items-center justify-center rounded-md border text-[10px] font-mono font-semibold ${theme.badge}`}>
+              Module {module.moduleIndexInSegment || module.indexOverall || "M"}
             </span>
 
             {isCompleted && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-950 text-emerald-400 border border-slate-800">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950/60 text-emerald-300 border border-emerald-700/40">
                 <CheckCircle2 size={10} className="text-emerald-400" /> Completed
               </span>
             )}

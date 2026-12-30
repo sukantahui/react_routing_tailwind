@@ -724,6 +724,9 @@
   .-right-24 {
     right: calc(var(--spacing) * -24);
   }
+  .-right-32 {
+    right: calc(var(--spacing) * -32);
+  }
   .right-0 {
     right: 0;
   }
@@ -864,6 +867,9 @@
   }
   .-left-24 {
     left: calc(var(--spacing) * -24);
+  }
+  .-left-32 {
+    left: calc(var(--spacing) * -32);
   }
   .-left-\[30px\] {
     left: calc(30px * -1);
@@ -1602,6 +1608,15 @@
   .h-\[28mm\] {
     height: 28mm;
   }
+  .h-\[28rem\] {
+    height: 28rem;
+  }
+  .h-\[30rem\] {
+    height: 30rem;
+  }
+  .h-\[34rem\] {
+    height: 34rem;
+  }
   .h-\[58px\] {
     height: 58px;
   }
@@ -2138,6 +2153,15 @@
   }
   .w-\[24mm\] {
     width: 24mm;
+  }
+  .w-\[28rem\] {
+    width: 28rem;
+  }
+  .w-\[30rem\] {
+    width: 30rem;
+  }
+  .w-\[34rem\] {
+    width: 34rem;
   }
   .w-\[58px\] {
     width: 58px;
@@ -7337,6 +7361,12 @@
       border-color: color-mix(in oklab, var(--color-slate-800) 60%, transparent);
     }
   }
+  .border-slate-800\/65 {
+    border-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-800) 65%, transparent);
+    }
+  }
   .border-slate-800\/70 {
     border-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -7442,6 +7472,12 @@
       border-color: color-mix(in oklab, var(--color-teal-500) 20%, transparent);
     }
   }
+  .border-teal-500\/25 {
+    border-color: color-mix(in srgb, oklch(70.4% 0.14 182.503) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-teal-500) 25%, transparent);
+    }
+  }
   .border-teal-500\/30 {
     border-color: color-mix(in srgb, oklch(70.4% 0.14 182.503) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -7476,6 +7512,12 @@
     border-color: color-mix(in srgb, oklch(51.1% 0.096 186.391) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-teal-700) 30%, transparent);
+    }
+  }
+  .border-teal-700\/40 {
+    border-color: color-mix(in srgb, oklch(51.1% 0.096 186.391) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-teal-700) 40%, transparent);
     }
   }
   .border-teal-700\/50 {
@@ -7626,6 +7668,12 @@
     border-color: color-mix(in srgb, oklch(49.1% 0.27 292.581) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-violet-700) 30%, transparent);
+    }
+  }
+  .border-violet-700\/40 {
+    border-color: color-mix(in srgb, oklch(49.1% 0.27 292.581) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-violet-700) 40%, transparent);
     }
   }
   .border-violet-700\/50 {
@@ -7826,6 +7874,12 @@
   .border-t-transparent {
     border-top-color: transparent;
   }
+  .border-l-amber-400\/60 {
+    border-left-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-left-color: color-mix(in oklab, var(--color-amber-400) 60%, transparent);
+    }
+  }
   .border-l-amber-500 {
     border-left-color: var(--color-amber-500);
   }
@@ -7844,6 +7898,12 @@
   .border-l-indigo-400 {
     border-left-color: var(--color-indigo-400);
   }
+  .border-l-indigo-400\/60 {
+    border-left-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-left-color: color-mix(in oklab, var(--color-indigo-400) 60%, transparent);
+    }
+  }
   .border-l-indigo-500 {
     border-left-color: var(--color-indigo-500);
   }
@@ -7859,14 +7919,32 @@
   .border-l-red-500 {
     border-left-color: var(--color-red-500);
   }
+  .border-l-sky-400\/60 {
+    border-left-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-left-color: color-mix(in oklab, var(--color-sky-400) 60%, transparent);
+    }
+  }
   .border-l-sky-500 {
     border-left-color: var(--color-sky-500);
   }
   .border-l-teal-400 {
     border-left-color: var(--color-teal-400);
   }
+  .border-l-teal-400\/60 {
+    border-left-color: color-mix(in srgb, oklch(77.7% 0.152 181.912) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-left-color: color-mix(in oklab, var(--color-teal-400) 60%, transparent);
+    }
+  }
   .border-l-teal-500 {
     border-left-color: var(--color-teal-500);
+  }
+  .border-l-violet-400\/60 {
+    border-left-color: color-mix(in srgb, oklch(70.2% 0.183 293.541) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-left-color: color-mix(in oklab, var(--color-violet-400) 60%, transparent);
+    }
   }
   .border-l-yellow-500 {
     border-left-color: var(--color-yellow-500);
@@ -7885,6 +7963,9 @@
   }
   .bg-\[\#0b141a\] {
     background-color: #0b141a;
+  }
+  .bg-\[\#0b1120\] {
+    background-color: #0b1120;
   }
   .bg-\[\#0c101c\] {
     background-color: #0c101c;
@@ -8028,6 +8109,12 @@
     background-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-amber-400) 30%, transparent);
+    }
+  }
+  .bg-amber-400\/90 {
+    background-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-400) 90%, transparent);
     }
   }
   .bg-amber-500 {
@@ -8244,6 +8331,12 @@
     background-color: color-mix(in srgb, oklch(27.9% 0.077 45.635) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-amber-950) 40%, transparent);
+    }
+  }
+  .bg-amber-950\/45 {
+    background-color: color-mix(in srgb, oklch(27.9% 0.077 45.635) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-950) 45%, transparent);
     }
   }
   .bg-amber-950\/50 {
@@ -8694,6 +8787,12 @@
     background-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-cyan-500) 50%, transparent);
+    }
+  }
+  .bg-cyan-500\/80 {
+    background-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-cyan-500) 80%, transparent);
     }
   }
   .bg-cyan-600 {
@@ -9714,6 +9813,12 @@
     background-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-indigo-500) 70%, transparent);
+    }
+  }
+  .bg-indigo-500\/\[0\.04\] {
+    background-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 4%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-500) 4%, transparent);
     }
   }
   .bg-indigo-600 {
@@ -10817,6 +10922,12 @@
       background-color: color-mix(in oklab, var(--color-rose-400) 10%, transparent);
     }
   }
+  .bg-rose-400\/85 {
+    background-color: color-mix(in srgb, oklch(71.2% 0.194 13.428) 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-400) 85%, transparent);
+    }
+  }
   .bg-rose-500 {
     background-color: var(--color-rose-500);
   }
@@ -11163,6 +11274,12 @@
     background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-sky-500) 80%, transparent);
+    }
+  }
+  .bg-sky-500\/\[0\.06\] {
+    background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-500) 6%, transparent);
     }
   }
   .bg-sky-600 {
@@ -11555,6 +11672,12 @@
       background-color: color-mix(in oklab, var(--color-slate-900) 40%, transparent);
     }
   }
+  .bg-slate-900\/45 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 45%, transparent);
+    }
+  }
   .bg-slate-900\/50 {
     background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -11571,6 +11694,12 @@
     background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+    }
+  }
+  .bg-slate-900\/65 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 65%, transparent);
     }
   }
   .bg-slate-900\/70 {
@@ -11810,6 +11939,12 @@
       background-color: color-mix(in oklab, var(--color-teal-500) 30%, transparent);
     }
   }
+  .bg-teal-500\/\[0\.05\] {
+    background-color: color-mix(in srgb, oklch(70.4% 0.14 182.503) 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-teal-500) 5%, transparent);
+    }
+  }
   .bg-teal-600 {
     background-color: var(--color-teal-600);
   }
@@ -11957,6 +12092,12 @@
       background-color: color-mix(in oklab, var(--color-violet-400) 10%, transparent);
     }
   }
+  .bg-violet-400\/85 {
+    background-color: color-mix(in srgb, oklch(70.2% 0.183 293.541) 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-violet-400) 85%, transparent);
+    }
+  }
   .bg-violet-500 {
     background-color: var(--color-violet-500);
   }
@@ -12036,6 +12177,12 @@
     background-color: color-mix(in srgb, oklch(28.3% 0.141 291.089) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-violet-950) 40%, transparent);
+    }
+  }
+  .bg-violet-950\/45 {
+    background-color: color-mix(in srgb, oklch(28.3% 0.141 291.089) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-violet-950) 45%, transparent);
     }
   }
   .bg-violet-950\/50 {
@@ -12342,6 +12489,13 @@
   }
   .from-amber-400 {
     --tw-gradient-from: var(--color-amber-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-amber-400\/80 {
+    --tw-gradient-from: color-mix(in srgb, oklch(82.8% 0.189 84.429) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-amber-400) 80%, transparent);
+    }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .from-amber-500 {
@@ -13095,6 +13249,13 @@
     --tw-gradient-from: var(--color-indigo-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .from-indigo-400\/80 {
+    --tw-gradient-from: color-mix(in srgb, oklch(67.3% 0.182 276.935) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-indigo-400) 80%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .from-indigo-500 {
     --tw-gradient-from: var(--color-indigo-500);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -13630,6 +13791,13 @@
     --tw-gradient-from: var(--color-sky-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .from-sky-400\/80 {
+    --tw-gradient-from: color-mix(in srgb, oklch(74.6% 0.16 232.661) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-sky-400) 80%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .from-sky-500 {
     --tw-gradient-from: var(--color-sky-500);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -13810,6 +13978,13 @@
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .from-slate-900\/75 {
+    --tw-gradient-from: color-mix(in srgb, oklch(20.8% 0.042 265.755) 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-slate-900) 75%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .from-slate-900\/90 {
     --tw-gradient-from: color-mix(in srgb, oklch(20.8% 0.042 265.755) 90%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -13855,8 +14030,22 @@
     --tw-gradient-from: var(--color-teal-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .from-teal-400\/80 {
+    --tw-gradient-from: color-mix(in srgb, oklch(77.7% 0.152 181.912) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-teal-400) 80%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .from-teal-500 {
     --tw-gradient-from: var(--color-teal-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-teal-500\/20 {
+    --tw-gradient-from: color-mix(in srgb, oklch(70.4% 0.14 182.503) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-teal-500) 20%, transparent);
+    }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .from-teal-600 {
@@ -13913,6 +14102,13 @@
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .from-teal-950\/70 {
+    --tw-gradient-from: color-mix(in srgb, oklch(27.7% 0.046 192.524) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-teal-950) 70%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .from-teal-950\/80 {
     --tw-gradient-from: color-mix(in srgb, oklch(27.7% 0.046 192.524) 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -13938,6 +14134,13 @@
   }
   .from-violet-400 {
     --tw-gradient-from: var(--color-violet-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-violet-400\/80 {
+    --tw-gradient-from: color-mix(in srgb, oklch(70.2% 0.183 293.541) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-violet-400) 80%, transparent);
+    }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .from-violet-500 {
@@ -15002,6 +15205,14 @@
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
+  .via-slate-900\/50 {
+    --tw-gradient-via: color-mix(in srgb, oklch(20.8% 0.042 265.755) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-via: color-mix(in oklab, var(--color-slate-900) 50%, transparent);
+    }
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
   .via-slate-900\/60 {
     --tw-gradient-via: color-mix(in srgb, oklch(20.8% 0.042 265.755) 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -15465,6 +15676,13 @@
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .to-cyan-400\/80 {
+    --tw-gradient-to: color-mix(in srgb, oklch(78.9% 0.154 211.53) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-cyan-400) 80%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .to-cyan-500 {
     --tw-gradient-to: var(--color-cyan-500);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -15583,6 +15801,13 @@
   }
   .to-emerald-400 {
     --tw-gradient-to: var(--color-emerald-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-emerald-400\/80 {
+    --tw-gradient-to: color-mix(in srgb, oklch(76.5% 0.177 163.223) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-emerald-400) 80%, transparent);
+    }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .to-emerald-500 {
@@ -15888,6 +16113,13 @@
     --tw-gradient-to: var(--color-indigo-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .to-indigo-400\/80 {
+    --tw-gradient-to: color-mix(in srgb, oklch(67.3% 0.182 276.935) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-indigo-400) 80%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .to-indigo-500 {
     --tw-gradient-to: var(--color-indigo-500);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -16081,6 +16313,13 @@
   }
   .to-orange-300 {
     --tw-gradient-to: var(--color-orange-300);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-orange-300\/80 {
+    --tw-gradient-to: color-mix(in srgb, oklch(83.7% 0.128 66.29) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-orange-300) 80%, transparent);
+    }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .to-orange-400 {
@@ -16616,6 +16855,13 @@
     --tw-gradient-to: var(--color-sky-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .to-sky-400\/80 {
+    --tw-gradient-to: color-mix(in srgb, oklch(74.6% 0.16 232.661) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-sky-400) 80%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .to-sky-500 {
     --tw-gradient-to: var(--color-sky-500);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -16729,6 +16975,13 @@
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .to-sky-950\/70 {
+    --tw-gradient-to: color-mix(in srgb, oklch(29.3% 0.066 243.157) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-sky-950) 70%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .to-slate-50 {
     --tw-gradient-to: var(--color-slate-50);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -16773,6 +17026,13 @@
   }
   .to-slate-900 {
     --tw-gradient-to: var(--color-slate-900);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-slate-900\/30 {
+    --tw-gradient-to: color-mix(in srgb, oklch(20.8% 0.042 265.755) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-slate-900) 30%, transparent);
+    }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .to-slate-900\/40 {
@@ -17698,6 +17958,9 @@
   }
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
+  }
+  .py-7 {
+    padding-block: calc(var(--spacing) * 7);
   }
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
@@ -19135,6 +19398,12 @@
     color: color-mix(in srgb, oklch(86.9% 0.022 252.894) 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-slate-300) 80%, transparent);
+    }
+  }
+  .text-slate-300\/85 {
+    color: color-mix(in srgb, oklch(86.9% 0.022 252.894) 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-slate-300) 85%, transparent);
     }
   }
   .text-slate-300\/90 {
@@ -23043,6 +23312,13 @@
       }
     }
   }
+  .group-hover\:text-teal-200 {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        color: var(--color-teal-200);
+      }
+    }
+  }
   .group-hover\:text-teal-300 {
     &:is(:where(.group):hover *) {
       @media (hover: hover) {
@@ -23637,6 +23913,20 @@
       background-color: var(--color-rose-600);
     }
   }
+  .selection\:bg-sky-500\/20 {
+    & *::selection {
+      background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 20%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
+      }
+    }
+    &::selection {
+      background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 20%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
+      }
+    }
+  }
   .selection\:bg-sky-500\/25 {
     & *::selection {
       background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 25%, transparent);
@@ -23771,6 +24061,14 @@
     }
     &::selection {
       color: var(--color-rose-200);
+    }
+  }
+  .selection\:text-sky-100 {
+    & *::selection {
+      color: var(--color-sky-100);
+    }
+    &::selection {
+      color: var(--color-sky-100);
     }
   }
   .selection\:text-sky-200 {
@@ -24350,6 +24648,16 @@
         border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 70%, transparent);
         @supports (color: color-mix(in lab, red, red)) {
           border-color: color-mix(in oklab, var(--color-amber-500) 70%, transparent);
+        }
+      }
+    }
+  }
+  .hover\:border-amber-700\/45 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, oklch(55.5% 0.163 48.998) 45%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-amber-700) 45%, transparent);
         }
       }
     }
@@ -25069,6 +25377,16 @@
       }
     }
   }
+  .hover\:border-indigo-700\/45 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, oklch(45.7% 0.24 277.023) 45%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-indigo-700) 45%, transparent);
+        }
+      }
+    }
+  }
   .hover\:border-indigo-700\/50 {
     &:hover {
       @media (hover: hover) {
@@ -25689,6 +26007,16 @@
       }
     }
   }
+  .hover\:border-sky-700\/45 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, oklch(50% 0.134 242.749) 45%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-sky-700) 45%, transparent);
+        }
+      }
+    }
+  }
   .hover\:border-sky-700\/60 {
     &:hover {
       @media (hover: hover) {
@@ -25848,6 +26176,16 @@
       }
     }
   }
+  .hover\:border-teal-400\/50 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, oklch(77.7% 0.152 181.912) 50%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-teal-400) 50%, transparent);
+        }
+      }
+    }
+  }
   .hover\:border-teal-400\/70 {
     &:hover {
       @media (hover: hover) {
@@ -25899,6 +26237,16 @@
     &:hover {
       @media (hover: hover) {
         border-color: var(--color-teal-600);
+      }
+    }
+  }
+  .hover\:border-teal-700\/45 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, oklch(51.1% 0.096 186.391) 45%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-teal-700) 45%, transparent);
+        }
       }
     }
   }
@@ -25957,6 +26305,16 @@
     &:hover {
       @media (hover: hover) {
         border-color: var(--color-violet-600);
+      }
+    }
+  }
+  .hover\:border-violet-700\/45 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: color-mix(in srgb, oklch(49.1% 0.27 292.581) 45%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--color-violet-700) 45%, transparent);
+        }
       }
     }
   }
@@ -28452,12 +28810,32 @@
       }
     }
   }
+  .hover\:bg-slate-900\/55 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 55%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-slate-900) 55%, transparent);
+        }
+      }
+    }
+  }
   .hover\:bg-slate-900\/60 {
     &:hover {
       @media (hover: hover) {
         background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 60%, transparent);
         @supports (color: color-mix(in lab, red, red)) {
           background-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+        }
+      }
+    }
+  }
+  .hover\:bg-slate-900\/65 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 65%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-slate-900) 65%, transparent);
         }
       }
     }
@@ -28478,6 +28856,16 @@
         background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 80%, transparent);
         @supports (color: color-mix(in lab, red, red)) {
           background-color: color-mix(in oklab, var(--color-slate-900) 80%, transparent);
+        }
+      }
+    }
+  }
+  .hover\:bg-slate-900\/85 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 85%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-slate-900) 85%, transparent);
         }
       }
     }
@@ -34668,6 +35056,11 @@
       padding-inline: calc(var(--spacing) * 8);
     }
   }
+  .sm\:px-10 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 10);
+    }
+  }
   .sm\:py-1 {
     @media (width >= 40rem) {
       padding-block: var(--spacing);
@@ -34696,6 +35089,11 @@
   .sm\:py-8 {
     @media (width >= 40rem) {
       padding-block: calc(var(--spacing) * 8);
+    }
+  }
+  .sm\:py-9 {
+    @media (width >= 40rem) {
+      padding-block: calc(var(--spacing) * 9);
     }
   }
   .sm\:py-10 {

@@ -540,7 +540,7 @@
           "slug": "002_001b_avl-self-balancing-trees",
           "title": "AVL Self-Balancing Trees: Balance Factor, Rotations, Deletion & Height Proofs",
           "level": "Intermediate to Advanced",
-          "estimatedHours": 6,
+          "estimatedHours": 8,
           "tags": [
             "avl-tree",
             "self-balancing",
@@ -548,17 +548,21 @@
             "ll-rr-rotations",
             "lr-rl-rotations",
             "fibonacci-avl",
-            "cascading-deletion"
+            "cascading-deletion",
+            "order-statistics",
+            "avl-bug-audit"
           ],
           "difficulty": "Advanced",
           "difficultyIndex": 3,
-          "summary": "Dedicated deep-dive module on AVL Self-Balancing Binary Search Trees in C: Balance Factor math, Fibonacci height proofs, Single (LL/RR) and Double (LR/RL) O(1) rotations, single-rotation AVL insertion, cascading O(log N) AVL deletion, 64-bit struct padding, and 12 C practical projects.",
+          "summary": "Dedicated 10-chapter deep-dive module on AVL Self-Balancing Binary Search Trees in C: Balance Factor math, Fibonacci height proofs, Single (LL/RR) and Double (LR/RL) O(1) rotations, single-rotation AVL insertion, cascading O(log N) AVL deletion, 64-bit struct padding, 12 C practical projects, Augmented Order-Statistic AVL Trees (k-th smallest / rank / range count), and Bug Hunter invariant auditing.",
           "learningOutcomes": [
             "Calculate node Balance Factor (BF = H(Left) - H(Right)) and prove the O(log N) Fibonacci height bound",
             "Implement O(1) Single Rotations (LL RightRotate, RR LeftRotate) with proper T2 transfer and height update order",
             "Implement Double Rotations (LR and RL) as two single steps and apply the middle-value exam shortcut",
             "Write complete recursive AVL Insertion and cascading multi-rotation AVL Deletion in C",
-            "Compare AVL Trees vs Plain BSTs vs Red-Black Trees and optimize 64-bit struct byte alignment"
+            "Compare AVL Trees vs Plain BSTs vs Red-Black Trees and optimize 64-bit struct byte alignment",
+            "Augment AVL nodes with subtree size to solve k-th smallest, rank, and range count queries in O(log N)",
+            "Diagnose height-update order bugs, convention mixing (0 vs -1), and run strict post-order invariant audits"
           ],
           "topics": [
             "AVL Fundamentals, Balance Factor & Fibonacci Minimum Nodes Proof (h <= 1.44 log2 N)",
@@ -568,7 +572,9 @@
             "AVL Deletion Masterclass: L0/L+1/L-1/R0/R-1/R+1 Cases & Multi-Rotation Cascades",
             "Complexity Proofs, 64-Bit Memory Padding & AVL vs Plain BST vs Red-Black Decision Matrix",
             "Pen & Paper Exam Lab & Classroom Dialogue: 13-Key University Trace & Notebook Rules",
-            "Practical Coding Lab & Projects: 12 Comprehensive AVL C Practical Questions with Solutions"
+            "Practical Coding Lab & Projects: 12 Comprehensive AVL C Practical Questions with Solutions",
+            "Augmented AVL Trees: Order Statistics (k-th Smallest, Rank & Range Count in O(log N))",
+            "AVL Height Conventions (0 vs -1), Bug Hunter & Validation Diagnostics"
           ],
           "miniProjects": [
             "Order-Statistic AVL Dictionary with O(log N) K-th Smallest Queries in C"

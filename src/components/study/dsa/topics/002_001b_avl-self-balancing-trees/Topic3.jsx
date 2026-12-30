@@ -3,7 +3,7 @@ import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
-import { AvlTreeSvg, AvlModuleNav, countNodes, computeDynamicH, getInorder, insertAVLWithLog } from "./avlShared";
+import { AvlTreeSvg, AvlModuleNav, MiniAvlSvg, countNodes, computeDynamicH, getInorder, insertAVLWithLog } from "./avlShared";
 import questions from "./topic3_files/topic3_questions";
 import noteText from "./topic3_files/topic3_note.txt?raw";
 import demoCode from "./topic3_files/avl_insertion_complete_demo.c?raw";
@@ -152,6 +152,35 @@ export default function Topic3() {
               <div>Nodes: <strong className="text-white">{countNodes(tree)}</strong> | Height: <strong className="text-amber-300">{computeDynamicH(tree)}</strong></div>
               <div className="text-slate-400">Inorder: [{inorder.join(", ")}]</div>
             </div>
+          </div>
+        </div>
+
+        {/* Visual 4-Case Insertion Trigger Matrix */}
+        <div className="space-y-2 pt-2">
+          <div className="text-xs font-mono font-bold text-emerald-300 uppercase tracking-wider">
+            Quick Visual Reference: All 4 Insertion Imbalance Shapes
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <MiniAvlSvg
+              label="LL -> RightRotate(30)"
+              nodes={[{ v: 30, x: 165, y: 35, bf: "+2", role: "danger" }, { v: 20, x: 115, y: 80, bf: "+1", role: "warn" }, { v: 10, x: 65, y: 125, bf: "0", role: "ok" }]}
+              edges={[{ x1: 165, y1: 35, x2: 115, y2: 80 }, { x1: 115, y1: 80, x2: 65, y2: 125 }]}
+            />
+            <MiniAvlSvg
+              label="RR -> LeftRotate(10)"
+              nodes={[{ v: 10, x: 75, y: 35, bf: "-2", role: "danger" }, { v: 20, x: 125, y: 80, bf: "-1", role: "warn" }, { v: 30, x: 175, y: 125, bf: "0", role: "ok" }]}
+              edges={[{ x1: 75, y1: 35, x2: 125, y2: 80 }, { x1: 125, y1: 80, x2: 175, y2: 125 }]}
+            />
+            <MiniAvlSvg
+              label="LR -> L(10) + R(30)"
+              nodes={[{ v: 30, x: 150, y: 35, bf: "+2", role: "danger" }, { v: 10, x: 85, y: 80, bf: "-1", role: "warn" }, { v: 20, x: 125, y: 125, bf: "0", role: "ok" }]}
+              edges={[{ x1: 150, y1: 35, x2: 85, y2: 80 }, { x1: 85, y1: 80, x2: 125, y2: 125, highlight: true }]}
+            />
+            <MiniAvlSvg
+              label="RL -> R(30) + L(10)"
+              nodes={[{ v: 10, x: 90, y: 35, bf: "-2", role: "danger" }, { v: 30, x: 155, y: 80, bf: "+1", role: "warn" }, { v: 20, x: 115, y: 125, bf: "0", role: "ok" }]}
+              edges={[{ x1: 90, y1: 35, x2: 155, y2: 80 }, { x1: 155, y1: 80, x2: 115, y2: 125, highlight: true }]}
+            />
           </div>
         </div>
       </section>

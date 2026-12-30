@@ -1,0 +1,20 @@
+======================================================================
+AVL TOPIC 9: HEIGHT CONVENTIONS, BUG HUNTER & AUDIT DIAGNOSTICS
+Coder & AccoTax — DSA Mastery
+======================================================================
+
+1. THE TWO STANDARD HEIGHT CONVENTIONS (NEVER MIX!)
+   - 1-Based (Used in this Module & Most C Textbooks):
+       NULL = 0, Leaf = 1 -> Leaf BF = 0 - 0 = 0
+   - 0-Based (Used in CLRS / Some Competitive Code):
+       NULL = -1, Leaf = 0 -> Leaf BF = (-1) - (-1) = 0
+   -> Both yield EXACTLY the same Balance Factors if used consistently!
+
+2. TOP 5 AVL STUDENT BUGS TO AUDIT
+   Bug 1: Calling updateHeight(y) BEFORE updateHeight(z) inside rotations.
+   Bug 2: Computing recursive getHeight() inside getBF() (O(N log N) slowdown!).
+   Bug 3: Mixing NULL=0 with Leaf=0 (makes single-child node report BF=0!).
+   Bug 4: Stopping rebalancing on AVL deletion after 1 rotation (misses cascades!).
+   Bug 5: Writing `bf > 1 && key < node->left->key` during DELETION!
+          (On deletion, you do NOT have an inserted `key` inside the new heavy child;
+           ALWAYS inspect `getBF(node->left) >= 0` vs `< 0` instead!)
